@@ -3,6 +3,11 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-11-30 引き継ぎ: v554 から再開。次は A-1 のサンプル(まだコードは変えていない)】**
+  - 返事待ち: **sample-ui20**(v555 サンプル、11/19: BV126 の勝利条件・SSR、SK3 の勝利の画面、狙撃兵パネル、対戦中のお知らせ)。対戦モードは F で最後にまとめて見てもらう(ダルマに伝え済み)。main には入っていない。
+  - A-1 の調べ(途中): SK3 は v1751(c9318f8)。部隊の準備は nmSu* が 90 関数・約 6 万字(nmSuOpen・nmSuDraw・nmSuOb/nmSuObParse(OB の文字を読む)・nmSuPlace/nmSuPlaceTap/nmSuZoneOf(地図に置く・設置範囲)・nmSuGive/nmSuCarry/nmSuIPC(SW を持たせる)・nmSuRes*(予備)・nmSuSlots/nmSuNewG(編成)・nmSuUndo など)。フル版とシナリオの OB の書き方は同じ(`【範囲】4-4-7[1]×8・…`、SCN の f[nat].u・elr)なので、SK3 の nmSu をそのまま移せる見込み。フル版には friendHexes が無い(enemyHexes は旧 LOS タブのもの 28 か所)。savedGroups・GROUP_SLOTS・FgAddPickItem などはフル版にもある(どちらも ASLSK3M-v11 から分かれた)。
+  - 次にやること: SK3 の nmSu*・地図の自軍/敵軍のカウンター描画(nmGrpBadge・nmGrpLbl・nmStList など)が使う関数の一覧(フル版に無いもの)を出す → sample ブランチに移す → 画面を SK3 の実測に合わせる → サンプル画像。依存の洗い出しは 80MB の文字列を何度も検索すると 2 分を超えるので、関数の位置の表を先に 1 回だけ作ってから辿ること。
+  - SK3 を読むには `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/mk70dog/aslsk_3-exp1`(読むだけ。公開リポジトリ)。
 - 2026-11-29 ダルマ決定: **1章の「フル版もライト版仕様で作る」を変える。** SK3 と同じ「判定モード+同期(ナシ/ライト/オール)」を入れる(状態をアプリで持つ)。Gist のファイルはフル版用に分ける(aslfull_grp_p1/p2.json・aslfull_map_p1/p2.json のように SK3 と別の名前)。進め方は指示書その2 の 3章の順(A 土台 → B ユニットのメニュー → C 地図の上の判定 → D・E → F AI対戦)。⑥ 対戦モード ② の残りは F のときに。
 - 2026-11-29 ダルマ決定: **部隊の持ち方は SK3 と同じ形にする。** 「部隊の準備(編成)」(SK3 の nmSu*・S.savedGroups のユニットごとの状態)と、地図の自軍・敵軍のカウンター(S_LOS.friendHexes/enemyHexes)を SK3 から移す。v539 のカウンター配置(S.mfCtr、状態なし)はこの形に置き換える。A の段取り(案): A-1 部隊の準備と地図の自軍・敵軍のカウンター → A-2 モードと同期(ナシ/ライト/オール)・1P/2P・このiPadの国・Gist(aslfull_*)。それぞれサンプル → 「実施」。
 - 2026-11-29: **SK3_UI_MIGRATION2.md(指示書 その2)を追加。** SK3 は v1747 まで進み、ダルマは「判定モード+同期オール」(状態をアプリで持つ)を使っている。最初に、1章の「フル版もライト版仕様で作る」を変えるかをダルマに確認してから、その2の3章の順で進める。
