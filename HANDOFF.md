@@ -12,6 +12,12 @@
     - 地図に置く・配置範囲は SK3 の対戦のヘクスの網(BTG: btEnsureGraph → btBuildGraph 4,230 字。足りない関数は btBldgs・btBuildHedges・btBuildPixelMaps・btCfg・btColIdx・btCubeRound・btGeoQS・btHexName・btHexRoadFrac・btScId・btScObj)を使う。btCfg/btScObj は SK のシナリオ設定(BT_SCFG)なので、BV のシナリオでも網が作れるように直す必要がある。
     - 地図の自軍・敵軍のカウンター: SK3 の losEnemyHexOverlaySVG は包み(nmNoTmp・nmsHash・nmsPayloadMap)で、描く本体はまだ見つけていない。friendHexes を使う関数は 65 個(nmStatusOverlaySVG・nmDcOverlaySVG・nmStLegendHTML など)。
     - 外から呼ぶもので、移さずに代わりを置けば済むもの: btToast(→ 対戦のトースト)・btActive(→ false)・nmBkSnap・nmDbg・btRmReopen・nmUndoSnap など。
+  - 2026-11-30 **A-1 サンプル sample-ui21(返事待ち)**: SK3 の部隊の準備をそのまま移した。<style id="nmSuCss">(SK3 の実物から取った #nmSu・#nmPickBn・.nmHxP の CSS)・<script id="nmSuPort">(SK3 の 225 関数+代わり 56 個、作り方は dev/a1_build_port.py。/tmp/a1 の取り出し結果が要る)・<script id="nmSuGlue">。
+    - 部隊ボタン(ツールバー・メニュー)→ nmSuOpen。地図に置く: LosMapClick の先頭で NM_SUPL なら nmSuPlaceTap。地図の描画: losWreckHexOverlaySVG を包んで grp 付きの S_LOS.friendHexes/enemyHexes を SK3 の nmGrpSVG で描き、置く間は nmSuZoneSVG。旧 LOS タブの敵ヘクスの印は grp の無い項目だけ。friendHexes を saveState に足した。
+    - 絵は SK3 の VASL_CTR_*('u:国|部隊名' など)を Proxy でフル版の ASLFULL_VASL_* に読み替え。ヘクスの網は SK3 の btBuildGraph をそのまま(btCfg=null・建物なし)。空の網を使い続けないよう btGraphReady に nodes.length を足した。
+    - BV の配置範囲の文(「N列上またはその南の林/建物ヘクス」「P列上またはその北」)は nmZoneParse0 を包んで読む(SK3 で読めない時だけ)。
+    - 確認(dev/t40.js・ページエラー0): BV126 で開く → 自動で振り分け(独 A〜F・ソ G〜K)→ 部隊A を 1H3 に置く(範囲外は ×)、ソ連の部隊A を 1X4。t28・t30・t32〜t37 も 0。
+    - まだ: 状態の札は SK の項目のまま(混乱・PIN・CX・負傷・クラス低下・損耗)。フル版の項目(狂乱・英雄・DM・隠蔽など)は B で。セーブ・ロード/今すぐ同期の行は A-2。スポット判定は v539 の S.mfCtr のまま(置き換えは後)。
   - 次にやること: SK3 の nmSu*・地図の自軍/敵軍のカウンター描画(nmGrpBadge・nmGrpLbl・nmStList など)が使う関数の一覧(フル版に無いもの)を出す → sample ブランチに移す → 画面を SK3 の実測に合わせる → サンプル画像。依存の洗い出しは 80MB の文字列を何度も検索すると 2 分を超えるので、関数の位置の表を先に 1 回だけ作ってから辿ること。
   - SK3 を読むには `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/mk70dog/aslsk_3-exp1`(読むだけ。公開リポジトリ)。
 - 2026-11-29 ダルマ決定: **1章の「フル版もライト版仕様で作る」を変える。** SK3 と同じ「判定モード+同期(ナシ/ライト/オール)」を入れる(状態をアプリで持つ)。Gist のファイルはフル版用に分ける(aslfull_grp_p1/p2.json・aslfull_map_p1/p2.json のように SK3 と別の名前)。進め方は指示書その2 の 3章の順(A 土台 → B ユニットのメニュー → C 地図の上の判定 → D・E → F AI対戦)。⑥ 対戦モード ② の残りは F のときに。
