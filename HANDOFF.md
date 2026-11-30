@@ -6,6 +6,12 @@
 - **【2026-11-30 引き継ぎ: v554 から再開。次は A-1 のサンプル(まだコードは変えていない)】**
   - 返事待ち: **sample-ui20**(v555 サンプル、11/19: BV126 の勝利条件・SSR、SK3 の勝利の画面、狙撃兵パネル、対戦中のお知らせ)。対戦モードは F で最後にまとめて見てもらう(ダルマに伝え済み)。main には入っていない。
   - A-1 の調べ(途中): SK3 は v1751(c9318f8)。部隊の準備は nmSu* が 90 関数・約 6 万字(nmSuOpen・nmSuDraw・nmSuOb/nmSuObParse(OB の文字を読む)・nmSuPlace/nmSuPlaceTap/nmSuZoneOf(地図に置く・設置範囲)・nmSuGive/nmSuCarry/nmSuIPC(SW を持たせる)・nmSuRes*(予備)・nmSuSlots/nmSuNewG(編成)・nmSuUndo など)。フル版とシナリオの OB の書き方は同じ(`【範囲】4-4-7[1]×8・…`、SCN の f[nat].u・elr)なので、SK3 の nmSu をそのまま移せる見込み。フル版には friendHexes が無い(enemyHexes は旧 LOS タブのもの 28 か所)。savedGroups・GROUP_SLOTS・FgAddPickItem などはフル版にもある(どちらも ASLSK3M-v11 から分かれた)。
+  - 2026-11-30 調べの続き(SK3 v1751・ed42dbe、コードはまだ変えていない): 関数の位置の表と中身は Playwright で両方のアプリを開いて String(window[名前]) で取った(/tmp/a1、セッションが変わると消える)。
+    - 移す本体: nmSu*・nmGe*・nmGrp*・nmSw*・nmSide*・nmNat*・nmZone*・nmStList・nmMyNat*・nmLtm* のうちフル版に無い 182 関数・約 12 万字。ファイルから波かっこを数えて取り出すと 174 個は実行中の中身と同じ。違う 8 個(nmGeAddCore・nmSuClose・nmSuDraw・nmSuOb・nmSuOpen・nmSuPlaceEnd・nmSuPlaceTap・nmZoneClause)は後から包まれている。包みのうち要るのは 40207 行(編成に別の国を入れたら別の編成へ)と 42257 行(ヘクス列の配置範囲)。NM_IP・NM_SCX(登録)・nmAbReset・最後の移動の包みは要らない。
+    - 両方にある関数で中身が違うのは 8 個だけ(fgRecomputeFromPicker・scenarioSWIds・showToast・losToggleEnemyHexAt・FgAddPickItem・saveState・T・Draw)。
+    - 地図に置く・配置範囲は SK3 の対戦のヘクスの網(BTG: btEnsureGraph → btBuildGraph 4,230 字。足りない関数は btBldgs・btBuildHedges・btBuildPixelMaps・btCfg・btColIdx・btCubeRound・btGeoQS・btHexName・btHexRoadFrac・btScId・btScObj)を使う。btCfg/btScObj は SK のシナリオ設定(BT_SCFG)なので、BV のシナリオでも網が作れるように直す必要がある。
+    - 地図の自軍・敵軍のカウンター: SK3 の losEnemyHexOverlaySVG は包み(nmNoTmp・nmsHash・nmsPayloadMap)で、描く本体はまだ見つけていない。friendHexes を使う関数は 65 個(nmStatusOverlaySVG・nmDcOverlaySVG・nmStLegendHTML など)。
+    - 外から呼ぶもので、移さずに代わりを置けば済むもの: btToast(→ 対戦のトースト)・btActive(→ false)・nmBkSnap・nmDbg・btRmReopen・nmUndoSnap など。
   - 次にやること: SK3 の nmSu*・地図の自軍/敵軍のカウンター描画(nmGrpBadge・nmGrpLbl・nmStList など)が使う関数の一覧(フル版に無いもの)を出す → sample ブランチに移す → 画面を SK3 の実測に合わせる → サンプル画像。依存の洗い出しは 80MB の文字列を何度も検索すると 2 分を超えるので、関数の位置の表を先に 1 回だけ作ってから辿ること。
   - SK3 を読むには `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/mk70dog/aslsk_3-exp1`(読むだけ。公開リポジトリ)。
 - 2026-11-29 ダルマ決定: **1章の「フル版もライト版仕様で作る」を変える。** SK3 と同じ「判定モード+同期(ナシ/ライト/オール)」を入れる(状態をアプリで持つ)。Gist のファイルはフル版用に分ける(aslfull_grp_p1/p2.json・aslfull_map_p1/p2.json のように SK3 と別の名前)。進め方は指示書その2 の 3章の順(A 土台 → B ユニットのメニュー → C 地図の上の判定 → D・E → F AI対戦)。⑥ 対戦モード ② の残りは F のときに。
