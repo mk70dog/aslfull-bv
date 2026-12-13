@@ -1,0 +1,20 @@
+// v560 ② 移動パネル / v559 ① ユニットのメニュー / 比較用: フル版で部隊のカウンターをタップした時のメニューと行軍(BV126)
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const E=[];p.on('pageerror',x=>E.push('PAGE '+String(x).slice(0,300)));
+await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await p.waitForTimeout(6000);
+await p.evaluate(()=>{localStorage.setItem('aslfull_nmMode','judge');SSEL('BV126');});await p.waitForTimeout(2000);
+await p.evaluate(()=>{document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());nmSuOpen('GER');nmSuAuto();nmSuOpen('SOV');nmSuAuto();nmSuClose();});await p.waitForTimeout(800);
+const pos=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));var cr=function(nm){for(var c=0;c<40;c++)for(var r=0;r<12;r++){try{if(losHexNameFromColRow(c,r)===nm)return [c,r];}catch(e){}}return null;};
+ var G=S.savedGroups[S.scen.sel],ks=Object.keys(G),gA=ks.filter(k=>G[k].pickerNat==='GER')[0];var a=cr('DD5');S_LOS.friendHexes=[{boardId:'1',col:a[0],row:a[1],grp:gA}];Draw();await W(1200);
+ var el=[...document.querySelectorAll('[class*=nmC],[class*=ctr],[data-grp]')].slice(0,5).map(e=>{var r=e.getBoundingClientRect();return e.className+' '+Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width)});return el;});
+console.log(JSON.stringify(pos));
+await p.screenshot({path:'/tmp/f0.png'});
+await p.waitForTimeout(3000);await p.mouse.click(566,292);await p.waitForTimeout(1500);
+await p.evaluate(()=>{var b=[...document.querySelectorAll('#mfRm .umTl')].filter(x=>/移動/.test(x.textContent))[0];b.click();});await p.waitForTimeout(1500);
+await p.screenshot({path:'/home/claude/aslfull-bv/samples/sample-ui25-1.png'});
+await p.mouse.click(690,340);await p.waitForTimeout(1000);await p.mouse.click(800,300);await p.waitForTimeout(1200);
+console.log(await p.evaluate(()=>JSON.stringify({rh:(S_LOS.route&&S_LOS.route.hexes||[]).map(h=>h.col+','+h.row+':'+h.moveCum),eh:[S_LOS.friendHexes[0].col,S_LOS.friendHexes[0].row],cap:losCurrentUnitMF()})));
+await p.screenshot({path:'/home/claude/aslfull-bv/samples/sample-ui25-2.png'});
+await p.evaluate(()=>mfMvEnd());await p.waitForTimeout(1500);await p.screenshot({path:'/home/claude/aslfull-bv/samples/sample-ui25-3.png'});
+console.log(await p.evaluate(()=>JSON.stringify(S_LOS.friendHexes[0].st)+' route='+!!S_LOS.routeMode));
+console.log('ERR',E.length,E.join('\n'));await b.close();})();
