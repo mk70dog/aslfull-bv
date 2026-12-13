@@ -1,0 +1,34 @@
+// v561 ③ 攻撃を受ける・試し移動 / v560 ② 移動パネル / v559 ① ユニットのメニュー / 比較用: フル版で部隊のカウンターをタップした時のメニューと行軍(BV126)
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const E=[];p.on('pageerror',x=>E.push('PAGE '+String(x).slice(0,300)));
+await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await p.waitForTimeout(6000);
+await p.evaluate(()=>{localStorage.setItem('aslfull_nmMode','judge');SSEL('BV126');});await p.waitForTimeout(2000);
+await p.evaluate(()=>{document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());nmSuOpen('GER');nmSuAuto();nmSuOpen('SOV');nmSuAuto();nmSuClose();});await p.waitForTimeout(800);
+const pos=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));var cr=function(nm){for(var c=0;c<40;c++)for(var r=0;r<12;r++){try{if(losHexNameFromColRow(c,r)===nm)return [c,r];}catch(e){}}return null;};
+ var G=S.savedGroups[S.scen.sel],ks=Object.keys(G),gA=ks.filter(k=>G[k].pickerNat==='GER')[0];var a=cr('DD5');S_LOS.friendHexes=[{boardId:'1',col:a[0],row:a[1],grp:gA}];Draw();await W(1200);
+ var el=[...document.querySelectorAll('[class*=nmC],[class*=ctr],[data-grp]')].slice(0,5).map(e=>{var r=e.getBoundingClientRect();return e.className+' '+Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width)});return el;});
+console.log(JSON.stringify(pos));
+await p.screenshot({path:'/tmp/f0.png'});
+await p.waitForTimeout(3000);await p.mouse.click(566,292);await p.waitForTimeout(1500);
+await p.evaluate(()=>{var b=[...document.querySelectorAll('#mfRm .umTl')].filter(x=>/移動/.test(x.textContent))[0];b.click();});await p.waitForTimeout(1500);
+await p.screenshot({path:'/home/claude/aslfull-bv/samples/sample-ui25-1.png'});
+await p.mouse.click(690,340);await p.waitForTimeout(1000);await p.mouse.click(800,300);await p.waitForTimeout(1000);
+await p.evaluate(()=>mfMaStart());await p.waitForTimeout(800);await p.evaluate(()=>mfMaTog(1,'brk'));await p.waitForTimeout(800);
+await p.screenshot({path:'/home/claude/aslfull-bv/samples/sample-ui26-1.png'});
+await p.evaluate(()=>mfMaSplit());await p.waitForTimeout(1000);await p.evaluate(()=>mfMaGo());await p.waitForTimeout(800);await p.mouse.click(910,340);await p.waitForTimeout(1200);
+await p.screenshot({path:'/home/claude/aslfull-bv/samples/sample-ui26-2.png'});
+console.log(await p.evaluate(()=>JSON.stringify(S_LOS.friendHexes.map(e=>[e.grp,e.col,e.row,nmGrpText(e.grp)]))));
+await p.evaluate(()=>mfMvEnd());await p.waitForTimeout(800);
+/* 試し移動 */
+await p.evaluate(()=>{var e=S_LOS.friendHexes[0];var g=losColRowToGlobalCanon(e.boardId,e.col,e.row);});
+const xy=await p.evaluate(()=>{var e=S_LOS.friendHexes[0];var el=[...document.querySelectorAll('svg image, svg g')];return null;});
+await p.mouse.click(905,292);await p.waitForTimeout(1200);
+console.log('menu',await p.evaluate(()=>!!document.querySelector('#mfRm .umTl')));
+await p.evaluate(()=>{var b=[...document.querySelectorAll('#mfRm .umTl')].filter(x=>/移動/.test(x.textContent))[0];if(b)b.click();});await p.waitForTimeout(1000);
+await p.evaluate(()=>mfMvTest());await p.waitForTimeout(800);await p.mouse.click(905,390);await p.waitForTimeout(900);await p.mouse.click(905,490);await p.waitForTimeout(900);await p.mouse.click(800,540);await p.waitForTimeout(900);
+await p.screenshot({path:'/home/claude/aslfull-bv/samples/sample-ui26-3.png'});
+await p.evaluate(()=>mfMvCancel());await p.waitForTimeout(1000);
+await p.mouse.click(905,292);await p.waitForTimeout(1200);await p.evaluate(()=>{var b=[...document.querySelectorAll('#mfRm .umTl')].filter(x=>/移動/.test(x.textContent))[0];if(b)b.click();});await p.waitForTimeout(1000);
+await p.mouse.click(905,390);await p.waitForTimeout(1000);
+await p.screenshot({path:'/home/claude/aslfull-bv/samples/sample-ui26-4.png'});
+console.log('ERR',E.length,E.join('\n'));await b.close();})();
