@@ -50482,7 +50482,16 @@ function uData(nat,lbl,k){var d=UNITS[nat]||{};return ((d[k]||[]).filter(functio
 /* ---------- 地図のカウンター(ライト版: 判定のために置く。状態は持たない) ---------- */
 function CT(){if(!S.mfCtr)S.mfCtr={};return S.mfCtr;}
 function hk(h){return h.bd+':'+h.col+':'+h.row;}
-function stackAt(h){return CT()[hk(h)]||null;}
+function stackAt(h){var st=CT()[hk(h)];if(st)return st;try{if(window.NM_IJGRP!==0)return grpStack(h);}catch(e){console.log('grpStack',e);}return null;}
+/* v557(ダルマ「実施」②: スポット判定の撃つ側・目標を「部隊」から): ヘクスに数で置いたカウンター(S.mfCtr)が無い時は、部隊の準備で置いた部隊(S_LOS.friendHexes/enemyHexes の grp・veh・gun)からカウンターの山を作る。NM_IJGRP=0 で従来 */
+function grpAt(h){var L=[];['friendHexes','enemyHexes'].forEach(function(k){(S_LOS[k]||[]).forEach(function(e){if(e&&String(e.boardId)===String(h.bd)&&e.col===h.col&&e.row===h.row&&(e.grp||e.veh||e.gun))L.push(e);});});return L;}
+function grpStack(h){var L=grpAt(h);if(!L.length)return null;var st={nat:null,u:{},sw:{},grps:[]},add=function(b,k){b[k]=(b[k]||0)+1;};
+  L.forEach(function(e){var d=null;if(e.grp){try{d=nmGeList(e.grp);}catch(x){}}var nat=(d&&d.nat)||e.nat||null;if(!st.nat&&nat)st.nat=nat;if(nat&&st.nat&&nat!==st.nat)return;
+    if(e.veh){add(st.u,'afv|'+e.veh);return;}if(e.gun){add(st.u,'gun|'+e.gun);return;}
+    if(!d)return;st.grps.push(e.grp);(d.items||[]).forEach(function(x){if(x.kind==='mmc'||x.kind==='smc')add(st.u,x.kind+'|'+x.label);});
+    (d.sw||[]).forEach(function(u){var id=u;try{id=nmGeSwBase(u).id||u;}catch(x){id=String(u).replace(/_\d+$/,'');}add(st.sw,id);});});
+  return st.nat?st:null;}
+window.mfIjGrpStack=function(bd,col,row){return grpStack({bd:String(bd),col:col,row:row});};
 function stackList(st){var L=[];if(!st)return L;Object.keys(st.u||{}).forEach(function(k){var p=k.split('|');for(var i=0;i<st.u[k];i++)var id=p.slice(1).join('|'),ob=/^(afv|gun|latw)$/.test(p[0]);L.push({kind:p[0],id:id,lbl:ob?objLbl(p[0],id):id,src:ob?vSrc(p[0],id,st.nat,objLbl(p[0],id)):uSrc(st.nat,id)});});Object.keys(st.sw||{}).forEach(function(id){var t=swT(id);for(var i=0;i<st.sw[id];i++)L.push({kind:'sw',id:id,lbl:t?t.lbl:id,src:t?swSrc(st.nat,t.lbl):null});});return L;}
 function stackFP(st){var fp=0;Object.keys((st&&st.u)||{}).forEach(function(k){var p=k.split('|');var u=uData(st.nat,p.slice(1).join('|'),p[0]);if(u&&u.fp&&p[0]==='mmc')fp+=u.fp*st.u[k];});Object.keys((st&&st.sw)||{}).forEach(function(id){var t=swT(id);if(t&&t.fp)fp+=t.fp*st.sw[id];});return fp;}
 function save(){try{saveState();}catch(e){}}
@@ -50533,7 +50542,7 @@ function losLine(){var r=S_LOS.result;if(!r||!r.dataReady)return 'LOS 判定中�
   return (r.blocked?'<span style="color:#ff7a6a">LOS なし</span>'+(r.blockingTerrain?'('+esc(r.blockingTerrain)+')':''):'<span style="color:#3ca878">LOS OK</span>')+' · レンジ '+(r.range!=null?r.range:'?')+' · 妨害 +'+hin+(aslLvHind(r.range)?'(LV +1 含む)':'')+(function(){var t=r.terrainB;var n=t&&typeof t==='object'?t.name:t;if(!n)return '';try{n=losTerrainNameJP(n)||n;}catch(e){}return ' · B の地形 '+esc(n);})();}
 function natBtns(side,h){var st=h&&stackAt(h);return natList().map(function(n){var on=st&&st.nat===n;return '<button class="ijNat'+(on?' on':'')+'" onclick="event.stopPropagation();mfIjNat(\''+side+'\',\''+n+'\')">'+(NATJ[n]||n)+'</button>';}).join('');}
 function stackCard(side,h){var st=h&&stackAt(h);if(!st)return '';var L=stackList(st),fp=stackFP(st);
-  return '<div class="ijStk"><div class="ijImgs">'+L.slice(0,6).map(function(u){return u.src?'<img src="'+u.src+'">':'<span class="ijTxt">'+esc(u.lbl)+'</span>';}).join('')+(L.length>6?'<span class="ijTxt">+'+(L.length-6)+'</span>':'')+'</div><div class="ijTag"><span>'+(NATJ[st.nat]||st.nat)+'</span><b>'+(fp?'FP '+fp:esc((L[0]||{}).lbl||''))+'</b></div></div>';}
+  return '<div class="ijStk"><div class="ijImgs">'+L.slice(0,6).map(function(u){return u.src?'<img src="'+u.src+'">':'<span class="ijTxt">'+esc(u.lbl)+'</span>';}).join('')+(L.length>6?'<span class="ijTxt">+'+(L.length-6)+'</span>':'')+'</div><div class="ijTag"><span>'+((st.grps&&st.grps.length)?st.grps.map(function(g){try{return nmGrpLbl(g);}catch(e){return '部隊'+g;}}).join('・'):(NATJ[st.nat]||st.nat))+'</span><b>'+(fp?'FP '+fp:esc((L[0]||{}).lbl||''))+'</b></div></div>';}
 function step1HTML(){var a=hexOfPx(S_LOS.pxA),b=hexOfPx(S_LOS.pxB);
   var h='<div class="ijHd"><span class="ijTi">⚡ スポット判定</span><span class="ijAb">A '+esc(hNm(a))+' → B '+esc(hNm(b))+'</span><span style="flex:1"></span><button class="ijTb" onclick="event.stopPropagation();mfIjSwap()">⇄ 攻撃側と目標を入れ替え</button><button class="ijTb" onclick="event.stopPropagation();mfIjHide()">マップを確認</button><button class="ijTb" onclick="event.stopPropagation();mfIjAbOff()">A→B解除 ✕</button><button class="ijX" onclick="event.stopPropagation();mfIjClose()">✕</button></div>';
   h+='<div class="ijLos">'+losLine()+'</div><div class="ijCols">';
