@@ -50251,9 +50251,29 @@ function isEnemy(H){return (S_LOS.enemyHexes||[]).some(function(e){return String
 function sec(t){return '<div class="rmSec"><span>'+t+'</span><span class="rmLn"></span></div>';}
 function it(ic,t,sub,f,dis){return '<div class="rmIt'+(dis?' rmDis':'')+'" onclick="event.stopPropagation();'+(dis?'':f)+'"><span class="rmIc">'+(IC[ic]||'')+'</span><span class="rmTx"><span class="rmT">'+t+'</span>'+(sub!=null?'<span class="rmSub">'+sub+'</span>':'')+'</span></div>';}
 function head(){return '<div class="rmXW"><button class="rmX" title="閉じる" aria-label="閉じる" onclick="event.stopPropagation();mfRmClose()"><span>✕</span></button></div><div class="rmGrip"><span></span></div>';}
+/* v559(SK3 v1898 のユニットのメニュー): 部隊のカウンターをタップすると開く。攻撃・移動・編成・消去、射撃済(準備・臨機・防御)、ユニットごとの混乱・PIN・CX・負傷・除去 */
+function umList(H){var X={boardId:H.bd,col:H.col,row:H.row},L=[];['f','e'].forEach(function(sd){try{nmAllAt(X,sd).forEach(function(eh){if(eh.grp&&!eh.veh&&!eh.gun)L.push({sd:sd,eh:eh});});}catch(e){}});return L;}
+function umBtn(t,f,on,red){return '<button class="umB'+(on?' umOn':'')+'" style="'+(red?'color:#ff7b72;':'')+'" onclick="event.stopPropagation();'+f+'">'+t+'</button>';}
+function umHTML(H){var L=umList(H);RM.u=L;if(!L.length)return '';var h='';
+  L.forEach(function(o,k){var eh=o.eh,g=eh.grp,d=nmGeList(g),nat=d.nat,st=nmStOf(eh),src=(nmGrpSrcs(g)||[])[0];var col=o.sd==='f'?'#7ec8e3':'#ff9d7a';
+    h+='<div class="rmIt" onclick="event.stopPropagation();mfUm(\'ed\','+k+')"><span class="rmIc" style="width:44px">'+(src?nmGrpImgHTML(src,(function(){try{return nmGrpTagOf(g)||g;}catch(e){return g;}})()):'')+'</span><span class="rmTx"><span class="rmT"><span style="color:'+col+'">'+esc(nmNatShortOf?nmNatShortOf(nat,nat):nat)+'</span>: '+esc(nmGrpLbl(g))+'</span><span class="rmSub">'+esc(nmGrpText(g)||'(中身なし)')+'　タップで編集</span></span></div>';
+    h+='<div class="umTiles">'+[['fire','攻撃','atk'],['route','移動','mv'],['ctr','編成','ed'],['x','消去','del']].map(function(t){return '<button class="umTl'+(t[2]==='del'?' umRed':'')+'" onclick="event.stopPropagation();mfUm(\''+t[2]+'\','+k+')"><span class="umTc">'+(IC[t[0]]||'')+'</span><span>'+t[1]+'</span></button>';}).join('')+'</div>';
+    h+='<div class="umRow"><span class="umLb">'+(IC.fire||'')+'<span>射撃済</span></span><span class="umBs">'+[['準備','準備射撃'],['臨機','臨機射撃'],['防御','防御射撃']].map(function(q){return umBtn(q[1],"mfUm('fired',"+k+",'"+q[0]+"')",st.fired===q[0]);}).join('')+'</span></div>';
+    (d.items||[]).forEach(function(x,i){if(x.kind!=='mmc'&&x.kind!=='smc')return;var ch='';try{ch=nmCtrChip(nmCtrUid(x.nat||nat,x.label),44)||'';}catch(e){}
+      h+='<div class="umRow"><span class="umLb">'+(ch||'<span style="font-size:13px">'+esc(x.label)+'</span>')+'</span><span class="umBs">'+umBtn('混乱',"mfUm('st',"+k+","+i+",'brk')",x.broken)+umBtn('PIN',"mfUm('st',"+k+","+i+",'pin')",x.pinned)+umBtn('CX',"mfUm('st',"+k+","+i+",'cx')",x.cx)+(x.kind==='smc'?umBtn('負傷',"mfUm('st',"+k+","+i+",'wnd')",x.wounded):'')+umBtn('除去',"mfUm('rm',"+k+","+i+")",false,1)+'</span></div>';});
+  });
+  return h;}
+window.mfUm=function(a,k,i,v){var o=(RM.u||[])[k],H=RM.h;if(!o||!H)return;var eh=o.eh,g=eh.grp;
+  if(a==='atk'){mfRmA();try{showToast('目標のヘクスをタップ(A→B)すると判定できます');}catch(e){}return;}
+  if(a==='mv'){mfRmRoute();return;} /* ② で移動パネルに替える */
+  if(a==='ed'){var nat=nmGeList(g).nat;mfRmClose();try{nmSuOpen(nat);nmSuSelG(g);}catch(e){console.log('umEd',e);}return;}
+  if(a==='del'){var L=o.sd==='f'?S_LOS.friendHexes:S_LOS.enemyHexes;var j=L.indexOf(eh);if(j>=0)L.splice(j,1);after();return;}
+  if(a==='fired'){var st=nmStOf(eh);if(st.fired===i)delete st.fired;else st.fired=i;nmStSave(g);if(RM.h)draw();return;}
+  if(a==='st'){try{nmGrpStOne(0,g,i,v);}catch(e){console.log('umSt',e);}if(RM.h)draw();return;}
+  if(a==='rm'){var x=(nmGeList(g).items||[])[i];if(!x)return;try{nmGeDelCore(g,i);}catch(e){console.log('umRm',e);}nmStSave(g);if(RM.h)draw();return;}};
 function mainHTML(H){var tr=terr(H),w=(S_LOS.wreckHexes||{})[kW(H)]||0,fs=fireSt(H),mk=!!(S_LOS.buildingMarks||{})[kM(H)];
   var h=head();
-  h+=sec('ユニット(移動・行動・配置・消去)')+it('ctr','ヘクスにカウンターを配置',(function(){var st=(S.mfCtr||{})[kW(H)];return st?'ここ: '+(({SOV:'ソ連',GER:'独軍',USA:'米軍',GBR:'英軍',ITA:'伊軍',FIN:'芬蘭軍',FRA:'仏軍',JPN:'日本軍',POL:'波軍'})[st.nat]||st.nat)+' '+Object.keys(st.u).map(function(k){return k.split('|').slice(1).join('|')+(st.u[k]>1?'×'+st.u[k]:'');}).concat(Object.keys(st.sw).map(function(id){var t=(typeof SWT!=='undefined'?SWT:[]).filter(function(x){return x.id===id;})[0];return (t?t.lbl:id)+(st.sw[id]>1?'×'+st.sw[id]:'');})).join(' '):'自軍・敵軍を選んで 歩兵・指揮官・SW を置く(判定に使う)';})(),"var k='"+kW(H)+"';mfRmClose();mfPkOpen(k)");
+  h+=sec('ユニット(移動・行動・配置・消去)')+(window.NM_UMENU!==0?umHTML(H):'')+it('ctr','ヘクスにカウンターを配置',(function(){var st=(S.mfCtr||{})[kW(H)];return st?'ここ: '+(({SOV:'ソ連',GER:'独軍',USA:'米軍',GBR:'英軍',ITA:'伊軍',FIN:'芬蘭軍',FRA:'仏軍',JPN:'日本軍',POL:'波軍'})[st.nat]||st.nat)+' '+Object.keys(st.u).map(function(k){return k.split('|').slice(1).join('|')+(st.u[k]>1?'×'+st.u[k]:'');}).concat(Object.keys(st.sw).map(function(id){var t=(typeof SWT!=='undefined'?SWT:[]).filter(function(x){return x.id===id;})[0];return (t?t.lbl:id)+(st.sw[id]>1?'×'+st.sw[id]:'');})).join(' '):'自軍・敵軍を選んで 歩兵・指揮官・SW を置く(判定に使う)';})(),"var k='"+kW(H)+"';mfRmClose();mfPkOpen(k)");
   h+=sec('LOS・移動')+it('los','▸ LOS・移動','起点(A)・目標(B)・行軍(MF/MP)・敵軍のヘクス',"mfRmSub('los')");
   h+=sec('ヘクス(残骸・煙幕・火災・マーク)');
   h+='<div class="rmIt rmRow" onclick="event.stopPropagation()"><span class="rmIc">'+IC.wreck+'</span><span class="rmTx"><span class="rmT">残骸</span></span><span class="rmBtns"><button class="rmB"'+(w<=0?' disabled':'')+' onclick="event.stopPropagation();mfRmWreck(-1)">－</button><span class="rmVal">'+w+'個</span><button class="rmB"'+(w>=3?' disabled':'')+' onclick="event.stopPropagation();mfRmWreck(1)">＋</button></span></div>';
@@ -50294,8 +50314,8 @@ function infoHTML(H){var tr=terr(H),lv=null;try{lv=losHexElevAt(H.bd,H.col,H.row
   return h;}
 function draw(){var H=RM.h;if(!H)return;var R=document.getElementById('mfRm');if(!R){R=document.createElement('div');R.id='mfRm';R.onclick=function(e){e.stopPropagation();};document.body.appendChild(R);}
   R.innerHTML=RM.sub==='los'?losHTML(H):RM.sub==='smoke'?smokeHTML(H):RM.sub==='info'?infoHTML(H):mainHTML(H);
-  R.style.maxHeight=(window.innerHeight-64)+'px';}
-window.mfRmOpen=function(x,y){var H=probe(x,y);if(!H)return false;RM.h=H;RM.sub=null;draw();
+  R.style.maxHeight=(window.innerHeight-64)+'px';R.style.width=(!RM.sub&&RM.u&&RM.u.length&&window.NM_UMENU!==0)?Math.min(560,window.innerWidth-90)+'px':'';}
+window.mfRmOpen=function(x,y){var H=probe(x,y);if(!H)return false;RM.h=H;RM.sub=null;RM.u=null;draw();
   try{losLoadBoard(H.bd).then(function(){if(RM.h===H)draw();});}catch(e){}return true;};
 window.mfRmClose=function(){RM.h=null;RM.sub=null;var R=document.getElementById('mfRm');if(R)R.remove();};
 window.mfRmSub=function(s){RM.sub=s;draw();};
@@ -50325,8 +50345,21 @@ document.addEventListener('pointermove',function(e){if(LP.t&&(Math.abs(e.clientX
 document.addEventListener('pointerup',function(){if(LP.t){clearTimeout(LP.t);LP.t=null;}},true);
 document.addEventListener('pointercancel',function(){if(LP.t){clearTimeout(LP.t);LP.t=null;}},true);
 document.addEventListener('click',function(e){if(Date.now()<LP.sup+300&&inMap(e)){e.stopPropagation();e.preventDefault();}},true);
+document.addEventListener('click',function(e){if(window.NM_UMENU===0||!inMap(e)||Date.now()<LP.sup+300)return;if(S_LOS.routeMode||S_LOS.smokeMode||S_LOS.markMode||S_LOS.enemyHexMode||S_LOS.enemyHexAllMode||S_LOS.wreckHexMode||S_LOS.fireHexMode||(S_LOS.abMode&&S_LOS.pxA&&!S_LOS.pxB))return;try{if(typeof NM_SU!=='undefined'&&NM_SU&&NM_SU.placing)return;}catch(x){}
+  var H=probe(e.clientX,e.clientY);if(!H||!umList(H).length)return;e.stopPropagation();e.preventDefault();mfRmOpen(e.clientX,e.clientY);},true); /* v559: 部隊のカウンターをタップでユニットのメニュー(SK3 と同じ) */
 })();
 </script>
+<style id="mfUmCss">
+#mfRm .umTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 10px}
+#mfRm .umTl{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0 10px;background:rgb(20,23,29);border:1px solid #2a3340;border-radius:10px;color:#e8eef4;font:inherit;font-size:15px}
+#mfRm .umTl .umTc{width:46px;height:46px;border-radius:50%;background:#262c36;display:flex;align-items:center;justify-content:center}
+#mfRm .umTl.umRed span:last-child{color:#ff7b72}
+#mfRm .umRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 4px}
+#mfRm .umLb{display:flex;align-items:center;gap:6px;color:#9fb0c2;font-size:14px;min-width:60px}
+#mfRm .umBs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#mfRm .umB{height:36px;padding:0 12px;background:rgb(20,23,29);border:1px solid #2a3340;border-radius:8px;color:#e8eef4;font:inherit;font-size:14px}
+#mfRm .umB.umOn{border-color:#ffd24a;color:#ffd24a;background:#2a2410}
+</style>
 <style id="mfIjCss">
 /* ASLFULL v539: スポット判定・カウンター選択。SK3 v1351 #nmIj の実測値 */
 #mfIj{position:fixed;inset:0;z-index:9300;display:flex;align-items:flex-start;justify-content:center;padding:16px 0 56px;box-sizing:border-box;background:rgba(0,0,0,.45);font-family:AppFont,AppJP,monospace;color:rgb(232,238,244)}
