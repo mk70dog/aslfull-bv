@@ -50258,6 +50258,7 @@ function umHTML(H){var L=umList(H);RM.u=L;if(!L.length)return '';var h='';
   L.forEach(function(o,k){var eh=o.eh,g=eh.grp,d=nmGeList(g),nat=d.nat,st=nmStOf(eh),src=(nmGrpSrcs(g)||[])[0];var col=o.sd==='f'?'#7ec8e3':'#ff9d7a';
     h+='<div class="rmIt" onclick="event.stopPropagation();mfUm(\'ed\','+k+')"><span class="rmIc" style="width:44px">'+(src?nmGrpImgHTML(src,(function(){try{return nmGrpTagOf(g)||g;}catch(e){return g;}})()):'')+'</span><span class="rmTx"><span class="rmT"><span style="color:'+col+'">'+esc(nmNatShortOf?nmNatShortOf(nat,nat):nat)+'</span>: '+esc(nmGrpLbl(g))+'</span><span class="rmSub">'+esc(nmGrpText(g)||'(中身なし)')+'　タップで編集</span></span></div>';
     h+='<div class="umTiles">'+[['fire','攻撃','atk'],['route','移動','mv'],['ctr','編成','ed'],['x','消去','del']].map(function(t){return '<button class="umTl'+(t[2]==='del'?' umRed':'')+'" onclick="event.stopPropagation();mfUm(\''+t[2]+'\','+k+')"><span class="umTc">'+(IC[t[0]]||'')+'</span><span>'+t[1]+'</span></button>';}).join('')+'</div>';
+    try{var G0=ghOn();if(G0&&G0.grp===g)h+=it('x','試しの線を消す','試し移動の点線と番号を消す',"mfGhClear();mfRmClose()");}catch(e){}
     h+='<div class="umRow"><span class="umLb">'+(IC.fire||'')+'<span>射撃済</span></span><span class="umBs">'+[['準備','準備射撃'],['臨機','臨機射撃'],['防御','防御射撃']].map(function(q){return umBtn(q[1],"mfUm('fired',"+k+",'"+q[0]+"')",st.fired===q[0]);}).join('')+'</span></div>';
     (d.items||[]).forEach(function(x,i){if(x.kind!=='mmc'&&x.kind!=='smc')return;var ch='';try{ch=nmCtrChip(nmCtrUid(x.nat||nat,x.label),44)||'';}catch(e){}
       h+='<div class="umRow"><span class="umLb">'+(ch||'<span style="font-size:13px">'+esc(x.label)+'</span>')+'</span><span class="umBs">'+umBtn('混乱',"mfUm('st',"+k+","+i+",'brk')",x.broken)+umBtn('PIN',"mfUm('st',"+k+","+i+",'pin')",x.pinned)+umBtn('CX',"mfUm('st',"+k+","+i+",'cx')",x.cx)+(x.kind==='smc'?umBtn('負傷',"mfUm('st',"+k+","+i+",'wnd')",x.wounded):'')+umBtn('除去',"mfUm('rm',"+k+","+i+")",false,1)+'</span></div>';});
@@ -50284,15 +50285,16 @@ window.mfMvOff=function(){var R=S_LOS.route,rh=R&&R.hexes;if(!rh||rh.length!==1)
     R.offEntry={c0:h.cost,m0:h.moveCum,u0:h.cum,t0:R.totalCost};h.cost=c;h.moveCum=c;h.cum=c;R.totalCost=c;}
   else{var o=R.offEntry;h.cost=o.c0;h.moveCum=o.m0;h.cum=o.u0;R.totalCost=o.t0;R.offEntry=null;}
   try{Draw();}catch(e){}};
-window.mfMvEnd=function(){var M=MF_MV;if(!M)return;mvSync();var u=mvUsed(),st=nmStOf(M.eh);if(u>0)st.mv=1;MF_MV=null;if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;try{nmStSave(M.eh.grp);}catch(e){try{saveState();}catch(x){}Draw();}try{btToast('止まりました: '+u+'MF 使用');}catch(e){}};
+window.mfMvEnd=function(){var M=MF_MV;if(!M)return;if(M.test){mfMvCancel();return;}try{if(MF_GH&&MF_GH.grp===M.eh.grp)MF_GH=null;}catch(e){}mvSync();var u=mvUsed(),st=nmStOf(M.eh);if(u>0)st.mv=1;MF_MV=null;if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;try{nmStSave(M.eh.grp);}catch(e){try{saveState();}catch(x){}Draw();}try{btToast('止まりました: '+u+'MF 使用');}catch(e){}};
 window.mfMvUndo1=function(){if(!MF_MV)return;var rh=S_LOS.route&&S_LOS.route.hexes;if(!rh||rh.length<=1){try{btToast('起点です。やめる時は「取り消す」');}catch(e){}return;}LosRouteUndo();mvSync();try{saveState();}catch(e){}Draw();};
-window.mfMvCancel=function(){var M=MF_MV;if(!M)return;var e=M.eh,o=M.orig;e.boardId=o.b;e.col=o.c;e.row=o.r;e.st=o.st;MF_MV=null;if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;try{saveState();}catch(x){}Draw();try{btToast('移動を取り消しました');}catch(x){}};
+window.mfMvCancel=function(){var M=MF_MV;if(!M)return;var wasT=!!M.test;if(wasT){try{ghSave(M);}catch(eG){}}var e=M.eh,o=M.orig;e.boardId=o.b;e.col=o.c;e.row=o.r;e.st=o.st;MF_MV=null;if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;try{saveState();}catch(x){}Draw();try{btToast(wasT?(MF_GH?'試し移動を終えて元に戻しました。道すじを点線で残しました':'試し移動を終えて元に戻しました'):'移動を取り消しました');}catch(x){}};
 function mvBarHTML(){var M=MF_MV;if(!M||!S_LOS.routeMode)return '';var u=mvUsed(),cap=0;try{cap=losCurrentUnitMF()||0;}catch(e){}var rh=S_LOS.route&&S_LOS.route.hexes;
   var B=function(lb,fn,c,sub){return '<button onclick="event.stopPropagation();'+fn+'" class="mvB'+(c?' mvMain':'')+'">'+lb+(sub?'<small>'+sub+'</small>':'')+'</button>';};
   var off='';if(rh&&rh.length===1){var on=!!S_LOS.route.offEntry;off='<button onclick="event.stopPropagation();mfMvOff()" class="mvOff'+(on?' mvOn':'')+'">'+(on?'✓ ':'')+'盤外から侵入<small>'+(on?'このヘクスに入る '+rh[0].cost+'MF を数える':'盤外から、このヘクスに入る MF を数える')+'</small></button>';}
   var over=cap&&u>cap;
-  return '<div id="mfMvBar" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()"><div class="mvT">移動中</div><div class="mvN">'+esc(nmGrpLbl(M.eh.grp))+'</div><div class="mvMF'+(over?' mvOver':'')+'">'+u+'/'+(cap||'?')+'MF</div>'+off+'<div class="mvH">'+(over?'MF が足りません':'進むヘクスをタップ')+'</div>'
-    +B('■ ここで止まる','mfMvEnd()',1,'移動を終える(使った MF を記録)')+B('↶ 1ヘクス取り消す','mfMvUndo1()')+B('✕ 取り消す','mfMvCancel()')+'</div>';}
+  var ext='';if(M.atk){try{ext=maHTML(M,B);}catch(e){console.log('ma',e);}}else if(!M.test){try{ext=ghBarHTML(M,B);}catch(e){}}
+  var btns=M.atk?'':M.test?B('■ 終える(元に戻す)','mfMvCancel()',1,'道すじは点線で残る')+B('↶ 1ヘクス取り消す','mfMvUndo1()'):B('■ ここで止まる','mfMvEnd()',1,'移動を終える(使った MF を記録)')+(window.NM_MVATK!==false?B('🎯 ここで攻撃を受ける','mfMaStart()'):'')+B('↶ 1ヘクス取り消す','mfMvUndo1()')+B('✕ 取り消す','mfMvCancel()')+(window.NM_MVTEST!==false?B('🧪 試し移動','mfMvTest()'):'');
+  return '<div id="mfMvBar" class="'+(M.test?'mvTest':'')+'" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()"><div class="mvT">'+(M.test?'🧪 試し移動中(本番ではない)':'移動中')+'</div><div class="mvN">'+esc(nmGrpLbl(M.eh.grp))+'</div><div class="mvMF'+(over?' mvOver':'')+'">'+u+'/'+(cap||'?')+'MF</div>'+off+'<div class="mvH">'+(M.atk?'攻撃の結果を入れるまで進めない':over?'MF が足りません':'進むヘクスをタップ')+'</div>'+ext+btns+'</div>';}
 function mvRender(){var o=document.getElementById('mfMvBar');var h=mvBarHTML();if(!h){if(o)o.remove();return;}var w=document.createElement('div');w.innerHTML=h;var n=w.firstChild;if(o)o.replaceWith(n);else document.body.appendChild(n);}
 (function(){var D0=window.Draw;if(typeof D0!=='function'||D0.__mv)return;var W=function(){try{if(MF_MV)mvSync();}catch(e){}var r=D0.apply(this,arguments);try{mvRender();}catch(e){console.log('mvBar',e);}return r;};W.__mv=1;window.Draw=W;try{Draw=W;}catch(e){}})();
 /* 地図のカウンターの下に状態の札(移動・射撃済・混乱・PIN など) */
@@ -50301,6 +50303,36 @@ function umTagSVG(eh,d){if(window.NM_UMENU===0)return '';var l=[];try{l=nmStList
   T.forEach(function(t,i){var c=/射撃/.test(t)?'#c0392b':/移動|Motion/.test(t)?'#2f7d4f':/混乱/.test(t)?'#7a2a2a':'#3a4656';h+='<rect x="'+cx+'" y="'+y+'" width="'+tw[i]+'" height="17" rx="4" fill="'+c+'" stroke="#000" stroke-width="1"/><text x="'+(cx+tw[i]/2)+'" y="'+(y+13)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+t+'</text>';cx+=tw[i]+3;});
   return h+'</g>';}
 window.umTagSVG=umTagSVG;
+/* v561(SK3 v1809/v1806/v1819): 移動中に「ここで攻撃を受ける」(結果を入れる・混乱/PIN を分けて残す・移動を続ける)と「試し移動」(元に戻す・道すじを点線で残す) */
+var MF_GH=null;
+window.mfMaStart=function(){var M=MF_MV;if(!M||M.test)return;mvSync();var eh=M.eh,hx='';try{hx=eh.boardId+losHexNameFromColRow(eh.col,eh.row);}catch(e){}M.atk={hx:hx};try{saveState();}catch(e){}Draw();btToast(hx+' で止めました。相手が撃ったら結果(混乱・PIN・除去)を入れてください');};
+window.mfMaTog=function(i,k){var M=MF_MV;if(!M||!M.atk)return;var x=(nmGeList(M.eh.grp).items||[])[i];if(!x)return;if(k==='brk'){x.broken=!x.broken;if(x.broken)x.pinned=false;}else{x.pinned=!x.pinned;if(x.pinned)x.broken=false;}try{nmStSave(M.eh.grp);}catch(e){Draw();}};
+window.mfMaElim=function(i){var M=MF_MV;if(!M||!M.atk)return;var L=nmGeList(M.eh.grp).items||[];if(!L[i])return;var last=L.length<=1;try{nmGeDelCore(M.eh.grp,i);}catch(e){console.log('maElim',e);}if(last){var ls=M.sd==='f'?S_LOS.friendHexes:S_LOS.enemyHexes,j=ls.indexOf(M.eh);if(j>=0)ls.splice(j,1);MF_MV=null;if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;}try{nmStSave(M.eh.grp);}catch(e){Draw();}};
+window.mfMaSplit=function(){var M=MF_MV;if(!M||!M.atk)return;var eh=M.eh,slot=eh.grp,d=nmGeList(slot),nat=d.nat,bad=(d.items||[]).filter(function(x){return x.broken||x.pinned;});if(!bad.length||bad.length>=(d.items||[]).length)return;var nk=nmGeFreeSlot();if(!nk){btToast('空いている編成がありません');return;}
+  try{nmGrpTagFreeze(nat);var TM=nmGrpTagMap(),t0=TM.t[slot]||'A';TM.t[slot]=t0.replace(/\+$/,'')+'1';TM.t[nk]=t0.replace(/\+$/,'')+'2';}catch(e){}
+  var nm=[];bad.map(function(x){return x.pid;}).forEach(function(pid){var y=nmGeMoveUnit(slot,pid,nk,nat);if(y)nm.push(y.label);});
+  var st=JSON.parse(JSON.stringify(eh.st||{}));st.mv=1;nmSideList(M.sd).push({boardId:eh.boardId,col:eh.col,row:eh.row,st:st,grp:nk});
+  try{saveState();}catch(e){}Draw();btToast(nmGrpLbl(nk)+'('+nm.join('・')+')を '+M.atk.hx+' に残しました。残りは「移動を続ける」');};
+window.mfMaGo=function(){var M=MF_MV;if(!M||!M.atk)return;M.atk=null;Draw();btToast('移動を続けます。進むヘクスをタップ');};
+function maHTML(M,B){var eh=M.eh,d=nmGeList(eh.grp),its=d.items||[];var sb=function(on,lb,fn,c){return '<button onclick="event.stopPropagation();'+fn+'" class="maB" style="'+(on?'background:'+c+';border-color:'+c:'')+'">'+lb+'</button>';};
+  var h='<div class="maBox"><div style="font-size:14px;color:#ff8a65;font-weight:800">🎯 '+esc(M.atk.hx)+' で攻撃を受けています</div><div class="mvH">相手が撃った結果を入れる(移動は一時停止)</div>';
+  its.forEach(function(x,i){var c='';try{c=nmCtrChip(nmCtrUid(x.nat||d.nat,x.label),32)||'';}catch(e){}h+='<div class="maRow"><span>'+(c||esc(x.label))+'</span><span style="flex:1"></span>'+sb(x.broken,'混乱','mfMaTog('+i+",'brk')",'#c0392b')+sb(x.pinned,'PIN','mfMaTog('+i+",'pin')",'#d68910')+sb(false,'除去','mfMaElim('+i+')')+'</div>';});
+  var bad=its.filter(function(x){return x.broken||x.pinned;}),good=its.length-bad.length;
+  if(bad.length&&good)h+=B('✂ 混乱・PIN の '+bad.length+' 個を分けてここに残す','mfMaSplit()',1);
+  if(!bad.length&&good)h+=B('▶ 移動を続ける('+mvUsed()+'MF から)','mfMaGo()',1);
+  if(bad.length&&!good)h+='<div class="mvH" style="color:#ffb060">全員が混乱・PIN: 移動を続けられない</div>';
+  return h+B('■ 全員ここで止まる','mfMvEnd()')+'</div>';}
+window.mfMvTest=function(){var M=MF_MV;if(!M)return;var e=M.eh,o=M.orig;e.boardId=o.b;e.col=o.c;e.row=o.r;e.st=deepCopy(o.st);M.test=true;M.atk=null;try{if(S_LOS.route&&S_LOS.route.hexes)S_LOS.route.hexes=S_LOS.route.hexes.slice(0,1);}catch(x){}btToast('試し移動: 進むヘクスをタップ。本番ではなく、終えると元に戻ります');Draw();};
+function ghSave(M){if(window.NM_MVGHOSTON===false)return;var rh=(S_LOS.route&&S_LOS.route.hexes)||[],h=[];rh.forEach(function(c){if(c.vcaChange)return;var l=h[h.length-1];if(l&&l[0]===c.boardId&&l[1]===c.col&&l[2]===c.row)return;h.push([c.boardId,c.col,c.row]);});MF_GH=h.length>=2?{h:h,grp:M.eh.grp,sc:S.scen&&S.scen.sel}:null;}
+function ghOn(){var G=MF_GH;if(!G)return null;if(G.sc&&S.scen&&S.scen.sel!==G.sc){MF_GH=null;return null;}return G;}
+function ghDone(M){var G=ghOn();if(!G||!M||M.eh.grp!==G.grp)return -1;var rh=((S_LOS.route&&S_LOS.route.hexes)||[]).filter(function(c){return !c.vcaChange;}),k=0,last=null;rh.forEach(function(c){var key=c.boardId+':'+c.col+':'+c.row;if(key===last)return;last=key;var g=G.h[k];if(g&&g[0]===c.boardId&&g[1]===c.col&&g[2]===c.row)k++;else k=-999;});return k<0?-2:k-1;}
+window.mfGhClear=function(){MF_GH=null;Draw();btToast('試しの線を消しました');};
+window.mfGhSVG=function(dl){var G=ghOn();if(!G)return '';var P=G.h.map(function(x){var g=losColRowToGlobalCanon(x[0],x[1],x[2]);return g?losCanonicalToDisplay(g.x,g.y,dl):null;});if(P.filter(Boolean).length<2)return '';var d=-1;try{if(MF_MV&&!MF_MV.test)d=ghDone(MF_MV);}catch(e){}
+  var h='<g style="pointer-events:none" opacity=".9"><polyline points="'+P.filter(Boolean).map(function(q){return q.x+','+q.y;}).join(' ')+'" fill="none" stroke="#ff9d1c" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>';
+  P.forEach(function(q,i){if(!q||!i)return;var dn=d>=i;h+='<circle cx="'+q.x+'" cy="'+q.y+'" r="11" fill="'+(dn?'#6b7f95':'#ff9d1c')+'" stroke="#111" stroke-width="2" opacity="'+(dn?'.55':'1')+'"/><text x="'+q.x+'" y="'+(q.y+4.5)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#111">'+i+'</text>';});return h+'</g>';};
+function ghBarHTML(M,B){var G=ghOn();if(!G)return '';var d=ghDone(M),n=G.h.length-1,t,C='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';if(d===-1)t='試し移動の線があります(別の部隊)';else if(d===-2)t='試しの道すじから外れています';else t=d>=n?'試しの道すじの終わりまで来ました':d<=0?'試しの道すじ: 点線の ① へ(あと '+n+' ヘクス)':'試しの道すじ '+C.charAt(d-1)+' まで済み(あと '+(n-d)+' ヘクス)';
+  return '<div style="font-size:12px;color:#ffb020;font-weight:800">'+t+'</div>'+B('✕ 試しの線を消す','mfGhClear()');}
+(function(){var o=window.LosMapClick;if(typeof o!=='function'||o.__ma)return;var w=function(ev){try{if(!window.MF_PROBE&&MF_MV&&MF_MV.atk&&S_LOS.routeMode){btToast('攻撃の結果を入れて「移動を続ける」を押すまで進めません');return;}}catch(e){}return o.apply(this,arguments);};w.__ma=1;window.LosMapClick=w;try{LosMapClick=w;}catch(e){}})();
 function mainHTML(H){var tr=terr(H),w=(S_LOS.wreckHexes||{})[kW(H)]||0,fs=fireSt(H),mk=!!(S_LOS.buildingMarks||{})[kM(H)];
   var h=head();
   h+=sec('ユニット(移動・行動・配置・消去)')+(window.NM_UMENU!==0?umHTML(H):'')+it('ctr','ヘクスにカウンターを配置',(function(){var st=(S.mfCtr||{})[kW(H)];return st?'ここ: '+(({SOV:'ソ連',GER:'独軍',USA:'米軍',GBR:'英軍',ITA:'伊軍',FIN:'芬蘭軍',FRA:'仏軍',JPN:'日本軍',POL:'波軍'})[st.nat]||st.nat)+' '+Object.keys(st.u).map(function(k){return k.split('|').slice(1).join('|')+(st.u[k]>1?'×'+st.u[k]:'');}).concat(Object.keys(st.sw).map(function(id){var t=(typeof SWT!=='undefined'?SWT:[]).filter(function(x){return x.id===id;})[0];return (t?t.lbl:id)+(st.sw[id]>1?'×'+st.sw[id]:'');})).join(' '):'自軍・敵軍を選んで 歩兵・指揮官・SW を置く(判定に使う)';})(),"var k='"+kW(H)+"';mfRmClose();mfPkOpen(k)");
@@ -50390,6 +50422,12 @@ document.addEventListener('click',function(e){if(window.NM_UMENU===0||!inMap(e)|
 #mfMvBar .mvOff{text-align:left}
 #mfMvBar .mvOff.mvOn{border-color:#ffd060;background:#3a3016;color:#ffd060}
 #mfMvBar small{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px}
+#mfMvBar.mvTest{border-color:#ffb020}
+#mfMvBar.mvTest .mvT{color:#ffb020}
+#mfMvBar .maBox{display:flex;flex-direction:column;gap:6px;border-top:1px solid #3a4250;padding-top:8px}
+#mfMvBar .maRow{display:flex;align-items:center;gap:4px}
+#mfMvBar .maB{font:inherit;font-weight:800;font-size:12px;padding:5px 6px;border-radius:7px;border:1px solid #4a5262;background:#2a313d;color:#fff}
+#mfMvBar{max-height:calc(100vh - 80px);overflow-y:auto}
 #mfMvBar .mvMain{background:#ffb020;border-color:#ffd070;color:#111}
 
 #mfRm .umTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 10px}
@@ -53839,6 +53877,7 @@ window.btGraphReady=function(){return !!(BTG&&BTG.sc===btScId()&&BTG.px&&BTG.nod
 (function(){
   function grpSVG(dl){var h='';
     try{if(typeof NM_SUPL!=='undefined'&&NM_SUPL){if(!btGraphReady())btEnsureGraph().then(function(){try{Draw();}catch(e){}});else h+=nmSuZoneSVG(dl);}}catch(e){window.NM_SU_ERR=String(e&&e.stack||e);}
+    try{if(window.mfGhSVG)h+=mfGhSVG(dl);}catch(e){}
     [['f',S_LOS.friendHexes||[]],['e',S_LOS.enemyHexes||[]]].forEach(function(P){P[1].forEach(function(eh){if(!eh||!eh.grp)return;try{var g=losColRowToGlobalCanon(eh.boardId,eh.col,eh.row);if(!g)return;var c=losCanonicalToDisplay(g.x,g.y,dl),d={x:c.x,y:c.y};
       if(P[0]==='f'){if(nmUnitAt(eh,'e'))d={x:d.x-8,y:d.y-8};}else{if(nmUnitAt(eh,'f'))d={x:d.x+8,y:d.y+8};}
       h+=nmGrpSVG(eh,d,P[0]);try{h+=umTagSVG(eh,d);}catch(x){}}catch(e){window.NM_SU_ERR=String(e&&e.stack||e);}});});
