@@ -50747,9 +50747,14 @@ function step2HTML(){var a=hexOfPx(S_LOS.pxA),b=hexOfPx(S_LOS.pxB),sa=a&&stackAt
   L+='<div class="rmIt" onclick="event.stopPropagation();mfIjHide()"><span class="rmIc">'+((window.MF_RM_IC||{}).info||'')+'</span><span class="rmTx"><span class="rmT">🗺 マップを確認・A/B地点を変える</span><span class="rmSub">判定パネルを隠して地図を見る</span></span></div>';
   L+='<div class="rmIt" onclick="event.stopPropagation();mfIjSwap()"><span class="rmIc">'+((window.MF_RM_IC||{}).info||'')+'</span><span class="rmTx"><span class="rmT">⇄ 攻撃側と目標を入れ替え</span><span class="rmSub">B のカウンターが A を攻撃する判定にする</span></span></div>';
   var simg=function(st){var x=stackList(st)[0];return x&&x.src?'<img src="'+x.src+'" style="width:30px;height:30px;border-radius:3px">':'';};
+  var rsOnly=false;try{rsOnly=window.NM_RSHIDE!==0&&ph==='dff'&&(fx()||{}).mode==='RESID';}catch(x){} /* v562(ダルマ「残留 FP 攻撃のときは左の撃つ側を隠す」): 残留 FP 攻撃は撃つ側がいない(A8.2) */
+  if(rsOnly)L=L.replace(/<div class="rmIt" onclick="event.stopPropagation\(\);mfIjSwap\(\)">[\s\S]*?<\/span><\/span><\/div>/,'');
+  if(rsOnly)L+='<div class="rmNote" style="color:#ffb35c">✸ 残留 FP 攻撃: 撃つ側はいません(ヘクスに置かれた残留 FP が、入った部隊を攻撃する)</div>';
+  if(!rsOnly){
   L+='<div class="rmIt rmRow"><span class="rmIc">'+simg(sa)+'</span><span class="rmTx"><span class="rmT"><span style="color:#ffb35c">'+(NAT1[sa.nat]||sa.nat)+'</span>: '+esc(stackList(sa).map(function(u){return u.lbl;}).join(' '))+' が攻撃する</span><span class="rmSub">@'+esc(hNm(a))+'</span></span></div>';
   try{if(window.NM_IJSWI!==0)Object.keys(sa.sw||{}).forEach(function(id){var t=swT(id);if(!t)return;var bx=(t.x&&t.x<99)?'X'+t.x:(t.b&&t.b<99?'B'+t.b:'');var ss=swSrc(sa.nat,t.lbl);L+='<div class="rmIt rmRow" style="padding-top:0"><span class="rmIc">'+(ss?'<img src="'+ss+'" style="width:30px;height:30px;border-radius:3px">':'')+'</span><span class="rmTx"><span class="rmT" style="font-size:13px">'+esc(t.lbl)+(t.rof?' <span style="color:#5fd38d">ROF '+t.rof+'</span>':'')+(bx?' <span style="color:#ff8a7a">'+bx+'</span>':'')+'</span><span class="rmSub">'+(t.rof?'色の目 '+t.rof+' 以下でもう一度撃てる(A9.2)':'')+(bx?(t.rof?'・':'')+'原 DR '+bx.slice(1)+' 以上で故障':'')+'</span></span></div>';});}catch(e){} /* v558: SW の ROF・故障の数字 */
   var SH=shooters(sa),csh=curSh(sa);if(SH.length>1)L+=it('撃つ武器','',SH.map(function(x){return bt(csh&&x.k===csh.k&&x.id===csh.id,esc(x.lbl),"mfIjSh('"+x.k+"','"+(x.id||'')+"')");}).join(''));
+  }
   L+=it('フェイズ',ph?'':'<span style="color:#ffd060">↑ フェイズを選んでください</span>',PH.map(function(x){return bt(ph===x[0],x[1],"mfIjPh('"+x[0]+"')");}).join(''));
   L+='<div class="rmIt rmRow"><span class="rmIc">'+(sb&&!IJ.terrOnly?simg(sb):'')+'</span><span class="rmTx"><span class="rmT">目標: '+(sb&&!IJ.terrOnly?esc(stackList(sb).map(function(u){return u.lbl;}).join(' ')):'地形のみ')+' @'+esc(hNm(b))+'</span><span class="rmSub">距離 '+((S_LOS.result&&S_LOS.result.range)!=null?S_LOS.result.range:'?')+'</span></span></div>';
   var R='';
