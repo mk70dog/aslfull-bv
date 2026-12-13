@@ -3,10 +3,10 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-13 v557 から再開】** ダルマ(SK3 のチャットで)「スポット判定 違いを確認」→ SK3 v1898 と比べた(SK3 のプロジェクト /tmp/cmp/spot_cmp.png)→ 合わせる順番「①部隊の準備を移す(sample-ui21)②スポット判定の撃つ側を部隊から選ぶ ③結果の一覧(2〜12)・FP の内訳(カウンター付き)・PF の案内・SW の ROF/B# を足す。その他の修正のフル ASL 項目は残す」に「実施」。
+- **【2026-12-13 v558 から再開・返事待ちなし(sample-ui20 は別に残り)】** ダルマ(SK3 のチャットで)「スポット判定 違いを確認」→ SK3 v1898 と比べた(SK3 のプロジェクト /tmp/cmp/spot_cmp.png)→ 合わせる順番「①部隊の準備を移す(sample-ui21)②スポット判定の撃つ側を部隊から選ぶ ③結果の一覧(2〜12)・FP の内訳(カウンター付き)・PF の案内・SW の ROF/B# を足す。その他の修正のフル ASL 項目は残す」に「実施」。
   - v556: ① sample-ui21 を main に入れた(確認 dev/t40.js、エラーはフォント読み込みだけ)。v555 は sample-ui20(未取り込み・返事待ち)。
   - v557(ダルマ「実施」): **sample-ui22**(②)を main に: mfIjUi の stackAt で S.mfCtr が無いヘクスは grpStack(friendHexes/enemyHexes の grp=nmGeList の items・sw(nmGeSwBase)、veh→afv|、gun→gun|)から山を作る。カードの札は「部隊A(独)」。NM_IJGRP=0 で従来。確認 dev/t41.js(BV126 独 部隊A 1H3→ソ 部隊G 1J3、FP19=4-6-7×3+HMG、9-1 −1)。次は ③(結果の一覧・FP の内訳・PF の案内・SW の ROF/B#)のサンプル sample-ui23。
-  - **返事待ち: sample-ui23(③)**: mfIjUi ステップ2 右の FP 合計の下に「FP の内訳」(pickerItems の MMC 1 つずつ・SW 1 つずつで gEffFp を引いた値、カウンター画像付き、PBF/TPBF/½/射程外の印)と、その列・DRM での原 DR 2〜12 の結果(iftR)を出す fpBrkHTML(NM_IJBRK=0 で消す)。左の「…が攻撃する」の下に SW ごとの ROF と B#/X#(NM_IJSWI=0)。grpStack で独軍の MMC がいる部隊に PF を足す(シナリオ日付 dtToDateIdx≥3 で pf30/pf40/pf60 を選び、latwPfMonthBlocked・latwPfScenarioNote=敵 AFV か SSR が無いと足さない、C13.31)→ ステップ1に「PF が使えます」の案内、ステップ2の「撃つ武器」で PF を選ぶと既存の PF チェック・TH 画面(NM_IJPF=0)。確認 dev/t42.js(BV126)・dev/t43.js(BV7 1944/9、PF40)。「実施」なら v558 で main に。
+  - v558(ダルマ「実施」): **sample-ui23**(③)を main に: mfIjUi ステップ2 右の FP 合計の下に「FP の内訳」(pickerItems の MMC 1 つずつ・SW 1 つずつで gEffFp を引いた値、カウンター画像付き、PBF/TPBF/½/射程外の印)と、その列・DRM での原 DR 2〜12 の結果(iftR)を出す fpBrkHTML(NM_IJBRK=0 で消す)。左の「…が攻撃する」の下に SW ごとの ROF と B#/X#(NM_IJSWI=0)。grpStack で独軍の MMC がいる部隊に PF を足す(シナリオ日付 dtToDateIdx≥3 で pf30/pf40/pf60 を選び、latwPfMonthBlocked・latwPfScenarioNote=敵 AFV か SSR が無いと足さない、C13.31)→ ステップ1に「PF が使えます」の案内、ステップ2の「撃つ武器」で PF を選ぶと既存の PF チェック・TH 画面(NM_IJPF=0)。確認 dev/t42.js(BV126)・dev/t43.js(BV7 1944/9、PF40)。これで SK3 との合わせ ①〜③ は完了。
 - **【2026-11-30 引き継ぎ: v554 から再開。次は A-1 のサンプル(まだコードは変えていない)】**
   - 返事待ち: **sample-ui20**(v555 サンプル、11/19: BV126 の勝利条件・SSR、SK3 の勝利の画面、狙撃兵パネル、対戦中のお知らせ)。対戦モードは F で最後にまとめて見てもらう(ダルマに伝え済み)。main には入っていない。
   - A-1 の調べ(途中): SK3 は v1751(c9318f8)。部隊の準備は nmSu* が 90 関数・約 6 万字(nmSuOpen・nmSuDraw・nmSuOb/nmSuObParse(OB の文字を読む)・nmSuPlace/nmSuPlaceTap/nmSuZoneOf(地図に置く・設置範囲)・nmSuGive/nmSuCarry/nmSuIPC(SW を持たせる)・nmSuRes*(予備)・nmSuSlots/nmSuNewG(編成)・nmSuUndo など)。フル版とシナリオの OB の書き方は同じ(`【範囲】4-4-7[1]×8・…`、SCN の f[nat].u・elr)なので、SK3 の nmSu をそのまま移せる見込み。フル版には friendHexes が無い(enemyHexes は旧 LOS タブのもの 28 か所)。savedGroups・GROUP_SLOTS・FgAddPickItem などはフル版にもある(どちらも ASLSK3M-v11 から分かれた)。
@@ -59,6 +59,7 @@
 6. 対戦モード(Beyond Valor のシナリオ)
 
 ## 5. 版の記録
+- v558(2026-12-13 ダルマ「実施」): スポット判定ステップ2に FP の内訳(カウンター付き)・原 DR 2〜12 の結果一覧・SW の ROF/B#、独軍の部隊に PF(1943/10 以降・敵 AFV か SSR、C13.31)。NM_IJBRK/NM_IJSWI/NM_IJPF=0 で消す。確認 dev/t42.js・dev/t43.js
 - v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊の準備の部隊から(mfIjUi の stackAt→grpStack、札は部隊名。NM_IJGRP=0 で従来)。確認 dev/t41.js
 - v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* 225 関数+代わり 56 個を移植、地図に部隊を置く・自軍/敵軍のカウンター)。中身は 0 章の sample-ui21 の記述どおり。
 - v537(2026-11-17 ダルマ「実施」): 順番① メインマップ中心の画面。index.html 末尾に <script id="appFonts">(SK3 v1351 から M PLUS 1 Code/Noto を移植、約3.7MB)・<style id="mfCss">・<script id="mfUi"> を追加。
