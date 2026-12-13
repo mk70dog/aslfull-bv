@@ -50258,6 +50258,7 @@ function umHTML(H){var L=umList(H);RM.u=L;if(!L.length)return '';var h='';
   L.forEach(function(o,k){var eh=o.eh,g=eh.grp,d=nmGeList(g),nat=d.nat,st=nmStOf(eh),src=(nmGrpSrcs(g)||[])[0];var col=o.sd==='f'?'#7ec8e3':'#ff9d7a';
     h+='<div class="rmIt" onclick="event.stopPropagation();mfUm(\'ed\','+k+')"><span class="rmIc" style="width:44px">'+(src?nmGrpImgHTML(src,(function(){try{return nmGrpTagOf(g)||g;}catch(e){return g;}})()):'')+'</span><span class="rmTx"><span class="rmT"><span style="color:'+col+'">'+esc(nmNatShortOf?nmNatShortOf(nat,nat):nat)+'</span>: '+esc(nmGrpLbl(g))+'</span><span class="rmSub">'+esc(nmGrpText(g)||'(中身なし)')+'　タップで編集</span></span></div>';
     h+='<div class="umTiles">'+[['fire','攻撃','atk'],['route','移動','mv'],['ctr','編成','ed'],['x','消去','del']].map(function(t){return '<button class="umTl'+(t[2]==='del'?' umRed':'')+'" onclick="event.stopPropagation();mfUm(\''+t[2]+'\','+k+')"><span class="umTc">'+(IC[t[0]]||'')+'</span><span>'+t[1]+'</span></button>';}).join('')+'</div>';
+    if(window.NM_SPLMRG!==false){var sn=(d.items||[]).length,so=smOth(o).length,sa=[];if(sn>=2)sa.push('2つに分ける');if(so)sa.push('同じヘクスの部隊('+so+')とまとめる');if(sa.length)h+=it('ctr','分割・合流',sa.join('・'),"mfSm('open',"+k+")");}
     try{var G0=ghOn();if(G0&&G0.grp===g)h+=it('x','試しの線を消す','試し移動の点線と番号を消す',"mfGhClear();mfRmClose()");}catch(e){}
     h+='<div class="umRow"><span class="umLb">'+(IC.fire||'')+'<span>射撃済</span></span><span class="umBs">'+[['準備','準備射撃'],['臨機','臨機射撃'],['防御','防御射撃']].map(function(q){return umBtn(q[1],"mfUm('fired',"+k+",'"+q[0]+"')",st.fired===q[0]);}).join('')+'</span></div>';
     (d.items||[]).forEach(function(x,i){if(x.kind!=='mmc'&&x.kind!=='smc')return;var ch='';try{ch=nmCtrChip(nmCtrUid(x.nat||nat,x.label),44)||'';}catch(e){}
@@ -50293,6 +50294,7 @@ function mvBarHTML(){var M=MF_MV;if(!M||!S_LOS.routeMode)return '';var u=mvUsed(
   var off='';if(rh&&rh.length===1){var on=!!S_LOS.route.offEntry;off='<button onclick="event.stopPropagation();mfMvOff()" class="mvOff'+(on?' mvOn':'')+'">'+(on?'✓ ':'')+'盤外から侵入<small>'+(on?'このヘクスに入る '+rh[0].cost+'MF を数える':'盤外から、このヘクスに入る MF を数える')+'</small></button>';}
   var over=cap&&u>cap;
   var ext='';if(M.atk){try{ext=maHTML(M,B);}catch(e){console.log('ma',e);}}else if(!M.test){try{ext=ghBarHTML(M,B);}catch(e){}}
+  try{if(!M.test&&rh&&rh.length>1){var rv0=resGet(M.eh.boardId,M.eh.col,M.eh.row);if(rv0)ext=B('✸ 残留火力 '+rv0+'FP の攻撃','mfResAtk()',0,'このヘクスに入った(FFMO・FFNAM)')+ext;}}catch(e){}
   var btns=M.atk?'':M.test?B('■ 終える(元に戻す)','mfMvCancel()',1,'道すじは点線で残る')+B('↶ 1ヘクス取り消す','mfMvUndo1()'):B('■ ここで止まる','mfMvEnd()',1,'移動を終える(使った MF を記録)')+(window.NM_MVATK!==false?B('🎯 ここで攻撃を受ける','mfMaStart()'):'')+B('↶ 1ヘクス取り消す','mfMvUndo1()')+B('✕ 取り消す','mfMvCancel()')+(window.NM_MVTEST!==false?B('🧪 試し移動','mfMvTest()'):'');
   return '<div id="mfMvBar" class="'+(M.test?'mvTest':'')+'" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()"><div class="mvT">'+(M.test?'🧪 試し移動中(本番ではない)':'移動中')+'</div><div class="mvN">'+esc(nmGrpLbl(M.eh.grp))+'</div><div class="mvMF'+(over?' mvOver':'')+'">'+u+'/'+(cap||'?')+'MF</div>'+off+'<div class="mvH">'+(M.atk?'攻撃の結果を入れるまで進めない':over?'MF が足りません':'進むヘクスをタップ')+'</div>'+ext+btns+'</div>';}
 function mvRender(){var o=document.getElementById('mfMvBar');var h=mvBarHTML();if(!h){if(o)o.remove();return;}var w=document.createElement('div');w.innerHTML=h;var n=w.firstChild;if(o)o.replaceWith(n);else document.body.appendChild(n);}
@@ -50333,6 +50335,37 @@ window.mfGhSVG=function(dl){var G=ghOn();if(!G)return '';var P=G.h.map(function(
 function ghBarHTML(M,B){var G=ghOn();if(!G)return '';var d=ghDone(M),n=G.h.length-1,t,C='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';if(d===-1)t='試し移動の線があります(別の部隊)';else if(d===-2)t='試しの道すじから外れています';else t=d>=n?'試しの道すじの終わりまで来ました':d<=0?'試しの道すじ: 点線の ① へ(あと '+n+' ヘクス)':'試しの道すじ '+C.charAt(d-1)+' まで済み(あと '+(n-d)+' ヘクス)';
   return '<div style="font-size:12px;color:#ffb020;font-weight:800">'+t+'</div>'+B('✕ 試しの線を消す','mfGhClear()');}
 (function(){var o=window.LosMapClick;if(typeof o!=='function'||o.__ma)return;var w=function(ev){try{if(!window.MF_PROBE&&MF_MV&&MF_MV.atk&&S_LOS.routeMode){btToast('攻撃の結果を入れて「移動を続ける」を押すまで進めません');return;}}catch(e){}return o.apply(this,arguments);};w.__ma=1;window.LosMapClick=w;try{LosMapClick=w;}catch(e){}})();
+/* v562(SK3 sample-splmrg・v1817): 分割・合流(ユニットのメニューから。カウンターをタップで箱を移る)と残留火力の札(ヘクスのメニューで置く・地図に札・移動で入ると攻撃) */
+function smOth(o){var X={boardId:o.eh.boardId,col:o.eh.col,row:o.eh.row},r=[];try{nmAllAt(X,o.sd).forEach(function(e){if(e.grp&&e.grp!==o.eh.grp&&!e.veh&&!e.gun&&r.indexOf(e.grp)<0)r.push(e.grp);});}catch(e){}return r;}
+function smUnit(x,k,nat,tap){var sw='',st='';try{sw=nmGeCarHTML(k,x.pid,nat,24);}catch(e){}try{st=nmGeStHTML(x);}catch(e){}var c='';try{c=nmCtrChip(nmCtrUid(x.nat||nat,x.label),40)||'';}catch(e){}
+  return '<div class="smU"'+(tap?' onclick="event.stopPropagation();'+tap+'"':'')+'>'+(c||esc(x.label))+(sw?'<div class="smSw">'+sw+'</div>':'<div class="smNo">SWなし</div>')+'<div style="font-size:10px">'+(st||'<span style="color:#5d9e7a">正常</span>')+'</div></div>';}
+function smBox(ttl,col,L,nat,emp){return '<div class="smBox" style="border-color:'+col+'"><div class="smTt" style="color:'+col+'">'+ttl+'</div><div class="smIn">'+(L.length?L.map(function(q){return smUnit(q.x,q.k,nat,q.tap);}).join(''):'<span class="smNo">'+emp+'</span>')+'</div></div>';}
+function smHTML(H){var o=(RM.u||[])[RM.smK];if(!o)return head()+it('back','戻る',null,"mfRmSub(null)");var g=o.eh.grp,d=nmGeList(g),its=d.items||[],sp=RM.spl||[],me=nmGrpLbl(g),h=head()+it('back','戻る','ユニットのメニューに戻る',"mfRmSub(null)");
+  h+=sec('分割 ― '+esc(me)+' を2つに分ける');
+  if(its.length<2)h+='<div class="rmNote">ユニットが1個なので分けられません</div>';
+  else{var keep=its.filter(function(x){return sp.indexOf(x.pid)<0;}),mv=its.filter(function(x){return sp.indexOf(x.pid)>=0;}),tp=function(x){return {x:x,k:g,tap:'mfSm(\'tog\','+x.pid+')'};};
+    h+='<div class="smRow">'+smBox(esc(me)+' に残る','#5dade2',keep.map(tp),d.nat,'(全部は移せない)')+'<div class="smAr">→</div>'+smBox('新しい部隊','#3ca878',mv.map(tp),d.nat,'左のユニットをタップで移す')+'</div><div class="rmNote">カウンターをタップすると、もう一方の箱へ移る(持っている SW も一緒)。状態(混乱・PIN・移動済みなど)はそのまま</div>';
+    var ok=sp.length&&sp.length<its.length;h+='<button class="smGo'+(ok?'':' smDis')+'" onclick="event.stopPropagation();mfSm(\'split\')">✓ 分ける('+(ok?mv.length+' 個で新しい部隊を作る':'移すユニットを選んでください')+')</button>';}
+  var oth=smOth(o);h+=sec('合流 ― 同じヘクスの部隊を '+esc(me)+' にまとめる');
+  if(!oth.length)h+='<div class="rmNote">同じヘクスにほかの部隊がいません</div>';
+  oth.forEach(function(k){var dk=nmGeList(k),lk=nmGrpLbl(k);h+='<div class="smRow">'+smBox(esc(lk)+'(なくなる)','#e59866',(dk.items||[]).map(function(x){return {x:x,k:k};}),dk.nat,'(中身なし)')+'<div class="smAr">→</div>'+smBox('まとめた後の '+esc(me),'#5dade2',its.map(function(x){return {x:x,k:g};}).concat((dk.items||[]).map(function(x){return {x:x,k:k};})),d.nat,'')+'</div><button class="smGo" onclick="event.stopPropagation();mfSm(\'merge\',\''+k+'\')">✓ '+esc(lk)+' を '+esc(me)+' にまとめる</button>';});
+  return h;}
+window.mfSm=function(a,v){if(a==='open'){RM.smK=v;RM.spl=[];RM.sub='sm';draw();return;}var o=(RM.u||[])[RM.smK];if(!o)return;var g=o.eh.grp;
+  if(a==='tog'){RM.spl=RM.spl||[];var i=RM.spl.indexOf(v);if(i>=0)RM.spl.splice(i,1);else RM.spl.push(v);draw();return;}
+  NM_GE={sd:o.sd,slot:g,spl:(RM.spl||[]).slice(),from:'x'};NM_RM_HEX={boardId:o.eh.boardId,col:o.eh.col,row:o.eh.row};
+  if(a==='split'){var n=(nmGeList(g).items||[]).length;if(!NM_GE.spl.length||NM_GE.spl.length>=n){btToast('移すユニットを選んでください');return;}try{nmGeSplitDo(0);}catch(e){console.log('smSplit',e);}}
+  if(a==='merge'){try{nmGeMergeDo(0,v);}catch(e){console.log('smMerge',e);}}
+  NM_GE=null;RM.spl=[];RM.sub=null;try{saveState();}catch(e){}try{Draw();}catch(e){}draw();};
+/* 残留火力の札(S_LOS.residFP['盤:列:行']=FP) */
+var RES_V=[1,2,4,6,8,12,16,20,24,30,36];
+function resK(b,c,r){return b+':'+c+':'+r;}
+function resGet(b,c,r){var m=S_LOS.residFP||{};return m[resK(b,c,r)]||0;}
+window.mfResSet=function(v){var H=RM.h;if(!H)return;if(!S_LOS.residFP)S_LOS.residFP={};var k=resK(H.bd,H.col,H.row);if(v)S_LOS.residFP[k]=v;else delete S_LOS.residFP[k];after();};
+window.mfResPut=function(b,c,r,v){if(!S_LOS.residFP)S_LOS.residFP={};var k=resK(b,c,r);S_LOS.residFP[k]=Math.max(S_LOS.residFP[k]||0,v);try{saveState();}catch(e){}try{Draw();}catch(e){}btToast('残留火力 '+v+'FP を置きました');};
+window.mfResSVG=function(dl){var m=S_LOS.residFP||{},h='';Object.keys(m).forEach(function(k){var p=k.split(':'),g=null;try{g=losColRowToGlobalCanon(p[0],+p[1],+p[2]);}catch(e){}if(!g)return;var d=losCanonicalToDisplay(g.x,g.y,dl),x=d.x+30,y=d.y-40;
+  h+='<g style="pointer-events:none" transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')"><rect x="'+x+'" y="'+y+'" width="30" height="30" rx="4" fill="#d35400" stroke="#111" stroke-width="1.5"/><text x="'+(x+15)+'" y="'+(y+12)+'" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">残留</text><text x="'+(x+15)+'" y="'+(y+26)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">'+m[k]+'</text></g>';});return h;};
+window.mfResAtk=function(){var M=MF_MV;if(!M)return;mvSync();var e=M.eh,v=resGet(e.boardId,e.col,e.row);if(!v)return;try{if(!M.atk)mfMaStart();}catch(x){}
+  try{var g=losColRowToGlobalCanon(e.boardId,e.col,e.row);S_LOS.pxA={x:g.x,y:g.y};S_LOS.pxB={x:g.x,y:g.y};try{LosRunPixel();}catch(x){}mfIjOpen();mfIjStep2();mfIjPh('dff');mfIjFx('mode','RESID');mfIjRs('rfp',v);var rh=(S_LOS.route&&S_LOS.route.hexes)||[],L=rh[rh.length-1];if(L&&/Open/.test(L.terrain||''))mfIjRs('ffmo',true);mfIjRs('ffnam',true);}catch(x){console.log('resAtk',x);btToast('残留火力の攻撃を開けません');}};
 function mainHTML(H){var tr=terr(H),w=(S_LOS.wreckHexes||{})[kW(H)]||0,fs=fireSt(H),mk=!!(S_LOS.buildingMarks||{})[kM(H)];
   var h=head();
   h+=sec('ユニット(移動・行動・配置・消去)')+(window.NM_UMENU!==0?umHTML(H):'')+it('ctr','ヘクスにカウンターを配置',(function(){var st=(S.mfCtr||{})[kW(H)];return st?'ここ: '+(({SOV:'ソ連',GER:'独軍',USA:'米軍',GBR:'英軍',ITA:'伊軍',FIN:'芬蘭軍',FRA:'仏軍',JPN:'日本軍',POL:'波軍'})[st.nat]||st.nat)+' '+Object.keys(st.u).map(function(k){return k.split('|').slice(1).join('|')+(st.u[k]>1?'×'+st.u[k]:'');}).concat(Object.keys(st.sw).map(function(id){var t=(typeof SWT!=='undefined'?SWT:[]).filter(function(x){return x.id===id;})[0];return (t?t.lbl:id)+(st.sw[id]>1?'×'+st.sw[id]:'');})).join(' '):'自軍・敵軍を選んで 歩兵・指揮官・SW を置く(判定に使う)';})(),"var k='"+kW(H)+"';mfRmClose();mfPkOpen(k)");
@@ -50341,6 +50374,7 @@ function mainHTML(H){var tr=terr(H),w=(S_LOS.wreckHexes||{})[kW(H)]||0,fs=fireSt
   h+='<div class="rmIt rmRow" onclick="event.stopPropagation()"><span class="rmIc">'+IC.wreck+'</span><span class="rmTx"><span class="rmT">残骸</span></span><span class="rmBtns"><button class="rmB"'+(w<=0?' disabled':'')+' onclick="event.stopPropagation();mfRmWreck(-1)">－</button><span class="rmVal">'+w+'個</span><button class="rmB"'+(w>=3?' disabled':'')+' onclick="event.stopPropagation();mfRmWreck(1)">＋</button></span></div>';
   h+=it('smoke','煙幕の配置','ここ: '+esc(smkSub(H))+'　タップで種類を決める',"mfRmSub('smoke')");
   h+=it('fire','火災(B25)','ここ: '+FIRE[fs]+'　タップで '+FIRE[(fs+1)%4],"mfRmFire()");
+  if(window.NM_PLRES!==false){var rv=resGet(H.bd,H.col,H.row);h+='<div class="rmIt rmRow" onclick="event.stopPropagation()"><span class="rmIc">'+IC.fire+'</span><span class="rmTx"><span class="rmT">残留火力(A8.2)</span><span class="rmSub">ここ: '+(rv?rv+'FP':'なし')+'　入った部隊を攻撃(FFMO・FFNAM)</span></span></div><div class="umBs" style="padding:0 10px 8px;justify-content:flex-start">'+RES_V.map(function(v){return umBtn(v+'',"mfResSet("+(rv===v?0:v)+")",rv===v);}).join('')+(rv?umBtn('消す','mfResSet(0)',false,1):'')+'</div>';}
   h+=it('mark',mk?'このヘクスのマークを外す':'このヘクスをマークする','青い枠で印を付ける(勝利条件ヘクスの確認など)',"mfRmMark()");
   h+=sec('情報')+it('info','このヘクスの情報・地形のルール',esc(hexNm(H)+(tr?' '+tr.jp:'')),"mfRmSub('info')");
   return h;}
@@ -50375,8 +50409,8 @@ function infoHTML(H){var tr=terr(H),lv=null;try{lv=losHexElevAt(H.bd,H.col,H.row
   h+='<div class="rmNote">TEM などの地形のルールは早見表(ツールバーの本)で。</div>';
   return h;}
 function draw(){var H=RM.h;if(!H)return;var R=document.getElementById('mfRm');if(!R){R=document.createElement('div');R.id='mfRm';R.onclick=function(e){e.stopPropagation();};document.body.appendChild(R);}
-  R.innerHTML=RM.sub==='los'?losHTML(H):RM.sub==='smoke'?smokeHTML(H):RM.sub==='info'?infoHTML(H):mainHTML(H);
-  R.style.maxHeight=(window.innerHeight-64)+'px';R.style.width=(!RM.sub&&RM.u&&RM.u.length&&window.NM_UMENU!==0)?Math.min(560,window.innerWidth-90)+'px':'';}
+  R.innerHTML=RM.sub==='sm'?smHTML(H):RM.sub==='los'?losHTML(H):RM.sub==='smoke'?smokeHTML(H):RM.sub==='info'?infoHTML(H):mainHTML(H);
+  R.style.maxHeight=(window.innerHeight-64)+'px';R.style.width=((!RM.sub||RM.sub==='sm')&&RM.u&&RM.u.length&&window.NM_UMENU!==0)?Math.min(560,window.innerWidth-90)+'px':'';}
 window.mfRmOpen=function(x,y){var H=probe(x,y);if(!H)return false;RM.h=H;RM.sub=null;RM.u=null;draw();
   try{losLoadBoard(H.bd).then(function(){if(RM.h===H)draw();});}catch(e){}return true;};
 window.mfRmClose=function(){RM.h=null;RM.sub=null;var R=document.getElementById('mfRm');if(R)R.remove();};
@@ -50422,6 +50456,16 @@ document.addEventListener('click',function(e){if(window.NM_UMENU===0||!inMap(e)|
 #mfMvBar .mvOff{text-align:left}
 #mfMvBar .mvOff.mvOn{border-color:#ffd060;background:#3a3016;color:#ffd060}
 #mfMvBar small{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px}
+#mfRm .smRow{display:flex;gap:8px;align-items:stretch;padding:6px 10px}
+#mfRm .smBox{flex:1;min-width:130px;border:2px solid;border-radius:10px;padding:6px 8px}
+#mfRm .smTt{font-size:12px;font-weight:800;margin-bottom:4px}
+#mfRm .smIn{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;min-height:44px}
+#mfRm .smU{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:3px;border-radius:8px;background:#141c25;border:1px solid #4a5d70;cursor:pointer}
+#mfRm .smSw{display:flex;flex-wrap:wrap;gap:2px;margin-left:-4px}
+#mfRm .smNo{font-size:11px;color:#6b7f95}
+#mfRm .smAr{align-self:center;font-size:24px;color:#ffd060}
+#mfRm .smGo{display:block;margin:4px 10px 10px;width:calc(100% - 20px);padding:10px;border-radius:10px;border:1px solid #3ca878;background:#173325;color:#7fe0a8;font:inherit;font-weight:800;font-size:15px}
+#mfRm .smGo.smDis{border-color:#3a4250;background:#1b2129;color:#6b7f95}
 #mfMvBar.mvTest{border-color:#ffb020}
 #mfMvBar.mvTest .mvT{color:#ffb020}
 #mfMvBar .maBox{display:flex;flex-direction:column;gap:6px;border-top:1px solid #3a4250;padding-top:8px}
@@ -50703,9 +50747,14 @@ function step2HTML(){var a=hexOfPx(S_LOS.pxA),b=hexOfPx(S_LOS.pxB),sa=a&&stackAt
   L+='<div class="rmIt" onclick="event.stopPropagation();mfIjHide()"><span class="rmIc">'+((window.MF_RM_IC||{}).info||'')+'</span><span class="rmTx"><span class="rmT">🗺 マップを確認・A/B地点を変える</span><span class="rmSub">判定パネルを隠して地図を見る</span></span></div>';
   L+='<div class="rmIt" onclick="event.stopPropagation();mfIjSwap()"><span class="rmIc">'+((window.MF_RM_IC||{}).info||'')+'</span><span class="rmTx"><span class="rmT">⇄ 攻撃側と目標を入れ替え</span><span class="rmSub">B のカウンターが A を攻撃する判定にする</span></span></div>';
   var simg=function(st){var x=stackList(st)[0];return x&&x.src?'<img src="'+x.src+'" style="width:30px;height:30px;border-radius:3px">':'';};
+  var rsOnly=false;try{rsOnly=window.NM_RSHIDE!==0&&ph==='dff'&&(fx()||{}).mode==='RESID';}catch(x){} /* v562(ダルマ「残留 FP 攻撃のときは左の撃つ側を隠す」): 残留 FP 攻撃は撃つ側がいない(A8.2) */
+  if(rsOnly)L=L.replace(/<div class="rmIt" onclick="event.stopPropagation\(\);mfIjSwap\(\)">[\s\S]*?<\/span><\/span><\/div>/,'');
+  if(rsOnly)L+='<div class="rmNote" style="color:#ffb35c">✸ 残留 FP 攻撃: 撃つ側はいません(ヘクスに置かれた残留 FP が、入った部隊を攻撃する)</div>';
+  if(!rsOnly){
   L+='<div class="rmIt rmRow"><span class="rmIc">'+simg(sa)+'</span><span class="rmTx"><span class="rmT"><span style="color:#ffb35c">'+(NAT1[sa.nat]||sa.nat)+'</span>: '+esc(stackList(sa).map(function(u){return u.lbl;}).join(' '))+' が攻撃する</span><span class="rmSub">@'+esc(hNm(a))+'</span></span></div>';
   try{if(window.NM_IJSWI!==0)Object.keys(sa.sw||{}).forEach(function(id){var t=swT(id);if(!t)return;var bx=(t.x&&t.x<99)?'X'+t.x:(t.b&&t.b<99?'B'+t.b:'');var ss=swSrc(sa.nat,t.lbl);L+='<div class="rmIt rmRow" style="padding-top:0"><span class="rmIc">'+(ss?'<img src="'+ss+'" style="width:30px;height:30px;border-radius:3px">':'')+'</span><span class="rmTx"><span class="rmT" style="font-size:13px">'+esc(t.lbl)+(t.rof?' <span style="color:#5fd38d">ROF '+t.rof+'</span>':'')+(bx?' <span style="color:#ff8a7a">'+bx+'</span>':'')+'</span><span class="rmSub">'+(t.rof?'色の目 '+t.rof+' 以下でもう一度撃てる(A9.2)':'')+(bx?(t.rof?'・':'')+'原 DR '+bx.slice(1)+' 以上で故障':'')+'</span></span></div>';});}catch(e){} /* v558: SW の ROF・故障の数字 */
   var SH=shooters(sa),csh=curSh(sa);if(SH.length>1)L+=it('撃つ武器','',SH.map(function(x){return bt(csh&&x.k===csh.k&&x.id===csh.id,esc(x.lbl),"mfIjSh('"+x.k+"','"+(x.id||'')+"')");}).join(''));
+  }
   L+=it('フェイズ',ph?'':'<span style="color:#ffd060">↑ フェイズを選んでください</span>',PH.map(function(x){return bt(ph===x[0],x[1],"mfIjPh('"+x[0]+"')");}).join(''));
   L+='<div class="rmIt rmRow"><span class="rmIc">'+(sb&&!IJ.terrOnly?simg(sb):'')+'</span><span class="rmTx"><span class="rmT">目標: '+(sb&&!IJ.terrOnly?esc(stackList(sb).map(function(u){return u.lbl;}).join(' ')):'地形のみ')+' @'+esc(hNm(b))+'</span><span class="rmSub">距離 '+((S_LOS.result&&S_LOS.result.range)!=null?S_LOS.result.range:'?')+'</span></span></div>';
   var R='';
@@ -52429,7 +52478,7 @@ function resDetail(F,res){var h='',sw=res.swr||[];
     h+=it(esc(s.lbl),t.join('・'),pend?bt(false,'ROF で続けて撃つ',"mfIjRof('start','"+s.uid+"')")+bt(false,'ROF を放棄'+(F.ph==='DFF'?'(残留 FP)':''),"mfIjRof('waive','"+s.uid+"')"):(ch&&F.rofActiveUid!==ch.chainId?bt(false,'続きを開く',"mfIjRof('sw','"+ch.chainId+"')"):''));});
   var pend=sw.filter(function(s){return s.ro==="維持成功"&&!(res.rofChosenUids||{})[s.uid];});
   if(pend.length>=2)h+=it('まとめて続ける','同じ FG で ROF が続いた SW を一緒に撃つ',bt(false,pend.map(function(s){return esc(s.lbl);}).join(' + '),"mfIjRof('all','"+pend.map(function(s){return s.uid;}).join(',')+"')"));
-  if(res.res&&res.res.fp>0)h+='<div class="rmNote">残留 FP <b>'+res.res.fp+'</b>'+(res.res.plusDRM?'(+DRM '+res.res.plusDRM+' で減らした値)':'')+' を目標ヘクスに置く</div>';
+  if(res.res&&res.res.fp>0){h+='<div class="rmNote">残留 FP <b>'+res.res.fp+'</b>'+(res.res.plusDRM?'(+DRM '+res.res.plusDRM+' で減らした値)':'')+' を目標ヘクスに置く</div>';try{var hb=hexOfPx(S_LOS.pxB);if(hb&&window.mfResPut&&window.NM_PLRES!==false)h+=it('','',bt(false,'✸ 残留 '+res.res.fp+'FP を地図に置く',"mfResPut('"+hb.bd+"',"+hb.col+","+hb.row+","+res.res.fp+")"));}catch(e){}}
   if(res.aslLaneApplied)h+='<div class="rmNote">Fire Lane を宣言: '+esc(res.aslLaneApplied.map(swLbl).join('・'))+'(この MG は ROF なし。通常の残留 FP はほかの FP で出す、A9.22)</div>';
   if(res.aslSpray2){var s2=res.aslSpray2;h+='<div class="rmNote">Spraying Fire 2 つ目の Location: DRM '+sg(s2.drm)+' → '+s2.mod+'　'+(s2.it.ci>=0?esc(s2.it.col)+'列 '+ift1(s2.it.r):'効果なし')+(s2.res&&s2.res.fp?'　残留 FP '+s2.res.fp:'')+'</div>';}
   if(F.tgtIsGun){var r=String(res.ift.r||''),kia=/KIA/.test(r),k=!kia&&/^K[0-9]?$/.test(r.trim());
@@ -53877,6 +53926,7 @@ window.btGraphReady=function(){return !!(BTG&&BTG.sc===btScId()&&BTG.px&&BTG.nod
 (function(){
   function grpSVG(dl){var h='';
     try{if(typeof NM_SUPL!=='undefined'&&NM_SUPL){if(!btGraphReady())btEnsureGraph().then(function(){try{Draw();}catch(e){}});else h+=nmSuZoneSVG(dl);}}catch(e){window.NM_SU_ERR=String(e&&e.stack||e);}
+    try{if(window.mfResSVG)h+=mfResSVG(dl);}catch(e){}
     try{if(window.mfGhSVG)h+=mfGhSVG(dl);}catch(e){}
     [['f',S_LOS.friendHexes||[]],['e',S_LOS.enemyHexes||[]]].forEach(function(P){P[1].forEach(function(eh){if(!eh||!eh.grp)return;try{var g=losColRowToGlobalCanon(eh.boardId,eh.col,eh.row);if(!g)return;var c=losCanonicalToDisplay(g.x,g.y,dl),d={x:c.x,y:c.y};
       if(P[0]==='f'){if(nmUnitAt(eh,'e'))d={x:d.x-8,y:d.y-8};}else{if(nmUnitAt(eh,'f'))d={x:d.x+8,y:d.y+8};}
