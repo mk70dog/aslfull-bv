@@ -3,14 +3,14 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-13 v560 から再開(sample-ui20 は別に残り)】** ダルマ(SK3 のチャットで)「スポット判定 違いを確認」→ SK3 v1898 と比べた(SK3 のプロジェクト /tmp/cmp/spot_cmp.png)→ 合わせる順番「①部隊の準備を移す(sample-ui21)②スポット判定の撃つ側を部隊から選ぶ ③結果の一覧(2〜12)・FP の内訳(カウンター付き)・PF の案内・SW の ROF/B# を足す。その他の修正のフル ASL 項目は残す」に「実施」。
+- **【2026-12-13 v561 から再開(sample-ui20 は別に残り)】** ダルマ(SK3 のチャットで)「スポット判定 違いを確認」→ SK3 v1898 と比べた(SK3 のプロジェクト /tmp/cmp/spot_cmp.png)→ 合わせる順番「①部隊の準備を移す(sample-ui21)②スポット判定の撃つ側を部隊から選ぶ ③結果の一覧(2〜12)・FP の内訳(カウンター付き)・PF の案内・SW の ROF/B# を足す。その他の修正のフル ASL 項目は残す」に「実施」。
   - v556: ① sample-ui21 を main に入れた(確認 dev/t40.js、エラーはフォント読み込みだけ)。v555 は sample-ui20(未取り込み・返事待ち)。
   - v557(ダルマ「実施」): **sample-ui22**(②)を main に: mfIjUi の stackAt で S.mfCtr が無いヘクスは grpStack(friendHexes/enemyHexes の grp=nmGeList の items・sw(nmGeSwBase)、veh→afv|、gun→gun|)から山を作る。カードの札は「部隊A(独)」。NM_IJGRP=0 で従来。確認 dev/t41.js(BV126 独 部隊A 1H3→ソ 部隊G 1J3、FP19=4-6-7×3+HMG、9-1 −1)。次は ③(結果の一覧・FP の内訳・PF の案内・SW の ROF/B#)のサンプル sample-ui23。
   - v558(ダルマ「実施」): **sample-ui23**(③)を main に: mfIjUi ステップ2 右の FP 合計の下に「FP の内訳」(pickerItems の MMC 1 つずつ・SW 1 つずつで gEffFp を引いた値、カウンター画像付き、PBF/TPBF/½/射程外の印)と、その列・DRM での原 DR 2〜12 の結果(iftR)を出す fpBrkHTML(NM_IJBRK=0 で消す)。左の「…が攻撃する」の下に SW ごとの ROF と B#/X#(NM_IJSWI=0)。grpStack で独軍の MMC がいる部隊に PF を足す(シナリオ日付 dtToDateIdx≥3 で pf30/pf40/pf60 を選び、latwPfMonthBlocked・latwPfScenarioNote=敵 AFV か SSR が無いと足さない、C13.31)→ ステップ1に「PF が使えます」の案内、ステップ2の「撃つ武器」で PF を選ぶと既存の PF チェック・TH 画面(NM_IJPF=0)。確認 dev/t42.js(BV126)・dev/t43.js(BV7 1944/9、PF40)。これで SK3 との合わせ ①〜③ は完了。
 - **【2026-12-13 移動まわりの比較】** ダルマ「違いを確認」(SK3 v1898 のユニットのメニュー・移動パネルの写真)→ フル版はユニットのメニューも移動パネルもない(長押しのヘクスのメニュー、LOS・移動→行軍で MF の数だけ)。/tmp/cmp/move_cmp.png。順番「①ユニットのメニュー ②移動パネル(MF 残り・止まる・取り消し・盤外から侵入・移動した印、A4/車両 MP)③ここで攻撃を受ける・試し移動・分割・合流・残留火力」に「実施」。
   - v559(ダルマ「実施」): **sample-ui24**(①)を main に: mfRm に umHTML(部隊のヘクスで、カードの絵・部隊名・中身、攻撃=mfRmA/移動=mfRmRoute(② で替える)/編成=nmSuOpen+nmSuSelG/消去=friendHexes から外す、射撃済 準備・臨機・防御=eh.st.fired、ユニットごとの混乱・PIN・CX・負傷=nmGrpStOne、除去=nmGeDelCore)。部隊のカウンターを短くタップで開く(モード中・A だけ置いた時は開かない)。メニューの幅 560。NM_UMENU=0 で従来。確認 dev/t45.js(BV126 部隊A@1DD5)。次は ② 移動パネルのサンプル sample-ui25。
   - v560(ダルマ「実施」): **sample-ui25**(②)を main に: MF_MV(ユニットのメニューの移動 → mfMvStart で編成をその部隊に・歩兵 → mfRmRoute の行軍)。Draw を包んで mvSync(カウンターを route の最後のヘクスへ)と #mfMvBar(左の小窓: 移動中・部隊名・使用/MF(losCurrentUnitMF)・盤外から侵入(route.offEntry、1つ目のヘクスに入る MF=losMoveCostForInfo)・ここで止まる(st.mv=1)・1ヘクス取り消す(LosRouteUndo)・取り消す(元の場所と状態に戻す))。地図のカウンターの下に nmStList の札(移動・準備射撃済・混乱・PIN・CX など、umTagSVG)。NM_MVPANEL=0 で従来の行軍だけ。確認 dev/t46.js(BV126 部隊A 1DD5 から 2 ヘクス 3/6MF)。次は ③(ここで攻撃を受ける・試し移動・分割・合流・残留火力)のサンプル sample-ui26。車両の移動(MP・停止発進・CE/BU)はまだ。
-  - **返事待ち: sample-ui26(③ の前半)**: 移動の小窓に「🎯 ここで攻撃を受ける」(mfMaStart: M.atk、行軍のタップを止める=LosMapClick を包む。ユニットごとに混乱・PIN・除去(mfMaTog/mfMaElim)、混乱・PIN を分けて残す(mfMaSplit: nmGeFreeSlot・nmGeMoveUnit、札は A1/A2)、移動を続ける(mfMaGo)、全員ここで止まる)と「🧪 試し移動」(mfMvTest: 元の場所へ戻して測り直す。終える=mfMvCancel で元に戻し、道すじを MF_GH に残す → grpSVG で橙の点線と番号(mfGhSVG)、本番の移動の小窓に「試しの道すじ ① まで済み」と「試しの線を消す」、ユニットのメニューにも「試しの線を消す」、同じ部隊の本番の移動を止めると消える)。NM_MVATK/NM_MVTEST=false で出さない。確認 dev/t47.js。③ の後半(分割・合流・残留火力)は次。気になる点: 射撃済の印が地図に出ない、分隊1つを混乱にすると地図の FP の数字が 19→8(要調査)。
+  - v561(ダルマ「実施」): **sample-ui26**(③ の前半)を main に: 移動の小窓に「🎯 ここで攻撃を受ける」(mfMaStart: M.atk、行軍のタップを止める=LosMapClick を包む。ユニットごとに混乱・PIN・除去(mfMaTog/mfMaElim)、混乱・PIN を分けて残す(mfMaSplit: nmGeFreeSlot・nmGeMoveUnit、札は A1/A2)、移動を続ける(mfMaGo)、全員ここで止まる)と「🧪 試し移動」(mfMvTest: 元の場所へ戻して測り直す。終える=mfMvCancel で元に戻し、道すじを MF_GH に残す → grpSVG で橙の点線と番号(mfGhSVG)、本番の移動の小窓に「試しの道すじ ① まで済み」と「試しの線を消す」、ユニットのメニューにも「試しの線を消す」、同じ部隊の本番の移動を止めると消える)。NM_MVATK/NM_MVTEST=false で出さない。確認 dev/t47.js。次は ③ の後半(分割・合流・残留火力)のサンプル sample-ui27。気になる点: 射撃済の印が地図に出ない、分隊1つを混乱にすると地図の FP の数字が 19→8(要調査)。
 - **【2026-11-30 引き継ぎ: v554 から再開。次は A-1 のサンプル(まだコードは変えていない)】**
   - 返事待ち: **sample-ui20**(v555 サンプル、11/19: BV126 の勝利条件・SSR、SK3 の勝利の画面、狙撃兵パネル、対戦中のお知らせ)。対戦モードは F で最後にまとめて見てもらう(ダルマに伝え済み)。main には入っていない。
   - A-1 の調べ(途中): SK3 は v1751(c9318f8)。部隊の準備は nmSu* が 90 関数・約 6 万字(nmSuOpen・nmSuDraw・nmSuOb/nmSuObParse(OB の文字を読む)・nmSuPlace/nmSuPlaceTap/nmSuZoneOf(地図に置く・設置範囲)・nmSuGive/nmSuCarry/nmSuIPC(SW を持たせる)・nmSuRes*(予備)・nmSuSlots/nmSuNewG(編成)・nmSuUndo など)。フル版とシナリオの OB の書き方は同じ(`【範囲】4-4-7[1]×8・…`、SCN の f[nat].u・elr)なので、SK3 の nmSu をそのまま移せる見込み。フル版には friendHexes が無い(enemyHexes は旧 LOS タブのもの 28 か所)。savedGroups・GROUP_SLOTS・FgAddPickItem などはフル版にもある(どちらも ASLSK3M-v11 から分かれた)。
@@ -63,6 +63,7 @@
 6. 対戦モード(Beyond Valor のシナリオ)
 
 ## 5. 版の記録
+- v561(2026-12-13 ダルマ「実施」): 移動中に「ここで攻撃を受ける」(結果・分けて残す・続ける)と「試し移動」(元に戻す・点線)。確認 dev/t47.js
 - v560(2026-12-13 ダルマ「実施」): 移動パネル(MF・盤外から侵入・ここで止まる・1ヘクス取り消す・取り消す)、カウンターの下に状態の札。NM_MVPANEL=0 で従来。確認 dev/t46.js
 - v559(2026-12-13 ダルマ「実施」): 部隊のカウンターをタップでユニットのメニュー(攻撃・移動・編成・消去、射撃済、ユニットごとの状態)。NM_UMENU=0 で従来。確認 dev/t45.js
 - v558(2026-12-13 ダルマ「実施」): スポット判定ステップ2に FP の内訳(カウンター付き)・原 DR 2〜12 の結果一覧・SW の ROF/B#、独軍の部隊に PF(1943/10 以降・敵 AFV か SSR、C13.31)。NM_IJBRK/NM_IJSWI/NM_IJPF=0 で消す。確認 dev/t42.js・dev/t43.js
