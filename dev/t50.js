@@ -1,0 +1,26 @@
+// v564 sample-ui29 砲塔の向き(TCA、D3.12・D2.17)(BV131 IV号F1)
+const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/aslfull-bv/samples/';
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const E=[];p.on('pageerror',x=>E.push('PAGE '+String(x).slice(0,300)));
+await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await p.waitForTimeout(6000);
+await p.evaluate(()=>{localStorage.setItem('aslfull_nmMode','judge');SSEL('BV131');});await p.waitForTimeout(2500);
+await p.evaluate(()=>{document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());});await p.waitForTimeout(1500);
+await p.evaluate(()=>mfRmOpen(566,292));await p.waitForTimeout(1200);await p.evaluate(()=>mfRmSub('veh'));await p.waitForTimeout(800);
+await p.evaluate(()=>{var b=[...document.querySelectorAll('#mfRm .rmIt')].filter(x=>/MP/.test(x.textContent))[0];if(b)b.click();});await p.waitForTimeout(1000);
+await p.evaluate(()=>{mfVm('face',0);});await p.waitForTimeout(500);await p.evaluate(()=>{mfVm('setf',0,1);});await p.waitForTimeout(500);
+await p.evaluate(()=>{mfVm('tca',0,3);});await p.waitForTimeout(800);
+await p.screenshot({path:OUT+'sample-ui29-1.png'});
+const st=()=>p.evaluate(()=>{var e=(S_LOS.friendHexes||[]).concat(S_LOS.enemyHexes||[]).filter(x=>x.veh)[0];var bar=document.getElementById('mfMvBar');return JSON.stringify({f:e.facing,t:e.tca,bar:bar?bar.innerText.replace(/\s+/g,' ').slice(0,260):null,toast:(document.getElementById('toastMsg')||{}).innerText||''});});
+console.log('menu',await st());
+await p.evaluate(()=>mfVm('mv',0));await p.waitForTimeout(1500);
+await p.mouse.click(680,350);await p.waitForTimeout(1000);
+await p.evaluate(()=>mfVTur(4));await p.waitForTimeout(600);console.log('after hex, tur4',await st());
+await p.evaluate(()=>mfVTur(5));await p.waitForTimeout(600);console.log('again (refuse)',await st());
+await p.screenshot({path:OUT+'sample-ui29-2.png'});
+await p.evaluate(()=>mfVStop(1));await p.waitForTimeout(500);await p.evaluate(()=>mfVTur(5));await p.waitForTimeout(600);console.log('stop then tur5',await st());
+await p.evaluate(()=>mfVTur(0));await p.waitForTimeout(600);console.log('delay tur0',await st());
+await p.screenshot({path:OUT+'sample-ui29-3.png'});
+await p.evaluate(()=>mfVTur(2));await p.waitForTimeout(600);console.log('cur dir = facing → no counter',await st());
+await p.evaluate(()=>mfVEnd(0));await p.waitForTimeout(1200);
+await p.screenshot({path:OUT+'sample-ui29-4.png'});
+console.log('end',await st());
+console.log('ERR',E.length,E.join('\n'));await b.close();})();
