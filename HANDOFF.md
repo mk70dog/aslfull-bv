@@ -5,7 +5,7 @@
 ## 0. いまの作業
 - **【2026-12-13 v556 から再開】** ダルマ(SK3 のチャットで)「スポット判定 違いを確認」→ SK3 v1898 と比べた(SK3 のプロジェクト /tmp/cmp/spot_cmp.png)→ 合わせる順番「①部隊の準備を移す(sample-ui21)②スポット判定の撃つ側を部隊から選ぶ ③結果の一覧(2〜12)・FP の内訳(カウンター付き)・PF の案内・SW の ROF/B# を足す。その他の修正のフル ASL 項目は残す」に「実施」。
   - v556: ① sample-ui21 を main に入れた(確認 dev/t40.js、エラーはフォント読み込みだけ)。v555 は sample-ui20(未取り込み・返事待ち)。
-  - 次: ② のサンプル(sample-ui22)。
+  - 返事待ち: **sample-ui22**(②): mfIjUi の stackAt で S.mfCtr が無いヘクスは grpStack(friendHexes/enemyHexes の grp=nmGeList の items・sw(nmGeSwBase)、veh→afv|、gun→gun|)から山を作る。カードの札は「部隊A(独)」。NM_IJGRP=0 で従来。確認 dev/t41.js(BV126 独 部隊A 1H3→ソ 部隊G 1J3、FP19=4-6-7×3+HMG、9-1 −1)。次は ③(結果の一覧・FP の内訳・PF の案内・SW の ROF/B#)。
 - **【2026-11-30 引き継ぎ: v554 から再開。次は A-1 のサンプル(まだコードは変えていない)】**
   - 返事待ち: **sample-ui20**(v555 サンプル、11/19: BV126 の勝利条件・SSR、SK3 の勝利の画面、狙撃兵パネル、対戦中のお知らせ)。対戦モードは F で最後にまとめて見てもらう(ダルマに伝え済み)。main には入っていない。
   - A-1 の調べ(途中): SK3 は v1751(c9318f8)。部隊の準備は nmSu* が 90 関数・約 6 万字(nmSuOpen・nmSuDraw・nmSuOb/nmSuObParse(OB の文字を読む)・nmSuPlace/nmSuPlaceTap/nmSuZoneOf(地図に置く・設置範囲)・nmSuGive/nmSuCarry/nmSuIPC(SW を持たせる)・nmSuRes*(予備)・nmSuSlots/nmSuNewG(編成)・nmSuUndo など)。フル版とシナリオの OB の書き方は同じ(`【範囲】4-4-7[1]×8・…`、SCN の f[nat].u・elr)なので、SK3 の nmSu をそのまま移せる見込み。フル版には friendHexes が無い(enemyHexes は旧 LOS タブのもの 28 か所)。savedGroups・GROUP_SLOTS・FgAddPickItem などはフル版にもある(どちらも ASLSK3M-v11 から分かれた)。
