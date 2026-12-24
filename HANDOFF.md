@@ -3,6 +3,11 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-24 返事待ち: sample-ui45(v0.580、オンライン対戦 4〜5)。「実施」なら main に入れて、次は 6(隠蔽・HIP を相手に見せない)= sample-ui46】** 確認 dev/t67.js(2 台・偽 Firebase、36 項目 OK)・t67v.js(車両)・t45/t47/t52/t55〜t59/t61〜t66 ERR 0。作り方 dev/a2_on2_glue.html+a2_build45.py(<script id="mfOn2Ui">、札 #mfOnEv・一覧 #mfOnLg)。
+  - 送るもの(map.onl.x): ev 判定の知らせ(logResult の写し)・od 頼んだ判定・oa 受けた番号・mv 動いている部隊(q=MF/MP を使うたび +1)・ff 返事(id・q・hold)。保存は aslfull_onl2。
+  - 射撃の結果(MC・K・KIA)は「…を相手に送る →」(mfOnOrder)で目標の持ち主へ。持ち主が「自分で判定する →」(mfMcFromB に h0・sd0 を渡す)。車両への TK などの結果は知らせだけ。
+  - 移動: 1 歩ごとに相手の返事(通す/宣言、10 秒・5 秒の自動)を待つ(A8.1・A8.11)。gate() が Draw の前に経路を見て、待つ間・2 ヘクス以上は戻す。撃たれたヘクスより前へは戻せない。First Fire の目標は動いている部隊のヘクスだけ。FFNAM(Assault Movement の宣言がなければ)・FFMO(開豁地で妨害なし)は自動で入る。
+  - まだ: Bypass 中の頂点・Snap Shot の辺・同じヘクスで撃てる回数(MF 分、A8.14・A8.3)・Dash/危険移動の宣言・煙幕手榴弾や回収で MF を使った時の First Fire は「✋ 待って」で手で。車両への J1/J2 も手で。
 - **【2026-12-24 v579(ダルマ「実施」)で sample-ui44(③オンライン対戦の 1〜3)を main に。次は sample-ui45 = 4〜5(相手の判定結果をこちらに出す・相手の移動中に臨機射撃を宣言)(作業中)、その次に 6(隠蔽・HIP を相手に見せない)】** 確認 dev/t66.js(2 台・偽 Firebase、51 項目 OK)・t45/t47/t55〜t59/t61〜t65 ERR 0。作り方 dev/a2_on_glue.html+a2_build44.py(<script id="mfOnUi">・帯 #mfOnl)。
   - 状態 ON(localStorage aslfull_onl、セーブ用の写し S.aslOnl): ep(やり直しの回数)・k(0 先に置く/1 あとに置く/2 隠蔽と開始/3 対戦中)・dn(済ませた段階の番号)・t(対戦のターン。S.turn が判定の画面などで変わっても guard で戻す)。相手には地図の同期の map.onl で送る。両方の dn がそろったら、それぞれが自分で step() する(どちらかが親ではない)。オンライン中は nmTurnAccept を使わない。
   - 初期配置の間は自分の部隊・編成を送らない(nmsPayloadMap・nmGsOwn)。置き終わったら一番上のカウンターと位置だけ(pos、A2.9)。先に置く側の既定はシナリオの OB の並び順(データに「Sets Up First」がないので、帯で選び直せる)。
