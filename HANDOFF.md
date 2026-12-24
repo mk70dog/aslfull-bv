@@ -3,6 +3,11 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-24 返事待ち: sample-ui46(オンライン対戦 6: 隠蔽・HIP・ダミーを相手に見せない、APP_VERSION 0.581)】** 確認 dev/t68.js(2 台・偽 Firebase、46 項目 OK)・t45/t47/t52/t55〜t59/t61〜t67 ERR 0。作り方 dev/a2_on3_glue.html+a2_build46.py(<script id="mfOn3Ui">)。
+  - 送る前に置きかえる: nmGsOwn(編成)・nmsPayloadMap(地図)・nmOppLblPack。隠蔽したユニットは印 msk の「?」1 個に、隠蔽した車両も同じ「?」の編成(qid)に。持ち主が隠蔽・持ち主なしの SW は送らない。HIP(e.hip・e.hipAt)は何も送らない。引き継ぎ用の写しは map.prv(XOR+base64、暗号ではない)で、nmGsTakeover だけが nmPrvOpen で開く。
+  - 白兵戦フェイズに敵と同じ Location の「?」は中身を送る(A11.19)。HIP は「?」で出し、ダミーは取り除く。動く HIP は「?」で出る(A12.32)。
+  - 何も見えないヘクスも撃てる(IJ.tAuto、½)。隠れた部隊がいる時だけ持ち主に札が出る。ダミーは kind:'dmy'(初期配置だけ、A12.11)。撃たれたダミーは札で除去か士気 7(A12.14)。
+  - まだ(手で): 「?」を失う条件の LOS の確かめ(撃った時・敵が入ろうとした時は帯で知らせる)、Random Selection と敵を前の Location へ戻すこと(A12.15)、見えている部隊と HIP が同じ Location の時の 2 列の判定(A12.13)、「?」への砲撃の目標サイズ(A12.2)、OB の「?」の数・隠蔽地形・HIP の SSR の確かめ。
 - **【2026-12-24 v580(ダルマ「実施」)で sample-ui45(オンライン対戦 4〜5)を main に。次は sample-ui46 = 6(隠蔽・HIP を相手に見せない)(作業中)】** 確認 dev/t67.js(2 台・偽 Firebase、36 項目 OK)・t67v.js(車両)・t45/t47/t52/t55〜t59/t61〜t66 ERR 0。作り方 dev/a2_on2_glue.html+a2_build45.py(<script id="mfOn2Ui">、札 #mfOnEv・一覧 #mfOnLg)。
   - 送るもの(map.onl.x): ev 判定の知らせ(logResult の写し)・od 頼んだ判定・oa 受けた番号・mv 動いている部隊(q=MF/MP を使うたび +1)・ff 返事(id・q・hold)。保存は aslfull_onl2。
   - 射撃の結果(MC・K・KIA)は「…を相手に送る →」(mfOnOrder)で目標の持ち主へ。持ち主が「自分で判定する →」(mfMcFromB に h0・sd0 を渡す)。車両への TK などの結果は知らせだけ。
