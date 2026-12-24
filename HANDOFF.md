@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-24 返事待ち: sample-ui44(v0.579、③オンライン対戦の 1〜3)。「実施」なら main に入れて、次は 4〜5(相手の判定結果をこちらに出す・相手の移動中に臨機射撃を宣言)= sample-ui45、その次に 6(隠蔽・HIP を相手に見せない)】** 確認 dev/t66.js(2 台・偽 Firebase、51 項目 OK)・t45/t47/t55〜t59/t61〜t65 ERR 0。作り方 dev/a2_on_glue.html+a2_build44.py(<script id="mfOnUi">・帯 #mfOnl)。
+- **【2026-12-24 v579(ダルマ「実施」)で sample-ui44(③オンライン対戦の 1〜3)を main に。次は sample-ui45 = 4〜5(相手の判定結果をこちらに出す・相手の移動中に臨機射撃を宣言)(作業中)、その次に 6(隠蔽・HIP を相手に見せない)】** 確認 dev/t66.js(2 台・偽 Firebase、51 項目 OK)・t45/t47/t55〜t59/t61〜t65 ERR 0。作り方 dev/a2_on_glue.html+a2_build44.py(<script id="mfOnUi">・帯 #mfOnl)。
   - 状態 ON(localStorage aslfull_onl、セーブ用の写し S.aslOnl): ep(やり直しの回数)・k(0 先に置く/1 あとに置く/2 隠蔽と開始/3 対戦中)・dn(済ませた段階の番号)・t(対戦のターン。S.turn が判定の画面などで変わっても guard で戻す)。相手には地図の同期の map.onl で送る。両方の dn がそろったら、それぞれが自分で step() する(どちらかが親ではない)。オンライン中は nmTurnAccept を使わない。
   - 初期配置の間は自分の部隊・編成を送らない(nmsPayloadMap・nmGsOwn)。置き終わったら一番上のカウンターと位置だけ(pos、A2.9)。先に置く側の既定はシナリオの OB の並び順(データに「Sets Up First」がないので、帯で選び直せる)。
   - 段階を終える時の片付け(自分の部隊だけ): RPh=DM・MPh=残留火力・DFPh/AFPh=射撃済・CCPh=従来の mfTurn(PIN・CX・移動済)。
