@@ -8426,7 +8426,7 @@ var APP_VERSION_HIST_v11243="ASLSK3M-v11.243";
 var APP_VERSION_HIST_v11244="ASLSK3M-v11.244";
 var APP_VERSION_HIST_v11245="ASLSK3M-v11.245";
 var APP_VERSION_HIST_v11246="ASLSK3M-v11.246";
-var APP_VERSION="ASLFULL-v0.575"; // v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊から(sample-ui22)。 v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* を移植)と地図の自軍・敵軍のカウンター(sample-ui21)。v555 は sample-ui20 で使用(未取り込み)
+var APP_VERSION="ASLFULL-v0.576"; // v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊から(sample-ui22)。 v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* を移植)と地図の自軍・敵軍のカウンター(sample-ui21)。v555 は sample-ui20 で使用(未取り込み)
  // v554: (ダルマ指摘「パネルのデザインが SK3 とあっていない」→ SK3 を実測して作り直し: 射撃は指示カードの上の 1 行(攻撃 ▶ 合計→列/DRM ▶ 目標 ▶ 結果の見込み ▶ 🎲射撃/取消)、確認の画面なし、結果は SK3 の結果カード(ダイス・国籍の絵・ユニットごと)、分割はカードの中、ボタンは SK3 の btBtn、LOS の結果カードは出さない) 対戦 ② 射撃パネル(地図の上で判定 → 目標に反映、両軍とも)・指示カードに状態・中身を直す・DC・Set DC・Low Crawl・Opportunity Fire・分割・白兵戦。対戦の処理のポップアップを SK3 の見た目に。対戦中はスポット判定を自動で開かない。 v553: ⑥ 対戦モードの土台(SK3 の準備のポップアップ・下のバー・指示カード・対戦メニュー。進行と判定はフル版の対戦 S.solo)。BV126 を対戦に足す(OB の範囲に置く・「?」)。 v552: マルチ判定 OBA(C1。接触・維持・札・AR→SR→FFE・誤差・FFE の解決。判定は旧 OBA と同じ S.oba を使い、目印は地図をタップ)を新しい画面で。ボグ・煙幕の 🎲 が効かなかった不具合を直す。 v551: マルチ判定 ボグ判定・ボグ解消(D8.21・D8.3・B23.41)・人力移動(C10.3)・煙幕を置く(歩兵の煙幕手榴弾 A24.1・車両の煙幕装置 D13・車両の煙幕手榴弾 D13.35)を新しい画面で。 v550: マルチ判定 爆薬(置く・投げる A23.6・爆発・AFV への Position DR)を新しい画面で。インラインのボタンからマルチ判定の状態が見えなかった不具合(v546〜v549)を直す(ダルマ「実施」)。 v549: マルチ判定 白兵戦(SK3 と同じ部隊分け: 組み分け・複数の攻撃・不意打ち→攻撃→反映。歩兵が車両を・車両が歩兵を)・PAATC・車両が相手の AFV のヘクスへ(D2.6)を新しい画面で。潰走に敵ユニット選択・砲/車両の向き(CA)・LOS 妨害マーカー・手で引く経路(SK3 と再照合。ダルマ「実施」)。 v548: マルチ判定 潰走・阻止を新しい画面で(SK3 と同じ地図の流れ: 潰走ヘクス→敵を置く→行き先の番号・匍匐・阻止の赤→経路→阻止の NMC。経路は対戦の潰走と同じ計算 ASLFULL_RT_API、A10.5〜A10.533。ダルマ「実施」)。 v547: マルチ判定 回復・修理・回収を新しい画面で(回復は SK3 と同じ部隊でまとめて判定。指揮官回復・自己回復を自動で選ぶ(A10.6・A10.63・A18.11)・原DR12 の損耗・指揮官誕生。修理は SW・砲・車両の主砲/機銃・Shock/UK、回収は CX・夜。ダルマ「実施」)。 v546: マルチ判定 MC・PTC を新しい画面で(SK3 と同じ部隊でまとめて判定。指揮官が先・指揮修正は自動・LLMC/LLTC・ELR はシナリオから。1 ユニットずつ・クラス低下・損耗も。スポット判定の結果から B のユニットで開く。ダルマ「実施」)。 v545: マルチ判定のボード(SK3 v1351 の nmHq と同じ形・実測値。フル版のタイル: OBA・煙幕を置く・回収・カウンターを足し、車両が目標の AFV へは外した。射撃の 4 つはスポット判定、ほかは作り直すまで旧タブ。ダルマ「実施」)。 v544: スポット判定の軽対戦車兵器を作り込み(旧軽対戦車兵器タブの設定を全部・画面は新規。目標の種類 歩兵/砲/車両・PF チェック・撃つ側・目標・付随攻撃/NTC)。地図の高さが軽対戦車兵器の計算に入っていなかったのを直した(ダルマ「実施」)。 v543: スポット判定の砲・車両の主砲・車載機銃を作り込み(旧砲撃/装甲戦闘車両タブの設定を全部・画面は新規。使える項目は旧タブの画面から判定。特別な判定=始動・煙幕の展張・Motion Status Attempt、結果のあとの Possible Shock の NTC・CE 乗員への付随攻撃。ダルマ「わかりやすく 使いやすく 実施」)。 v542: スポット判定の目標の地形・LOS の妨害をタイルでまとめて操作(合計を見出しに・自動に戻す)・「その他の修正」は右の列のボタンで開き全幅に・撃つ側と目標を左右 2 列(ダルマ「実施」)。 v541: スポット判定の歩兵・SW の射撃を作り込み(旧射撃タブでできた設定を全部、画面は新規。旧タブへのリンクは外した。ROF の続き・残留 FP 攻撃も。ROF の続きの隣接 PBF・同ヘクス TPBF を A7.21 どおりに。ダルマ「実施」)。 v540: スポット判定 ③-2(車両の主砲・機銃・砲・軽対戦車兵器。砲撃/装甲戦闘車両/軽対戦車兵器タブの計算をそのまま使う。向きは車体・砲塔、命中の場所は C3.9。ダルマ「実施」)。 v539: スポット判定(③-1 歩兵・SW の射撃。フル版の射撃タブの計算をそのまま使う)・カウンター配置(ダルマ「実施」、DRM は B)。 v538: ヘクスメニュー(長押し/右クリック。LOS・移動・残骸・煙幕は種類から(A24)・火災・マーク・情報。ダルマ「実施」)。 v537: メインマップ中心の画面(SK3 v1351 のツールバー・ステータスバー・メインメニューを移植。旧タブは右の「旧タブ」から。ダルマ「実施」)。 v536: 白兵戦の攻撃を分ける(A11.12: ATTACKER が先に宣言、ユニットは 1 回だけ)・SMC の単独攻撃(A11.14)・Infiltration は攻撃ごと(A11.22)。 v535: Set DC(A23.7: 全 MF・Hazardous Movement −2・dr ≤ US#。後のプレイヤーターンの射撃フェイズに 6 ヘクス以内・LOS・2 ヘクス以上・NTC で起爆、36 FP −3・TEM なし)。 v534: アプリが Opportunity Fire を指定する(A7.25: PFPh の最後に、撃たず・動かない部隊)。アプリの見込みで Opportunity Firer は AFPh の半減・Assault Fire なし(A7.24・A7.36)。 v533: 潰走のときに姿を見せる隠蔽の部隊をユニットごとに選ぶ(A10.533・A12.11、残りは ? のまま)。アプリも必要なユニットだけ見せる。 v532: DC を上下の階の Location にも置く(階段で上・下の階は 1 MF、上の階からは同じ建物の隣のヘクスの同じ階。置く階が 2 つ以上ならあなたが選ぶ)。 v531: アプリが DC を置くために敵の隣まで動く(A23.3、置く MF は隣に着いた残りの MF で払う・急速歩移動も使う・目標は ? の中身を見ずに選ぶ)。 v530: 潰走などは Known の敵だけ(A10.533)・隠蔽の敵の Location への潰走は押し戻し(A12.15)・隠蔽の部隊は潰走の時に姿を見せられる・アプリは ? の中身を見ずに目標を選ぶ(A12.11、OB でいちばん多い分隊 1 個とみなす)。 v525〜v529: ダルマ提供の版。 v524: iPad 横のカウンター 45px・編成ボタン 45×45・選択中の状態ボタンを正方形・軽対戦車兵器 45px・UPDATE のポップアップ・MAP の選択枠・編成の登録でポップアップなし。 v523: 英雄の −1 は Normal Range のときだけ(A15.24)。 v522: 射撃相手の移動と ASL 射撃方法を 1 列 4 ボタンに。 v521: アプリのアイコンを Squad Leader の箱絵に。 v520: SS の部隊のカウンターを実物と同じ独軍の色(SS の印つき)に。 v519: 国名「フィンランド軍」を「芬蘭軍」に、ASLAKEX の呼び名を ASL_SK3_EX に。 v518: iPad の画面の余白・タブ・ターン表(高さ 80)を ASL_SK3_EX v260 に合わせる。 v517: 最上部の画像を差し替え(EN・JA・LOG・UPDATE・FULL、OUTPUT に14セグ表示)、電子パネルの縦幅・文字14px・余白6px、同じ3連ボタンの電子パネルを統合、3連ボタンの行を固定、JUDGE の右を ROLL DICE、最下部のボタンを非表示、iPad 横の判定を修正。 v516: iPad 横でも MAP タブのツールバーを常時表示。 v515: 空の枠を隠す、余白を 6px にそろえる。 v514: ターン表の右の画像でシナリオの日本語訳カードへ。 v513: en/ja に緑のランプ、ターン表のフォルダー画像でシナリオカードを開く。 v512: 最上部の画像を差し替え、log・en・ja・MEMORY スイッチ(最新版に更新)を押せるように。 v511: iPad 横でもメインタブとフェイズのボタンを固定、固定の top を env() で直接。 v510: ステータスバーの分だけ下げる(帯で塞ぐ)・シナリオカードの閉じる・タブを移ったら最上部へ。 v509: 臨機射撃以外の目標車両の移動は「Motion +2」、最下部に「最新版に更新」。 v508: iPad 横で Elite と未熟な乗員のカードを横 1 列に。 v507: フォルダー画像をターン表の左端に、捕捉を目標・砲・車両の変更でリセット。 v506: ヘッダーの LOG・EN・AUTO・HELP を非表示。 v505: 車両煙幕展張判定・自車の車両ステータスを折りたたみ式に、車両・砲のカウンターのボタンをカウンターの幅に、名前の色と選択表示。 v504: ターン表の右端のフォルダー画像を枠の縦幅いっぱいに。 v503: ターン表の右端に選んでいるシナリオのフォルダーの画像。 v502: iPad 縦のターン表のマスを 24×24 に。 v501: iPad 縦の 7 セグ表示の縦を 28 に(カウンタータブの国ごとの合計もパネルごと 28)。 v500: iPad 縦の 7 セグ表示の縦を 32 に。 v499: 砲撃タブの射撃ユニットの位置(林/建物)を見やすく。 v498: デジタルパネルの横幅を均等に。 v497: 折りたたみの見出しで用語の文字が離れる不具合(Terrain & DRM など)。 v496: 保存の見出しの字の大きさ・積み重ねの超過のデザイン・デジタルパネルを自動縮小で 1 列。 v495: iPad 縦のテンキー 6×2(32×32)・デジタルパネルの自動折り返しと高さそろえ。 v494: 射撃タブの左右を同じ幅・車両と砲のチップを VASL のカウンターに。 v493: カウンタータブの決め方を隠す・選択中の説明を折りたたみ・設定は初めオフ。 v492: 全タブの縦幅 40 のボタンを 32 に。 v491: メインタブのボタンの縦幅を 32 に。 v490: 射撃タブ(iPad 縦)の選択中のユニットのボタンをカウンターの幅に。 v489: 射撃タブ(iPad 縦)の選択中の状態ボタンを 32×32 で固定。 v488: 全タブのユニット・SW のチップを VASL のカウンター画像に(SVG から 4 倍で描き直し)。 v487: 射撃タブ(iPad 縦)のレンジのテンキー 3×4・選択中を 1 列・FP とレンジの表示を 2 桁。 v486: Field Promotion の士気(Morale Level、Fanatic +1)と Fanatic の指揮官(A10.8・A18.2)。 v485: Opportunity Fire(A7.25)・Field Promotion(A18.11)。 v484: 英雄の FP・DRM(A15.24)、アプリの DC 設置(A23.3)。 v483: ダミー(A12.11)。 v482: 隠蔽(A12)の取得・喪失・発見。 v481: Heat of Battle(A15)の自動化と狂乱(A15.4)。 v480: DC(A23)の設置・起爆・投げる。 v479: 射撃タブの過積載・負傷した SMC(A17)・射撃タブの選択中の表示。 v478: 先攻をダイスで決める(シナリオ B)。 v477: FT のある射撃の自動判定(エリート・目標の FT 数)。 v476: LLMC/LLTC(A10.2)を自動で。 v475: 対戦モードの条文チェック(範囲外・A4.14・A10.4・A8.1・士気値・Control・Fanatic・工場)。 v474: 狙撃兵の画面の説明・マップを見る・盤の外の目標(A14.21)・射撃パネル中のお知らせを後回し。 v473: あなたの射撃をマップだけで完結(射撃パネル)。 v472: 過積載の反映もれ(アプリの移動計画・潰走・射撃タブ)。 v471: 過積載の攻撃 +1・防御 −1 DRM(A5.12・A5.131)。 v470: 過積載の Location に入る +MF(A5.11)。 v469: あなたの突撃・白兵戦の条文チェック。 v468: あなたの部隊の潰走に A10.4〜A10.53 を掛けた。 v467: 撃つを押したとき、撃てる敵へ LOS OK の線を出す。 v466: 対戦中の MAP タブでツールバーと帯を常時表示(iPad 縦)。 v465: アプリの部隊をあなたが撃たせられた不具合を修正。 v464: 対戦中の MAP タブではメインタブを固定しない(iPad 縦)。 v463: 合流ボタンを LOS の右に(下のまとめるは外す)。 v462: 対戦中のポップアップを日本語の文に・CLR で選択を全解除・分割をポップアップに。 v461: 狙撃兵の置けるヘクスを地図に表示するボタン。 v460: iPad 縦でポップアップがメインタブ・固定ボタンの下に隠れないように。 v459: 日本語のメッセージに OK ボタン(押すと消える)。 v458: 狙撃兵を置くときの案内をひとつに。 v457: プレイ前に狙撃兵を置くまで回復フェイズを始めない・進めない(A14.2)。 v456: フェイズの 4 ボタンの固定を射撃・砲撃・車両・軽対戦車兵器タブで。 v455: 射撃フェイズの 4 ボタンの固定は射撃タブだけ(タブを変えたら必ず消す)。 v454: iPad 縦の射撃フェイズの 4 ボタンを全タブで常時表示。 v453: アプリの潰走を階ごとに(A10.51)、階段越しの射撃(B23.26)。 v452: iPad 縦の射撃フェイズのボタンを射撃タブだけ、メインタブの直下に固定(ラベルは含めない)。 v451: 狙撃兵を地図で置くときに確認のポップアップ。 v450: App 自動の速さを一段遅く(遅い 2.8 秒・普通 1.6 秒・速い 0.9 秒)。 v449: 英訳のない日本語のトーストを日本語の文で表示。 v448: 部隊の階(地上・レベル 1・レベル 2、B23.2・B23.4・B23.42)。 v447: 狙撃兵の有効な攻撃を見送って置き直す(A14.2)。 v446: シナリオのボタンに APP(アプリと対戦のポップアップ)、対戦開始で MAP へ移って自動スクロール。 v445: ↕ の x1.5・x2.0 は表示枠だけを広げる(拡大率は変えない)。 v444: 「次へ(App)」をポップアップの中に。 v443: Heat of Battle の画面の色を落ち着いた色に。 v442: ↕ ボタンに倍率を足して表示。 v441: マップの ↕ で表示枠の高さ x1.5・x2.0、NORMAL/LARGE を廃止。 v440: iPad 縦のキット 2 列・帯の折り返し、狙撃兵の置き場所の条件(A14.2)と置き直し。 v439: iPad 縦向き(メインタブ 5・5・6、マップ下の段の並び、射撃のフェイズを上に固定)。 v438: iPad 縦向き(ASL_SK3_EX v181 と同じやり方)・MAP とシナリオの縦向きの並び。 v437: iPad 縦向きの判定(幅の上限なし)・メインタブの固定を fixed で。 v436: iPad 縦向き(メインタブ 6 列・上に固定・LOG/EN/AUTO/HELP を隠す)。 v435: 用語のポップアップ(ルールガイドの用語集・タップで表示)。 v434: 一時停止中はカウンターを隠す・Gusts の延焼は現れたターンの Blaze を除く。 v433: 煙のカウンター(種類・置いた側・漂う煙)、風と Gusts、Blaze からの脱出の選択、白兵戦の撤退の選択。 v432: 煙と火災をアプリと対戦の判断・進行に(煙 +1 MF・FFMO なし・消える時期、Blaze に入れない/出る、AFPh の延焼)。 v431: 白兵戦の Infiltration をその場で・Partial Kill の Random Selection・捕獲は守る側が選ぶ・Ambush の撤退を選べる。 v430: 白兵戦の Ambush・SW の破壊・Infiltration・捕獲、狙撃兵の振った側ボタン。 v429: 狙撃兵を地図で選ぶ間はポップアップを出さず案内の帯。 v428: DM を残す(A10.62)・潰走前の SW 放棄(A10.4)・指揮官の同行潰走(A10.711)。 v427: 回復フェイズの注記の直し。 v426: 回復フェイズにあなたの回収・回復・修理の一覧・狙撃兵の配置の案内・手動にするを外す。 v425: 長押しの詳細からあなたの回復・フェイズが変わったら A/B を消す。 v424: App の自動操作に ▶️1手ずつ(▶️ 次へ)・App の狙撃兵が自動で始まらない不具合・狙撃兵の地図で選ぶ。 v423: 帯の App の右にアプリの国籍。 v422: Melee のヘクスへの射撃は両軍に効く(A11.15)・Melee の部隊は妨害しない・隠蔽した部隊は Melee に縛られない・混乱した護衛/Disrupted の撤退(A11.16)。 v421: 潰走の降伏(A20.21)・捕虜と護衛(A20.5)・No Quarter(A20.3)。 v420: シナリオタブの やり直す/やめる を削除し MAP の帯へ一本化・やり直し後は MAP の先頭へ。 v419: 監査修正(古いポップアップ・リスタート時の掃除)+帯に 対戦開始/対戦終了。 v418: 最上部タイトル画像を差し替え。 v417: アプリの白兵戦フェイズ(A11: CCT・指揮官は一人でないとき・CX/混乱/撤退の DRM・SMC FP1・混乱は撤退か除去・生き残れば Melee)。 v416: アプリの突撃フェイズ(A4.7: 混乱/Pin/Melee は前進不可・困難地形は CX(A4.72)・敵ヘクスへ入ると白兵戦)。 v415: アプリの潰走(A10.5〜A10.53: 6MF・最寄りの森/建物・敵に近づかない/隣に入らない・Interdiction・Low Crawl・潰走できなければ除去)を段階表示。
 // v414: アプリの前進射撃フェイズ(AFPh)を段階表示。AFPh の FP ½(A7.24)、MPh に動いた MMG/HMG は撃てない(A4.41)。
 // v413: アプリの防御射撃フェイズ(DFPh)を 1 射撃ずつ段階表示(準備射撃と同じ型)。
@@ -11102,7 +11102,7 @@ function fireOvrHTML(f){ var bt=false; try{ bt=!!(window.ASLFULL_BATTLE&&window.
   h+='</div>';
   if(auto>0)h+='<div style="font-size:12px;color:#ffcc66;margin-top:5px">'+T('このグループは分隊相当が 3 を超えています(過積載)。撃つ側の DRM に自動で加えます。同じ Location の撃たない味方も数えるときは ＋ で足してください')+'</div>';
   return h+'</div>'; }
-function fireHeroDrm(f){ try{ if(f.ovrSrc&&window.ASLFULL_HERODRM&&window.ASLFULL_BATTLE&&window.ASLFULL_BATTLE())return window.ASLFULL_HERODRM(f.ovrSrc)||0; }catch(e){} return 0; } /* v484: A15.24 */
+function fireHeroDrm(f){ if(f&&f.mfHeroN&&!(window.ASLFULL_BATTLE&&window.ASLFULL_BATTLE()))return -f.mfHeroN; /* v576: A15.24 スポット判定 */ try{ if(f.ovrSrc&&window.ASLFULL_HERODRM&&window.ASLFULL_BATTLE&&window.ASLFULL_BATTLE())return window.ASLFULL_HERODRM(f.ovrSrc)||0; }catch(e){} return 0; } /* v484: A15.24 */
 function fireOvrDrm(f){ try{ var bt=!!(window.ASLFULL_BATTLE&&window.ASLFULL_BATTLE()); if(!bt)return fireOvrManual(f); /* v479 */ if(f.ovrSrc&&window.ASLFULL_OVR&&window.ASLFULL_BATTLE&&window.ASLFULL_BATTLE()){ var v=window.ASLFULL_OVR(f.ovrSrc); if(v!=null)return v; } return (f.ovr&&window.ASLFULL_BATTLE&&window.ASLFULL_BATTLE())?(+f.ovr||0):0; }catch(e){ return 0; } } /* v471: A5.12・A5.131 */
 function fireDRM(f){
   // 高度優位（Height Advantage）：目標が高所かつ他のプラスTEMを受けていない場合、FFMOは不適用（SK4 Hills項）。
@@ -11621,7 +11621,7 @@ function FJUDGE_COMMON(fst,ph){
     }
   }
   if(!ssrCowerExempt&&typeof aslfullFinNoCower==='function'&&aslfullFinNoCower(fst.grps))ssrCowerExempt=true; // ASLFULL: A25.7
-  var isCower=(r===w)&&fst.ldr===0&&!fst.ldrPresent&&hasMmcShooter&&!ssrCowerExempt;
+  var isCower=(r===w)&&fst.ldr===0&&!fst.ldrPresent&&hasMmcShooter&&!ssrCowerExempt&&!fst.mfNoCower;
   var cowerCols=0;
   if(isCower){var hasGreen=fst.grps.some(function(g){return isGreenEffective(g,fst.ldrPresent);});cowerCols=hasGreen?2:1;}
   if(isCower&&cowerCols>0&&!it.subOneFP){
@@ -14789,7 +14789,7 @@ function fgSyncLdrFromPickers(f){
     var autoHexes=f.grps.map(function(g){
       // 2026-08修正(ダルマ指摘バグ「指揮官混乱チェックしてもldrが反映しない」): 混乱状態の
       // SMCは統制状態でないため指揮官DRMの元にできない。混乱でないSMCのみを対象とする。
-      var smcItem=(g.pickerItems||[]).filter(function(it){return it.kind==='smc'&&!it.broken;})[0];
+      var smcItem=(g.pickerItems||[]).filter(function(it){return it.kind==='smc'&&!it.broken&&!it.bsk&&!it.berserk&&it.label!=='1-4-9';})[0];
       if(!smcItem)return {present:false,ldr:0};
       var d=UNITS[smcItem.nat];
       var u=d&&d.smc&&d.smc.filter(function(x){return x.lbl===smcItem.label;})[0];
@@ -14804,7 +14804,7 @@ function fgSyncLdrFromPickers(f){
   // そのまま使っていたため、劣る指揮官が先に並ぶと不利な修正値になっていた。最も有利(数値が最小)な指揮官の値を採用する。
   var foundCmd=null;
   f.grps.forEach(function(g){
-    (g.pickerItems||[]).filter(function(it){return it.kind==='smc'&&!it.broken;}).forEach(function(smcItem){
+    (g.pickerItems||[]).filter(function(it){return it.kind==='smc'&&!it.broken&&!it.bsk&&!it.berserk&&it.label!=='1-4-9';}).forEach(function(smcItem){ /* v576: 狂乱の指揮官・英雄は指揮しない(A15.41・A15.24) */
       var d=UNITS[smcItem.nat];
       var u=d&&d.smc&&d.smc.filter(function(x){return x.lbl===smcItem.label;})[0];
       if(!u||typeof u.cmd!=='number')return;
@@ -27691,6 +27691,7 @@ function losStackMFDetails(){
     var slot=g.activeGroupSlot||'A';
     var inputs=losExtractMFInputsFromSaved(g);
     var mf=losComputeEffMFFromInputs(inputs.troopClass,inputs.leader,inputs.carrier,inputs.pp,inputs.cx,inputs.smcWounded);
+    try{var bz=(g.pickerItems||[]).filter(function(x){return x.berserk;});if(bz.length)mf=bz.some(function(x){return x.kind==='smc'&&x.wounded;})?3:8;}catch(e){} /* v576: A15.431 狂乱は 8MF(負傷は 3) */
     var member={slot:slot,saved:g,inputs:inputs,mf:mf};
     return {mf:mf,members:[member],slowestIdx:0,noGroup:false};
   }
@@ -50255,7 +50256,8 @@ function umHTML(H){var L=umList(H);RM.u=L;if(!L.length)return '';var h='';
     try{var G0=ghOn();if(G0&&G0.grp===g)h+=it('x','試しの線を消す','試し移動の点線と番号を消す',"mfGhClear();mfRmClose()");}catch(e){}
     h+='<div class="umRow"><span class="umLb">'+(IC.fire||'')+'<span>射撃済</span></span><span class="umBs">'+[['準備','準備射撃'],['臨機','臨機射撃'],['防御','防御射撃']].map(function(q){return umBtn(q[1],"mfUm('fired',"+k+",'"+q[0]+"')",st.fired===q[0]);}).join('')+'</span></div>';
     (d.items||[]).forEach(function(x,i){if(x.kind!=='mmc'&&x.kind!=='smc')return;var ch='';try{ch=nmCtrChip(nmCtrUid(x.nat||nat,x.label),44)||'';}catch(e){}
-      h+='<div class="umRow"><span class="umLb">'+(ch||'<span style="font-size:13px">'+esc(x.label)+'</span>')+'</span><span class="umBs">'+umBtn('混乱',"mfUm('st',"+k+","+i+",'brk')",x.broken)+umBtn('PIN',"mfUm('st',"+k+","+i+",'pin')",x.pinned)+umBtn('CX',"mfUm('st',"+k+","+i+",'cx')",x.cx)+(x.kind==='smc'?umBtn('負傷',"mfUm('st',"+k+","+i+",'wnd')",x.wounded):'')+umBtn('除去',"mfUm('rm',"+k+","+i+")",false,1)+'</span></div>';});
+      h+='<div class="umRow"><span class="umLb">'+(ch||'<span style="font-size:13px">'+esc(x.label)+'</span>')+'</span><span class="umBs">'+umBtn('混乱',"mfUm('st',"+k+","+i+",'brk')",x.broken)+umBtn('PIN',"mfUm('st',"+k+","+i+",'pin')",x.pinned)+umBtn('CX',"mfUm('st',"+k+","+i+",'cx')",x.cx)+(x.broken?umBtn('DM',"mfUm('st',"+k+","+i+",'dm')",x.dm):'')+(x.kind==='smc'?umBtn('負傷',"mfUm('st',"+k+","+i+",'wnd')",x.wounded):'')+umBtn('隠蔽 ?',"mfUm('st',"+k+","+i+",'conc')",x.conc)+(x.label==='1-4-9'?'':umBtn('狂乱',"mfUm('st',"+k+","+i+",'bsk')",x.berserk)+(x.kind==='smc'?umBtn('英雄',"mfUm('st',"+k+","+i+",'hro')",x.hero):umBtn('＋英雄',"mfUm('hero',"+k+")",false)))+umBtn('除去',"mfUm('rm',"+k+","+i+")",false,1)+'</span></div>';});
+    try{mfUjList(o,k).forEach(function(q){h+=it(q.ic==='mark'?'ctr':q.ic,q.t,q.s,q.f,q.dis);});var mr=mfUjMore(o);if(mr.length)h+='<div class="umRow"><span class="umLb"><span>ほかの判定</span></span><span class="umBs">'+mr.map(function(q){return umBtn(q[1],"mfUj('"+q[0]+"',"+k+")",false);}).join('')+'</span></div>';}catch(e){console.log('ujList',e);}
   });
   return h;}
 window.mfUm=function(a,k,i,v){var o=(RM.u||[])[k],H=RM.h;if(!o||!H)return;var eh=o.eh,g=eh.grp;if(/^(mv|del)$/.test(a)&&window.nmOppLockSd&&nmOppLockSd()===o.sd){nmOppLockMsg();return;}
@@ -50264,7 +50266,8 @@ window.mfUm=function(a,k,i,v){var o=(RM.u||[])[k],H=RM.h;if(!o||!H)return;var eh
   if(a==='ed'){var nat=nmGeList(g).nat;mfRmClose();try{nmSuOpen(nat);nmSuSelG(g);}catch(e){console.log('umEd',e);}return;}
   if(a==='del'){nmBkSnap('部隊を消去');var L=o.sd==='f'?S_LOS.friendHexes:S_LOS.enemyHexes;var j=L.indexOf(eh);if(j>=0)L.splice(j,1);after();return;}
   if(a==='fired'){var st=nmStOf(eh);if(st.fired===i)delete st.fired;else st.fired=i;nmStSave(g);if(RM.h)draw();return;}
-  if(a==='st'){try{nmGrpStOne(0,g,i,v);}catch(e){console.log('umSt',e);}if(RM.h)draw();return;}
+  if(a==='hero'){mfLkHero(g);if(RM.h)draw();return;}
+  if(a==='st'){try{if(/^(brk|cx|dm|bsk|hro|conc)$/.test(v))mfLkTag(g,i,v);else nmGrpStOne(0,g,i,v);}catch(e){console.log('umSt',e);}if(RM.h)draw();return;}
   if(a==='rm'){var x=(nmGeList(g).items||[])[i];if(!x)return;nmBkSnap('ユニットを除去');try{nmGeDelCore(g,i);}catch(e){console.log('umRm',e);}nmStSave(g);if(RM.h)draw();return;}};
 /* v560(SK3 v1898 の移動パネル): ユニットのメニューの「移動」→ 行軍(route)で 1 ヘクスずつタップ。カウンターは最後のヘクスへ動く。MF 残り・盤外から侵入・ここで止まる・1ヘクス取り消す・取り消す。止まると「移動」の印 */
 var MF_MV=null;window.mfMvTestOn=function(){return !!(MF_MV&&MF_MV.test);};window.mfMvDrop=function(){MF_MV=null;};
@@ -50297,7 +50300,7 @@ function mvRender(){var o=document.getElementById('mfMvBar');var h=mvBarHTML();i
 /* 地図のカウンターの下に状態の札(移動・射撃済・混乱・PIN など) */
 function umTagSVG(eh,d){if(window.NM_UMENU===0)return '';var l=[];try{l=nmStList(eh);}catch(e){}if(!l.length)return '';var x=d.x,y=d.y+30,w=0,h='<g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')">';
   var T=l.map(function(t){return t==='準備'?'準備射撃済':t==='臨機'?'臨機射撃済':t==='防御'?'防御射撃済':t;}),tw=T.map(function(t){return t.length*11+10;}),tot=tw.reduce(function(a,b){return a+b+3;},-3),cx=x-tot/2;
-  T.forEach(function(t,i){var c=/射撃/.test(t)?'#c0392b':/移動|Motion/.test(t)?'#2f7d4f':/混乱/.test(t)?'#7a2a2a':'#3a4656';h+='<rect x="'+cx+'" y="'+y+'" width="'+tw[i]+'" height="17" rx="4" fill="'+c+'" stroke="#000" stroke-width="1"/><text x="'+(cx+tw[i]/2)+'" y="'+(y+13)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+t+'</text>';cx+=tw[i]+3;});
+  T.forEach(function(t,i){var c=/射撃/.test(t)?'#c0392b':/移動|Motion/.test(t)?'#2f7d4f':/混乱|DM/.test(t)?'#7a2a2a':/狂乱/.test(t)?'#b8261e':/英雄/.test(t)?'#8a6a10':'#3a4656';h+='<rect x="'+cx+'" y="'+y+'" width="'+tw[i]+'" height="17" rx="4" fill="'+c+'" stroke="#000" stroke-width="1"/><text x="'+(cx+tw[i]/2)+'" y="'+(y+13)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+t+'</text>';cx+=tw[i]+3;});
   return h+'</g>';}
 window.umTagSVG=umTagSVG;
 /* v561(SK3 v1809/v1806/v1819): 移動中に「ここで攻撃を受ける」(結果を入れる・混乱/PIN を分けて残す・移動を続ける)と「試し移動」(元に戻す・道すじを点線で残す) */
@@ -50898,10 +50901,10 @@ function hk(h){return h.bd+':'+h.col+':'+h.row;}
 function stackAt(h){var st=CT()[hk(h)];if(st)return st;try{if(window.NM_IJGRP!==0)return grpStack(h);}catch(e){console.log('grpStack',e);}return null;}
 /* v557(ダルマ「実施」②: スポット判定の撃つ側・目標を「部隊」から): ヘクスに数で置いたカウンター(S.mfCtr)が無い時は、部隊の準備で置いた部隊(S_LOS.friendHexes/enemyHexes の grp・veh・gun)からカウンターの山を作る。NM_IJGRP=0 で従来 */
 function grpAt(h){var L=[];['friendHexes','enemyHexes'].forEach(function(k){(S_LOS[k]||[]).forEach(function(e){if(e&&String(e.boardId)===String(h.bd)&&e.col===h.col&&e.row===h.row&&(e.grp||e.veh||e.gun))L.push(e);});});return L;}
-function grpStack(h){var L=grpAt(h);if(!L.length)return null;var st={nat:null,u:{},sw:{},grps:[]},add=function(b,k){b[k]=(b[k]||0)+1;};
+function grpStack(h){var L=grpAt(h);if(!L.length)return null;var st={nat:null,u:{},sw:{},grps:[],its:[]},add=function(b,k){b[k]=(b[k]||0)+1;};
   L.forEach(function(e){var d=null;if(e.grp){try{d=nmGeList(e.grp);}catch(x){}}var nat=(d&&d.nat)||e.nat||null;if(!nat&&(e.veh||e.gun)){var xd=e.veh?afvOf(e.veh):gunOf(e.gun),xn=xd&&xd.nat;if(Array.isArray(xn))xn=xn[0];if(xn)nat=String(xn).split('/')[0];}if(!st.nat&&nat)st.nat=nat;if(nat&&st.nat&&nat!==st.nat)return;
     if(e.veh){add(st.u,'afv|'+e.veh);return;}if(e.gun){add(st.u,'gun|'+e.gun);return;}
-    if(!d)return;st.grps.push(e.grp);(d.items||[]).forEach(function(x){if(x.kind==='mmc'||x.kind==='smc')add(st.u,x.kind+'|'+x.label);});
+    if(!d)return;st.grps.push(e.grp);(d.items||[]).forEach(function(x){if(x.kind==='mmc'||x.kind==='smc'){add(st.u,x.kind+'|'+x.label);st.its.push({kind:x.kind,label:x.label,broken:!!x.broken,pinned:!!x.pinned,cx:!!x.cx,wounded:!!x.wounded,berserk:!!x.berserk,hero:!!x.hero,conc:!!x.conc});}});
     (d.sw||[]).forEach(function(u){var id=u;try{id=nmGeSwBase(u).id||u;}catch(x){id=String(u).replace(/_\d+$/,'');}add(st.sw,id);});});
   try{if(st.nat==='GER'&&window.NM_IJPF!==0&&Object.keys(st.u).some(function(k){return k.indexOf('mmc|')===0;})){var sc=SCN.find(function(x){return x.id===S.scen.sel;}),di=sc?dtToDateIdx(sc.dt):null;var w=di==null?null:LATW_DATA.filter(function(x){return /^pf\d/.test(x.id)&&(di>=6?x.availIdx>=6:x.availIdx===(di>=5?5:3));})[0];if(w&&di>=3&&!latwPfMonthBlocked(w)&&!latwPfScenarioNote(w)&&!st.u['latw|'+w.id]){st.u['latw|'+w.id]=1;st.pfAuto=w.id;}}}catch(e){console.log('ijPF',e);} /* v558: PF は 1943年10月から、敵 AFV がいるシナリオ(または SSR)で独軍の歩兵が撃てる(C13.31)。その部隊の「撃つ武器」に PF を足す */
   return st.nat?st:null;}
@@ -50909,7 +50912,7 @@ window.mfIjGrpStack=function(bd,col,row){return grpStack({bd:String(bd),col:col,
 function stackList(st){var L=[];if(!st)return L;Object.keys(st.u||{}).forEach(function(k){var p=k.split('|');for(var i=0;i<st.u[k];i++)var id=p.slice(1).join('|'),ob=/^(afv|gun|latw)$/.test(p[0]);L.push({kind:p[0],id:id,lbl:ob?objLbl(p[0],id):id,src:ob?vSrc(p[0],id,st.nat,objLbl(p[0],id)):uSrc(st.nat,id)});});Object.keys(st.sw||{}).forEach(function(id){var t=swT(id);for(var i=0;i<st.sw[id];i++)L.push({kind:'sw',id:id,lbl:t?t.lbl:id,src:t?swSrc(st.nat,t.lbl):null});});return L;}
 function fpBrkHTML(F,fp,drm,col){var G0=F&&F.grps&&F.grps[0];if(!G0)return '';var m=swMap(),ph=F.ph,auto=F.swMode!=='tenkey',parts=[],multi=(F.grps||[]).some(function(x){return x.mfFg;});(F.grps||[]).forEach(function(g,gi){if(gi&&!g.mfFg)return;var nat=(g.pickerNat||((g.pickerItems||[])[0]||{}).nat||'');if(multi)parts.push({tag:'A'+(gi+1)});
   var one=function(o){try{var c=JSON.parse(JSON.stringify(g));Object.assign(c,o);if(typeof fgRecomputeFromPicker==='function')fgRecomputeFromPicker(c);return gEffFp(c,ph,m,F.exFire,F.ldrPresent,auto);}catch(e){console.log('fpOne',e);return null;}};
-  (g.pickerItems||[]).forEach(function(it){if(it.kind!=='mmc')return;var n=it.count||it.n||1;var u=uData(it.nat||nat,it.label,'mmc');var v=one({pickerItems:[Object.assign({},it,{count:1,n:1})],sw:[],swOwner:{}});var why='';if(u&&v!=null&&u.fp){if(v>u.fp)why=g.range===0?'TPBF':'PBF';else if(v===0)why='射程外';else if(v<u.fp)why='½';}for(var k=0;k<n;k++)parts.push({src:uSrc(it.nat||nat,it.label),v:v,why:why});});
+  (g.pickerItems||[]).forEach(function(it){if(it.label==='1-4-9'&&!it.broken){parts.push({src:uSrc(it.nat||nat,it.label),v:1,why:'英雄'});return;}if(it.kind!=='mmc')return;var n=it.count||it.n||1;var u=uData(it.nat||nat,it.label,'mmc');var v=one({pickerItems:[Object.assign({},it,{count:1,n:1})],sw:[],swOwner:{}});var why='';if(u&&v!=null&&u.fp){if(v>u.fp)why=g.range===0?'TPBF':'PBF';else if(v===0)why=it.bskNo?'狂乱':it.broken?'混乱':'射程外';else if(v<u.fp)why='½';}for(var k=0;k<n;k++)parts.push({src:uSrc(it.nat||nat,it.label),v:v,why:why});});
   (g.sw||[]).forEach(function(uid){var v=one({sw:[uid]});var base=0;try{base=one({sw:[]})||0;}catch(e){}var t=swT(String(uid).replace(/_\d+$/,''))||swT(uid);parts.push({src:t?swSrc(nat,t.lbl):null,v:v!=null?v-base:null,why:''});});});
   var fmt=function(v){if(v==null)return '?';var w=Math.floor(v),f=v-w;return (w?String(w):'')+(f>=0.74?'¾':f>=0.49?'½':f>=0.24?'¼':'')||'0';};
   var h='<div class="rmIt" style="display:block;padding:8px 10px"><div style="font-size:11px;color:#8fa6bd;margin-bottom:4px">FP の内訳</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px">';
@@ -50982,12 +50985,13 @@ function step1HTML(){var a=hexOfPx(S_LOS.pxA),b=hexOfPx(S_LOS.pxB);
   return h;}
 function f(){return getFireState();}
 function prep(){var a=hexOfPx(S_LOS.pxA),b=hexOfPx(S_LOS.pxB),sa=a&&stackAt(a),sb=b&&stackAt(b),ph=phNow();if(!sa||!ph)return false;
-  S.fireSub=ph;var F=f();var g0=F.grps[0];F.grps=[g0];g0.pickerItems=[];g0.sw=[];g0.swOwner={};g0.swLong={};g0.latw=[];g0.pickerNat=sa.nat;F.swc={};F.res=null;F.rd=0;F.wd=0;
+  S.fireSub=ph;var F=f();var g0=F.grps[0];F.grps=[g0];if(g0.activeGroupSlot){var aS=g0.activeGroupSlot,sG=nmGeSaved(aS);if((g0.pickerItems||[]).length||!sG||!(sG.pickerItems||[]).length)try{nmGeSync(aS);}catch(e){}g0.activeGroupSlot=null;} /* v576: 判定の射撃グループを部隊の編成から切り離す(前は、いま選んでいる編成の中身が撃つ側のユニットに書き換わっていた) */g0.pickerItems=[];g0.sw=[];g0.swOwner={};g0.swLong={};g0.latw=[];g0.pickerNat=sa.nat;F.swc={};F.res=null;F.rd=0;F.wd=0;
   Object.keys(sa.u).forEach(function(k){var p=k.split('|');if(!/^(mmc|smc)$/.test(p[0]))return;for(var i=0;i<sa.u[k];i++)FgAddPickItem(g0.id,sa.nat,p[0],p.slice(1).join('|'));});
   var cnt={};Object.keys(sa.sw).forEach(function(id){F.swc[id]=(F.swc[id]||0)+sa.sw[id];for(var i=0;i<sa.sw[id];i++)FtogSW(g0.id,id+'_'+i);});
   try{fgAutoAssignSwOwner(g0);}catch(e){}ownerAssign(g0);try{fgSyncLdrFromPickers(F);}catch(e){}
   var ft=0;if(sb&&!IJ.terrOnly)Object.keys(sb.sw||{}).forEach(function(id){if(id==='ft241'||/^ft/i.test(id))ft+=sb.sw[id];});F.ftTargetCarrier=ft;
   try{losAutoApplyToAllTabs();}catch(e){}
+  IJ.stD=lkFireD(g0,sa);var tC=(sb&&!IJ.terrOnly&&sb.its)||[];IJ.tgC=tC.length?(tC.every(function(x){return x.conc;})?2:tC.some(function(x){return x.conc;})?1:0):0;
   try{fgPrep(F);}catch(e){console.log('fg',e);}
   IJ.prepKey=abKey()+'|'+ph+'|'+JSON.stringify(sa)+'|'+JSON.stringify(sb||{})+'|'+fgOk().map(fgKey).join(',');return true;}
 /* SW の運搬/操作の担当(対戦モードの ownerAssign と同じ: まず MMC に 1 個ずつ、余れば分隊に 2 個目、残りは SMC。A7.35) */
@@ -51386,7 +51390,7 @@ function mcDraw(){var P=document.getElementById('mfMc');if(!MC.open||!document.d
   var X='<div class="rmXW"><button class="rmX" title="閉じる" onclick="event.stopPropagation();mfMcClose()"><span>✕</span></button></div><div class="rmGrip"><span></span></div>';
   if(!MC.single&&(m.mode==='mc'||m.mode==='ptc')){if(!MCG)mgInit();P.innerHTML=X+(MCG.step===1?mgSelHTML():'<div class="ij2Cols"><div>'+mgLeft()+'</div><div>'+mgRight()+'</div></div>');}
   else P.innerHTML=X+'<div class="ij2Cols"><div>'+mcLeft()+'</div><div>'+mcRight()+'</div></div>'+((m.mode==='mc'||m.mode==='ptc')&&MC.moreOpen?mcMore():'');
-  P.style.maxHeight=(window.innerHeight-70)+'px';P.scrollTop=sc;}
+  P.style.maxHeight=(window.innerHeight-70)+'px';P.scrollTop=sc;if(MCG&&MCG.lk)lkSync(MCG,MCG.units);}
 window.mfMcDraw=mcDraw;
 
 /* ---------- v546: MC・PTC を部隊でまとめて判定(SK3 と同じ流れ。ルールは ASL フル版 A10) ----------
@@ -51396,15 +51400,17 @@ window.mfMcDraw=mcDraw;
  * LLMC/LLTC(A10.2): 指揮官が除去=LLMC(士気が低い全員・逆転した指揮修正)、統制の指揮官が混乱=LLTC(士気が低い統制で PIN でないユニット)。 */
 var MCG=null;
 function mgUnitData(nat,kind,lbl){var D=UNITS[nat]||{};var arr=kind==='smc'?(D.smc||[]):(D.mmc||[]);var u=arr.filter(function(x){return x.lbl===lbl;})[0];if(!u){var L=kind==='smc'?scenarioSmcListForNat(nat):scenarioMmcListForNat(nat);u=(L||[]).filter(function(x){return x.lbl===lbl;})[0];}return u||null;}
-function mgMor(x){if(x.kind==='crew')return x.crewMor;var u=mgUnitData(x.nat,x.kind,x.lbl);if(!u)return null;return mcPickedMoraleValue({alreadyBroken:x.brk,mcPickNat:x.nat,mcPickLabel:x.lbl,wounded:x.wnd,ssrCommissar:MCG&&MCG.comm},u,x.kind);}
+function mgMor(x){if(x.kind==='crew')return x.crewMor;if(x.bsk)return 10; /* A15.42 */var u=mgUnitData(x.nat,x.kind,x.lbl);if(!u)return null;return mcPickedMoraleValue({alreadyBroken:x.brk,mcPickNat:x.nat,mcPickLabel:x.lbl,wounded:x.wnd,ssrCommissar:MCG&&MCG.comm},u,x.kind);}
 function mgCmd(x){var u=mgUnitData(x.nat,'smc',x.lbl);return u&&u.cmd!=null?u.cmd:0;}
 function mgOrder(){return MCG.units.map(function(x,i){return i;}).sort(function(a,b){var A=MCG.units[a],B=MCG.units[b],ka=A.kind==='smc'?0:1,kb=B.kind==='smc'?0:1;if(ka!==kb)return ka-kb;if(ka===0)return (mgMor(B)||0)-(mgMor(A)||0);return a-b;});}
 /* この unit に使える指揮修正(A10.21/10.22) */
-function mgLdrFor(x){var best=null,bx=null,mx=mgMor(x);MCG.units.forEach(function(L){if(L===x||L.kind!=='smc'||L.gone||L.brk||L.pin||!L.done)return;if(x.kind==='smc'&&!((mgMor(L)||0)>(mx||0)))return;var c=mgCmd(L)+(L.wnd?1:0);if(best==null||c<best){best=c;bx=L;}});return {cmd:best,by:bx};}
+function mgLdrFor(x){if(x.bsk)return {cmd:null,by:null}; /* A15.42 */var best=null,bx=null,mx=mgMor(x);MCG.units.forEach(function(L){if(L===x||L.kind!=='smc'||isHr(L)||L.bsk||L.gone||L.brk||L.pin||!L.done)return;if(x.kind==='smc'&&!((mgMor(L)||0)>(mx||0)))return;var c=mgCmd(L)+(L.wnd?1:0);if(best==null||c<best){best=c;bx=L;}});return {cmd:best,by:bx};}
 function mgCheck(x){var P=MCG.ptc,ty=MCG.type,mor=mgMor(x),ld=x.kind==='crew'?{cmd:null}:mgLdrFor(x);
   var m={ptc:P,type:ty,mor:mor,elr:MCG.elr,ldrImm:!!MCG.ldrImm,ldr:ld.cmd!=null?ld.cmd:0,ldrPresent:ld.cmd!=null,ldrWounded:false,llReverse:false,firerStunPlus1:!!x.stun,alreadyBroken:x.brk,utype:x.kind==='crew'?'crew':x.kind};
   return {m:m,ld:ld};}
-function mgNeed(m){var d=(m.ptc?0:({NMC:0,'1MC':1,'2MC':2,'3MC':3,'4MC':4}[m.type]||0))+mcEffLdr(m)+(m.firerStunPlus1?1:0),b=m.mor-d;
+function mgNeed(m,x){var d=(m.ptc?0:({NMC:0,'1MC':1,'2MC':2,'3MC':3,'4MC':4}[m.type]||0))+mcEffLdr(m)+(m.firerStunPlus1?1:0),b=m.mor-d;
+  if(x&&x.bsk)return m.ptc?{d:d,t:'狂乱は PTC・LLMC・LLTC を受けない(A15.42)'}:{d:d,t:'DR '+Math.min(b,12)+' 以下で合格・それより上は損耗(狂乱は混乱しない、A15.42)'};
+  if(x&&x.kind==='smc'&&anyHr(x))return m.ptc?{d:d,t:'英雄は PIN にならない(A15.2)'}:{d:d,t:'DR '+Math.min(b,11)+' 以下で合格・それより上は'+(x.wnd?'除去(負傷した英雄)':'負傷(英雄は混乱しない)')};
   if(m.ptc)return {d:d,t:'DR '+Math.min(b,12)+' 以下で合格・それより上は PIN'};
   if(m.alreadyBroken)return {d:d,t:'DR '+Math.min(b,11)+' 以下で合格・それより上は損耗・原 DR12 は除去'};
   return {d:d,t:(b-1>=2?'DR '+Math.min(b-1,11)+' 以下で合格・':'')+(b>=2&&b<=11?b+' で PIN・':'')+(b+1<=12?(b+1)+' 以上で混乱':'')+'・原 DR12 は損耗'};}
@@ -51415,14 +51421,17 @@ function mgApply(x,R,m){x.morPre=m.mor;var nat=x.nat,before=x.lbl,lg=[],cm=CASUA
   if(R.st==='ok'){}else if(R.st==='pin'||R.st==='ptcPin'){if(!(R.st==='ptcPin'&&x.brk))x.pin=true;}
   else if(R.st==='brk'){x.brk=true;x.pin=false;}
   else if(R.st==='auto'){x.brk=true;x.pin=false;cas();}
-  else if(R.st==='casOnly')cas();
-  else if(R.st==='autoElim'){x.gone=true;lg.push('除去');}
+  else if(R.st==='casOnly'||R.st==='bskCas')cas();
+  else if(R.st==='hrWnd'){x.needWound=true;lg.push('負傷(負傷判定)');}
+  else if(R.st==='autoElim'||R.st==='hrElim'){x.gone=true;lg.push('除去');}
   x.log=lg;
   x.brokeNow=!wasBrk&&x.brk;
+  if(x.brk&&!m.ptc)x.dm=true; /* A10.62: 混乱した・NMC 以上を受けた混乱ユニットは DM */
+  if(/^(brk|auto|casOnly|autoElim|bskCas|hrWnd|hrElim)$/.test(R.st))x.conc=false; /* A12.14 */
   if(x.kind==='smc'){if(x.gone)mgLL('LLMC',x);else if(x.brokeNow&&!x.needWound)mgLL('LLTC',x);}}
-function mgLL(k,L){var rev=Math.max(0,-(mgCmd(L)+(L.wnd?1:0))),lm=L.morPre!=null?L.morPre:mgMor(L); /* A10.2: 指揮官がその判定をしたときの士気より低いユニット */
+function mgLL(k,L){if(isHr(L))return; /* 英雄は指揮官ではない */var rev=L.bsk?0:Math.max(0,-(mgCmd(L)+(L.wnd?1:0))),lm=L.morPre!=null?L.morPre:mgMor(L); /* A10.2: 指揮官がその判定をしたときの士気より低いユニット */
   MCG.ll.push({k:k,rev:rev,mor:lm,lbl:L.lbl,from:L,done:{}});}
-function mgLLTargets(e){return MCG.units.filter(function(x){if(x===e.from||x.gone)return false;var mm=mgMor(x);if(mm==null||mm>=e.mor)return false;if(e.k==='LLTC'&&(x.brk||x.pin))return false;return true;});}
+function mgLLTargets(e){return MCG.units.filter(function(x){if(x===e.from||x.gone)return false;var mm=mgMor(x);if(mm==null||mm>=e.mor||x.bsk)return false;if(e.k==='LLTC'&&anyHr(x))return false;if(e.k==='LLTC'&&(x.brk||x.pin))return false;return true;});}
 function mgSplit(dr){var r=Math.min(6,dr-1);return [r,dr-r];}
 window.mfMgPick=function(key,d){var G=MCG.pick,c=Math.max(0,(G[key]||0)+d);if(c)G[key]=c;else delete G[key];mcDraw();};
 window.mfMgNat=function(n){MCG.nat=n;MCG.pick={};MCG.elr=scenarioElrForNat(n);mcDraw();};
@@ -51430,12 +51439,12 @@ window.mfMgGo=function(){var U=[],id=0;Object.keys(MCG.pick).forEach(function(k)
   if(!U.length){toast('ユニットを選んでください');return;}MCG.units=U;MCG.ll=[];MCG.sel=null;MCG.step=2;MCG.type=MCG.type||null;mcDraw();};
 window.mfMgSet=function(k,v){MCG[k]=v;if(k==='type'){MCG.ptc=(v==='PTC');MCG.units.forEach(function(x){x.res=null;});}mcDraw();};
 window.mfMgSel=function(pid){MCG.sel=pid;mcDraw();};
-window.mfMgTog=function(pid,k){var x=MCG.units.filter(function(u){return u.pid===pid;})[0];if(!x||x.res)return;x[k]=!x[k];if(k==='brk'&&x.brk)x.pin=false;mcDraw();};
+window.mfMgTog=function(pid,k){var x=MCG.units.filter(function(u){return u.pid===pid;})[0];if(!x||x.res)return;if(k==='brk'&&!x.brk&&(x.bsk||(x.kind==='smc'&&anyHr(x)))){toast('狂乱・英雄は混乱しません(A15.42・A15.2)');return;}if(k==='bsk'&&!x.bsk&&anyHr(x)){toast('英雄は狂乱になりません(A15.2)');return;}x[k]=!x[k];if(k==='brk'&&x.brk){x.pin=false;x.dm=true;x.conc=false;}if(k==='brk'&&!x.brk)x.dm=false;if(k==='bsk'&&x.bsk){x.brk=x.pin=x.cx=x.dm=x.conc=false;}if(k==='hro'&&x.hro){x.brk=x.pin=x.dm=x.bsk=false;}mcDraw();};
 window.mfMgDr=function(pid,dr){var x=MCG.units.filter(function(u){return u.pid===pid;})[0];if(!x||x.res||x.gone||!MCG.type)return;
   if(x.kind!=='smc'&&MCG.units.some(function(L){return L.kind==='smc'&&!L.gone&&!L.res&&!L.brk;})){toast('指揮官を先に判定します(A10.2)');return;}
-  var C=mgCheck(x),sp=mgSplit(dr);C.m.rd=sp[0];C.m.wd=sp[1];var R=MJUDGE_COMMON(C.m);if(!R)return;
+  var C=mgCheck(x),sp=mgSplit(dr);C.m.rd=sp[0];C.m.wd=sp[1];var R=mgFix(x,MJUDGE_COMMON(C.m));if(!R)return;if(x.bsk&&MCG.ptc)R.st='na';
   x.res={dr:dr,mod:R.mod,st:R.st,ef:R.ef,ld:C.ld.cmd,ldBy:C.ld.by?C.ld.by.lbl:null,mor:C.m.mor,lbl0:x.lbl};x.done=true;mgApply(x,R,C.m);
-  try{logResult(function(){return {tabLbl:'MC・PTC',text:x.res.lbl0+' '+(MCG.ptc?'PTC':MCG.type)+' DR'+dr+'→'+R.mod+' 士気'+C.m.mor+' : '+MSTAT(R.st,R.ef).t,color:(R.st==='ok'||R.st==='ptcOk')?'#00aa55':'#cc8800',detail:null};});}catch(e){}
+  try{logResult(function(){return {tabLbl:'MC・PTC',text:x.res.lbl0+' '+(MCG.ptc?'PTC':MCG.type)+' DR'+dr+'→'+R.mod+' 士気'+C.m.mor+' : '+mgST(R.st,R.ef).t,color:(R.st==='ok'||R.st==='ptcOk')?'#00aa55':'#cc8800',detail:null};});}catch(e){}
   var nx=mgOrder().map(function(i){return MCG.units[i];}).filter(function(u){return !u.res&&!u.gone;})[0];MCG.sel=nx?nx.pid:pid;mcDraw();};
 window.mfMgClr=function(pid){var x=MCG.units.filter(function(u){return u.pid===pid;})[0];if(!x||x.res)return;x.brk=false;x.pin=false;mcDraw();};
 window.mfMgRoll=function(pid){mfMgDr(pid,mfDie()+mfDie());};
@@ -51444,9 +51453,9 @@ window.mfMgWound=function(pid,dr){var x=MCG.units.filter(function(u){return u.pi
   x.needWound=false;x.wdr=dr;if(w<=4){x.wnd=true;x.log.push('負傷判定 dr'+w+': 負傷');if(x.brokeNow)mgLL('LLTC',x);}else{x.gone=true;x.log.push('負傷判定 dr'+w+': 除去');mgLL('LLMC',x);}mcDraw();};
 window.mfMgLL=function(li,pid,dr){if(!mgAllDone()){toast('LLMC/LLTC は、この攻撃の MC・PTC がすべて終わってから(A10.2)');return;}var e=MCG.ll[li],x=MCG.units.filter(function(u){return u.pid===pid;})[0];if(!e||!x||e.done[pid])return;dr=dr||2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6);var sp=mgSplit(dr);
   var m={ptc:e.k==='LLTC',type:'NMC',mor:mgMor(x),elr:MCG.elr,ldrImm:!!MCG.ldrImm,ldr:-e.rev,ldrPresent:true,ldrWounded:false,llReverse:true,firerStunPlus1:!!x.stun,alreadyBroken:x.brk,utype:x.kind==='crew'?'crew':x.kind,rd:sp[0],wd:sp[1]};
-  var R=MJUDGE_COMMON(m);if(!R)return;var keep=x.res;mgApply(x,R,m);e.done[pid]={dr:dr,mod:R.mod,st:R.st,ef:R.ef,log:x.log};x.res=keep;mcDraw();};
+  var R=mgFix(x,MJUDGE_COMMON(m));if(!R)return;var keep=x.res;mgApply(x,R,m);e.done[pid]={dr:dr,mod:R.mod,st:R.st,ef:R.ef,log:x.log};x.res=keep;mcDraw();};
 window.mfMgLLAll=function(li){var e=MCG.ll[li];mgLLTargets(e).forEach(function(x){if(!e.done[x.pid])mfMgLL(li,x.pid);});};
-function mgStTxt(x){var t=[];if(x.gone)t.push('除去');else{if(x.brk)t.push('混乱');if(x.pin)t.push('PIN');if(x.wnd)t.push('負傷');}return t.join('・')||'統制';}
+function mgStTxt(x){var t=[];if(x.gone)t.push('除去');else{if(x.brk)t.push('混乱');if(x.pin)t.push('PIN');if(x.wnd)t.push('負傷');if(x.bsk)t.push('狂乱');if(x.hro)t.push('英雄');}return t.join('・')||'統制';}
 function mgSelHTML(){var G=MCG,nat=G.nat,h='';
   h+='<div class="rmIt" onclick="event.stopPropagation();mfMcClose(1)"><span class="rmIc">'+((window.MF_RM_IC||{}).back||'←')+'</span><span class="rmTx"><span class="rmT">MC・PTC — シナリオのユニットで判定</span><span class="rmSub">地図にカウンターを置かずに、シナリオに出るユニットを数で選びます</span></span></div>';
   h+=it('判定','',bt(true,'MC・PTC',"0")+bt(false,'クラス低下',"MC.single=true;mfMcDo('MCmode','ef')")+bt(false,'損耗',"MC.single=true;mfMcDo('MCmode','casual')"));
@@ -51463,21 +51472,21 @@ function mgSelHTML(){var G=MCG,nat=G.nat,h='';
   return h;}
 var MG_EX={'NMC':'NMC: 修正なしの士気チェック','1MC':'1MC: DR に +1 して士気チェック','2MC':'2MC: DR に +2 して士気チェック','3MC':'3MC: DR に +3 して士気チェック','4MC':'4MC: DR に +4 して士気チェック','PTC':'PTC: 釘付け判定(DR が士気を超えたら PIN。混乱しているユニットには効果なし)'};
 function mgLeft(){var G=MCG,h='';
-  h+='<div class="rmIt" onclick="event.stopPropagation();MCG.step=1;mcDraw()"><span class="rmIc">'+((window.MF_RM_IC||{}).back||'←')+'</span><span class="rmTx"><span class="rmT"><span style="color:#ffd24a">'+(NATJ[G.nat]||G.nat)+'</span>: 部隊の MC・PTC</span><span class="rmSub">ユニットの選択に戻る</span></span></div>';
+  h+='<div class="rmIt" onclick="event.stopPropagation();'+(G.lk?'mfMcClose()':'MCG.step=1;mcDraw()')+'"><span class="rmIc">'+((window.MF_RM_IC||{}).back||'←')+'</span><span class="rmTx"><span class="rmT"><span style="color:#ffd24a">'+(NATJ[G.nat]||G.nat)+'</span>: 部隊の MC・PTC</span><span class="rmSub">'+(G.lk?esc(G.lk.h.bd+losHexNameFromColRow(G.lk.h.col,G.lk.h.row))+' の部隊。結果はカウンターの状態に入ります':'ユニットの選択に戻る')+'</span></span></div>';
   h+=it('<b class="mgNo">①</b> チェックの種類','射撃の結果(IFT)に出たチェック',['NMC','1MC','2MC','3MC','4MC','PTC'].map(function(t){return bt(G.type===t,t,"mfMgSet('type','"+t+"')",'min-width:46px');}).join(''),G.type?'':'mcNeed');
   h+='<div class="rmNote">'+(G.type?esc(MG_EX[G.type]):'NMC=修正なし　1〜4MC=DR に +1〜+4　PTC=釘付け判定')+'</div>';
   if(!G.ptc&&G.units.some(function(x){return x.kind==='mmc';}))h+=it('ELR',(scenarioElrForNat(G.nat)!=null?'シナリオから ':'シナリオに値がありません。')+'士気+ELR を超えて失敗するとクラス低下(A19.13)',[1,2,3,4,5].map(function(v){return bt(G.elr===v,String(v),"mfMgSet('elr',"+v+")",'min-width:36px');}).join(''),G.elr==null?'mcNeed':'');
   h+=hd2('② チェックするユニット','指揮官が先(A10.2)');
   mgOrder().forEach(function(i){var x=G.units[i],mm=mgMor(x),src=x.kind==='crew'?null:uSrc(x.nat,x.lbl),r=x.res;
     var col=x.gone?'#ff6a5a':r?((r.st==='ok'||r.st==='ptcOk')?'#5fd08a':'#ffb35c'):'#8899aa';
-    h+='<div class="rmIt mgU'+(G.sel===x.pid?' on':'')+'" onclick="event.stopPropagation();mfMgSel('+x.pid+')">'+(src?'<img src="'+src+'" alt="">':'<span class="mcTx">'+esc(x.lbl)+'</span>')+'<span class="rmTx"><span class="rmT">'+esc(x.lbl)+' <small>士気 '+(mm!=null?mm:'?')+'</small> <i style="color:'+col+'">'+mgStTxt(x)+'</i></span><span class="rmSub">'+(r?'DR '+r.dr+(r.mod!==r.dr?'→'+r.mod:'')+': '+esc(MSTAT(r.st,r.ef).t)+(x.log&&x.log.length?'　'+esc(x.log.join('・')):''):G.type?esc(mgNeed(mgCheck(x).m).t):'')+'</span></span></div>';});
+    h+='<div class="rmIt mgU'+(G.sel===x.pid?' on':'')+'" onclick="event.stopPropagation();mfMgSel('+x.pid+')">'+(src?'<img src="'+src+'" alt="">':'<span class="mcTx">'+esc(x.lbl)+'</span>')+'<span class="rmTx"><span class="rmT">'+esc(x.lbl)+' <small>士気 '+(mm!=null?mm:'?')+'</small> <i style="color:'+col+'">'+mgStTxt(x)+'</i></span><span class="rmSub">'+(r?'DR '+r.dr+(r.mod!==r.dr?'→'+r.mod:'')+': '+esc(mgST(r.st,r.ef).t)+(x.log&&x.log.length?'　'+esc(x.log.join('・')):''):G.type?esc(mgNeed(mgCheck(x).m,x).t):'')+'</span></span></div>';});
   return h;}
 function mgRight(){var G=MCG,h='',x=G.units.filter(function(u){return u.pid===G.sel;})[0];
   if(!x){var nx=mgOrder().map(function(i){return G.units[i];}).filter(function(u){return !u.res&&!u.gone;})[0];x=nx||G.units[0];G.sel=x&&x.pid;}
-  if(x){var C=mgCheck(x),N=G.type?mgNeed(C.m):null,src=x.kind==='crew'?null:uSrc(x.nat,x.lbl);
-    h+=it(esc(x.lbl)+' の状態',x.res?'判定済み':'判定の前の状態',bt(!x.brk&&!x.pin,'統制',"mfMgClr("+x.pid+")")+bt(!!x.brk,'混乱',"mfMgTog("+x.pid+",'brk')")+bt(!!x.pin,'PIN',"mfMgTog("+x.pid+",'pin')")+(x.kind==='smc'?bt(!!x.wnd,'負傷',"mfMgTog("+x.pid+",'wnd')"):''));
+  if(x){var C=mgCheck(x),N=G.type?mgNeed(C.m,x):null,src=x.kind==='crew'?null:uSrc(x.nat,x.lbl);
+    h+=it(esc(x.lbl)+' の状態',x.res?'判定済み':'判定の前の状態',bt(!x.brk&&!x.pin,'統制',"mfMgClr("+x.pid+")")+bt(!!x.brk,'混乱',"mfMgTog("+x.pid+",'brk')")+bt(!!x.pin,'PIN',"mfMgTog("+x.pid+",'pin')")+(x.kind==='smc'?bt(!!x.wnd,'負傷',"mfMgTog("+x.pid+",'wnd')"):'')+(x.kind==='crew'||isHr(x)?'':bt(!!x.bsk,'狂乱',"mfMgTog("+x.pid+",'bsk')"))+(x.kind==='smc'&&!isHr(x)?bt(!!x.hro,'英雄',"mfMgTog("+x.pid+",'hro')"):''));
     h+='<div class="rmIt ij2Sum">'+(src?'<img src="'+src+'" alt="" style="width:40px;height:40px;border-radius:4px;margin-right:8px">':'')+'<span class="rmTx"><span class="rmT">'+esc(x.lbl)+' 士気 <b>'+(C.m.mor!=null?C.m.mor:'?')+'</b>'+(N?' DRM <b>'+sg(N.d)+'</b>':'')+'</span><span class="rmSub">'+(N?esc(N.t):'① でチェックの種類を選んでください')+(C.ld.cmd!=null?'　指揮修正 '+sg(C.ld.cmd)+'('+esc(C.ld.by.lbl)+')':'')+'</span></span></div>';
-    if(x.res){var r=x.res,good=r.st==='ok'||r.st==='ptcOk';h+=okBox(good,MSTAT(r.st,r.ef).t,'DR '+r.dr+(r.mod!==r.dr?' '+sg(r.mod-r.dr)+'→'+r.mod:'')+(r.dr===2&&!G.ptc?'　原 DR2: Heat of Battle(A15.1)':'')+(x.log&&x.log.length?'　'+esc(x.log.join('・')):''));}
+    if(x.res){var r=x.res,good=r.st==='ok'||r.st==='ptcOk';h+=okBox(good,mgST(r.st,r.ef).t,'DR '+r.dr+(r.mod!==r.dr?' '+sg(r.mod-r.dr)+'→'+r.mod:'')+(r.dr===2&&!G.ptc?'　原 DR2: Heat of Battle(A15.1)':'')+(x.log&&x.log.length?'　'+esc(x.log.join('・')):''));}
     if(x.needWound)h+=it('負傷判定の dr',(x.wnd?'もう負傷中 +1・':'')+'4 以下で負傷、5 以上で除去(A17.11)',[1,2,3,4,5,6].map(function(v){return bt(false,String(v),"mfMgWound("+x.pid+","+v+")",'min-width:36px');}).join('')+bt(false,'🎲',"mfMgWound("+x.pid+")"));
     if(!x.res&&!x.gone&&G.type){h+=it('<b class="mgNo">③</b> ダイス','DR(2 つのダイスの合計)を選ぶと判定',[2,3,4,5,6,7,8,9,10,11,12].map(function(v){return bt(false,String(v),"mfMgDr("+x.pid+","+v+")",'min-width:34px');}).join(''),'ij2W');
       h+='<div class="rmIt ij2Roll" onclick="event.stopPropagation();mfMgRoll('+x.pid+')"><span class="rmTx" style="align-items:center"><span class="rmT">🎲 '+esc(x.lbl)+' を振って判定</span></span></div>';}}
@@ -51485,9 +51494,9 @@ function mgRight(){var G=MCG,h='',x=G.units.filter(function(u){return u.pid===G.
   G.ll.forEach(function(e,li){var T=mgLLTargets(e).concat(Object.keys(e.done).map(function(p){return G.units.filter(function(u){return u.pid===+p;})[0];}).filter(Boolean)).filter(function(v,i,a){return a.indexOf(v)===i;});
     h+=hd2(e.k+'('+esc(e.lbl)+')',(e.k==='LLMC'?'指揮官が除去':'指揮官が混乱')+'・逆転した指揮修正 +'+e.rev+'・'+(e.k==='LLTC'?'失敗は PIN':'失敗は混乱'));
     if(!T.length)h+='<div class="rmNote">対象なし(士気が低いユニットがいない)</div>';else if(!mgAllDone())h+='<div class="rmNote" style="color:#ffcc66">この攻撃の MC・PTC がすべて終わってから振ります(A10.2)</div>';
-    T.forEach(function(x){var d=e.done[x.pid];h+=it(esc(x.lbl)+' 士気 '+mgMor(x),d?'DR '+d.dr+'→'+d.mod+': '+MSTAT(d.st,d.ef).t+(d.log&&d.log.length?'　'+d.log.join('・'):''):'',d?'':bt(false,'🎲 振る',"mfMgLL("+li+","+x.pid+")"));});
+    T.forEach(function(x){var d=e.done[x.pid];h+=it(esc(x.lbl)+' 士気 '+mgMor(x),d?'DR '+d.dr+'→'+d.mod+': '+mgST(d.st,d.ef).t+(d.log&&d.log.length?'　'+d.log.join('・'):''):'',d?'':bt(false,'🎲 振る',"mfMgLL("+li+","+x.pid+")"));});
     if(T.some(function(x){return !e.done[x.pid];}))h+=it('','',bt(false,'🎲 '+e.k+' を全部振る',"mfMgLLAll("+li+")"));});
-  if(G.units.length&&G.units.every(function(u){return u.res||u.gone;}))h+=it('','',bt(false,'別の部隊を判定 →',"MCG.step=1;MCG.pick={};mcDraw()"));
+  if(G.units.length&&G.units.every(function(u){return u.res||u.gone;}))h+=it('','',G.lk?bt(false,'同じ部隊でもう一度 →',"mfMgAgain()"):bt(false,'別の部隊を判定 →',"MCG.step=1;MCG.pick={};mcDraw()"));
   var on=[];if(G.ldrImm)on.push('下線');if(G.comm)on.push('政治委員');if(G.ptype==='none')on.push('指揮官なし');
   h+='<div class="rmIt ij2MoreS'+(MC.moreOpen?' on':'')+'" onclick="event.stopPropagation();mfMcMore()"><span class="rmTx"><span class="rmT">'+(MC.moreOpen?'▾':'▸')+' その他の修正'+(on.length?' <span style="color:#ffd24a">● '+esc(on.join('・'))+'</span>':'')+'</span><span class="rmSub">士気の下線・政治委員・乗員の +1・1 ユニットずつの判定(旧タブと同じ)</span></span></div>';
   if(MC.moreOpen){h+=it('士気に下線','クラス低下しない(A19.13)',bt(!G.ldrImm,'なし',"mfMgSet('ldrImm',false)")+bt(!!G.ldrImm,'下線あり',"mfMgSet('ldrImm',true)"));
@@ -51497,7 +51506,7 @@ function mgRight(){var G=MCG,h='',x=G.units.filter(function(u){return u.pid===G.
   return h;}
 
 function mgAllDone(){return MCG.units.every(function(u){return u.res||u.gone;})&&!MCG.units.some(function(u){return u.needWound;});}
-window.MF_MG={g:function(){return MCG;},need:function(x){return mgNeed(mgCheck(x).m);},st:function(x){return mgStTxt(x);},tg:function(e){return mgLLTargets(e);}};
+window.MF_MG={g:function(){return MCG;},need:function(x){return mgNeed(mgCheck(x).m,x);},st:function(x){return mgStTxt(x);},tg:function(e){return mgLLTargets(e);}};
 function mgInit(nat){var ns=mcNats();nat=nat||(MCG&&MCG.nat)||S.mc.mcPickNat||ns[0];MCG={nat:nat,pick:{},step:1,elr:scenarioElrForNat(nat),type:null,ptc:false,units:[],ll:[],sel:null};}
 /* ---------- v547: マルチ判定 回復・修理・回収(画面は新規。旧回復/修理/回収タブでできたことは全部) ----------
  * 回復(A10.6〜10.64): 同じ Location の部隊をまとめて。1 ユニットの判定は旧タブの RJUDGE_COMMON(混乱士気・DRM・原DR12)をそのまま使う。
@@ -51508,7 +51517,7 @@ function mgInit(nat){var ns=mcNats();nat=nat||(MCG&&MCG.nat)||S.mc.mcPickNat||ns
  * 回収(A4.44): dr<6(CX +1・夜 +1)。SW は RVJUDGE、砲は GRJUDGE。 */
 var RY={open:false,mode:'rally',miss:null,moreOpen:false},RYG=null,RP={nat:null,kind:null,id:null},RV={nat:null,kind:null,id:null};
 function ryDo(fn){var m=quiet(function(){withTab('rally',fn);});RY.miss=m.length?m:null;try{saveState();}catch(e){}ryDraw();}
-window.mfRyOpen=function(mode){RY.open=true;RY.mode=mode||'rally';RY.miss=null;RY.moreOpen=false;if(!RYG)ryInit();var n=mcNats();if(!RP.nat)RP.nat=n[0];if(!RV.nat)RV.nat=n[0];ryDraw();};
+window.mfRyOpen=function(mode){RY.open=true;RY.mode=mode||'rally';RY.miss=null;RY.moreOpen=false;if(!RYG||RYG.lk)ryInit();var n=mcNats();if(!RP.nat)RP.nat=n[0];if(!RV.nat)RV.nat=n[0];ryDraw();};
 window.mfRyClose=function(back){RY.open=false;ryDraw();if(back)mfHqOpen();};
 window.mfRyMode=function(m){RY.mode=m;RY.miss=null;ryDraw();};
 function ryInit(nat){var ns=mcNats();nat=nat||(RYG&&RYG.nat)||ns[0];RYG={nat:nat,pick:{},step:1,units:[],terr:false,sel:null,greek:false,comm:false};}
@@ -51524,7 +51533,7 @@ function ryUD(x){return x.kind==='crew'?null:mgUnitData(x.nat,x.kind,x.lbl);}
 function ryBm(x){if(x.kind==='crew'){var c=null;try{c=resolveCrewMorale({nat:x.nat});}catch(e){}return c;}var u=ryUD(x);if(!u)return null;return (u.bm!=null?u.bm:u.mor)+ssrBrokenMoraleBonus(x.nat,x.lbl);}
 function ryMor(x){if(x.kind==='crew')return ryBm(x);var u=ryUD(x);return u?u.mor:null;}
 function ryCmd(L){return mgCmd(L)+(L.wnd?1:0);}
-function ryLdrs(x){return RYG.units.filter(function(L){return L!==x&&L.kind==='smc'&&!L.gone&&!L.brk;}).sort(function(a,b){return ryCmd(a)-ryCmd(b);});}
+function ryLdrs(x){return RYG.units.filter(function(L){return L!==x&&L.kind==='smc'&&!isHr(L)&&!L.bsk&&!L.gone&&!L.brk;}).sort(function(a,b){return ryCmd(a)-ryCmd(b);});}
 function ryHasSR(x){if(x.kind!=='mmc')return true;var u=ryUD(x);return !!(u&&u.sr)||x.nat==='FIN';}
 function rySlotOk(){return !S.rally.mmcSelfRallyUsed&&rallyMmcSelfSideOk({rlPickNat:RYG.nat});}
 /* 使える方法: {ldrs:[], self:bool, why:''} */
@@ -51582,7 +51591,7 @@ function rySelHTML(){var G=RYG,nat=G.nat,h='';
   h+='<div class="rmIt ij2Roll" onclick="event.stopPropagation();mfRyGo()" style="margin:10px 6px'+(n?'':';opacity:.45')+'"><span class="rmTx" style="align-items:center"><span class="rmT">回復する('+n+')</span><span class="rmSub">混乱した指揮官から先に判定します</span></span></div>';
   return h;}
 function ryLeft(){var G=RYG,h='';
-  h+=ryHead('<span style="color:#ffd24a">'+(NATJ[G.nat]||G.nat)+'</span>: 部隊の回復','ユニットの選択に戻る',"RYG.step=1;ryDraw()");
+  h+=ryHead('<span style="color:#ffd24a">'+(NATJ[G.nat]||G.nat)+'</span>: 部隊の回復',G.lk?lkNm(G.lk):'ユニットの選択に戻る',G.lk?'mfRyClose()':"RYG.step=1;ryDraw()");
   h+=it('<b class="mgNo">①</b> Location','林・建物・トーチカ・塹壕は −1(A10.61)',bt(!G.terr,'その他',"mfRySet('terr',false)")+bt(!!G.terr,'林・建物内 −1',"mfRySet('terr',true)"));
   h+=it('DM','DM の混乱ユニットは +4(A10.62)',bt(false,'全員 DM',"mfRyDmAll(true)")+bt(false,'全員なし',"mfRyDmAll(false)"));
   var sl=rySlotOk();h+='<div class="rmNote">□印のない MMC の自己回復: '+(sl?'<b style="color:#5fd08a">このプレイヤーターンに 1 個できる</b>':'<b style="color:#ff8a70">'+(S.rally.mmcSelfRallyUsed?'使った':'手番でないのでできない')+'</b>')+'(A18.11)</div>';
@@ -51722,7 +51731,7 @@ function ryDraw(){var P=document.getElementById('mfRy');if(!RY.open||!document.d
   else if(RY.mode==='repair')P.innerHTML=X+'<div class="ij2Cols"><div>'+rpLeft()+'</div><div>'+rpRight()+'</div></div>';
   else P.innerHTML=X+'<div class="ij2Cols"><div>'+rvLeft()+'</div><div>'+rvRight()+'</div></div>';
   P.style.maxHeight=(window.innerHeight-70)+'px';P.scrollTop=sc;}
-window.mfRyDraw=ryDraw;
+var ryDraw0=ryDraw;ryDraw=function(){ryDraw0();if(!RY.open)return;if(RY.mode==='rally'&&RYG&&RYG.lk)lkSync(RYG,RYG.units);else if(RY.mode==='cc'&&CCG&&CCG.lk)lkSync(CCG,CCG.A.concat(CCG.D));};window.mfRyDraw=ryDraw;
 window.MF_RY={g:function(){return RYG;},need:function(x){return ryNeed(x);},opts:function(x){return ryOpts(x);},rp:function(){return RP;},rv:function(){return RV;}};
 /* ---------- v548: マルチ判定 潰走・阻止(SK3 の潰走マップと同じ流れ。ルールは ASL フル版 A10.5〜A10.533) ----------
  * ① 地図で潰走するユニットのヘクスをタップ → ② 敵のヘクスをタップして置く(射程・阻止できるか) → 地図に行き先(番号)・匍匐・阻止のヘクスを出す
@@ -51738,14 +51747,14 @@ function rtNm(h){var a=window.ASLFULL_RT_API;return h?(String(h.bd)+(a?a.name(h)
 function rtCalc(){RT.R=null;if(!RT.h0||!window.ASLFULL_RT_API)return;try{RT.R=ASLFULL_RT_API.plan(RT.h0,RT.E,{max:RT.wnd?3:6,hin:RT.H||[]});}catch(e){RT.R=null;RT.err=String(e&&e.message||e);}
   if(RT.pick&&RT.pick.man&&RT.R){rtManPick();}else if(RT.pick&&RT.R){var k=RT.pick.low?'c':'d',L=RT.pick.low?RT.R.crawl:RT.R.dests,f=L.filter(function(P){return rtKey(P.to)===rtKey(RT.pick.to)&&(P.to.lv||0)===(RT.pick.to.lv||0);})[0];RT.pick=f||null;}else RT.pick=null;
   rtIntReset();}
-function rtIntReset(){RT.I={res:[],hin:{}};}
+function rtIntReset(){RT.I={res:[],hin:{}};if(RT.lk)RT.lk.I={};}
 function rtRedraw(){rtCalc();rtDraw();rtBanner();rtTip();if(RY.open&&RY.mode==='rout')ryDraw();}
 window.mfRtStart=function(){RY.open=false;ryDraw();var ns=rtNats();RT={on:true,step:1,nat:RT.nat&&ns.indexOf(RT.nat)>=0?RT.nat:ns[0],h0:null,E:[],H:[],man:null,mode:'e',sel:null,R:null,pick:null,wnd:false,tip:'p',I:{res:[],hin:{}},u:null,ldr:null};
   try{if(typeof S!=='undefined'&&S.tab!=='los')NAVTAB('los');}catch(e){}
   try{Promise.all((S_LOS.boards||[]).map(function(b){return losLoadBoard(b.id);})).then(function(){if(RT.on&&RT.h0)rtRedraw();});}catch(e){}
   rtDraw();rtBanner();rtTip();};
 window.mfRtEnd=function(back){RT.on=false;['mfRtB','mfRtTip'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove();});if(RY.mode==='rout'){RY.open=false;ryDraw();}rtDraw();if(back)mfHqOpen();};
-window.mfRtReset=function(){var n=RT.nat;mfRtStart();RT.nat=n;rtBanner();};
+window.mfRtReset=function(){if(RT.lk){var K=RT.lk;lkRout(K.h,K.sd);return;}var n=RT.nat;mfRtStart();RT.nat=n;rtBanner();};
 window.mfRtNat=function(){var ns=rtNats();if(ns.length<2)return;RT.nat=ns[(ns.indexOf(RT.nat)+1)%ns.length];RT.u=null;RT.ldr=null;rtIntReset();rtBanner();if(RY.open&&RY.mode==='rout')ryDraw();};
 window.MF_RT_TAP=function(bd,col,row){if(!RT.on)return false;var h={bd:String(bd),col:col,row:row,lv:0},k=rtKey(h);
   if(RT.step===1){RT.h0=h;RT.step=2;rtRedraw();return true;}
@@ -51807,7 +51816,7 @@ function rtBanner(){var b=document.getElementById('mfRtB');if(!RT.on){if(b)b.rem
   var nat='<button class="rmB" style="width:auto;background:'+((UNITS[RT.nat]&&UNITS[RT.nat].col)||'#e0a830')+';color:#000;font-weight:900" onclick="event.stopPropagation();mfRtNat()">'+(NATJ[RT.nat]||RT.nat)+' ⇄</button>',h='',R=RT.R;
   if(RT.step===1)h='<div class="rtRow">'+nat+'<b style="flex:1;color:#ffd24a">潰走・阻止 ① 潰走するユニットのヘクスをタップ</b>'+rtB('中止','mfRtEnd(1)')+'</div>';
   else{h='<div class="rtRow">'+nat+'<b style="color:#ffd24a">潰走 '+esc(rtNm(RT.h0))+'</b><span style="color:#8899aa;font-size:11px">'+esc(ASLFULL_RT_API.terr(RT.h0)||'')+'</span><span style="flex:1"></span>'
-      +rtB('⚠ 阻止のMC','mfRtInt()',false,RT.pick&&RT.pick.inter.length?'color:#ff8a70':'')+rtB('やり直し','mfRtReset()')+rtB('終了','mfRtEnd(1)')+'</div>';
+      +rtB('⚠ 阻止のMC','mfRtInt()',false,RT.pick&&RT.pick.inter.length?'color:#ff8a70':'')+(RT.lk&&RT.pick?rtB('✔ 動かす','mfRtCommit()',true):'')+rtB('やり直し','mfRtReset()')+rtB('終了','mfRtEnd(1)')+'</div>';
     h+='<div class="rtRow">'+rtB('敵','mfRtMode(\'e\')',RT.mode==='e')+rtB('LOS 妨害','mfRtMode(\'h\')',RT.mode==='h')+rtB('経路を手で','mfRtMode(\'r\')',RT.mode==='r')+'<span style="font-size:11px;color:#8899aa">'+({e:'敵のヘクスをタップで置く・もう一度で選ぶ',h:'LOS 妨害のヘクスをタップ(線の上にあれば阻止なし)',r:'潰走ヘクスから隣のヘクスを順にタップ(青い点が行ける所。最後をもう一度で戻す)'}[RT.mode])+'</span></div>';
     h+='<div class="rtRow">'+rtB('地上','mfRtH0(\'lv\',0)',!RT.h0.lv)+rtB('上の階','mfRtH0(\'lv\',1)',RT.h0.lv===1)+rtB('負傷(3MF)','mfRtH0(\'wnd\','+(!RT.wnd)+')',RT.wnd)+'<span style="font-size:11px;color:#8899aa">緑の番号=行き先・匍=匍匐・赤=阻止される開豁地</span></div>';
     if(RT.sel!=null&&RT.E[RT.sel]&&RT.mode==='e'){var e=RT.E[RT.sel],U=rtEUnits(rtEnemyNat()),tab=RT.etab||e.kind||'inf';if(!U[tab]||!U[tab].length)tab=['inf','sw','gun','veh'].filter(function(x){return U[x].length;})[0]||'inf';
@@ -51844,7 +51853,7 @@ window.MF_RT={s:function(){return RT;},R:function(){return RT.R;}};
 var CCG=null,PAG=null;
 function ccNat2(n){var ns=mcNats();return ns.filter(function(x){return x!==n;})[0]||n;}
 function ccInit(kind){var ns=mcNats();CCG={kind:kind||'inf',step:1,aNat:ns[0],dNat:ccNat2(ns[0]),pA:{},pD:{},A:[],D:[],amb:{on:false},atk:[],o:{},veh:null,vs:{}};}
-window.mfCcOpen=function(kind){RY.open=true;RY.miss=null;RY.moreOpen=false;if(!kind){RY.mode='ccm';ryDraw();return;}if(kind==='pa'){RY.mode='pa';if(!PAG)paInit();ryDraw();return;}if(!CCG||CCG.kind!==kind)ccInit(kind);RY.mode='cc';ryDraw();};
+window.mfCcOpen=function(kind){RY.open=true;RY.miss=null;RY.moreOpen=false;if(!kind){RY.mode='ccm';ryDraw();return;}if(kind==='pa'){RY.mode='pa';if(!PAG)paInit();ryDraw();return;}if(!CCG||CCG.lk||CCG.kind!==kind)ccInit(kind);RY.mode='cc';ryDraw();};
 function ccMenu(){var h=ryHead('白兵戦','どの白兵戦を判定しますか?');
   var it2=function(t,s,f){return '<div class="rmIt" onclick="event.stopPropagation();'+f+'"><span class="rmIc">⚔</span><span class="rmTx"><span class="rmT">'+t+'</span><span class="rmSub">'+s+'</span></span></div>';};
   h+=it2('歩兵どうし','分隊・指揮官どうし。不意打ち(A11.4)から両軍の攻撃まで',"mfCcOpen('inf')");
@@ -51862,7 +51871,7 @@ function ccTiles(side){var G=CCG,nat=side==='A'?G.aNat:G.dNat,P=side==='A'?G.pA:
 window.mfCcPick=function(side,k,d){var P=side==='A'?CCG.pA:CCG.pD,c=Math.max(0,(P[k]||0)+d);if(c)P[k]=c;else delete P[k];ryDraw();};
 window.mfCcNat=function(side,n){if(side==='A'){CCG.aNat=n;CCG.pA={};if(CCG.dNat===n){CCG.dNat=ccNat2(n);CCG.pD={};}}else{CCG.dNat=n;CCG.pD={};}CCG.veh=null;ryDraw();};
 function ccMk(P,nat,side,id0){var U=[],id=id0;Object.keys(P).forEach(function(k){var p=k.split('|');for(var i=0;i<P[k];i++)U.push({pid:++id,side:side,kind:p[0],lbl:p.slice(1).join('|'),nat:nat,brk:false,pin:false,cx:false,conc:false,gone:false,wnd:false,log:[]});});return U;}
-window.mfCcGo=function(){var G=CCG;G.A=ccMk(G.pA,G.aNat,'A',0);G.D=G.kind==='inf'||G.kind==='va'?ccMk(G.pD,G.dNat,'D',100):[];
+window.mfCcGo=function(){var G=CCG;if(G.lkU){G.A=G.lkU.A;G.D=G.lkU.D;G.A.forEach(function(x){x.side='A';});G.D.forEach(function(x){x.side='D';});}else{G.A=ccMk(G.pA,G.aNat,'A',0);G.D=G.kind==='inf'||G.kind==='va'?ccMk(G.pD,G.dNat,'D',100):[];}
   if(G.kind!=='va'&&!G.A.length){toast('攻撃する部隊を選んでください');return;}if(G.kind==='inf'&&!G.D.length){toast('相手の部隊を選んでください');return;}
   if(G.kind==='veh'&&!G.veh){toast('目標の車両を選んでください');return;}if(G.kind==='va'&&(!G.veh||!G.D.length)){toast('車両と相手の部隊を選んでください');return;}
   G.A.concat(G.D).forEach(function(x){x.lbl0=x.lbl;});G.step=2;G.amb={on:false};G.pair={A:{},D:{}};G.promo=[];G.vres=null;ccResetAtk();if(G.kind==='veh'){var m1=G.A.filter(function(x){return x.kind!=='smc';})[0],s1=G.A.filter(function(x){return x.kind==='smc';})[0];(m1?[m1,s1]:[s1]).forEach(function(x){if(x)x.use=true;});}RY.miss=null;ryDraw();};
@@ -51899,13 +51908,13 @@ window.mfCcPair=function(s,pid,host){CCG.pair[s]=CCG.pair[s]||{};CCG.pair[s][pid
 function ccAmbFor(s){var r=CCG.amb.res;return r==='atk'?(s==='A'?'success':'victim'):r==='def'?(s==='D'?'success':'victim'):'none';}
 function ccCalc(s,k){var A=k.a.map(ccU).filter(function(x){return x&&!x.gone&&!x.brk;}),D=k.t.map(ccU).filter(function(x){return x&&!x.gone;});if(!A.length||!D.length)return null;
   var pinS=0,goodS=0;A.forEach(function(x){var f=ccFP(x);if(x.pin)pinS+=f;else goodS+=f;});
-  var mmc=A.some(function(x){return x.kind!=='smc';}),L=A.filter(function(x){return x.kind==='smc'&&!x.pin;}).map(ccCmd).sort(function(a,b){return a-b;})[0],O=k.o||{};
+  var mmc=A.some(function(x){return x.kind!=='smc';}),bzA=A.some(function(x){return x.bsk;}),bzD=D.some(function(x){return x.bsk;}),L=(A.some(function(x){return x.bsk&&x.kind!=='smc';})?[]:A).filter(function(x){return x.kind==='smc'&&!x.pin&&!isHr(x)&&!x.bsk;}).map(ccCmd).sort(function(a,b){return a-b;})[0],O=k.o||{};
   var c={cc_mode:'inf',af:pinS?pinS:goodS,afGood:pinS?goodS:0,cc_atkPin:pinS>0,cc_defConc:D.every(function(x){return x.conc;}),df:D.reduce(function(a,x){return a+ccFP(x);},0),
     cc_ldrPresent:mmc&&L!=null,cc_ldr:mmc&&L!=null?L:0,cc_cx:A.some(function(x){return x.cx;}),cc_def_cx:D.every(function(x){return x.cx;}),cc_broken:D.every(function(x){return x.brk;}),
-    cc_ambush:ccAmbFor(s),ccHasMmc:mmc,cap20:!!O.cap20,cap20inexp:!!O.cap20inexp,cap20ber:!!O.cap20ber,cc_defWd:!!O.wd,cc_defWdStay:O.wdStay||0,cc_ti:!!O.ti,cc_defTi:!!O.defTi,cc_os:O.os||0,cc_defOs:O.defOs||0};
+    cc_ambush:ccAmbFor(s),ccHasMmc:mmc,cap20:!!O.cap20,cap20inexp:!!O.cap20inexp,cap20ber:!!O.cap20ber||bzA||bzD,mfHero:-A.filter(function(x){return x.kind==='smc'&&(isHr(x)||(x.hro&&ccCmd(x)>=0));}).length,cc_defWd:!!O.wd,cc_defWdStay:O.wdStay||0,cc_ti:!!O.ti,cc_defTi:!!O.defTi,cc_os:O.os||0,cc_defOs:O.defOs||0};
   var od=ccOdds(c);if(!od)return null;var drm=ccDrm(c),p=[];
   if(c.cc_ldrPresent)p.push('指揮 '+sg(c.cc_ldr));if(c.cc_cx)p.push('CX +1');if(c.cc_def_cx)p.push('相手 CX −1');if(c.cc_broken)p.push('目標が全員混乱 −2');if(c.cc_ambush!=='none')p.push(c.cc_ambush==='success'?'不意打ち −1':'不意打ちされた +1');
-  var ex=window.ASLFULL_CAP20_DRM?ASLFULL_CAP20_DRM(c):0;if(ex)p.push('捕獲など '+sg(ex));
+  var ex=window.ASLFULL_CAP20_DRM?ASLFULL_CAP20_DRM(c):0;if(c.mfHero)p.push('英雄 '+sg(c.mfHero)+'(A15.24)');ex-=c.mfHero||0;if(ex)p.push('捕獲など '+sg(ex));
   return {c:c,od:od,drm:drm,p:p,A:A,D:D};}
 function ccRes(s,k){var Z=ccCalc(s,k);if(!Z||!k.dr)return null;var sp=rySplit(k.dr);Z.c.rd=sp[0];Z.c.wd=sp[1];var hm=S.cc.cc_mode;S.cc.cc_mode='inf';var R=CJUDGE_COMMON(Z.c);S.cc.cc_mode=hm;return R;}
 /* ---- 段階: 1 不意打ち 2 攻撃(不意打ち成功なら 2 先攻 3 後攻) 最後に反映 ---- */
@@ -51925,27 +51934,28 @@ window.mfCcO=function(s,j,key,v){var k=CCG.atk[s][j];if(!k)return;k.o=k.o||{};k.
 function ccApplySide(s,log){var G=CCG,eff=[];G.atk[s].forEach(function(k,j){var Z=ccCalc(s,k),R=ccRes(s,k);if(!Z||!R)return;var cap=Z.c.cap20&&!Z.c.cap20ber;k.R=R;k.Z={od:Z.od,drm:Z.drm};
     log.push(ccNm(s)+' 攻撃'+(j+1)+' '+Z.od.r+' DR'+k.dr+'→'+R.mod+': '+({elim:cap?'全部捕虜':'目標を全部除去',cas:cap?'1 ユニット捕虜':'1 ユニット損耗',miss:'効果なし'}[R.st]));
     try{logResult(function(){return {tabLbl:T('白兵戦'),text:ccNm(s)+' 攻撃'+(j+1)+' '+Z.od.r+' DR'+k.dr+'→'+R.mod+'(除去#'+R.elim+') : '+({elim:'除去',cas:'損耗',miss:'効果なし'}[R.st]),color:R.st==='elim'?'#cc3333':(R.st==='cas'?'#c8a032':'#8899aa'),detail:null};});}catch(e){}
+    if(!(ccAmbFor(s)==='success'&&R.st==='elim'))Z.A.forEach(function(x){if(x.conc)eff.push({x:x,unc:true});}); /* A11.19 */Z.D.forEach(function(x){if(x.brk)eff.push({x:x,dm:true});}); /* A10.62 */
     if(R.st==='elim')Z.D.forEach(function(x){eff.push({x:x,gone:true,t:cap?'捕虜':'除去'});});
     if(R.st==='cas'){var tg=k.cr?ccU(k.cr):Z.D[Math.floor(Math.random()*Z.D.length)];eff.push({x:tg,cr:true,cap:cap});}
     if(R.pro){var mm=Z.A.filter(function(x){return x.kind!=='smc';}).sort(function(a,b){return (ccMor(b)||0)-(ccMor(a)||0);})[0];if(mm)G.promo.push({s:s,pid:mm.pid,low:Z.od.low,dr:0});}
     if(R.st==='elim'&&!cap)log.push('除去した部隊の SW・砲: この DR の赤の dr が 1 なら、ごとに dr を振り黒の除去# '+(R.elim-(ccHtH()?2:0))+' 以下で除去(A11.13)');});
   return eff;}
-function ccDoEff(E){E.forEach(function(e){var x=e.x;if(!x||x.gone)return;if(e.gone){x.gone=true;x.log.push(e.t);return;}
+function ccDoEff(E){E.forEach(function(e){var x=e.x;if(!x||x.gone)return;if(e.unc){x.conc=false;return;}if(e.dm){x.dm=true;return;}if(e.gone){x.gone=true;x.log.push(e.t);return;}x.conc=false;
   if(x.kind==='smc'){if(e.cap){x.gone=true;x.log.push('捕虜');}else{x.needWound=true;x.log.push('損耗(負傷判定)');}return;}
   var to=(CASUAL_MAP[x.nat]||{})[x.lbl];x.log.push((e.cap?'捕虜: ':'損耗: ')+x.lbl+(to?' → '+to:' 除去'));if(to)x.lbl=to;else x.gone=true;});}
 window.mfCcApply=function(){var G=CCG,sq=ccSeqSides();G.promo=G.promo||[];
   if(sq&&!G.done1){var e=ccApplySide(sq[0],G.log);ccDoEff(e);G.done1=true;var s2=sq[1];G.atk[s2]=[];var a=ccSide(s2).filter(function(x){return !x.gone&&!x.brk;});if(a.length&&ccSide(sq[0]).some(function(x){return !x.gone;}))G.atk[s2]=[{a:[],t:[],dr:0,cr:null,o:{}}];ryDraw();return;}
-  var E=[];(sq?[sq[1]]:['A','D']).forEach(function(s){E=E.concat(ccApplySide(s,G.log));});ccDoEff(E);G.applied=true;try{saveState();}catch(e){}ryDraw();}; /* 同時: 両方の結果をまとめて(A11.12 除去されても攻撃する) */
-window.mfCcWound=function(pid,dr){var x=ccU(pid);if(!x||!x.needWound)return;dr=ryRoll(dr);var w=dr+(x.wnd?1:0);x.needWound=false;x.wdr=dr;if(w<=4){x.wnd=true;x.log.push('負傷判定 dr'+w+': 負傷');}else{x.gone=true;x.log.push('負傷判定 dr'+w+': 除去');}ryDraw();};
+  var E=[];(sq?[sq[1]]:['A','D']).forEach(function(s){E=E.concat(ccApplySide(s,G.log));});ccDoEff(E);ccBskEnd();G.applied=true;try{saveState();}catch(e){}ryDraw();}; /* 同時: 両方の結果をまとめて(A11.12 除去されても攻撃する) */
+window.mfCcWound=function(pid,dr){var x=ccU(pid);if(!x||!x.needWound)return;dr=ryRoll(dr);var w=dr+(x.wnd?1:0);x.needWound=false;x.wdr=dr;if(w<=4){x.wnd=true;x.log.push('負傷判定 dr'+w+': 負傷');}else{x.gone=true;x.log.push('負傷判定 dr'+w+': 除去');}ccBskEnd();ryDraw();};
 window.mfCcPromo=function(i,dr){var p=CCG.promo[i];if(!p)return;p.dr=ryRoll(dr);ryDraw();};
-window.mfCcT=function(pid,k){var x=ccU(pid);if(!x||CCG.applied)return;x[k]=!x[k];if(k==='brk'&&x.brk)x.pin=false;ryDraw();};
+window.mfCcT=function(pid,k){var x=ccU(pid);if(!x||CCG.applied)return;if((k==='brk'&&!x.brk&&(x.bsk||(x.kind==='smc'&&anyHr(x))))||(k==='bsk'&&!x.bsk&&x.kind==='smc'&&anyHr(x))){toast('狂乱・英雄には付きません(A15.42・A15.2)');return;}x[k]=!x[k];if(k==='brk'&&x.brk){x.pin=false;x.conc=false;x.dm=true;}if(k==='bsk'&&x.bsk){x.brk=x.pin=x.cx=x.dm=x.conc=false;}ryDraw();};
 window.mfCcHtH=function(v){S.cc.cc_hth=v;ryDraw();};
 window.mfCcNext=function(){var G=CCG;G.A.concat(G.D).forEach(function(x){x.log=[];x.wdr=0;});G.amb={on:false,mel:true};G.promo=[];ccResetAtk();ryDraw();}; /* 混戦の次の CCPh */
 /* ---- 不意打ち ---- */
 function ccAmbSide(s){var G=CCG,L=ccSide(s).filter(function(x){return !x.gone;}),a=G.amb,m=a[s]||{},d=0,p=[];
   var ld=L.filter(function(x){return x.kind==='smc'&&!x.brk&&!x.pin;}).map(ccCmd).sort(function(x,y){return x-y;})[0];
   var add=function(v,t){if(v){d+=v;p.push(t+' '+sg(v));}};
-  add((m.green||m.lax)?1:0,m.lax?'Lax':'未熟兵');add(L.length&&L.every(function(x){return x.conc;})?-2:0,'隠蔽');add(L.some(function(x){return x.brk;})?1:0,'混乱');
+  var bzL=L.some(function(x){return x.bsk;});add((m.green||m.lax||bzL)?1:0,bzL?'狂乱は Lax(A15.432)':m.lax?'Lax':'未熟兵');add(L.length&&L.every(function(x){return x.conc;})?-2:0,'隠蔽');add(L.some(function(x){return x.brk;})?1:0,'混乱');
   add(L.some(function(x){return x.pin;})?1:0,'PIN');add(L.some(function(x){return x.cx;})?1:0,'CX');add(m.afv?2:0,'車両・トーチカ');add(m.afvBu?1:0,'BU');
   add(ld!=null?ld:0,'指揮');add(ambSsrLabel()&&m.ssr?-1:0,'SSR');add(m.stealth?-1:0,'ステルス');return {d:d,p:p};}
 window.mfCcAmb=function(k,v){var a=CCG.amb;if(k==='on'){CCG.amb={on:v,mel:a.mel};}else if(k==='res'){a.res=v;a.manual=true;}else if(k.indexOf('.')>0){var q=k.split('.');a[q[0]]=a[q[0]]||{};a[q[0]][q[1]]=v;if(!a.manual)a.res=null;}else{a[k]=v;if(!a.manual)a.res=null;}ccResetAtk();ryDraw();};
@@ -51968,7 +51978,7 @@ function ccAmbHTML(){var G=CCG,a=G.amb,h='';
 function ccChip(x){var src=uSrc(x.nat,x.lbl);return '<span class="mcCh">'+(src?'<img src="'+src+'" alt="">':'')+'<b>'+esc(x.lbl)+'</b></span>';}
 function ccUnitRow(x){var src=uSrc(x.nat,x.lbl),st=x.gone?'<i style="color:#ff6a5a">'+esc(x.log[x.log.length-1]||'除去')+'</i>':(x.log.length?'<i style="color:#ffb35c">'+esc(x.log.join('・'))+'</i>':'');
   var tg=function(k,t){return bt(!!x[k],t,"mfCcT("+x.pid+",'"+k+"')");};
-  return '<div class="rmIt mgU" style="cursor:default'+(x.gone?';opacity:.55':'')+'">'+(src?'<img src="'+src+'" alt="">':'<span class="mcTx">'+esc(x.lbl)+'</span>')+'<span class="rmTx"><span class="rmT">'+esc(x.lbl)+' <small>FP'+ccFP(x)+(x.kind==='smc'?' 指揮'+sg(mgCmd(x)):'')+'</small> '+st+'</span>'+(x.gone||CCG.applied?'':'<span class="rmSub" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px">'+tg('pin','PIN')+tg('cx','CX')+tg('brk','混乱')+tg('conc','隠蔽')+(x.kind==='smc'?tg('wnd','負傷'):'')+'</span>')+'</span></div>';}
+  return '<div class="rmIt mgU" style="cursor:default'+(x.gone?';opacity:.55':'')+'">'+(src?'<img src="'+src+'" alt="">':'<span class="mcTx">'+esc(x.lbl)+'</span>')+'<span class="rmTx"><span class="rmT">'+esc(x.lbl)+' <small>FP'+ccFP(x)+(x.kind==='smc'?' 指揮'+sg(mgCmd(x)):'')+'</small> '+st+'</span>'+(x.gone||CCG.applied?'':'<span class="rmSub" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px">'+tg('pin','PIN')+tg('cx','CX')+tg('brk','混乱')+tg('conc','隠蔽')+(isHr(x)?'':tg('bsk','狂乱'))+(x.kind==='smc'?tg('wnd','負傷')+(isHr(x)?'':tg('hro','英雄')):'')+'</span>')+'</span></div>';}
 function ccPairHTML(s){var L=ccSide(s).filter(function(x){return !x.gone;}),M=L.filter(function(x){return x.kind!=='smc';}),Sm=L.filter(function(x){return x.kind==='smc';});if(!M.length||!Sm.length)return '';var P=CCG.pair[s]||{},un=Sm.some(function(x){return P[x.pid]===undefined;});
   var h='<div class="rmNote" style="margin-bottom:2px">組み分け: 指揮官を付ける MMC(A11.14)'+(un?' <b style="color:#ff9a9a">付け先を選んでください(未選択は単独)</b>':'')+'</div>';
   Sm.forEach(function(x){h+=it(esc(x.lbl),'',M.map(function(m){return bt(P[x.pid]===m.pid,esc(m.lbl)+'#'+m.pid%100,"mfCcPair('"+s+"',"+x.pid+","+m.pid+")");}).join('')+bt(P[x.pid]===0,'単独',"mfCcPair('"+s+"',"+x.pid+",0)"));});return h;}
@@ -52003,7 +52013,7 @@ function ccSideCard(s){var G=CCG,sq=ccSeqSides(),h='',first=sq&&sq[0]===s;
   if(!G.applied)h+='<div class="rmBtns" style="justify-content:flex-start;margin:6px 0">'+bt(false,'＋ 攻撃を追加',"mfCcAdd('"+s+"')")+'</div>';
   return h+'</div>';}
 function ccLeft(){var G=CCG,h='';
-  h+=ryHead('<span style="color:#ffd24a">白兵戦</span>: '+(NATJ[G.aNat]||G.aNat)+' → '+(NATJ[G.dNat]||G.dNat),'ユニットの選択に戻る',"CCG.step=1;ryDraw()");
+  h+=ryHead('<span style="color:#ffd24a">白兵戦</span>: '+(NATJ[G.aNat]||G.aNat)+' → '+(NATJ[G.dNat]||G.dNat),CCG.lk?lkNm(CCG.lk):'ユニットの選択に戻る',CCG.lk?'mfRyClose()':"CCG.step=1;ryDraw()");
   h+=hd2('攻撃側('+(NATJ[G.aNat]||G.aNat)+')','状態を押して切り替え');G.A.forEach(function(x){h+=ccUnitRow(x);});
   h+=hd2('防御側('+(NATJ[G.dNat]||G.dNat)+')','');G.D.forEach(function(x){h+=ccUnitRow(x);});
   h+=it('Hand-to-Hand(J2.31)','攻撃側が宣言・不意打ちされていないとき。除去# +2',bt(S.cc.cc_hth==null,'自動',"mfCcHtH(null)")+bt(S.cc.cc_hth===true,'する',"mfCcHtH(true)")+bt(S.cc.cc_hth===false,'しない',"mfCcHtH(false)"));
@@ -52044,7 +52054,7 @@ window.mfCvDr=function(dr){var X=ccvCtx();if(!X.att.length){RY.miss=['攻撃で�
 window.mfCvEx=function(dr){if(!CCG.vres)return;CCG.vres.ex=ryRoll(dr);ryDraw();};
 window.mfCvPro=function(dr){if(!CCG.vres||!CCG.vres.pro)return;CCG.vres.pro.dr=ryRoll(dr);ryDraw();};
 function cvLeft(){var G=CCG,h='',v=afvOf(G.veh)||{},img=vSrc('afv',G.veh,G.dNat,v.lbl);
-  h+=ryHead('<span style="color:#ffd24a">歩兵が車両を攻撃</span>','ユニットの選択に戻る',"CCG.step=1;ryDraw()");
+  h+=ryHead('<span style="color:#ffd24a">歩兵が車両を攻撃</span>',CCG.lk?lkNm(CCG.lk):'ユニットの選択に戻る',CCG.lk?'mfRyClose()':"CCG.step=1;ryDraw()");
   h+='<div class="rmIt ij2Sum">'+(img?'<img src="'+img+'" alt="" style="width:44px;height:44px;border-radius:4px;margin-right:8px">':'')+'<span class="rmTx"><span class="rmT">目標: '+esc(v.lbl||G.veh)+'</span><span class="rmSub">'+(NATJ[G.dNat]||G.dNat)+'</span></span></div>';
   h+=hd2('攻撃する部隊','1 回の攻撃は 2 ユニットまで。組むなら片方は指揮官(A11.5)');G.A.forEach(function(x){h+=bt(!!x.use,(x.use?'✓ 攻撃する: ':'攻撃しない: ')+esc(x.lbl),'mfCvUse('+x.pid+')','margin:4px 12px 0');h+=ccUnitRow(x);});return h;}
 function cvRight(){var G=CCG,V=G.vs,h='';h+=ccAmbHTML();if(G.amb.on&&!G.amb.res)return h+'<div class="rmNote" style="color:#ffcc66">不意打ちの dr を両方入れてください</div>';
@@ -52240,7 +52250,7 @@ function dcRight(){var D=DCG,h=dcStages();
   return h+ryMiss();}
 function dcHTML(){if(!DCG)dcInit();return '<div class="ij2Cols"><div>'+dcLeft()+'</div><div>'+dcRight()+'</div></div>';}
 window.MF_DC={g:function(){return DCG;},res:function(){return dcRes();},pos:function(){return dcPos();},tk:function(){return dcTk();}};
-window.mfRtIntRst=function(){RT.I.res=[];ryDraw();};
+window.mfRtIntRst=function(){RT.I.res=[];RT.I.wd=null;ryDraw();};
 /* ---------- v551: マルチ判定 ボグ・人力移動・煙幕(SK3 の「ボグ判定(車両)」「人力移動(砲)」の流れに、フル版のルールを足す) ----------
  * ボグ: D8.21(DRM の表)・D8.3(解消: 色付き dr 1〜4 で抜ける、5 Mired、6 以上 走行不能。Mired +1・CE の AFV が助ける −1・装甲指揮官)・B23.41(建物に入る: 瓦礫・地下室)。
  * 人力移動: C10.3(M# と DRM。押した MF・地形とヘクス辺の TEM・泥 +3・道路のヘクス辺 −2・Low Ammo −2・Labor・押す部隊の追加は最大 −4)。
@@ -52571,9 +52581,11 @@ function rtPanel(){var P=RT.pick,h='',I=RT.I;
   var L=rtLegs();
   if(!P.low&&P.inter.length){h+=hd2('LOS の妨害・TEM','あれば阻止されない(A10.531)');h+='<div class="rmBtns" style="flex-wrap:wrap;justify-content:flex-start;margin:0 12px 6px">'+P.inter.map(function(i){return bt(!!I.hin[i],esc(rtNm(P.path[i]))+(I.hin[i]?' 妨害あり':''),"mfRtHin("+i+")");}).join('')+'</div>';}
   var units=rtUnits(),nat=RT.nat;
+  if(RT.lk){h+=hd2('潰走するユニット','ユニットごとに阻止の NMC(混乱状態の士気)');h+=it('','',RT.lk.B.map(function(u,k){return bt(RT.lk.k===k,esc(u.lbl)+(RT.lk.B.length>1?' #'+(k+1):''),"mfRtLkU("+k+")");}).join(''));}else{
   h+=hd2('潰走するユニット','混乱状態の士気で判定');h+='<div class="mcG">'+units.map(function(u){return '<button class="rmB mcT'+(RT.u===u.lbl?' on':'')+'" onclick="event.stopPropagation();mfRtSet(\'u\',\''+u.lbl.replace(/'/g,"\\'")+'\')">'+(uSrc(nat,u.lbl)?'<img src="'+uSrc(nat,u.lbl)+'" alt="">':'<span class="mcTx">'+esc(u.lbl)+'</span>')+'<span class="mcL">'+esc(u.lbl)+' 混乱士気'+(u.bm!=null?u.bm:u.mor)+'</span></button>';}).join('')+'</div>';
   var cu=rtU(RT.u);if(cu&&cu.smc)h+=it('負傷中','士気 −1',bt(!RT.uWnd,'いいえ',"mfRtSet('uWnd',false)")+bt(!!RT.uWnd,'はい',"mfRtSet('uWnd',true)"));
-  var LL=units.filter(function(u){return u.smc&&u.lbl!==RT.u;});
+  }
+  var LL=RT.lk?units.filter(function(u){return u.smc&&RT.lk.L.some(function(l){return l.lbl===u.lbl;});}):units.filter(function(u){return u.smc&&u.lbl!==RT.u;});
   if(LL.length){h+=it('同行する指揮官','RtPh の初めにスタックしていた統制の指揮官(A10.711)。指揮修正を足す。失敗で除去',bt(!RT.ldr,'なし',"mfRtSet('ldr',null)")+LL.map(function(u){return bt(RT.ldr===u.lbl,esc(u.lbl),"mfRtSet('ldr','"+u.lbl.replace(/'/g,"\\'")+"')");}).join(''));
     if(RT.ldr)h+=it('その指揮官','負傷中は指揮修正 +1',bt(!RT.ldrWnd,'負傷なし',"mfRtSet('ldrWnd',false)")+bt(!!RT.ldrWnd,'負傷中',"mfRtSet('ldrWnd',true)"));}
   var left='<div>'+h+'</div>';h=hd2('阻止のヘクスごとに NMC','1 ヘクス 1 回(A10.532)');
@@ -52584,14 +52596,154 @@ function rtPanel(){var P=RT.pick,h='',I=RT.I;
     if(r)h+=okBox(r.st==='ok',esc(r.txt),'DR '+r.dr+(r.ld?' '+sg(r.ld)+'→'+r.mod:'')+'　士気 '+r.bm);
     else if(lock)h+='<div class="rmNote">'+(prev&&prev.stop?'前の阻止で止まった(除去)ので不要':'前の阻止を先に')+'</div>';
     else if(bm!=null){var okMax=bm-1-ld;h+=it('DR','緑=合格・黄=PIN',[2,3,4,5,6,7,8,9,10,11,12].map(function(v){var m=v+ld,c=v===12?'color:#ff8a70':m<bm?'color:#5fd08a':m===bm?'color:#ffd24a':'';return bt(false,String(v),"mfRtDr("+k+","+v+")",'min-width:34px;'+c);}).join('')+bt(false,'🎲',"mfRtDr("+k+",0)",'min-width:34px'),'ij2W');}});
-  if(I.res.length)h+=it('','',bt(false,'やり直し',"mfRtIntRst()"));
+  if(RT.lk&&I.wd==null){var lz=I.res[I.res.length-1];if(lz&&lz.st==='cas'&&RT.lk.B[RT.lk.k].kind==='smc')h+=it('負傷判定の dr','4 以下で負傷、5 以上で除去(A17.11)',[1,2,3,4,5,6].map(function(v){return bt(false,String(v),"mfRtWd("+v+")",'min-width:36px');}).join('')+bt(false,'🎲',"mfRtWd(0)"));}
+  if(I.res.length)h+=it('','',bt(false,'やり直し',"mfRtIntRst()"));h+=lkRtHTML();
   return '<div class="ij2Cols">'+left+'<div>'+h+'</div></div>';}
 
+/* ---------- v576(sample-ui41): ユニットのメニューから判定を始める(SK3 と同じ)。判定のユニットを地図の部隊につなぎ(lk={g:編成,pid})、結果をその場で部隊に書き戻す。
+ * 状態の札: 狂乱(A15.4)・英雄(A15.2)・DM(A10.62)・隠蔽(A12)。それぞれの判定に効かせる。 */
+var MF_ADV=null;
+function isHr(x){return !!x&&(x.lbl||x.label)==='1-4-9';}
+function anyHr(x){return isHr(x)||!!(x&&(x.hro||x.hero));}
+function lkGrps(h,sd){try{return nmAllAt({boardId:h.bd,col:h.col,row:h.row},sd).filter(function(e){return e.grp&&!e.veh&&!e.gun;});}catch(e){return [];}}
+function lkVehs(h,sd){try{return nmAllAt({boardId:h.bd,col:h.col,row:h.row},sd).filter(function(e){return !!e.veh;});}catch(e){return [];}}
+function lkGet(l){var L=[];try{L=nmGeList(l.g).items||[];}catch(e){}for(var i=0;i<L.length;i++)if(L[i].pid===l.pid)return {x:L[i],i:i};return null;}
+function lkSig(u){return [u.lbl,!!u.brk,!!u.pin,!!u.wnd,!!u.cx,!!u.dm,!!u.bsk,!!u.hro,!!u.conc,!!u.gone].join('|');}
+function lkUnits(h,sd,id0){var U=[],id=id0||0;lkGrps(h,sd).forEach(function(e){var d=nmGeList(e.grp);(d.items||[]).forEach(function(x){if(x.kind!=='mmc'&&x.kind!=='smc')return;
+  var u={pid:++id,kind:x.kind,lbl:x.label,nat:x.nat||d.nat,brk:!!x.broken,pin:!!x.pinned,wnd:!!x.wounded,cx:!!x.cx,dm:!!x.dm,bsk:!!x.berserk,hro:!!x.hero,conc:!!x.conc,by:null,log:[],lk:{g:e.grp,pid:x.pid,h:h,sd:sd}};u._s=lkSig(u);U.push(u);});});return U;}
+/* 判定の画面を描くたびに、変わったユニットだけ部隊に書く */
+function lkSync(G,U){if(!G||!G.lk||!U)return;var ch={},el=[];U.forEach(function(u){if(!u.lk)return;var s=lkSig(u);if(s===u._s)return;u._s=s;var q=lkGet(u.lk);if(!q){u.lk=null;return;}
+    if(!G._bk){G._bk=1;try{nmBkSnap('判定の結果');}catch(e){}}var g=u.lk.g;ch[g]=1;
+    if(u.gone){var ow=[];try{var d=nmGeList(g);(d.sw||[]).forEach(function(id){if(d.own[id]===u.lk.pid){var t=nmGeSwBase(id);ow.push((t&&t.lbl)||id);}});}catch(e){}
+      var lk=u.lk;u.lk=null;try{nmGeDelCore(g,q.i);}catch(e){console.log('lkDel',e);}if(ow.length)el.push(u.lbl+' の SW('+ow.join('・')+')');lkEmpty(lk);return;}
+    var x=q.x;x.label=u.lbl;x.broken=!!u.brk;x.pinned=!!u.pin;x.wounded=!!u.wnd;x.cx=!!u.cx;x.dm=!!(u.dm&&u.brk);x.berserk=!!u.bsk;x.hero=!!u.hro;x.conc=!!u.conc;});
+  var K=Object.keys(ch);if(!K.length)return;K.forEach(function(g){try{var ga=nmGeActive(g);if(ga)fgRecomputeFromPicker(ga);}catch(e){}try{nmGeSync(g);}catch(e){}});
+  try{saveState();}catch(e){}rtDraw();if(el.length)try{btToast(el.join('・')+' も一緒に外しました。ヘクスに残す時(A4.41)は「編成」で置き直してください');}catch(e){}}
+function lkEmpty(lk){var d=nmGeList(lk.g);if((d.items||[]).length||(d.sw||[]).length)return;var L=lk.sd==='f'?S_LOS.friendHexes:S_LOS.enemyHexes;for(var i=(L||[]).length-1;i>=0;i--)if(L[i]&&L[i].grp===lk.g&&!L[i].veh&&!L[i].gun)L.splice(i,1);}
+/* 状態の札の決まり: 狂乱・英雄・隠蔽 */
+function lkTag(x,k,on){ /* x=部隊の item。返り値=断る理由 */
+  if(k==='brk'&&on){if(x.berserk)return '狂乱のユニットは混乱しません(A15.42)';if(x.hero||x.label==='1-4-9')return '英雄は混乱しません。失敗したら負傷にします(A15.2)';x.broken=true;x.pinned=false;x.dm=true;x.conc=false;}
+  else if(k==='brk'){x.broken=false;x.dm=false;}
+  else if(k==='dm'){x.dm=on;}
+  else if(k==='cx'){if(on&&x.berserk)return '狂乱のユニットに CX は付きません(A15.42)';x.cx=on;}
+  else if(k==='bsk'){if(on&&(x.hero||x.label==='1-4-9'))return '英雄は狂乱になりません(A15.2)';x.berserk=on;if(on){x.broken=false;x.pinned=false;x.dm=false;x.cx=false;x.conc=false;}}
+  else if(k==='hro'){x.hero=on;if(on){x.broken=false;x.dm=false;x.pinned=false;x.berserk=false;}}
+  else if(k==='conc'){if(on&&x.broken)return '混乱したユニットは隠蔽(?)を持てません(A12.14)';if(on&&x.berserk)return '狂乱のユニットは隠蔽(?)を持てません(A15.42)';x.conc=on;}
+  return null;}
+window.mfLkTag=function(g,i,k){var x=(nmGeList(g).items||[])[i];if(!x)return;var F={brk:'broken',dm:'dm',cx:'cx',bsk:'berserk',hro:'hero',conc:'conc'}[k],r=lkTag(x,k,!x[F]);if(r){btToast(r);return;}try{var ga=nmGeActive(g);if(ga)fgRecomputeFromPicker(ga);}catch(e){}nmStSave(g);};
+window.mfLkHero=function(g){var d=nmGeList(g);try{nmBkSnap('英雄を足す');nmGeAddCore(g,d.nat,'smc','1-4-9');nmStSave(g);btToast('英雄 1-4-9 を同じ部隊に足しました(A15.21)');}catch(e){console.log('lkHero',e);}};
+/* ---- 狂乱・英雄を士気チェックに ---- */
+function mgFix(x,R){if(!R)return R;var bad=/^(brk|auto|casOnly|autoElim)$/.test(R.st);if(x.bsk||(x.kind==='smc'&&anyHr(x))){R.ef=false;if(R.st==='pin'){R.st='ok';}else if(R.st==='ptcPin')R.st='ptcOk';else if(bad)R.st=x.bsk?'bskCas':(x.wnd?'hrElim':'hrWnd');}return R;}
+var MG_ST={bskCas:['狂乱: 混乱せず損耗(A15.42)','#cc8800'],hrWnd:['英雄: 失敗 → 負傷(A15.2)','#cc8800'],hrElim:['負傷した英雄: 失敗 → 除去(A15.2)','#aa0000'],na:['受けない','#8899aa']};
+function mgST(st,ef){var q=MG_ST[st];return q?{t:q[0],c:q[1],i:''}:MSTAT(st,ef);}
+/* ---- 地形の −1(回復、A10.61): 林・建物 ---- */
+function lkCover(h){try{return !!ASLFULL_RT_API.cover({bd:h.bd,col:h.col,row:h.row,lv:0});}catch(e){return false;}}
+function lkRun(f){try{mfRmClose();}catch(e){}f();}
+function lkOpp(sd){return sd==='f'?'e':'f';}
+function lkMc(h,sd,type,fire){var U=lkUnits(h,sd);if(!U.length)return false;var nat=U[0].nat;mfMcOpen({nat:nat,type:type||null,ptc:type==='PTC'});MCG.units=U;MCG.lk={h:h,sd:sd};MCG.step=2;MCG.sel=null;
+  if(fire)U.forEach(function(u){u.conc=false;}); /* A12.14: IFT で PTC 以上の結果を受けた ? は外れる(撃った側の LOS の中) */
+  if(type)mfMgSet('type',type);else mcDraw();return true;}
+window.mfMcFromB=function(type){var h=hexOfPx(S_LOS.pxB);if(!h)return;if(!CT()[hk(h)]){var sa=hexOfPx(S_LOS.pxA),sd=null;['f','e'].forEach(function(s){if(!sd&&lkGrps(h,s).length&&!(sa&&lkGrps(sa,s).length))sd=s;});if(!sd)sd=lkGrps(h,'f').length?'f':'e';if(lkMc(h,sd,type,true))return;}
+  var sb=stackAt(h);mfMcOpen({nat:sb&&sb.nat,type:type,hex:h,ptc:type==='PTC'});};
+window.mfMgAgain=function(){MCG.units=MCG.units.filter(function(u){return !u.gone;});MCG.units.forEach(function(u){u.res=null;u.done=false;u.log=[];u.brokeNow=false;});MCG.ll=[];MCG.type=null;MCG.ptc=false;MCG.sel=null;mcDraw();};
+function lkRally(h,sd){var U=lkUnits(h,sd);if(!U.length)return;RYG=null;ryInit(U[0].nat);mfRyOpen('rally');RYG.units=U;RYG.lk={h:h,sd:sd};RYG.step=2;RYG.terr=lkCover(h);RYG.sel=(ryNext()||U[0]).pid;ryDraw();}
+function lkCC(h,sd,kind){var od=lkOpp(sd),A,D=[];if(kind==='va'){var v=lkVehs(h,sd)[0];if(!v)return;D=lkUnits(h,od,100);if(!D.length)return;A=[];}
+  else{A=lkUnits(h,sd,0);D=kind==='inf'?lkUnits(h,od,100):[];}
+  CCG=null;ccInit(kind);var nO=D.length?D[0].nat:null,vo=lkVehs(h,od)[0],vs=lkVehs(h,sd)[0],vNat=function(e){var q=afvOf(e.veh),n=q&&q.nat;if(Array.isArray(n))n=n[0];n=n?String(n).split('/')[0]:null;return n&&mcNats().indexOf(n)>=0?n:null;};
+  CCG.aNat=A.length?A[0].nat:(vs&&vNat(vs))||ccNat2(nO);CCG.dNat=nO||(vo&&vNat(vo))||ccNat2(CCG.aNat);if(kind==='veh')CCG.veh=vo&&vo.veh;if(kind==='va')CCG.veh=vs&&vs.veh;
+  CCG.lk={h:h,sd:sd};CCG.lkU={A:A,D:D};RY.open=true;RY.mode='cc';RY.miss=null;RY.moreOpen=false;mfCcGo();if(kind==='inf'&&ccGroups('A').length===1&&ccGroups('D').length===1)mfCcSimple();}
+/* A15.46: 自分の Location の敵を全部除去した狂乱は統制に戻る */
+function ccBskEnd(){var G=CCG;if(!G||G.kind!=='inf')return;['A','D'].forEach(function(s){var o=ccSide(ccOp(s));if(!o.length||o.some(function(x){return !x.gone;}))return;ccSide(s).forEach(function(x){if(x.bsk&&!x.gone){x.bsk=false;x.log.push('敵を全部除去: 狂乱が終わる(A15.46)');}});});}
+var OCAP=window.ASLFULL_CAP20_DRM;window.ASLFULL_CAP20_DRM=function(c){return (OCAP?OCAP(c):0)+((c&&(!c.cc_mode||c.cc_mode==='inf')&&c.mfHero)||0);}; /* A15.24: 白兵戦も英雄 1 人ごとに −1 */
+/* ---- 潰走: 地図の敵を全部置いて始める ---- */
+function lkFoes(sd){var M={},skip=0;nmSideList(lkOpp(sd)).forEach(function(e){if(!e)return;var k=e.boardId+':'+e.col+':'+e.row,r={bd:String(e.boardId),col:e.col,row:e.row,lv:0,rng:4,intd:false,kind:'inf',lbl:null,fac:null},ok=false;
+    if(e.veh){var v=afvOf(e.veh),st=e.st||{};if(!v)return;r.kind='veh';r.lbl=v.lbl;r.rng=16;r.tur=!!v.turretType;r.fac=(e.tca!=null&&v.turretType)?e.tca:e.facing;r.intd=!(st.stun||st.shock||st.uk||st.recall);ok=true;}
+    else if(e.gun){var gn=gunOf(e.gun),s2=e.st||{};r.kind='gun';r.lbl=gn&&gn.lbl;r.rng=16;r.fac=e.facing!=null?e.facing:null;r.intd=!(s2.brk||s2.pin||s2.mal);ok=true;}
+    else if(e.grp){var d=nmGeList(e.grp),its=(d.items||[]).filter(function(x){return x.kind==='mmc'||x.kind==='smc';}),kn=its.filter(function(x){return !x.conc;});if(!its.length)return;if(!kn.length){skip++;return;} /* A10.533: Known の敵だけ */
+      ok=true;var go=kn.filter(function(x){return x.kind==='mmc'&&!x.broken&&!x.pinned&&!x.cx&&!x.berserk;}),rg=0;go.forEach(function(x){var u=uData(x.nat||d.nat,x.label,'mmc');if(u&&(u.rng||0)>=rg){rg=u.rng||0;r.lbl=x.label;}});
+      if(go.length)(d.sw||[]).forEach(function(id){if(d.own[id]!=null&&!go.some(function(x){return x.pid===d.own[id];}))return;var t=null;try{t=nmGeSwBase(id);}catch(x){}if(!t||/^(dc|ft|atr|piat|bzk|psk|pf)/i.test(t.id))return;var m=String(t.lbl).match(/(\d+)-(\d+)\s*$/);if(m&&+m[2]>rg){rg=Math.min(16,+m[2]);r.lbl=t.lbl;r.kind='sw';}});
+      r.intd=!!go.length;r.rng=rg||4;if(!r.lbl)r.lbl=kn[0].label;}
+    if(!ok)return;var o=M[k];if(!o||(!o.intd&&r.intd)||(o.intd===r.intd&&o.rng<r.rng))M[k]=r;});
+  return {E:Object.keys(M).map(function(k){return M[k];}),skip:skip};}
+function lkRout(h,sd){var U=lkUnits(h,sd),B=U.filter(function(u){return u.brk;});if(!B.length)return;var fo=lkFoes(sd);mfRtStart();RT.nat=B[0].nat;RT.E=fo.E;RT.lk={h:h,sd:sd,B:B,L:U.filter(function(u){return u.kind==='smc'&&!isHr(u)&&!u.brk&&!u.pin&&!u.bsk;}),k:0,I:{},on:{}};
+  B.forEach(function(u){RT.lk.on[u.pid]=true;});RT.wnd=B.some(function(u){return u.wnd;});RT.u=B[0].lbl;RT.uWnd=B[0].wnd;MF_RT_TAP(h.bd,h.col,h.row);if(fo.skip)try{btToast('隠蔽(?)の敵 '+fo.skip+' か所は数えていません(A10.533 Known の敵だけ)。姿を見せるなら敵のヘクスをタップして足してください');}catch(e){}}
+function lkLoadU(k){var K=RT.lk;K.I[K.B[K.k].pid]=RT.I;K.k=k;var u=K.B[k];RT.I=K.I[u.pid]||{res:[],hin:{}};RT.u=u.lbl;RT.uWnd=!!u.wnd;}
+window.mfRtLkU=function(k){lkLoadU(k);ryDraw();};
+window.mfRtLkOn=function(pid){var K=RT.lk;K.on[pid]=!K.on[pid];ryDraw();rtBanner();};
+window.mfRtWd=function(v){var K=RT.lk,u=K.B[K.k];v=ryRoll(v);RT.I.wd=v+(u.wnd?1:0);ryDraw();};
+function lkRtSt(u){var K=RT.lk,cur=K.B[K.k],I=cur===u?RT.I:(K.I[u.pid]||{res:[],hin:{}}),P=RT.pick;if(!P)return {t:'行き先を選ぶ'};var S0=RT.I;RT.I=I;var L=rtLegs();RT.I=S0;var R=I.res,la=R[R.length-1];
+  if(la&&(la.st==='elim'||la.after===null))return {ok:true,gone:true,t:'除去',ldrGone:la.ldrGone};
+  if(la&&la.st==='cas'&&u.kind==='smc'){if(I.wd==null)return {wd:true,t:'負傷判定が残っている'};return I.wd>=5?{ok:true,gone:true,t:'負傷判定 '+I.wd+': 除去',ldrGone:la.ldrGone}:{ok:true,wnd:true,at:L[R.length-1].i,t:'負傷・'+L[R.length-1].nm+' で止まる',ldrGone:la.ldrGone};}
+  if(la&&la.stop)return {ok:true,at:L[R.length-1].i,lbl:la.after,t:L[R.length-1].nm+' で止まる(PIN)',ldrGone:la.ldrGone};
+  if(R.length<L.length)return {t:'阻止の NMC が残っている('+R.length+'/'+L.length+')'};
+  return {ok:true,at:P.path.length-1,lbl:la?la.after:u.lbl,t:rtNm(P.to)+' へ',ldrGone:la&&la.ldrGone};}
+function lkRtHTML(){var K=RT.lk;if(!K||!RT.pick)return '';var h=hd2('地図の部隊に反映','');K.B.forEach(function(u){if(u.gone)return;var q=lkRtSt(u);h+=it(esc(u.lbl),K.on[u.pid]?esc(q.t):'このヘクスに残す',bt(!!K.on[u.pid],'潰走する',"mfRtLkOn("+u.pid+")"));});
+  var all=K.B.filter(function(u){return K.on[u.pid];}),ok=all.length&&all.every(function(u){return lkRtSt(u).ok;});
+  return h+'<div class="rmIt ij2Roll" onclick="event.stopPropagation();mfRtCommit()" style="margin:10px 6px'+(ok?'':';opacity:.45')+'"><span class="rmTx" style="align-items:center"><span class="rmT">カウンターを動かす</span><span class="rmSub">'+(ok?'結果を部隊に入れて、行き先のヘクスへ動かします':'阻止の NMC を全部終えると動かせます')+'</span></span></div>';}
+window.mfRtCommit=function(){var K=RT.lk,P=RT.pick;if(!K||!P)return;var all=K.B.filter(function(u){return K.on[u.pid];});if(!all.length){btToast('潰走するユニットを選んでください');return;}
+  if(P.man&&!P.endOk){btToast('この経路の終わりでは止まれません(A10.51)');return;}var Q=all.map(function(u){return {u:u,q:lkRtSt(u)};}),bad=Q.filter(function(z){return !z.q.ok;})[0];if(bad){btToast(bad.u.lbl+': '+bad.q.t);mfRtInt();return;}
+  try{nmBkSnap('潰走');}catch(e){}var ldr=RT.ldr?K.L.filter(function(l){return l.lbl===RT.ldr;})[0]:null,ldGone=Q.some(function(z){return z.q.ldrGone;}),to={},msg=[],far=null;
+  Q.forEach(function(z){var u=z.u,q=z.q;if(q.gone){u.gone=true;msg.push(u.lbl+' 除去');return;}if(q.lbl)u.lbl=q.lbl;if(q.wnd)u.wnd=true;var H=P.path[q.at],k=rtKey(H);(to[k]=to[k]||{H:H,U:[]}).U.push(u);if(!far||q.at>far.at)far={at:q.at,k:k};msg.push(u.lbl+' → '+rtNm(H));});
+  if(ldr){if(ldGone){ldr.gone=true;msg.push('指揮官 '+ldr.lbl+' 除去');}else if(far){to[far.k].U.push(ldr);msg.push(ldr.lbl+' → '+rtNm(to[far.k].H));}}
+  var G={lk:K,_bk:1};lkSync(G,K.B.concat(K.L));Object.keys(to).forEach(function(k){lkMove(to[k].U.filter(function(u){return u.lk;}),to[k].H,K.sd);});
+  try{saveState();}catch(e){}mfRtEnd();btToast('潰走: '+msg.join('・'));};
+/* ユニットを別のヘクスへ。編成の全員なら部隊ごと、一部なら新しい編成に分けて動かす */
+function lkMove(U,H,sd){var by={};U.forEach(function(u){(by[u.lk.g]=by[u.lk.g]||[]).push(u);});Object.keys(by).forEach(function(g){var L=by[g],d=nmGeList(g),eh=nmSideList(sd).filter(function(e){return e&&e.grp===g&&!e.veh&&!e.gun;})[0];if(!eh)return;
+    if((d.items||[]).length<=L.length){eh.boardId=H.bd;eh.col=H.col;eh.row=H.row;return;}
+    var nk=nmGeFreeSlot();if(!nk){btToast('空いている編成がありません');return;}try{nmGrpTagFreeze(d.nat);var TM=nmGrpTagMap(),t0=(TM.t[g]||'A').replace(/\+$/,'');TM.t[g]=t0+'1';TM.t[nk]=t0+'2';}catch(e){}
+    L.forEach(function(u){var y=nmGeMoveUnit(g,u.lk.pid,nk,d.nat);if(y)u.lk={g:nk,pid:y.pid,h:H,sd:sd};});nmSideList(sd).push({boardId:H.bd,col:H.col,row:H.row,st:{},grp:nk});nmGeSync(g);nmGeSync(nk);});}
+/* ---- 突撃(前進、A4.7): 隣のヘクスをタップ ---- */
+function advNb(h){var c=losColRowToGlobalCanon(h.bd,h.col,h.row),o={},r=LOS_GEO_HEX_W*1.0;if(!c)return [];for(var a=0;a<360;a+=10){var i=null;try{i=losHexIdentityAtGlobal(Math.round(c.x+Math.cos(a*Math.PI/180)*r),Math.round(c.y+Math.sin(a*Math.PI/180)*r));}catch(e){}if(!i)continue;var n={bd:String(i.boardId),col:i.col,row:i.row},k=rtKey(n);if(o[k]||k===rtKey(h))continue;try{if(ASLFULL_RT_API.adj(h,n))o[k]=n;}catch(e){}}return Object.keys(o).map(function(k){return o[k];});}
+function advWhy(eh){var d=nmGeList(eh.grp),st=eh.st||{},w=[];(d.items||[]).forEach(function(x){if(x.broken)w.push(x.label+' 混乱');else if(x.pinned)w.push(x.label+' PIN');else if(x.berserk)w.push(x.label+' 狂乱(A15.431)');});return w;}
+function lkAdv(h,sd,eh){var w=advWhy(eh);if(w.length){btToast('突撃できません: '+w.join('・')+'。動けるユニットだけなら「分割」してから');return;}MF_ADV={h:h,sd:sd,eh:eh,nb:advNb(h)};rtDraw();advBar();}
+function advBar(){var b=document.getElementById('mfAdvB');if(!MF_ADV){if(b)b.remove();return;}if(!b){b=document.createElement('div');b.id='mfAdvB';b.onclick=function(e){e.stopPropagation();};document.body.appendChild(b);}
+  b.innerHTML='<div class="rtRow"><b style="flex:1;color:#ffd24a">突撃(前進): 隣のヘクスをタップ</b><button class="umB" onclick="event.stopPropagation();mfAdvX()">中止</button></div><div style="font-size:12px;color:#8899aa;line-height:1.5">入るのに MF を全部使う地形は CX になる(CX なら入れない、A4.72)。階の上り下りも前進(A4.7)</div>';}
+window.mfAdvX=function(){MF_ADV=null;advBar();rtDraw();};
+function advTap(H){var M=MF_ADV,n={bd:String(H.boardId),col:H.col,row:H.row};if(!M.nb.some(function(q){return rtKey(q)===rtKey(n);})){btToast('隣のヘクスをタップしてください');return;}
+  try{nmBkSnap('突撃');}catch(e){}M.eh.boardId=H.boardId;M.eh.col=H.col;M.eh.row=H.row;MF_ADV=null;advBar();try{saveState();}catch(e){}rtDraw();var od=lkOpp(M.sd),foe=lkGrps(n,od),fv=lkVehs(n,od),cc=(nmGeList(M.eh.grp).items||[]).some(function(x){return x.conc;}),opn=false;try{opn=!!ASLFULL_RT_API.open(n);}catch(e){}
+  if(foe.length||fv.length){btToast('敵のヘクスに入りました: 白兵戦'+(cc||lkCover(n)?'(不意打ちの判定あり、A11.4)':''));lkCC(n,M.sd,foe.length?'inf':'veh');if(CCG&&CCG.kind==='inf'&&(cc||lkCover(n)||CCG.D.some(function(x){return x.conc;})))mfCcAmb('on',true);return;}
+  btToast('突撃: '+rtNm(n)+(cc&&opn?'　開けた所: 統制の敵の LOS・16 ヘクス以内なら隠蔽(?)を外す(A12.14)':''));}
+(function(){var C0=window.LosMapClick;window.LosMapClick=function(ev){if(MF_ADV){var H=null;try{H=losHexAtClient(ev.clientX,ev.clientY);}catch(e){}if(H)advTap(H);return;}return C0.apply(this,arguments);};
+  var W0=window.losWreckHexOverlaySVG;window.losWreckHexOverlaySVG=function(dl){var h=W0.apply(this,arguments);if(MF_ADV)try{MF_ADV.nb.forEach(function(n){h+=rtPoly(n,dl,'fill="rgba(80,210,110,0.30)" stroke="#5fe08a" stroke-width="4"');});}catch(e){}return h;};})();
+/* ---- ユニットのメニューに出す項目 ---- */
+window.mfUjList=function(o,k){var eh=o.eh,sd=o.sd,h={bd:String(eh.boardId),col:eh.col,row:eh.row},d=nmGeList(eh.grp),its=(d.items||[]).filter(function(x){return x.kind==='mmc'||x.kind==='smc';}),L=[],od=lkOpp(sd);if(!its.length)return L;
+  var all=lkUnits(h,sd),br=all.filter(function(u){return u.brk;}),foe=lkGrps(h,od),fv=lkVehs(h,od),mv=lkVehs(h,sd),ph=S.turn&&S.turn.phase,go=its.filter(function(x){return !x.broken;});
+  var first=true;try{first=(window.MF_RM.u||[]).filter(function(q){return q.sd===sd;})[0]===o;}catch(e){}
+  if(first){if(br.length){L.push(['mark','回復(混乱 '+br.length+')','同じヘクスの混乱したユニット。指揮官の回復・自己回復をダイスで'+(ph&&ph!=='rph'?'(今は RPh ではない)':''),'rally']);}
+    L.push(['mark','士気チェック(MC・PTC)','このヘクスの部隊で判定(指揮官が先)。結果はそのまま状態に入る','mc']);
+    if(br.length)L.push(foe.length?['route','潰走','敵と同じヘクス(Melee)では潰走しない。混乱したユニットは撤退(A11.16)',null]:['route','潰走(混乱 '+br.length+')','地図の敵から行き先と阻止を出す。阻止の NMC の後にカウンターを動かす','rout']);
+    if(foe.length)L.push(['fire','白兵戦','このヘクスに敵がいる。両方が同時に攻撃(不意打ちは A11.4)','cc']);
+    if(fv.length&&go.length)L.push(['fire','白兵戦(車両を攻撃)','このヘクスの敵の車両を攻撃(A11.5)','ccv']);
+    if(mv.length&&foe.length)L.push(['fire','白兵戦(車両が攻撃)','このヘクスの自分の車両が歩兵を攻撃(A11.62)','ccva']);}
+  if(!br.length||go.length)L.push(['route','突撃(前進)','APh に隣のヘクスへ(A4.7)。混乱・PIN・狂乱は不可。敵のヘクスへ入ると白兵戦','adv']);
+  return L.map(function(q){return {ic:q[0],t:q[1],s:q[2],f:q[3]?"mfUj('"+q[3]+"',"+k+")":'',dis:!q[3]};});};
+window.mfUjMore=function(o){var d=nmGeList(o.eh.grp),go=(d.items||[]).filter(function(x){return x.kind==='mmc'&&!x.broken&&!x.pinned;}),R=[];if(!go.length)return R;
+  if(go.some(function(x){var u=uData(x.nat||d.nat,x.label,'mmc');return u&&(u.smk||0)>0;}))R.push(['smk','煙幕手榴弾']);
+  if((nmSuDcList(o.eh.grp)||[]).length||(d.sw||[]).some(function(u){return /^dc/i.test(u);}))R.push(['dc','爆薬(DC)']);R.push(['pa','PAATC']);if((d.sw||[]).length)R.push(['repair','修理']);R.push(['recover','回収']);return R;};
+window.mfUj=function(a,k){var o=(window.MF_RM.u||[])[k];if(!o)return;var eh=o.eh,sd=o.sd,h={bd:String(eh.boardId),col:eh.col,row:eh.row},d=nmGeList(eh.grp),nat=d.nat,go=(d.items||[]).filter(function(x){return x.kind==='mmc'&&!x.broken&&!x.pinned;}),L=(d.items||[]).filter(function(x){return x.kind==='smc'&&!x.broken&&!x.pinned&&!x.berserk&&x.label!=='1-4-9';})[0],cx=go.length&&go.every(function(x){return x.cx;});
+  lkRun(function(){
+    if(a==='mc')lkMc(h,sd);else if(a==='rally')lkRally(h,sd);else if(a==='rout')lkRout(h,sd);else if(a==='adv')lkAdv(h,sd,eh);
+    else if(a==='cc')lkCC(h,sd,'inf');else if(a==='ccv')lkCC(h,sd,'veh');else if(a==='ccva')lkCC(h,sd,'va');
+    else if(a==='smk'){SKG=null;mfSkOpen();mfSkSet('nat',nat);var s=go.filter(function(x){var u=uData(x.nat||nat,x.label,'mmc');return u&&(u.smk||0)>0;})[0];if(s){mfSkSet('u',s.label);if(s.cx)mfSkSet('cx',true);}}
+    else if(a==='dc'){DCG=null;mfDcOpen();mfDcSet('nat',nat);if(go[0])mfDcSet('u',go[0].label);if(go[0]&&go[0].cx)mfDcSet('cx',true);if(L)mfDcSet('ldr',L.label);}
+    else if(a==='pa'){PAG=null;mfCcOpen('pa');mfPaNat(nat);go.forEach(function(x){if(!x.berserk)mfPaPick(x.label,1);});if(L){mfPaSet('ldr',L.label);mfPaSet('ldrWnd',!!L.wounded);}} /* A15.42: 狂乱は PAATC を受けない */
+    else if(a==='repair'){mfRyOpen('repair');RP.nat=nat;RP.kind=null;RP.id=null;var t=(d.sw||[])[0];if((d.sw||[]).length===1){try{t=nmGeSwBase(t).id;}catch(e){}mfRpPick('sw',t);}else ryDraw();}
+    else if(a==='recover'){mfRyOpen('recover');RV.nat=nat;RV.kind=null;RV.id=null;mfRvCx(!!cx);}});};
+/* ---- 射撃: 部隊の状態をスポット判定に入れる ---- */
+function lkFireD(F,sa){var Q={};(sa&&sa.its||[]).forEach(function(x){var k=x.kind+'|'+x.label;(Q[k]=Q[k]||[]).push(x);});return (F.pickerItems||[]).map(function(p){return (Q[p.kind+'|'+p.label]||[]).shift()||null;});}
+function lkUs0(i){var x=(IJ.stD||[])[i];return x?{pin:!!x.pinned,cx:!!x.cx,brk:!!x.broken,wnd:!!x.wounded,bsk:!!x.berserk,hro:!!x.hero}:{};}
+function lkFireAdj(F){var ph=S.fireSub,I=[];F.grps.forEach(function(g){(g.pickerItems||[]).forEach(function(p){p.bskNo=false;if(p.bsk&&ph==='pfph'&&!p.broken){p.broken=true;p.bskNo=true;}if(!p.broken)I.push({p:p,g:g});});try{fgRecomputeFromPicker(g);}catch(e){}}); /* A15.432: 狂乱は PFPh に撃てない */
+  F.mfNoCower=false;F.mfHeroN=0;var M=I.filter(function(z){return z.p.kind==='mmc';});
+  I.forEach(function(z){var p=z.p;if(p.kind!=='smc'||p.bsk)return;if(p.label!=='1-4-9'){if(!p.hro)return;var u=uData(p.nat,p.label,'smc');if(((u&&u.cmd)||0)+(p.wounded?1:0)<0)return;} /* A15.21: 英雄の DRM と指揮修正は一緒に使えない。指揮修正がマイナスの指揮官は指揮修正を使う */
+    var R=4,ow=Object.keys(z.g.swOwner||{}).filter(function(id){return z.g.swOwner[id]===p.pid&&(z.g.sw||[]).indexOf(id)>=0;});ow.forEach(function(id){var t=null;try{t=nmGeSwBase(id);}catch(e){}var m=t&&String(t.lbl).match(/(\d+)-(\d+)\s*$/);if(m)R=Math.max(R,+m[2]);});
+    if((z.g.range||0)<=R)F.mfHeroN++;}); /* A15.24: Normal Range のとき、1 人ごとに −1 */
+  if(M.length&&M.some(function(z){return z.p.bsk;})){F.ldr=0;F.ldrPresent=false;F.grps.forEach(function(g){g.ldrWith=false;});F.mfNoCower=M.every(function(z){return z.p.bsk;});}} /* A15.42: 指揮官の利益を受けない・畏縮しない */
+function lkNm(lk){return lk.h.bd+losHexNameFromColRow(lk.h.col,lk.h.row)+' の部隊。結果はカウンターの状態に入ります';}
 /* ---------- v541: スポット判定 歩兵・SW の射撃(旧射撃タブの設定を全部入れる。画面はスポット判定用に新しく作る) ----------
  * 選んだ値は IJ.fx に持つ(絶対値)。A→B・カウンター・フェイズが変わるたびに prep() で射撃の状態を作り直し、applyFx() で IJ.fx を入れる。
  * 入れ方は旧タブの設定関数(Ftog/Fset/FtemSet/FsetMode/FovrSet…)と同じ付随の動き(排他・解除)にそろえる。計算は旧タブの関数のまま。 */
 function fx(){return IJ.fx||(IJ.fx={});}
-function us(i){var X=fx();X.us=X.us||{};return X.us[i]||(X.us[i]={});}
+function us(i){var X=fx();X.us=X.us||{};return X.us[i]||(X.us[i]=lkUs0(i));}
 function stkIds(st,k){var L=[];if(st&&!IJ.terrOnly)Object.keys(st.u||{}).forEach(function(x){var p=x.split('|');if(p[0]===k)L.push(p.slice(1).join('|'));});return L;}
 function noFfmoTem(id){try{return id==='grain_orchard'||id==='afv_cover'||aslNoFfmoTem(id);}catch(e){return false;}}
 function applyFx(F,sa,sb){var X=fx(),g0=F.grps[0];
@@ -52603,7 +52755,7 @@ function applyFx(F,sa,sb){var X=fx(),g0=F.grps[0];
   /* 臨機の種類(FsetMode と同じ: FPF は隣接/同ヘクス射撃にして MG/IFE を全部入れる、SFF は遠距離を通常に) */
   var mode=S.fireSub==='dff'?(X.mode||null):null;withTab('fire',function(){FsetMode(mode);});
   /* ユニットごとの状態 */
-  (g0.pickerItems||[]).forEach(function(it,i){var u=(X.us||{})[i]||{};it.pinned=!!u.pin;it.cx=!!u.cx;it.broken=!!u.brk;it.wounded=it.kind==='smc'&&!!u.wnd;});
+  (g0.pickerItems||[]).forEach(function(it,i){var u=(X.us||{})[i]||lkUs0(i);it.pinned=!!u.pin;it.cx=!!u.cx;it.broken=!!u.brk;it.wounded=it.kind==='smc'&&!!u.wnd;it.bsk=!!u.bsk;it.hro=!!u.hro;});
   try{fgRecomputeFromPicker(g0);}catch(e){}
   /* SW の担当(手で変えたものだけ上書き)・遠距離・鹵獲 */
   if(X.own)Object.keys(X.own).forEach(function(uid){if((g0.sw||[]).indexOf(uid)>=0&&(g0.pickerItems||[]).some(function(it){return it.pid===X.own[uid];}))g0.swOwner[uid]=X.own[uid];});
@@ -52612,7 +52764,8 @@ function applyFx(F,sa,sb){var X=fx(),g0=F.grps[0];
   if(X.cap)Object.keys(X.cap).forEach(function(id){if(X.cap[id])F.swCaptured[id]=true;});
   if(X.af!=null&&g0.afCapable)g0.af=!!X.af;
   try{fgSyncLdrFromPickers(F);}catch(e){}
-  F.cx=(g0.pickerItems||[]).some(function(it){return it.cx;});
+  lkFireAdj(F);
+  F.cx=F.grps.some(function(g){return (g.pickerItems||[]).some(function(it){return it.cx&&!it.broken;});});
   /* 指揮官(自動=カウンターから。なし/値=手で) */
   if(X.ldr==='none'){F.ldr=0;F.ldrPresent=false;F.grps.forEach(function(g){g.ldrWith=false;});}
   else if(typeof X.ldr==='number'){F.ldr=X.ldr;F.ldrPresent=true;}
@@ -52625,7 +52778,7 @@ function applyFx(F,sa,sb){var X=fx(),g0=F.grps[0];
   if(X.elev)F.elev=X.elev;
   if(X.ridge&&F.elev==='target')F.justCrossedRidge=true;
   /* 目標 */
-  F.tgtHIP=!!X.hip;
+  F.tgtHIP=X.hip==null?IJ.tgC===2:!!X.hip;
   if(X.tgtCrewCE){F.tgtCrewCE=true;F.crewVehId=X.crewVeh!==undefined?X.crewVeh:(stkIds(sb,'afv').length===1?stkIds(sb,'afv')[0]:null);F.crewRearTurret=!!X.crewRear;}
   else if(X.tgtIsGun){F.tgtIsGun=true;F.tgtGunId=X.tgtGun||stkIds(sb,'gun')[0]||null;F.tgtGunshieldCond=!!X.gsCond;}
   if(F.tgtCrewCE||F.tgtIsGun)F.ftTargetCarrier=null;else if(X.ft!=null)F.ftTargetCarrier=X.ft;
@@ -52701,7 +52854,10 @@ function infHTML(L,sa,sb,ph){var X=fx(),F=f(),g0=F.grps[0],R='',mode=F.fireMode;
   if(ph==='afph'){L+=it('この PFPh に射撃した','A7.24',bt(F.afphPfphFired===false,'していない',"mfIjFx('afphPfphFired',false)")+bt(F.afphPfphFired===true,'した(撃てない)',"mfIjFx('afphPfphFired',true)"));
     if((g0.sw||[]).some(function(u){return /^(mmg|hmg)/i.test(u);}))L+=it('MMG/HMG が MPh に動いた','A4.41',bt(F.afphMgMoved===false,'動いていない',"mfIjFx('afphMgMoved',false)")+bt(F.afphMgMoved===true,'動いた(撃てない)',"mfIjFx('afphMgMoved',true)"));
     if(g0.afCapable)L+=it('突撃射撃(AF)','A7.36 FP 下線の分隊',bt(g0.af,'使う',"mfIjFx('af',true)")+bt(!g0.af,'使わない',"mfIjFx('af',false)"));}
-  its.forEach(function(x,i){L+=it(esc(itemLbl(x,i)),i===0?'部隊ごとの状態':'',bt(x.pinned,'PIN',"mfIjUs("+i+",'pin')")+bt(x.cx,'CX',"mfIjUs("+i+",'cx')")+bt(x.broken,'混乱',"mfIjUs("+i+",'brk')")+(x.kind==='smc'?bt(x.wounded,'負傷',"mfIjUs("+i+",'wnd')"):''),'ij2U');});
+  its.forEach(function(x,i){L+=it(esc(itemLbl(x,i)),i===0?'部隊ごとの状態':'',bt(x.pinned,'PIN',"mfIjUs("+i+",'pin')")+bt(x.cx,'CX',"mfIjUs("+i+",'cx')")+bt(x.broken&&!x.bskNo,'混乱',"mfIjUs("+i+",'brk')")+(x.kind==='smc'?bt(x.wounded,'負傷',"mfIjUs("+i+",'wnd')"):'')+(x.label==='1-4-9'?'':bt(x.bsk,'狂乱',"mfIjUs("+i+",'bsk')"))+(x.kind==='smc'&&x.label!=='1-4-9'?bt(x.hro,'英雄',"mfIjUs("+i+",'hro')"):''),'ij2U');});
+  if(its.some(function(x){return x.bskNo;}))L+='<div class="rmNote" style="color:#ff8a70">狂乱のユニットは準備射撃できません(A15.432): FP に入れていません</div>';
+  if(its.some(function(x){return x.bsk&&!x.bskNo&&!x.broken;}))L+='<div class="rmNote">狂乱: 指揮修正なし・畏縮なし(A15.42)</div>';
+  if(F.mfHeroN)L+='<div class="rmNote" style="color:#ffd24a">英雄 '+sg(-F.mfHeroN)+' DRM(Normal Range、A15.24)</div>';
   if(ph==='dff'&&!F.tgtCrewCE)L+=it('目標の移動','A4.6・A4.62(FFMO と FFNAM は重ねられる)',bt(F.ffmo,'FFMO −1',"mfIjFx('ffmo',"+!F.ffmo+")")+bt(F.ffnam,'FFNAM −1',"mfIjFx('ffnam',"+!F.ffnam+")")+bt(F.hazardous,'危険移動 −2',"mfIjFx('haz',"+!F.hazardous+")"));
   var t0=TEM_LIST.filter(function(t){return t.id===F.temId;})[0],temL=F.temId==='pillbox'?'トーチカ等 '+sg(F.tem):(t0?t0.lbl+' '+sg(t0.v):sg(F.tem||0));
   L+=it('目標の地形',(X.tem?'手で選んだ':'地図から')+': '+esc(temL)+'(ほかは「その他の修正」)',bt(!X.tem,'自動',"mfIjFx('tem',null)")+['open','woods','wood_bld','stone_bld'].map(function(id){var t=TEM_LIST.filter(function(z){return z.id===id;})[0];return bt(X.tem&&X.tem.id===id,t.lbl+' '+sg(t.v),"mfIjFx('tem',{id:'"+id+"',v:"+t.v+"})");}).join(''),'ij2W');
@@ -52718,7 +52874,7 @@ function infHTML(L,sa,sb,ph){var X=fx(),F=f(),g0=F.grps[0],R='',mode=F.fireMode;
   if(res){var dr=(F.rd||0)+(F.wd||0);
     R+='<div class="rmIt ij2Res"><span class="rmTx"><span class="rmT">結果: <b style="font-size:20px;color:#ffd24a">'+esc(res.aslSnap?'Snap Shot':'')+esc(res.ift.r||'効果なし')+'</b></span><span class="rmSub">'+esc(res.ift.col)+'列・DR '+F.rd+'+'+F.wd+'='+dr+(res.drm?' '+sg(res.drm):'')+'→'+res.mod+(res.cow?'・畏縮 '+res.cowerCols+'列左(A7.9)':'')+'　目標の MC・結果は盤上で(ライト版)</span></span></div>';
     R+=resDetail(F,res);
-    var mr=/^(NMC|[1-4]MC|PTC)$/.exec(String(res.ift.r||'').trim());if(mr&&sb&&!IJ.terrOnly)R+=it('目標の '+mr[1],'B のユニットで続けて判定','<button class="rmB on" style="width:auto" onclick="event.stopPropagation();mfIjClose();mfMcOpen({nat:\''+sb.nat+'\',type:\''+mr[1]+'\',hex:\''+hexOfPx(S_LOS.pxB)+'\',ptc:'+(mr[1]==='PTC')+'})">'+mr[1]+' を判定 →</button>');}
+    var mr=/^(NMC|[1-4]MC|PTC)$/.exec(String(res.ift.r||'').trim());if(mr&&sb&&!IJ.terrOnly)R+=it('目標の '+mr[1],'B のユニットで続けて判定','<button class="rmB on" style="width:auto" onclick="event.stopPropagation();mfIjClose();mfMcFromB(\''+mr[1]+'\')">'+mr[1]+' を判定 →</button>');}
   if(IJ.miss&&IJ.miss.length)R+='<div class="rmNote" style="color:#ffcc66">入力が足りません: '+esc(IJ.miss.join(' / '))+'</div>';
   var ch=F.rofChains&&F.rofActiveUid&&F.rofChains[F.rofActiveUid];
   if(ch)R+=chainHTML(F,ch);
@@ -52840,6 +52996,7 @@ function infMoreHTML(F,g0,ph,sa,sb){var X=fx(),h='',on=[];
   /* 目標 */
   h+='</div><div>';
   h+=hd2('目標','');
+  if(IJ.tgC===1)h+='<div class="rmNote" style="color:#ffcc66">目標のヘクスに隠蔽(?)のユニットと見えているユニットがいます: 同じ DR で、? のユニットには FP ½(A12.13)</div>';
   h+=it('隠蔽(?)・HIP','A12.14・A12.3 地域射撃で FP ½',bt(!F.tgtHIP,'いいえ',"mfIjFx('hip',false)")+bt(F.tgtHIP,'隠蔽/HIP ×½',"mfIjFx('hip',true)"));
   if((g0.range||0)>=17&&(g0.sw||[]).some(function(u){return /^(lmg|mmg|hmg)/i.test(u);}))h+=it('目標は混乱・狂乱・過剰スタック','A9.4 射程17以上の MG を指揮官が指揮して撃つとき、½ にしない'+(F.ldrPresent?'':'(指揮官がいないと撃てない)'),bt(!g0.binocular,'いいえ',"mfIjFx('binoc',false)")+bt(g0.binocular,'はい(½なし)',"mfIjFx('binoc',true)",F.ldrPresent?'':'opacity:.45'));
   h+=it('目標は砲','近い弾は砲に効果なし・乗員へ防盾',bt(!F.tgtIsGun,'いいえ',"mfIjFx('tgtIsGun',false)")+bt(F.tgtIsGun,'目標は砲',"mfIjFx('tgtIsGun',true)"));
@@ -52952,7 +53109,7 @@ function fgPrep(F){var L=fgOk();F.mfFgHind=0;if(!L.length)return;L.forEach(funct
     F.grps.push({id:id,ut:"squad",st:"good",fp:0,fpNoAF:0,af:false,afCapable:null,greenClass:null,elite:null,binocular:false,sh:"normal",sw:[],rofMode:false,swLong:{},ldrWith:false,range:e.los.range,pickerItems:[],swOwner:{},swExcluded:{},activeGroupSlot:'A',latw:[],mfFg:1,pickerNat:st.nat});var g=F.grps[F.grps.length-1];
     Object.keys(st.u).forEach(function(k){var p=k.split('|');if(!/^(mmc|smc)$/.test(p[0]))return;for(var i=0;i<st.u[k];i++)FgAddPickItem(id,st.nat,p[0],p.slice(1).join('|'));});
     Object.keys(st.sw||{}).forEach(function(sid){var n0=F.swc[sid]||0;F.swc[sid]=n0+st.sw[sid];for(var i=0;i<st.sw[sid];i++)FtogSW(id,sid+'_'+(n0+i));});
-    try{fgAutoAssignSwOwner(g);}catch(x){}ownerAssign(g);g.range=e.los.range;try{g.sh=fgRangeSuggestSh(g);}catch(x){}});
+    try{fgAutoAssignSwOwner(g);}catch(x){}ownerAssign(g);lkFireD(g,st).forEach(function(x,i){var p=g.pickerItems[i];if(!x)return;p.pinned=x.pinned;p.cx=x.cx;p.broken=x.broken;p.wounded=x.wounded;p.bsk=x.berserk;p.hro=x.hero;});try{fgRecomputeFromPicker(g);}catch(x){}g.range=e.los.range;try{g.sh=fgRangeSuggestSh(g);}catch(x){}});
   var h0=(S_LOS.result&&S_LOS.result.hindranceDrm)||0,hx=0;L.forEach(function(e){hx=Math.max(hx,(e.los.hind||0)-h0);});F.mfFgHind=Math.max(0,hx);}
 window.mfAbSwap=function(){var a=S_LOS.pxA;S_LOS.pxA=S_LOS.pxB;S_LOS.pxB=a;try{LosRunPixel();}catch(e){}try{saveState();}catch(e){}try{Draw();}catch(e){}};
 (function(){var D0=window.Draw;window.Draw=function(){var r=D0.apply(this,arguments);try{abBoard();}catch(e){}return r;};})();
@@ -53813,7 +53970,7 @@ function nmPlainMarkSVG(sd,d,eh){
 function nmScReg(){var sc=nmSuScen();if(!sc)return {};S.nmScReg=S.nmScReg||{};S.nmScReg[sc]=S.nmScReg[sc]||{};return S.nmScReg[sc];}
 function nmScnDi(def){try{var c=curScen();var d=c&&dtToDateIdx(c.dt);if(d!=null)return d;}catch(e){}return (S.latw&&S.latw.dateIdx!=null)?S.latw.dateIdx:def;}
 function nmSideList(sd){if(sd==='f'){if(!S_LOS.friendHexes)S_LOS.friendHexes=[];return S_LOS.friendHexes;}return S_LOS.enemyHexes||(S_LOS.enemyHexes=[]);}
-function nmStList(eh){var o=[],st0=eh.st||{};if(st0.fired)o.push(NM_CTR_DEF&&NM_CTR_DEF[st0.fired]?st0.fired:'射撃済');if(st0.mv)o.push(st0.mv==='mot'?'Motion':'移動');if(eh.veh&&eh.ce)o.push('CE');if(eh.acq)o.push('ACQ');if(eh.grp&&!eh.veh&&!eh.gun){var d=nmGeList(eh.grp),nb=0,np=0;var nc=0,nw=0;(d.items||[]).forEach(function(x){if(x.broken)nb++;else if(x.pinned)np++;if(x.cx)nc++;if(x.wounded)nw++;});if(nb)o.push('混乱'+nb);if(np)o.push('PIN'+np);if(window.NM_CXMK!==0){if(nc||st0.cx)o.push('CX'+(nc>1?nc:''));if(nw)o.push('負傷'+(nw>1?nw:''));} /* sample-cxmk(ダルマ「cxのバッチはない？」): CX・負傷の札も地図に */return o;}
+function nmStList(eh){var o=[],st0=eh.st||{};if(st0.fired)o.push(NM_CTR_DEF&&NM_CTR_DEF[st0.fired]?st0.fired:'射撃済');if(st0.mv)o.push(st0.mv==='mot'?'Motion':'移動');if(eh.veh&&eh.ce)o.push('CE');if(eh.acq)o.push('ACQ');if(eh.grp&&!eh.veh&&!eh.gun){var d=nmGeList(eh.grp),nb=0,np=0;var nc=0,nw=0;(d.items||[]).forEach(function(x){if(x.broken)nb++;else if(x.pinned)np++;if(x.cx)nc++;if(x.wounded)nw++;});if(nb)o.push('混乱'+nb);if(np)o.push('PIN'+np);if(window.NM_CXMK!==0){if(nc||st0.cx)o.push('CX'+(nc>1?nc:''));if(nw)o.push('負傷'+(nw>1?nw:''));}var cT=function(k,t){var n=(d.items||[]).filter(function(x){return x[k];}).length;if(n)o.push(t+(n>1?n:''));};cT('dm','DM');cT('berserk','狂乱');cT('hero','英雄');cT('conc','?'); /* v576 */ /* sample-cxmk(ダルマ「cxのバッチはない？」): CX・負傷の札も地図に */return o;}
   var st=eh.st||{};['brk','pin','imm','shock','uk','bog','mired','stun','recall','mal'].forEach(function(k){if(st[k])o.push(k==='mal'&&st[k]==='X'?(eh.gun&&!eh.veh?'砲破壊':'主砲破壊'):NM_ST_LBL[k]);});return o;}
 function nmStOf(eh){if(!eh.st)eh.st={};return eh.st;}
 function nmStSave(slot){if(slot)nmGeSync(slot);try{saveState();}catch(e){}Draw();}
@@ -53925,8 +54082,8 @@ function nmSuLwAdd(slot,id,own){var e={id:id,pid:own},g=nmGeActive(slot);if(g){i
 function nmSuLwDel(slot,i){var g=nmGeActive(slot);if(g){if(g.latw&&g.latw[i])g.latw.splice(i,1);nmGeSync(slot);}else{var sv=nmGeSaved(slot);if(sv&&sv.latw&&sv.latw[i])sv.latw.splice(i,1);}}
 function nmSuLwList(slot){var d=nmGrpData(slot),sc=nmSuScen(),sv=sc&&S.savedGroups&&S.savedGroups[sc]&&S.savedGroups[sc][slot],g=nmGeActive(slot);var L=(g&&g.latw)||(sv&&sv.latw)||[];return L.map(function(e){return latwNormEntry(e);});}
 function nmSuMmcCap(nat,gi){try{if(!(typeof btActive==='function'&&btActive()))return 3;var c=btCfg();var sd=['GER','SOV'].filter(function(x){return x===nat||btNat(x)===nat;})[0];if(!c||!((c.noAdjMMC&&c.noAdjMMC[sd])||(c.oneMMC&&c.oneMMC[sd])))return 3;var o=btObItems().filter(function(x){return x.side===sd&&x.gi===gi;})[0];return o&&btGroupOf(o)==='setup'?1:3;}catch(e){return 3;}}
-function nmSuMoveU(k,pid,k2,before){if(k===k2){nmSuReorder(k,pid,before);return;}var L=nmSuItems(k),i=-1;L.forEach(function(x,q){if(x.pid===pid)i=q;});if(i<0)return;var x=L[i],keep={broken:x.broken,pinned:x.pinned,wounded:x.wounded},car=nmSuTakeAll(k,pid);
-  nmGeDelCore(k,i);nmGeSync(k);var sv=nmGeSaved(k2,NM_SU.nat);if(sv&&!(sv.pickerItems&&sv.pickerItems.length))sv.pickerNat=NM_SU.nat;nmGeAddCore(k2,x.nat||NM_SU.nat,x.kind,x.label);var L2=nmSuItems(k2),y=L2[L2.length-1];if(!y)return;y.broken=keep.broken;y.pinned=keep.pinned;y.wounded=keep.wounded;if(x.og!=null)y.og=x.og;
+function nmSuMoveU(k,pid,k2,before){if(k===k2){nmSuReorder(k,pid,before);return;}var L=nmSuItems(k),i=-1;L.forEach(function(x,q){if(x.pid===pid)i=q;});if(i<0)return;var x=L[i],keep={broken:x.broken,pinned:x.pinned,wounded:x.wounded},kx=['cx','dm','berserk','hero','conc'],car=nmSuTakeAll(k,pid);
+  nmGeDelCore(k,i);nmGeSync(k);var sv=nmGeSaved(k2,NM_SU.nat);if(sv&&!(sv.pickerItems&&sv.pickerItems.length))sv.pickerNat=NM_SU.nat;nmGeAddCore(k2,x.nat||NM_SU.nat,x.kind,x.label);var L2=nmSuItems(k2),y=L2[L2.length-1];if(!y)return;kx.forEach(function(q){if(x[q])y[q]=x[q];});y.broken=keep.broken;y.pinned=keep.pinned;y.wounded=keep.wounded;if(x.og!=null)y.og=x.og;
   nmSuGiveBack(k2,y.pid,car);if(before!=null)nmSuReorder(k2,y.pid,before);nmGeSync(k2);}
 function nmSuNats(){var c=curScen();var a=c&&c.f?Object.keys(c.f):[];try{if(typeof btActive==='function'&&btActive()&&BT.app){var hu=btOpp(BT.app);if(a.indexOf(hu)>=0)return [hu];}}catch(e){}return a;}
 function nmSuNew(){if(nmSuOppBlock())return;var k=nmGeFreeSlot();if(!k){btToast('空いている編成(A〜Z)がありません');return;}var sv=nmGeSaved(k,NM_SU.nat);if(sv){sv.pickerNat=NM_SU.nat;}NM_SU.slot=k;nmSuDraw();}
@@ -55186,6 +55343,7 @@ table.iftC{border-collapse:separate!important;border-spacing:2px!important}
 table.iftC td,table.iftC th{border-radius:3px;cursor:pointer;height:28px}
 table.iftC td.ik{background:#5a1a1a!important;color:#ffc0b8!important}table.iftC td.ic{background:#5a3512!important;color:#ffcf90!important}table.iftC td.im{background:#3c3412!important;color:#f0dc80!important}table.iftC td.ip{background:#173b24!important;color:#a0e8b4!important}
 table.iftC .ihi{box-shadow:inset 0 0 0 2px #66ccff88}table.iftC .ihx{box-shadow:inset 0 0 0 3px #ffe040!important;font-weight:900}
+#mfAdvB{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9600;width:min(560px,calc(100vw - 90px));padding:8px 12px;border-radius:10px;background:#0d1520f2;border:1px solid #ffd24a;color:#e8eef4;box-shadow:0 6px 24px #000c}#mfAdvB .rtRow{display:flex;align-items:center;gap:8px}#mfAdvB .umB{height:34px;padding:0 14px;background:#14171d;border:1px solid #2a3340;border-radius:8px;color:#e8eef4;font:inherit}
 </style>
 <script id="mfTvUi">
 /* v575(sample-ui40) */
