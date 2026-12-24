@@ -3381,8 +3381,7 @@ var SCN=[] /* ASLFULL Phase1: SK用データを削除 */;
 
 
 // ===== 指揮官誕生テーブル =====
-var PROMO_DRM={
-   GER:-1, SOV:1   };
+var PROMO_DRM={GER:-1,USA:-1,GBR:-1,SOV:1,ITA:1}; /* A18.2 */
 // 修正後dr→誕生指揮官
 var PROMO_TABLE=[
   {max:1, ldr:"8-1"},
@@ -8426,7 +8425,7 @@ var APP_VERSION_HIST_v11243="ASLSK3M-v11.243";
 var APP_VERSION_HIST_v11244="ASLSK3M-v11.244";
 var APP_VERSION_HIST_v11245="ASLSK3M-v11.245";
 var APP_VERSION_HIST_v11246="ASLSK3M-v11.246";
-var APP_VERSION="ASLFULL-v0.577"; // v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊から(sample-ui22)。 v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* を移植)と地図の自軍・敵軍のカウンター(sample-ui21)。v555 は sample-ui20 で使用(未取り込み)
+var APP_VERSION="ASLFULL-v0.578"; // v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊から(sample-ui22)。 v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* を移植)と地図の自軍・敵軍のカウンター(sample-ui21)。v555 は sample-ui20 で使用(未取り込み)
  // v554: (ダルマ指摘「パネルのデザインが SK3 とあっていない」→ SK3 を実測して作り直し: 射撃は指示カードの上の 1 行(攻撃 ▶ 合計→列/DRM ▶ 目標 ▶ 結果の見込み ▶ 🎲射撃/取消)、確認の画面なし、結果は SK3 の結果カード(ダイス・国籍の絵・ユニットごと)、分割はカードの中、ボタンは SK3 の btBtn、LOS の結果カードは出さない) 対戦 ② 射撃パネル(地図の上で判定 → 目標に反映、両軍とも)・指示カードに状態・中身を直す・DC・Set DC・Low Crawl・Opportunity Fire・分割・白兵戦。対戦の処理のポップアップを SK3 の見た目に。対戦中はスポット判定を自動で開かない。 v553: ⑥ 対戦モードの土台(SK3 の準備のポップアップ・下のバー・指示カード・対戦メニュー。進行と判定はフル版の対戦 S.solo)。BV126 を対戦に足す(OB の範囲に置く・「?」)。 v552: マルチ判定 OBA(C1。接触・維持・札・AR→SR→FFE・誤差・FFE の解決。判定は旧 OBA と同じ S.oba を使い、目印は地図をタップ)を新しい画面で。ボグ・煙幕の 🎲 が効かなかった不具合を直す。 v551: マルチ判定 ボグ判定・ボグ解消(D8.21・D8.3・B23.41)・人力移動(C10.3)・煙幕を置く(歩兵の煙幕手榴弾 A24.1・車両の煙幕装置 D13・車両の煙幕手榴弾 D13.35)を新しい画面で。 v550: マルチ判定 爆薬(置く・投げる A23.6・爆発・AFV への Position DR)を新しい画面で。インラインのボタンからマルチ判定の状態が見えなかった不具合(v546〜v549)を直す(ダルマ「実施」)。 v549: マルチ判定 白兵戦(SK3 と同じ部隊分け: 組み分け・複数の攻撃・不意打ち→攻撃→反映。歩兵が車両を・車両が歩兵を)・PAATC・車両が相手の AFV のヘクスへ(D2.6)を新しい画面で。潰走に敵ユニット選択・砲/車両の向き(CA)・LOS 妨害マーカー・手で引く経路(SK3 と再照合。ダルマ「実施」)。 v548: マルチ判定 潰走・阻止を新しい画面で(SK3 と同じ地図の流れ: 潰走ヘクス→敵を置く→行き先の番号・匍匐・阻止の赤→経路→阻止の NMC。経路は対戦の潰走と同じ計算 ASLFULL_RT_API、A10.5〜A10.533。ダルマ「実施」)。 v547: マルチ判定 回復・修理・回収を新しい画面で(回復は SK3 と同じ部隊でまとめて判定。指揮官回復・自己回復を自動で選ぶ(A10.6・A10.63・A18.11)・原DR12 の損耗・指揮官誕生。修理は SW・砲・車両の主砲/機銃・Shock/UK、回収は CX・夜。ダルマ「実施」)。 v546: マルチ判定 MC・PTC を新しい画面で(SK3 と同じ部隊でまとめて判定。指揮官が先・指揮修正は自動・LLMC/LLTC・ELR はシナリオから。1 ユニットずつ・クラス低下・損耗も。スポット判定の結果から B のユニットで開く。ダルマ「実施」)。 v545: マルチ判定のボード(SK3 v1351 の nmHq と同じ形・実測値。フル版のタイル: OBA・煙幕を置く・回収・カウンターを足し、車両が目標の AFV へは外した。射撃の 4 つはスポット判定、ほかは作り直すまで旧タブ。ダルマ「実施」)。 v544: スポット判定の軽対戦車兵器を作り込み(旧軽対戦車兵器タブの設定を全部・画面は新規。目標の種類 歩兵/砲/車両・PF チェック・撃つ側・目標・付随攻撃/NTC)。地図の高さが軽対戦車兵器の計算に入っていなかったのを直した(ダルマ「実施」)。 v543: スポット判定の砲・車両の主砲・車載機銃を作り込み(旧砲撃/装甲戦闘車両タブの設定を全部・画面は新規。使える項目は旧タブの画面から判定。特別な判定=始動・煙幕の展張・Motion Status Attempt、結果のあとの Possible Shock の NTC・CE 乗員への付随攻撃。ダルマ「わかりやすく 使いやすく 実施」)。 v542: スポット判定の目標の地形・LOS の妨害をタイルでまとめて操作(合計を見出しに・自動に戻す)・「その他の修正」は右の列のボタンで開き全幅に・撃つ側と目標を左右 2 列(ダルマ「実施」)。 v541: スポット判定の歩兵・SW の射撃を作り込み(旧射撃タブでできた設定を全部、画面は新規。旧タブへのリンクは外した。ROF の続き・残留 FP 攻撃も。ROF の続きの隣接 PBF・同ヘクス TPBF を A7.21 どおりに。ダルマ「実施」)。 v540: スポット判定 ③-2(車両の主砲・機銃・砲・軽対戦車兵器。砲撃/装甲戦闘車両/軽対戦車兵器タブの計算をそのまま使う。向きは車体・砲塔、命中の場所は C3.9。ダルマ「実施」)。 v539: スポット判定(③-1 歩兵・SW の射撃。フル版の射撃タブの計算をそのまま使う)・カウンター配置(ダルマ「実施」、DRM は B)。 v538: ヘクスメニュー(長押し/右クリック。LOS・移動・残骸・煙幕は種類から(A24)・火災・マーク・情報。ダルマ「実施」)。 v537: メインマップ中心の画面(SK3 v1351 のツールバー・ステータスバー・メインメニューを移植。旧タブは右の「旧タブ」から。ダルマ「実施」)。 v536: 白兵戦の攻撃を分ける(A11.12: ATTACKER が先に宣言、ユニットは 1 回だけ)・SMC の単独攻撃(A11.14)・Infiltration は攻撃ごと(A11.22)。 v535: Set DC(A23.7: 全 MF・Hazardous Movement −2・dr ≤ US#。後のプレイヤーターンの射撃フェイズに 6 ヘクス以内・LOS・2 ヘクス以上・NTC で起爆、36 FP −3・TEM なし)。 v534: アプリが Opportunity Fire を指定する(A7.25: PFPh の最後に、撃たず・動かない部隊)。アプリの見込みで Opportunity Firer は AFPh の半減・Assault Fire なし(A7.24・A7.36)。 v533: 潰走のときに姿を見せる隠蔽の部隊をユニットごとに選ぶ(A10.533・A12.11、残りは ? のまま)。アプリも必要なユニットだけ見せる。 v532: DC を上下の階の Location にも置く(階段で上・下の階は 1 MF、上の階からは同じ建物の隣のヘクスの同じ階。置く階が 2 つ以上ならあなたが選ぶ)。 v531: アプリが DC を置くために敵の隣まで動く(A23.3、置く MF は隣に着いた残りの MF で払う・急速歩移動も使う・目標は ? の中身を見ずに選ぶ)。 v530: 潰走などは Known の敵だけ(A10.533)・隠蔽の敵の Location への潰走は押し戻し(A12.15)・隠蔽の部隊は潰走の時に姿を見せられる・アプリは ? の中身を見ずに目標を選ぶ(A12.11、OB でいちばん多い分隊 1 個とみなす)。 v525〜v529: ダルマ提供の版。 v524: iPad 横のカウンター 45px・編成ボタン 45×45・選択中の状態ボタンを正方形・軽対戦車兵器 45px・UPDATE のポップアップ・MAP の選択枠・編成の登録でポップアップなし。 v523: 英雄の −1 は Normal Range のときだけ(A15.24)。 v522: 射撃相手の移動と ASL 射撃方法を 1 列 4 ボタンに。 v521: アプリのアイコンを Squad Leader の箱絵に。 v520: SS の部隊のカウンターを実物と同じ独軍の色(SS の印つき)に。 v519: 国名「フィンランド軍」を「芬蘭軍」に、ASLAKEX の呼び名を ASL_SK3_EX に。 v518: iPad の画面の余白・タブ・ターン表(高さ 80)を ASL_SK3_EX v260 に合わせる。 v517: 最上部の画像を差し替え(EN・JA・LOG・UPDATE・FULL、OUTPUT に14セグ表示)、電子パネルの縦幅・文字14px・余白6px、同じ3連ボタンの電子パネルを統合、3連ボタンの行を固定、JUDGE の右を ROLL DICE、最下部のボタンを非表示、iPad 横の判定を修正。 v516: iPad 横でも MAP タブのツールバーを常時表示。 v515: 空の枠を隠す、余白を 6px にそろえる。 v514: ターン表の右の画像でシナリオの日本語訳カードへ。 v513: en/ja に緑のランプ、ターン表のフォルダー画像でシナリオカードを開く。 v512: 最上部の画像を差し替え、log・en・ja・MEMORY スイッチ(最新版に更新)を押せるように。 v511: iPad 横でもメインタブとフェイズのボタンを固定、固定の top を env() で直接。 v510: ステータスバーの分だけ下げる(帯で塞ぐ)・シナリオカードの閉じる・タブを移ったら最上部へ。 v509: 臨機射撃以外の目標車両の移動は「Motion +2」、最下部に「最新版に更新」。 v508: iPad 横で Elite と未熟な乗員のカードを横 1 列に。 v507: フォルダー画像をターン表の左端に、捕捉を目標・砲・車両の変更でリセット。 v506: ヘッダーの LOG・EN・AUTO・HELP を非表示。 v505: 車両煙幕展張判定・自車の車両ステータスを折りたたみ式に、車両・砲のカウンターのボタンをカウンターの幅に、名前の色と選択表示。 v504: ターン表の右端のフォルダー画像を枠の縦幅いっぱいに。 v503: ターン表の右端に選んでいるシナリオのフォルダーの画像。 v502: iPad 縦のターン表のマスを 24×24 に。 v501: iPad 縦の 7 セグ表示の縦を 28 に(カウンタータブの国ごとの合計もパネルごと 28)。 v500: iPad 縦の 7 セグ表示の縦を 32 に。 v499: 砲撃タブの射撃ユニットの位置(林/建物)を見やすく。 v498: デジタルパネルの横幅を均等に。 v497: 折りたたみの見出しで用語の文字が離れる不具合(Terrain & DRM など)。 v496: 保存の見出しの字の大きさ・積み重ねの超過のデザイン・デジタルパネルを自動縮小で 1 列。 v495: iPad 縦のテンキー 6×2(32×32)・デジタルパネルの自動折り返しと高さそろえ。 v494: 射撃タブの左右を同じ幅・車両と砲のチップを VASL のカウンターに。 v493: カウンタータブの決め方を隠す・選択中の説明を折りたたみ・設定は初めオフ。 v492: 全タブの縦幅 40 のボタンを 32 に。 v491: メインタブのボタンの縦幅を 32 に。 v490: 射撃タブ(iPad 縦)の選択中のユニットのボタンをカウンターの幅に。 v489: 射撃タブ(iPad 縦)の選択中の状態ボタンを 32×32 で固定。 v488: 全タブのユニット・SW のチップを VASL のカウンター画像に(SVG から 4 倍で描き直し)。 v487: 射撃タブ(iPad 縦)のレンジのテンキー 3×4・選択中を 1 列・FP とレンジの表示を 2 桁。 v486: Field Promotion の士気(Morale Level、Fanatic +1)と Fanatic の指揮官(A10.8・A18.2)。 v485: Opportunity Fire(A7.25)・Field Promotion(A18.11)。 v484: 英雄の FP・DRM(A15.24)、アプリの DC 設置(A23.3)。 v483: ダミー(A12.11)。 v482: 隠蔽(A12)の取得・喪失・発見。 v481: Heat of Battle(A15)の自動化と狂乱(A15.4)。 v480: DC(A23)の設置・起爆・投げる。 v479: 射撃タブの過積載・負傷した SMC(A17)・射撃タブの選択中の表示。 v478: 先攻をダイスで決める(シナリオ B)。 v477: FT のある射撃の自動判定(エリート・目標の FT 数)。 v476: LLMC/LLTC(A10.2)を自動で。 v475: 対戦モードの条文チェック(範囲外・A4.14・A10.4・A8.1・士気値・Control・Fanatic・工場)。 v474: 狙撃兵の画面の説明・マップを見る・盤の外の目標(A14.21)・射撃パネル中のお知らせを後回し。 v473: あなたの射撃をマップだけで完結(射撃パネル)。 v472: 過積載の反映もれ(アプリの移動計画・潰走・射撃タブ)。 v471: 過積載の攻撃 +1・防御 −1 DRM(A5.12・A5.131)。 v470: 過積載の Location に入る +MF(A5.11)。 v469: あなたの突撃・白兵戦の条文チェック。 v468: あなたの部隊の潰走に A10.4〜A10.53 を掛けた。 v467: 撃つを押したとき、撃てる敵へ LOS OK の線を出す。 v466: 対戦中の MAP タブでツールバーと帯を常時表示(iPad 縦)。 v465: アプリの部隊をあなたが撃たせられた不具合を修正。 v464: 対戦中の MAP タブではメインタブを固定しない(iPad 縦)。 v463: 合流ボタンを LOS の右に(下のまとめるは外す)。 v462: 対戦中のポップアップを日本語の文に・CLR で選択を全解除・分割をポップアップに。 v461: 狙撃兵の置けるヘクスを地図に表示するボタン。 v460: iPad 縦でポップアップがメインタブ・固定ボタンの下に隠れないように。 v459: 日本語のメッセージに OK ボタン(押すと消える)。 v458: 狙撃兵を置くときの案内をひとつに。 v457: プレイ前に狙撃兵を置くまで回復フェイズを始めない・進めない(A14.2)。 v456: フェイズの 4 ボタンの固定を射撃・砲撃・車両・軽対戦車兵器タブで。 v455: 射撃フェイズの 4 ボタンの固定は射撃タブだけ(タブを変えたら必ず消す)。 v454: iPad 縦の射撃フェイズの 4 ボタンを全タブで常時表示。 v453: アプリの潰走を階ごとに(A10.51)、階段越しの射撃(B23.26)。 v452: iPad 縦の射撃フェイズのボタンを射撃タブだけ、メインタブの直下に固定(ラベルは含めない)。 v451: 狙撃兵を地図で置くときに確認のポップアップ。 v450: App 自動の速さを一段遅く(遅い 2.8 秒・普通 1.6 秒・速い 0.9 秒)。 v449: 英訳のない日本語のトーストを日本語の文で表示。 v448: 部隊の階(地上・レベル 1・レベル 2、B23.2・B23.4・B23.42)。 v447: 狙撃兵の有効な攻撃を見送って置き直す(A14.2)。 v446: シナリオのボタンに APP(アプリと対戦のポップアップ)、対戦開始で MAP へ移って自動スクロール。 v445: ↕ の x1.5・x2.0 は表示枠だけを広げる(拡大率は変えない)。 v444: 「次へ(App)」をポップアップの中に。 v443: Heat of Battle の画面の色を落ち着いた色に。 v442: ↕ ボタンに倍率を足して表示。 v441: マップの ↕ で表示枠の高さ x1.5・x2.0、NORMAL/LARGE を廃止。 v440: iPad 縦のキット 2 列・帯の折り返し、狙撃兵の置き場所の条件(A14.2)と置き直し。 v439: iPad 縦向き(メインタブ 5・5・6、マップ下の段の並び、射撃のフェイズを上に固定)。 v438: iPad 縦向き(ASL_SK3_EX v181 と同じやり方)・MAP とシナリオの縦向きの並び。 v437: iPad 縦向きの判定(幅の上限なし)・メインタブの固定を fixed で。 v436: iPad 縦向き(メインタブ 6 列・上に固定・LOG/EN/AUTO/HELP を隠す)。 v435: 用語のポップアップ(ルールガイドの用語集・タップで表示)。 v434: 一時停止中はカウンターを隠す・Gusts の延焼は現れたターンの Blaze を除く。 v433: 煙のカウンター(種類・置いた側・漂う煙)、風と Gusts、Blaze からの脱出の選択、白兵戦の撤退の選択。 v432: 煙と火災をアプリと対戦の判断・進行に(煙 +1 MF・FFMO なし・消える時期、Blaze に入れない/出る、AFPh の延焼)。 v431: 白兵戦の Infiltration をその場で・Partial Kill の Random Selection・捕獲は守る側が選ぶ・Ambush の撤退を選べる。 v430: 白兵戦の Ambush・SW の破壊・Infiltration・捕獲、狙撃兵の振った側ボタン。 v429: 狙撃兵を地図で選ぶ間はポップアップを出さず案内の帯。 v428: DM を残す(A10.62)・潰走前の SW 放棄(A10.4)・指揮官の同行潰走(A10.711)。 v427: 回復フェイズの注記の直し。 v426: 回復フェイズにあなたの回収・回復・修理の一覧・狙撃兵の配置の案内・手動にするを外す。 v425: 長押しの詳細からあなたの回復・フェイズが変わったら A/B を消す。 v424: App の自動操作に ▶️1手ずつ(▶️ 次へ)・App の狙撃兵が自動で始まらない不具合・狙撃兵の地図で選ぶ。 v423: 帯の App の右にアプリの国籍。 v422: Melee のヘクスへの射撃は両軍に効く(A11.15)・Melee の部隊は妨害しない・隠蔽した部隊は Melee に縛られない・混乱した護衛/Disrupted の撤退(A11.16)。 v421: 潰走の降伏(A20.21)・捕虜と護衛(A20.5)・No Quarter(A20.3)。 v420: シナリオタブの やり直す/やめる を削除し MAP の帯へ一本化・やり直し後は MAP の先頭へ。 v419: 監査修正(古いポップアップ・リスタート時の掃除)+帯に 対戦開始/対戦終了。 v418: 最上部タイトル画像を差し替え。 v417: アプリの白兵戦フェイズ(A11: CCT・指揮官は一人でないとき・CX/混乱/撤退の DRM・SMC FP1・混乱は撤退か除去・生き残れば Melee)。 v416: アプリの突撃フェイズ(A4.7: 混乱/Pin/Melee は前進不可・困難地形は CX(A4.72)・敵ヘクスへ入ると白兵戦)。 v415: アプリの潰走(A10.5〜A10.53: 6MF・最寄りの森/建物・敵に近づかない/隣に入らない・Interdiction・Low Crawl・潰走できなければ除去)を段階表示。
 // v414: アプリの前進射撃フェイズ(AFPh)を段階表示。AFPh の FP ½(A7.24)、MPh に動いた MMG/HMG は撃てない(A4.41)。
 // v413: アプリの防御射撃フェイズ(DFPh)を 1 射撃ずつ段階表示(準備射撃と同じ型)。
@@ -32307,9 +32306,12 @@ function REF_PAGE(){
   h+='<div class="card" style="padding-bottom:8px"><div class="sh"><div style="flex:1;min-width:0;align-self:stretch;min-height:28px;overflow:hidden;position:relative;background:#000;border:1px solid #404040;border-radius:3px">'+textMarqueeHTML(scenSummaryMarqueeText(),'blu')+'</div></div>';
   // v11.319(Kato指示「IFT/TEM/CCT/損耗等/GUN/LATW/捕捉/AFV 1列目4ボタン・2列目3ボタンに変更」): 従来は3列グリッド(3+3+1)。1段目4個・2段目3個の2段構成に変更
   if(S.refSub==="acq")S.refSub="cct"; /* v575: SK3 と同じ並び(CCT と捕捉は続けて出す) */
-  h+='<div class="btns" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">'+[['ift','IFT'],['tem','TEM'],['cct','CCT＋'+T('捕捉')],['smc',T('兵士')+'・'+T('損耗')],['gun',T('砲')+'・LATW'],['afv',T('車両')]].map(function(q){return '<button class="b sm xs'+(S.refSub===q[0]?' on':'')+'" onclick="RefSub(\''+q[0]+'\')">'+q[1]+'</button>';}).join('')+'</div></div>';
+  h+='<div class="btns" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">'+[['ift','IFT'],['tem','地形(TEM)'],['mf','移動力'],['cct','CCT＋'+T('捕捉')],['smc',T('兵士')+'・'+T('損耗')],['conc','隠蔽'],['gun',T('砲')+'・LATW'],['afv',T('車両')],['smk','煙幕・火災']].map(function(q){return '<button class="b sm xs'+(S.refSub===q[0]?' on':'')+'" onclick="RefSub(\''+q[0]+'\')">'+q[1]+'</button>';}).join('')+'</div></div>';
   if(S.refSub==="ift")h+=REF_IFT_CARD();
   else if(S.refSub==="tem")h+=REF_TEM_CARD();
+  else if(S.refSub==="mf")h+=REF_MF_CARD();
+  else if(S.refSub==="smk")h+=REF_SMK_CARD();
+  else if(S.refSub==="conc")h+=REF_CONC_CARD();
   else if(S.refSub==="cct")h+=REF_CCT_CARD()+REF_ACQ_CARD();
   else if(S.refSub==="smc")h+=REF_SMC_CARD();
   else if(S.refSub==="gun")h+=REF_GUN_CARD();
@@ -32392,76 +32394,195 @@ function REF_IFT_CARD(){
   return h;
 }
 
+// ═══ v578(sample-ui43): 早見表をフル版のルール(ASLRB 2024 の B・A24・B25・A12・C3〜C7・D の表)で作り直し ═══
+function rfT(head,rows,o){o=o||{};var h='<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="ift-table rfT" style="font-size:'+(o.fs||13)+'px;border-collapse:separate;border-spacing:0"><tr>';
+  head.forEach(function(c,i){h+='<th style="color:#4499ee;'+(i===0?'position:sticky;left:0;z-index:2;background:#10141b;text-align:left;':'')+'padding:5px 7px;white-space:nowrap">'+c+'</th>';});h+='</tr>';
+  rows.forEach(function(r,i){var bg=i%2?'#141922':'#0f131a';h+='<tr>';if(r.sep){h+='<td colspan="'+head.length+'" style="background:#1c2230;color:#c8a032;font-weight:bold;text-align:left;padding:4px 7px">'+r.sep+'</td></tr>';return;}
+    r.forEach(function(c,j){var L=(o.left||[]).indexOf(j)>=0;h+='<td style="background:'+bg+';color:'+(j===0?'#e2e8f0':L?'#9fb2c8':'#ccddee')+';padding:5px 7px;'+(j===0?'position:sticky;left:0;z-index:1;text-align:left;font-weight:bold;'+(o.w0?'min-width:'+o.w0+'px;':'white-space:nowrap;'):L?'text-align:left;min-width:'+(o.lw||180)+'px;':'text-align:center;white-space:nowrap;')+'">'+c+'</td>';});h+='</tr>';});
+  return h+'</table></div>';}
+function rfC(t,b){return '<div class="card"><div class="sh">'+t+'</div>'+b+'</div>';}
+function rfN(t){return '<div style="font-size:12.5px;color:#9fb2c8;line-height:1.6;margin-top:5px">'+t+'</div>';}
+function rfS(key,L){return '<div class="card" style="padding-bottom:8px"><div class="btns" style="display:grid;grid-template-columns:repeat('+L.length+',1fr);gap:4px">'+L.map(function(q){return '<button class="b sm xs'+(S[key]===q[0]?' on':'')+'" onclick="RfSub(\''+key+'\',\''+q[0]+'\')">'+q[1]+'</button>';}).join('')+'</div></div>';}
+function RfSub(k,v){S[k]=v;Draw();}
+/* B. TERRAIN CHART: [番号,名前,c=隠蔽地形 r=回復-1 両方cr,LOS,TEM(直接/間接),歩兵,騎兵,馬車,二輪,装甲車,全装軌,半装軌,トラック,着火/延焼,築城,備考] ■=ヘクス全体が LOS に影響 */
+var RF_TER=[
+['1','開豁地','','—','FFMO −1','1','1','1','3','3','1','1','4','—','可','高度の優位があるときは FFMO なし'],
+['2','砲弾孔','','—','+1 ©','1 か 2','2','2','2+COT X','2+COT','COT','COT','4+COT','—','可','1 MF で入ったら開豁地と同じ'],
+['3','道路','','—','DOT','1','1','1','½','½[BU 1]','½[BU 1]','½[BU 1]','½[BU 1]','—','舗装: 塹壕・隠した地雷 不可','道路の速さで入ったら FFMO'],
+['4','切り通しの道(Sunken Road)','','Depression','FFMO −1','2 R','2 R','NA R D','NA R','NA R D','NA R D','NA R D','NA R D','—','塹壕 不可','Crest にいない部隊に'],
+['5','高い道(Elevated Road)','','1 レベル','FFMO −1','2 R','2 R','NA R D','6 X R P','NA R D','5 R D','5 R D','NA R D','—','塹壕 不可','高度の優位がないとき'],
+['6','橋','','妨害','FFMO −1 / +1','NA R','NA R','NA R','NA R','NA R D','NA R D','NA R D','NA R D','—','塹壕・隠した地雷 不可','LOS が道路の絵だけを通れば FFMO、ほかは +1。TEM は +1'],
+['7','滑走路','','—','−1','1 R','1 R','1 R','3 R','3 R','1 R','1 R','4 R','—','鉄条網・Roadblock だけ','どの射撃フェイズでも。装甲目標には NA'],
+['8','下水道','','となりの下水道だけ','−2 / NA','ALL @','NA','NA','NA','NA','NA','NA','NA','—','不可',''],
+['9','壁','','半レベル','+2 / +1 ©','1+COT','1+COT','NA','NA P','NA','1+COT','NA','NA','—','—',''],
+['9','生垣','','半レベル','+1 / 0 ©','1+COT','1+COT','NA','NA P','3+COT B','1+COT','2+COT B','NA','—','—',''],
+['9.5','ボカージュ','','1 レベル','+2 / +1 ©','2+COT','NA','NA','NA','NA','Z+COT B','NA','NA','—','—',''],
+['9.6','斜面の壁・生垣','','半レベル','壁 +2 / +1 ©<br>生垣 +1 / 0 ©','W','W','NA','W','W','W','W','NA','—','—','低い側の部隊には Wall Advantage も TEM もない'],
+['9.7','サボテンの生垣','','半レベル','+1 / 0 ©','Y','NA','NA','W','W','W','W','NA','—','—','壁・生垣のヘクス辺'],
+['10','丘','','1〜4 レベル','DOT','DOT h','DOT h','DOT h','DOT H','DOT H','DOT H','DOT H','DOT H','—','可','ほかの TEM がなければ高度の優位 +1'],
+['11','崖','','—','−2 / NA','登る','NA','NA','NA','NA','NA','NA','NA','—','—','登っている部隊に。ほかは DOT'],
+['12','繁み','c','妨害','0','2 R','2 R','2 R','4 R','4 R','2 R','2 R','6 R','9 / 6','可','深雪では開豁地'],
+['12.7','ぶどう畑','c','■ 妨害','0','2 R','2 R','2 R','4 R','4 B R','2 B R','2 B R','6 B R','9 / 6','可 f',''],
+['13','林','cr','1 レベル','+1 / −1','2 R','4 C R','ALL B R','NA P R','ALL B R','ALL B か Z D R','ALL B R','ALL B R','9 / 7','可','ボグ判定は道路・VBM・Trailbreak でないとき'],
+['14','果樹園','c','■ 1 レベル か 妨害','0','1','1','1','3 R','3 R','1 R','1 R','4 R','11 / 9','可','4〜10 月は高い所への LOS に 1 レベル。2 レベル高ければ妨害は最大 +1'],
+['14.7','サボテン畑','c','■ 半レベル','+1','3 R','3 R','3 R','9 R','9 R','3 R','3 R','12 R','12 / 10','可 f','果樹園のヘクスに(SSR)。いつも季節内'],
+['14.8','オリーブ林','c','■ 1 レベル か 妨害','+1','2 R','2 R','2 R','6 R','6 R','2 R','2 R','8 R','11 / 9','可 f','果樹園のヘクスに(SSR)。いつも季節内。1 レベルは高い所への LOS だけ'],
+['15','麦畑','c','妨害','0','1½','1½','1½','4','4','1','1','5','10 / 6','—','妨害は 6〜9 月。MF・MP は 4〜9 月'],
+['16','沼','c','妨害','0','ALL @','ALL C','NA','NA','NA','NA','NA','NA','—','不可','HE の FP は半分'],
+['16','干潟(Mudflat)','','妨害','0','2','2','NA','P','NA','NA','NA','NA','—','不可','HE の FP は半分'],
+['17','岩場(Crag)','','■ 妨害','+1','2','4 C','NA','NA','NA','NA','NA','NA','—','鉄条網だけ',''],
+['18','墓地','','■ 妨害','+1','1','2 C','NA [1]','4 [1]','NA [1]','Z B [1]','NA [1]','NA [1]','—','可','[ ] は墓地の道路のヘクス辺から'],
+['19','谷(Gully)','','Depression','DOT','2','2','ALL','4+COT','4+COT','2+COT','3+COT','6+COT BB','—','可','開豁地でなければ +COT'],
+['20','小川(Stream)','','Depression','DOT','2/3/4 ◆','2/3/4','ALL BB','4+COT X ◆','4+COT BB','2+COT BB','3+COT BB','6+COT BB','—','地雷・鉄条網だけ','乾いた川 / 浅い / 深い'],
+['21','水(Water Obstacle)','','レベル −1','FFMO −1','ALL @','ALL','ALL','NA','NA','NA','NA','NA','—','不可','歩いて渡れるときだけ(B20.8)'],
+['22','窪地(Valley)','','レベル −1','DOT','DOT','DOT','DOT','DOT','DOT','DOT','DOT','DOT','—','可','上がるときは h・H'],
+['23','木造建物','cr','1〜3½ レベル','+2','2','NA','NA','NA P','NA','Z B','NA','NA','7 / 8','地雷だけ','間接射撃は、目標より上のレベル 1 つごとに +1'],
+['23','石造建物','cr','1〜3½ レベル','+3','2','NA','NA','NA P','NA','Z B','NA','NA','8 / 9','地雷だけ','同上。車両の数字は道路・VBM でないとき'],
+['24','瓦礫','c','■ 半レベル','+2 か +3','3','NA','NA','NA P','NA','Z B','NA','NA','木 7/8・石 8/9','不可','木造か石造かは建物と同じ'],
+['25','火災(Blaze)','','■ 煙','DOT','NA','NA','NA','NA','NA','NA','NA','NA','—','—','煙の妨害 +3、燃える残骸は +2'],
+['26','鉄条網','','—','DOT','COT','NA','NA','NA','4+COT B','2+COT B','4+COT B','4+COT B','—','—','出るのは MPh・RtPh だけ'],
+['27','たこつぼ','','—','+2 / +4 ©','COT','1+COT','1+COT','2+COT','2+COT','COT','COT','4+COT','—','—','下に入る・出るのに 1 MF'],
+['27','塹壕(Trench)','r','—','+2 / +4 ©','COT','1+COT','NA','NA','NA','B','NA','NA','—','—','下に入る・出るのに 1 MF'],
+['28','地雷原','','—','DOT','COT','COT','COT','COT','COT','COT','COT','COT','—','—','地雷の攻撃に TEM はない'],
+['29','Roadblock','','半レベル','+2 / +1','1+COT','1+COT','NA','NA','NA','NA','NA','NA','—','—','となりの建物・林につながる'],
+['30','トーチカ','cr','—','種類と LOS による','COT','COT','COT','COT','COT','COT','COT','COT','—','—','下に入る・出るのに 1 MF 余計'],
+['32','線路(GLRR・EmRR・ElRR・SuRR)','','—/半/1 レベル/Depression','FFMO −1','下の表','下の表','下の表','下の表','下の表','下の表','下の表','下の表','—','塹壕 不可','高度の優位・Crest がないとき'],
+['32.5','貨車','c','1 レベル(カウンターは ■)','+2','2','NA','NA','NA P','NA','NA','NA','NA','8 / 9','塹壕 不可','つながっていないヘクス辺は除く。VBM でないとき'],
+['32.57','壊れた貨車','c','■ 半レベル','+2','3','NA','NA','NA P','NA','Z B','NA','NA','7 / 8','不可','木造の瓦礫カウンターで示す'],
+['33','小川＋林','cr','1 レベル [—]','+1 / −1 [FFMO −1]','4/5/6 [2/3/4]◆','4/5/6 [2/3/4]','M [ALL]','NA P ◆ [7]','M [7]','M B か Z+3 [3]','M [4]','M [10]','9 / 7','地雷・鉄条網だけ','Crest にいない部隊に。[ ] は小川の中で、LOS が小川のヘクス辺を通るとき'],
+['33','小川＋繁み','c','妨害 [—]','0 [FFMO −1]','4/5/6 [2/3/4]◆','4/5/6 [2/3/4]','M [ALL]','11 ◆ [7]','11 [7]','5 [3]','6 [4]','16 [10]','9 / 6','地雷・鉄条網だけ','同上'],
+['33','小川＋果樹園','c','1 レベル か 妨害 [—]','0 [FFMO −1]','3/4/5 [2/3/4]◆','3/4/5 [2/3/4]','M [ALL]','10 ◆ [7]','10 [7]','4 [3]','5 [4]','14 [10]','11 / 9','地雷・鉄条網だけ','LOS は果樹園と同じ'],
+['34','塔のヘクス','','SSR','DOT','1+COT','NA','NA','NA P','NA','Z B','NA','NA','DOT','地雷だけ',''],
+['34','塔の Location','r','SSR','0','1 レベルに 1','NA','NA','NA','NA','NA','NA','NA','7 / 8','不可','高度の優位がないとき'],
+['35','まばらな林(Light Woods)','cr','1 レベル か 妨害 +2','+1 / −1','2 R','4 C R','ALL B R','NA P R','ALL B R','ALL B か z D R','ALL B か z D R','ALL B R','9 / 7','可','1 レベルは高い所への LOS だけ'],
+['36','PFZ(ぶどう畑)','c','■ 妨害','0','2 R','2 R','2 R','4 R','4 B R','2 B R','2 B R','6 B R','9 / 6','可 f','Prepared Fire Zone'],
+['36','PFZ(開豁地)','','—','FFMO −1','1','1','1','3','3','1','1','4','—','可','高度の優位があるときは FFMO なし'],
+['37','がれき(Debris)','c','■ 妨害','+1','2','NA','NA','NA P','NA','zz B','NA','NA','—','可',''],
+['D10','残骸','','■ 妨害','+1 ©','COT','COT','DOT +1','DOT','DOT +1','DOT +1','DOT +1','DOT +1','—','—','車両・残骸 1 つごと。道路で入るなら +2']];
 function REF_TEM_CARD(){
-  var h="";
-  // ─── TEM ───
-  h+='<div class="card">';
-    h+='<div class="sh">TEM '+T('地形効果修正値')+'</div>';
-  var terrains=[
-    {t:T("開豁地・道路"),v:0,mf:"1MF"+T("(道路+1MF)"),l:T("妨害なし"),lc:"#334466"},
-    {t:T("繁み"),v:0,mf:"2MF",l:"+1DRM",lc:"#4a6a44"},
-    {t:T("麦畑(6〜9月)"),v:0,mf:"1.5MF",l:"+1DRM",lc:"#4a6a44"},
-    {t:T("果樹園"),v:0,mf:"1MF",l:"+1DRM",lc:"#4a6a44"},
-    {t:T("林ヘクス内"),v:1,mf:"2MF",l:T("LOS遮断"),lc:"#aa3322",block:true},
-    {t:T("丘(高度優位)"),v:1,mf:"COT×2"+T("(登坂)"),l:T("妨害なし"),lc:"#334466"},
-    {t:T("木造建物"),v:2,mf:"2MF",l:T("LOS遮断"),lc:"#aa3322",block:true},
-    {t:T("石造建物"),v:3,mf:"2MF",l:T("LOS遮断"),lc:"#aa3322",block:true},
-    {t:T("煙幕手榴弾"),v:0,mf:"+1MF"+T("(内)"),l:"+2DRM",lc:"#4a6a44"},
-    {t:T("完全煙幕"),v:0,mf:"—",l:"+3DRM",lc:"#4a6a44"}
-  ];
-  h+='<div style="display:grid;grid-template-columns:1fr auto auto auto;gap:1px;background:#1a1a2e;border:1px solid #404040;border-radius:3px;overflow:hidden;font-size:14px">';
-  h+='<div style="background:#000000;padding:4px 6px;color:#8899aa;font-size:14px;letter-spacing:0.1em">'+T('地形')+'</div>';
-  h+='<div style="background:#000000;padding:4px 6px;color:#8899aa;font-size:14px;text-align:center">TEM</div>';
-  h+='<div style="background:#000000;padding:4px 6px;color:#8899aa;font-size:14px;text-align:center">MF</div>';
-  h+='<div style="background:#000000;padding:4px 6px;color:#8899aa;font-size:14px;text-align:center">LOS</div>';
-  terrains.forEach(function(r,i){
-    var bg=i%2===0?'#0d0d14':'#0a0e18';
-    var vc=r.v===0?'#334466':r.v===1?'#4499ee':r.v===2?'#c8a032':'#cc4444';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#ccddee;border-top:1px solid #1a1a2e">'+r.t+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:'+vc+';text-align:center;font-weight:bold;border-top:1px solid #1a1a2e">'+(r.v===0?'±0':'+'+r.v)+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#8899aa;text-align:center;border-top:1px solid #1a1a2e">'+r.mf+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:'+r.lc+';text-align:center;border-top:1px solid #1a1a2e'+(r.block?';font-weight:bold':'')+'"">'+r.l+'</div>';
-  });
-  h+='</div></div>';
-
-  // ── SK#1 QRDC版 Terrain Effects Chart ──
-  h+=(S.lang==='en'?'<div class="card"><div class="sh">Terrain Effects Chart (SK#1 QRDC)</div>':'<div class="card"><div class="sh">Terrain Effects Chart（SK#1 QRDC）</div>');
-  h+='<div style="overflow-x:auto"><table class="ift-table" style="font-size:14px;white-space:nowrap">';
-  h+='<tr><th style="color:#8899aa;text-align:left">'+T('地形種別')+'</th><th style="color:#8899aa">MF Costs</th><th style="color:#8899aa">TEM</th><th style="color:#8899aa">Hindrance</th><th style="color:#8899aa">Rally Bonus</th><th style="color:#8899aa;text-align:left">'+T('備考')+'</th></tr>';
-  [
-    [T("開豁地"),"1","+0",T("なし"),T("なし"),""],
-    [T("果樹園"),"1","+0","+1/hex",T("なし"),T("固有地形。ヘクス辺越し射撃も妨害対象。累積+6でLOS遮断")],
-    [T("道路"),"1","+0",T("なし"),T("なし"),T("全MFを道路ヘクス辺のみで消費した場合+1MF道路ボーナス")],
-    [T("麦畑"),"1.5","+0","+1/hex",T("なし"),T("6〜9月のみ。それ以外は開豁地扱い。累積+6でLOS遮断")],
-    [T("森"),"2","+1",T("obstacle"),T("あり"),""],
-    [T("森・道路「道路上」"),"1","+0",T("なし"),T("あり"),T("道路部分はLOSを遮断しない")],
-    [T("森・道路「森内」"),"2","+1",T("obstacle"),T("あり"),T("道路利用ユニットには森のMF/TEMは不適用")],
-    [T("木造建物（茶）"),"2","+2",T("obstacle"),T("あり"),""],
-    [T("石造建物（灰）"),"2","+3",T("obstacle"),T("あり"),""]
-  ].forEach(function(r,i){
-    h+='<tr style="background:'+(i%2===0?'#0a0e18':'#0d1020')+'"><td style="text-align:left;color:#ccddee">'+r[0]+'</td><td style="color:#8899aa">'+r[1]+'</td><td style="color:#c8a032;font-weight:bold">'+r[2]+'</td><td style="color:#4499ee">'+r[3]+'</td><td style="color:#8899aa">'+r[4]+'</td><td style="text-align:left;color:#556677;white-space:normal">'+r[5]+'</td></tr>';
-  });
-  h+='</table></div></div>';
-
-  // ── MF/PP Chart ──
-  h+='<div class="card"><div class="sh">MF/PP Chart</div>';
-  h+='<div style="font-size:14px;color:#556677;margin-bottom:5px">'+T('未熟兵MMCの基本MFは3（急速歩5）。新兵(G)は指揮官同行時に減算なし（6/急速歩8）、徴集兵(C)は指揮官同行時も−1（5/急速歩7）')+'</div>'; // v11.238: 3.3.1 Unit Movement Factor Chart
-  h+='<div style="overflow-x:auto"><table class="ift-table" style="font-size:14px;white-space:nowrap">';
-  h+='<tr><th style="color:#8899aa;text-align:left">'+T('移動ユニット')+'</th><th style="color:#8899aa">Alone</th><th style="color:#8899aa">Alone CX</th><th style="color:#8899aa">With Leader</th><th style="color:#8899aa">CX With Leader</th></tr>'; // v11.335(各タブ監査(11)): 公式Unit Movement Factor Chart(SK4 3.3.1)は「基本/指揮官同行/急速歩(指揮官なし)/急速歩+指揮官同行」の4列のみ。旧「CX With Leader」列(公式表になく移動タブのMF計算とも不一致)を削除し、旧「CX With CX Leader」列を「CX With Leader」(=急速歩+指揮官同行)に改称
-  [
-    ["MMC (PP≤2)",4,6,6,8],
-    ["MMC (PP3)",4,5,6,8], // v11.239: 急速歩+指揮官同行列をIPC3(3+1−1)で再計算。移動タブの計算と統一
-    ["MMC (PP4)",3,4,6,7],
-    ["MMC (PP5)",2,3,5,6],
-    ["MMC (PP6)",1,2,4,5],
-    ["MMC (PP7)",0,1,3,4]
-  ].forEach(function(r,i){
-    h+='<tr style="background:'+(i%2===0?'#0a0e18':'#0d1020')+'"><td style="text-align:left;color:#ccddee">'+r[0]+'</td><td style="color:#c8a032;font-weight:bold">'+r[1]+'</td><td style="color:#c8a032;font-weight:bold">'+r[2]+'</td><td style="color:#c8a032;font-weight:bold">'+r[3]+'</td><td style="color:#c8a032;font-weight:bold">'+r[4]+'</td></tr>';
-  });
-  h+='</table></div></div>';
+  if(!S.refTer)S.refTer='inf';
+  var h=rfS('refTer',[['inf','歩兵・騎兵'],['veh','車両'],['key','記号'],['rr','線路']]);
+  if(S.refTer==='rr')return h+rfC('B32 線路の MF・MP',rfT(['','歩兵','騎兵','馬車','二輪','装甲車','全装軌','半装軌','トラック'],[
+    ['GLRR(地面)','1<br>[DOT]','1<br>[1+COT]','2<br>[1+COT]','2<br>[1+COT]','3<br>[2+COT]','2<br>[1+COT]','2<br>[1+COT]','5<br>[5+COT]'],
+    ['EmRR(盛り土) D','1<br>[DOT]','1<br>[1+COT]','2<br>[1+COT]','2 L<br>[2+COT]','3 L<br>[3+COT]','2 L<br>[2+COT]','2 L<br>[2+COT]','5 L<br>[6+COT]'],
+    ['ElRR(高架) D O','1<br>[h]','1<br>[h1]','2<br>[h1]','2 L<br>[NA]','3 L<br>[NA]','2 L<br>[5+COT B]','2 L<br>[5+COT B1]','5 L<br>[NA]'],
+    ['SuRR(切り通し) D S','1<br>[1+COT]','1<br>[2+COT]','2<br>[NA]','2<br>[NA]','3<br>[NA]','2<br>[NA]','2<br>[NA]','5<br>[NA]']])
+    +rfN('上: 線路のヘクス辺を越えて線路を使う(GLRR のヘクス辺を越えて線路を使わない歩兵・騎兵は COT)。[ ]: 線路でないヘクス辺から、踏切も使わない。<br>B1 ボグ判定 +1 / D 車両・残骸のあるヘクスと VCA 変更の MP が 2 倍(二輪を除く) / h 高いレベル 1 つごとに 2 倍 / h1 2×(1+COT) / L 半レベル上がるなら +1 MP / O 一車線の橋のルール(B6.4〜.431、VCA の制限なし) / S 切り通しの道のルール(B4.43)。ほかに書いてなければ舗装道路のルール'));
+  if(S.refTer==='key')return h+rfC('地形表の記号(B. TERRAIN CHART)',rfT(['記号','意味'],[
+    ['<span style="color:#ff7a6a">赤い名前</span>','隠蔽地形(A12.12)'],['<u>下線の名前</u>','回復の DRM −1(A10.61)'],['TEM の「/」','後ろは間接射撃の TEM。直接と違うときだけ書く'],['■','絵ではなくヘクス全体が LOS に影響する(Inherent Terrain、B.6)'],['@','APh には入れない'],['◆','深い小川: 歩兵は CX になる。二輪は入れない'],['©','同じヘクスの地形とは重ねない(LOS の妨害は別)'],
+    ['B','入る・中で VCA を変えるときにボグ判定'],['BB','Depression でないヘクス辺から出るときにボグ判定'],['C','騎兵は突撃できない'],['COT','入る地形のコスト'],['D','車両・残骸のあるヘクスに入る、VCA を変える MP の割り増しが 2 倍'],['DOT','ヘクスのほかの地形による'],['f','砂漠の盤で、砂がなければ塹壕掘りの DRM +2(F.1・F.1B)'],
+    ['FFMO','開豁地を動く歩兵に −1'],['h','高いレベル 1 つごとに MF が 2 倍(建物の中のレベル移動は 1 MF)'],['H','高いレベル 1 つごとに +4 MP(道路なら +2)'],['M','Minimum Move が必要'],['NA','入れない'],['P','押して入れる'],['R','道路・滑走路・轍のヘクス辺からなら、そのコスト'],['W','壁・生垣と同じ'],['X','Wreck Check の dr'],['Y','Minimum Move・匍匐・Difficult Terrain への前進でだけ越えられる'],['Z / z / zz','MP の 1/2 / 1/3 / 1/4']],{left:[1],lw:240}));
+  var inf=S.refTer==='inf',rows=RF_TER.map(function(r){var c=r[2].indexOf('c')>=0,u=r[2].indexOf('r')>=0,n='<span style="color:#7f93aa;font-weight:normal;font-size:11px">B'.replace('>B',r[0].charAt(0)==='D'?'>':'>B')+r[0]+'</span> <span style="'+(c?'color:#ff7a6a;':'')+(u?'text-decoration:underline;text-underline-offset:3px':'')+'">'+r[1]+'</span>';
+    var tem='<b style="color:#ffd24a">'+r[4]+'</b>';return inf?[n,tem,'<b>'+r[5]+'</b>',r[3],r[6],r[7],r[13],r[14],r[15]]:[n,tem,r[8],r[9],'<b>'+r[10]+'</b>',r[11],r[12],r[15]];});
+  h+=rfC('B. 地形表　'+(inf?'歩兵・騎兵・馬車の MF':'車両の MP'),rfN('<span style="color:#ff7a6a">赤</span> = 隠蔽地形(A12.12)、<u>下線</u> = 回復 −1(A10.61)、TEM の「/」の後ろは間接射撃、■ = ヘクス全体。ほかは「記号」')+rfT(inf?['地形','TEM','歩兵','LOS','騎兵','馬車','着火/延焼','築城','備考']:['地形','TEM','二輪','装甲車','全装軌','半装軌','トラック','備考'],rows,{left:[inf?8:7],lw:210,w0:120}));
   return h;
 }
-
+function REF_MF_CARD(){
+  if(!S.refMf)S.refMf='inf';
+  var h=rfS('refMf',[['inf','歩兵'],['veh','車両']]);
+  if(S.refMf==='inf'){
+    var row=function(n,base,ipc,pp){return [n+' '+pp+' PP'].concat([{},{dt:1},{ldr:1},{ldr:1,dt:1},{ldr:1,dt:1,ldrDt:1}].map(function(o){return Math.max(0,aslMoveMf({base:base,ipcBase:ipc,pp:pp,ldr:o.ldr,dt:o.dt,ldrDt:o.ldrDt}).mf);}));};
+    var rs=[];[3,4,5,6,7,8].forEach(function(p){var r=row('MMC',4,3,p);if(p===3)r[0]='MMC 3 PP 以下';if(p===3){var r2=row('MMC',4,3,2);r2[0]='MMC 2 PP 以下';rs.push(r2);r[0]='MMC 3 PP';}rs.push(r);});
+    h+=rfC('歩兵の MF と PP(A4.1・A4.4・A4.5)',rfT(['','そのまま','急速歩','指揮官と一緒','MMC だけ急速歩<br>指揮官と一緒','指揮官も急速歩'],rs)
+      +rfN('分隊・HS・操作班の MF 4、SMC 6(負傷 3)。指揮官と始めから終わりまで一緒に動く MMC は +2(A4.12)。急速歩は +2 で CX、途中で宣言すると +1(A4.5)。歩兵の上限は 8 MF。<br>IPC: MMC 3・SMC 1。SMC 1 つは一緒に動く部隊に IPC を足せる。CX は IPC −1(A4.52)。IPC を 1 PP 超えるごとに −1 MF。SMC は 2 PP まで(A4.42)。<br>道路だけを動けば +1 MF(B3.4)。未熟兵は 3 MF。Green は指揮官と一緒なら 6、Conscript は 5(A19.31)、急速歩の Conscript は 7 まで(A4.5)。狂乱は 8 MF。混乱した部隊の潰走は 6 MF、負傷した SMC は 3。'))
+      +rfC('CX(A4.51・A4.52)',rfT(['','効果'],[['なる','急速歩(A4.5)・Difficult Terrain への前進(A4.72)・深い小川(B20.43)など'],['攻撃','IFT・TH の DR +1、CC は自分 +1・自分への攻撃 −1'],['dr','Labor の DR +1。SW の手持ち確認(PF・MOL・ATMM)・煙幕手榴弾・捜索・回収・不意打ち +1'],['移動','IPC −1、Difficult Terrain へ前進できない、次の急速歩もできない'],['外れる','混乱したとき。次の自分の手番で、準備射撃を終えた・Opportunity Fire を宣言した・動いた・TI になったとき。残っていれば MPh の終わり']],{left:[1],lw:240}));
+  }else h+=rfC('車両の地形以外の MP(D2)',rfT(['行動','MP'],[
+    ['始動(Motion でないとき、D2.12)','1'],['停止(D2.13)','1'],['VCA を 1 ヘクススパイン変える(D2.11)','1'],['　林・建物・瓦礫の中で','2'],['車両・残骸のあるヘクス 1 つごと(D2.14)','+1'],['　道路の速さで入るなら','+2'],['BU で道路のヘクス(D2.16)・砲を引く(C10.1)','1 ヘクス 1'],['Minimum Move(D2.15)','ALL、Motion で終わる'],
+    ['後進 全装軌 / トラック / 装甲車(D2.21)','COT の 4 / 3 / 2 倍'],['VBM(D2.3)','1 辺ごとに COT×2'],['VBM 中の VCA 変更(D2.33)','1、必ず新しいヘクス・辺へ'],['HD Maneuver(D4.22)','+2'],['歩兵を乗せる・降ろす(D6.4・D6.5)','MP の 1/4'],['OVR(D7.1)','COT と MP の 1/4(切り上げ)'],['ボグから出る(D8.3)','色 dr×白 dr か ALL(全装軌でなければ ×2)'],['煙幕装置(D13.2)','成功すれば 1'],['砲をつなぐ・外す(C10.11)','1/2、M# に○なら 2/3(切り上げ)'],['急な高さの中間レベル(B10.51)','上り 4・下り 2'],['全装軌が Factory の中(B23.742)','MP の 1/4 とボグ判定']],{w0:180})
+      +rfN('MP が赤い車両は始動の DR 12 で走行不能(D2.51)。敵 AFV のいるヘクスに入るには、LOS の外から入るか、原 DR 5 で撃破か Shock にできること(D2.6)。'))
+    +rfC('ESB(D2.5)',rfN('MPh に 1 回、全装軌だけ。増やすのは MP の 1/4 まで(切り捨て)。DR + 増やした MP + 国の DRM ≧ 12 で走行不能。')+rfT(['作った国','DRM'],[['米・チェコ','0'],['ソ連・中国','+1'],['英・独','+2'],['仏・伊・ほか','+3']]))
+    +rfC('HD Maneuver の dr(D4.22)',rfT(['修正後 dr','Hull Down になる辺'],[['1 以下','3 辺まで'],['2','2 辺まで'],['3','1 辺']])+rfN('BU +1、★ CT・ソ連の CT AFV +2、Armor Leader の修正、配置のときの試み −1'));
+  return h;
+}
+function REF_SMK_CARD(){
+  if(!S.refSmk)S.refSmk='smk';
+  var h=rfS('refSmk',[['smk','煙幕'],['fire','火災・天候'],['rub','瓦礫・除去作業']]);
+  if(S.refSmk==='smk')h+=rfC('A24 煙幕(SMOKE)',rfT(['カウンター','修正','高さ','置ける時','弱い風','強い風'],[
+    ['煙(白)','+3','2 レベル','砲・OBA が PFPh の始め(A24.5)。置いた側の次の PFPh の始めに Dispersed に裏返す','A','B'],
+    ['煙 Dispersed(白)','+2','2 レベル','砲・OBA が DFPh の始め。置いた側の次の PFPh の始めに取り除く','C','B'],
+    ['煙 Dispersed(灰)','+2','2 レベル','弱い風で、白い煙・残骸・火災の風下に次の AFPh にできる(A24.61)','—','D'],
+    ['WP(白)','+2','4 レベル','米・英・日・中の砲・OBA が PFPh の始め。NMC(下の注)','E','B'],
+    ['WP Dispersed(白)','+1','4 レベル','米・英・日・中の砲・OBA が味方のどの射撃フェイズでも始めに。NMC','F','B'],
+    ['WP Dispersed(灰)','+1','4 レベル','弱い風で、白い WP の風下に AFPh にできる','—','D'],
+    ['煙幕手榴弾','+2','2 レベル','自分の MPh、dr ≦ 煙幕指数。同じ Location 1 MF・となり 2 MF(A24.1)。MPh の終わりに取り除く(A24.11)','G','H'],
+    ['WP 手榴弾','+1','4 レベル','同上で煙幕指数 −1(A24.3)。NMC','G','H'],
+    ['火災 / 燃える残骸','+3 / +2','4 レベル','いつもある。カウンターは要らない(B25.2)','I・K','J']],{left:[3],lw:260})
+    +rfN('WP の NMC は置いた Location にいる部隊だけ(流れた所では起きない)。NMC の色 dr が 6 なら CH(A24.31)。<br>手榴弾: dr 6 ならその部隊の MPh は終わり。1 レベル上のとなりには別の dr 1〜3 で置け、4〜6 なら自分の Location に置く(A24.1)。'))
+    +rfC('風の影響',rfT(['記号','内容'],[['A','次の AFPh の始めに、風下の 3 ヘクスに灰の煙 3 つ(A24.61)'],['B','置けない。盤にあれば取り除く(A24.6)'],['C','次の AFPh の始めに、風下の 2 ヘクスに灰の煙 2 つ'],['D','盤にあれば取り除く'],['E','次の AFPh の始めに、風下の 2 ヘクスに灰の WP 2 つ'],['F','次の AFPh の始めに、風下の 1 ヘクスに灰の WP 1 つ'],['G','風上のとなり 3 ヘクスには置けない(A24.1)'],['H','置けない(同じ建物の中から中へは別、A24.6)'],['I','次の AFPh の始めに、風下に灰の煙 2〜3 つ(B25.2)'],['J','煙はない(B25.63)'],['K','高さが 2 レベルになる(A24.4)']],{left:[1],lw:240}));
+  else if(S.refSmk==='fire')h+=rfC('B25.5 環境条件(EC)',rfT(['dr','EC','EC の修正'],[['≦ 0','雪','−3'],['1','泥','−3'],['2','Wet','−2'],['3','Moist','−1'],['4','Moderate','0'],['5','Dry','+1'],['≧ 6','Very Dry','+2']]))
+    +rfC('着火(Kindling)と延焼',rfT(['地形','着火 DR ≧','延焼 DR ≧'],[['木造建物・木造の瓦礫','7','8'],['石造建物・石造の瓦礫','8','9'],['林','9','7'],['林の道路','—','8'],['繁み・ぶどう畑','9','6'],['麦畑','10','6'],['果樹園・オリーブ林','11','9'],['サボテン畑','12','10']])
+      +rfN('<b>着火の試み(B25.11)</b> 準備射撃として扱う。EC・HS/操作班 −1・SMC −2・MOL +2・指揮修正・Fortified の建物 −1。<br><b>HE の火災(B25.13)</b> 瓦礫にならない原 KIA のあと、着火 DR + EC ≧ 着火の数で Flame。<br><b>延焼(B25.6)</b> 毎 AFPh、1 ヘクス 1 回、いちばん高い修正で。高い所へ +1・低い所へ −1・直接つながっていない −2・Fortified の建物へ −1・EC・弱い風なら風向き。'))
+    +rfC('風(B25.63・B25.65)',rfT(['','内容'],[['風の強さ dr 1〜3','風なし'],['dr 4〜5','弱い風: 風向きの図の修正'],['dr 6','強い風: となりの 3 ヘクスに自動で延焼'],['Wind Change DR 2','風の変化の dr: 1 時計回り 1・2 時計回り 2・3 反時計 1・4 反時計 2・5 強くなる・6 弱くなる'],['DR 12','突風: Flame がとなりへ広がり、Blaze 1 つは 2 ヘクス先へ(B25.651)']],{left:[1],lw:240})+rfN('向きの変化は、弱い風か強い風があるときだけ。風なしより弱く、強い風より強くなるときは、弱い風になる。'));
+  else h+=rfC('B24.11 HE で瓦礫になる',rfN('70mm 以上の HE で原 KIA が出たら dr。dr ≦ 原 KIA の数で瓦礫(石造は dr +1)。<br>下のレベルは次の dr ≧ 6 で崩れる(瓦礫の上にある屋上以外のレベル 1 つごとに +1)。<br>落ちる瓦礫(B24.12): 色 dr ≧ 7 で広がり、白 dr が向き(地面より上の、屋上以外のレベル 1 つごとに色 dr +1)。'))
+    +rfC('B24.7 除去作業(Clearance)',rfN('瓦礫・Flame・鉄条網・地雷・Set DC・Roadblock。修正後 DR ≦ 2 で成功')+rfT(['DRM','条件'],[['−1','分隊が行う'],['−1','手伝う HS・操作班 1 つごと(分隊は −2)。英雄は地雷・Set DC・鉄条網だけ'],['±x','指揮官 1 人の指揮修正(1 人だけのときはなし)'],['−2','工兵の分隊 1 つごと(HS は −1)。地雷・Set DC・鉄条網だけ'],['−5','ブルドーザー 1 台ごと。瓦礫・Flame・Roadblock だけ'],['−x','Labor の修正(B24.8)'],['±z','EC の修正。Flame だけ']],{left:[1],lw:240}));
+  return h;
+}
+function REF_CONC_CARD(){
+  var A='隠蔽を失う',h=rfC('A12.121 隠蔽の喪失と取得',rfN('いちばん近い、LOS のある Good Order の敵地上部隊までの距離で見る。取得は Good Order か混乱していない敵で見る。上が失う条件、下が取る条件。')+rfT(['','16 以内<br>隠蔽地形','16 以内<br>ほか','17 以上<br>隠蔽地形','17 以上<br>ほか','LOS なし<br>隠蔽地形','LOS なし<br>ほか'],[
+    ['歩兵(砲の操作でない)','A B C D<br>取れない','A B C D<br>取れない','E<br>取得 I','E<br>取れない','F<br>取得 J','F<br>取得 K'],
+    ['据えつけた砲と操作部隊','A C D G<br>取れない','A C D G<br>取れない','A G<br>取れない','A G<br>取れない','F<br>取得 J','F<br>取得 K'],
+    ['車両(PRC)・据えつけていない砲・騎兵・馬・自転車','A B C D<br>取れない','H<br>取れない','A B<br>取れない','H<br>取れない','F<br>取得 J','F<br>取得 K'],
+    ['築城(HIP だけ)','H L<br>取れない','H L<br>取れない','L<br>取れない','H L<br>取れない','L<br>取れない','L<br>取れない']],{w0:110}));
+  h+=rfC(A+'条件',rfT(['','内容'],[
+    ['A','混乱・HS に減る・負傷・狂乱・過積載・捕虜。Assault Movement でない移動。CC で攻撃(不意打ちで目標を除去・捕獲したときは別、A11.4)。敵の歩兵・騎兵が MPh・RtPh に同じ Location に入ろうとした。Detection で前の Location に戻された(A12.15)。Bypass で終わった車両への PAATC に失敗(A12.42)。IFT で PTC 以上(車両は対応する結果、対人地雷は別)。砲の命中を受けた車両。敵の捜索に成功された。Mopping Up された建物のダミー。車両が入ってきた PAATC に失敗(A12.41)。Sniper の dr・WP の NMC'],
+    ['B','本人・PRC・操作部隊が、開豁地に移動・前進・離脱する(A10.531)、Motion にいる、車両の MP・MF を使う、撃つ・射撃を指揮する、煙幕発射器を撃つ(試みるだけなら別、D13.3)'],
+    ['C','ほかの行動をする(無線・野戦電話、観測、PAATC、SW・砲の修理、SW を捨てる、Set DC の NTC は別)。塹壕掘り・着火・Deploy・Recombine・Sniper/PF/MOL/ATMM の確認・回復・指揮修正を使う・除去作業・煙幕手榴弾など'],
+    ['D','Opportunity Fire を宣言する、CA を変える、操作部隊が固有の FP・SW を撃つ'],
+    ['E','混乱・減る・狂乱・負傷・過積載、MC に失敗、IFT で PTC 以上(対人地雷は別)、Sniper の dr・WP の NMC'],
+    ['F','混乱・減る・負傷、MC に失敗、敵の捜索に成功された、Mopping Up された建物のダミー'],
+    ['G','IFE を使う。砲を撃って原 TH DR の色 dr が、1〜16 ヘクスで 5 以上・17 以上で 6(いちばん近い Good Order の敵から砲までの距離)。距離 0 で撃つ。無反動砲はいつも失う(C12.22)'],
+    ['H','自動で失う'],['L','中の部隊が「?」・HIP を失う、または守りの DRM を使う']],{left:[1],lw:280}))
+    +rfC('取る条件',rfT(['','内容'],[['I','Good Order で、修正後の隠蔽 dr ≦ 5(A12.122)'],['J','Good Order なら取る'],['K','Good Order なら取る。混乱していない敵の地上部隊が 16 ヘクス以内にいれば、隠蔽 dr ≦ 5 が必要']],{left:[1],lw:240}))
+    +rfC('隠蔽 dr の修正(A12.122)',rfT(['drm','理由'],[['+x','部隊、持っている砲・馬の US#'],['±z','同じ Location でいちばんよい指揮官の指揮修正(1 人だけのときはなし、A10.7)'],['+1','Lax'],['−y','いるヘクスの TEM と妨害(ヘクス辺の TEM は数えない)'],['−1','Stealthy'],['−2','日本軍(G1.63)']],{left:[1],lw:240}))
+    +rfC('捜索(A12.152、MMC だけ)',rfN('dr = 捜索できないヘクスの数')+rfT(['drm','理由'],[['−1','Stealthy の捜索部隊 1 つごと'],['−1','1 HS を超える HS 相当 1 つごと'],['±x','参加した指揮官のうち、いちばんよい指揮修正'],['+1','Lax・CX の部隊 1 つごと(それぞれ)'],['+2','日本軍に(建物・瓦礫だけは別、G1.63)']],{left:[1],lw:240})+rfN('捜索・Mopping Up の損害(A12.154): dr ≦ 1 で IFT の K'));
+  return h;
+}
+function REF_AFV_THDRM_SECTION(){
+  return REF_TH_DRM()
+   +rfC('命中部位(C3.9・D3.2)',rfT(['','TH DR'],[['砲塔','色 dr ＜ 白 dr'],['車体','色 dr ≧ 白 dr']])+rfN('間接射撃(ATT・OBA)は IFT の原 DR で部位を決める(C1.55)。'))
+   +rfC('同じヘクスから撃ったときの目標面(D3.2)',rfT(['色 dr','目標面'],[['1〜2','背面'],['3〜4','側面'],['5〜6','前面']]))
+   +rfC('フェイズと Motion による射撃(D3)',rfT(['','MG','FT','砲(TH)','注'],[['PFPh 停止','全部','全部','修正なし',''],['PFPh Motion','撃てない','撃てない','撃てない',''],['MPh 停止','1/2','全部','C・C1・C2','ATT なし・CA は MP で変える'],['MPh 停止していない','1/4','1/2','C4','同上、Case L なし'],['DFPh・First Fire 停止','全部','全部','修正なし',''],['DFPh・First Fire Motion','1/2','1/2','C4','ATT・Case L なし'],['AFPh 停止','1/2','全部','B(動いていない)・C','ROF・集中射撃なし'],['AFPh Motion','1/4','1/2','C4','ATT・Case L・ROF・集中射撃なし'],['CCPh 停止','全部','—','—',''],['CCPh Motion','1/2','—','—','Melee に入っていない敵歩兵に']],{left:[4],lw:150})+rfN('ATT が使えないとき、スタビライザーのない砲は捕捉も失う(C6.55)。FT の TK# は変わらない。'));
+}
+function REF_AFV_DESTRUCT_SECTION(){
+  var IS='Im<sup>H</sup> / Sh<sup>T</sup>',h='';
+  h+=rfC('C7.7 AFV の撃破表',rfT(['修正後 DR','爆弾・直接射撃','DC','FT・MOL','MG','間接射撃','対人地雷','対戦車地雷','CC'],[
+    ['TK# の半分以下 ᴬ','炎上','炎上','炎上','炎上','炎上','Im','炎上','炎上'],['TK# 未満 ᴬ','撃破','撃破','炎上','撃破','撃破','Im','撃破','撃破'],['TK# と同じ',IS,IS,'撃破 ᴬ','Stun',IS,'Im','撃破','Im'],['HE で TK# +1',IS,IS,'—','—',IS,'—','—','—'],['HE 以外(HEAT も)で TK# +1','Shock の可能性','—','—','—','—','—','—','—']],{w0:120})
+    +rfN('「TK#」は、間接射撃では IFT の K、地雷では 1KIA、CC では CCV に必要な数。H 車体・T 砲塔、Im 走行不能、Sh Shock。<br>ᴬ CS# が赤い AFV は、炎上かどうかを見るときだけ −1。DC は位置 DR が必要(C7.346)。MG は 12.7mm・15mm・航空機も。車体のいちばん弱い AF が 0 なら、地雷には装甲なしの車両として扱う。'));
+  h+=rfC('装甲なしの車両の撃破表',rfT(['修正後 DR','爆弾・直接射撃','FT・MOL','対人地雷・砲以外・間接射撃・DC','対戦車地雷','CC'],[['数字の半分以下','炎上','炎上','炎上','炎上','炎上'],['数字未満','撃破','炎上','撃破','炎上','撃破'],['数字と同じ','Im','撃破','Im','炎上','Im']])+rfN('「数字」は TK#・IFT の ★車両の行・1KIA・CCV。対戦車地雷は KIA より大きければ撃破(B28.52)。'));
+  h+=rfC('C1.55 AFV への間接射撃(IFT の DRM)',rfT(['DRM','理由'],[['−1','AF が全部 4 以下'],['−1','OT の AFV'],['+1','AF が全部 8 以上']],{left:[1]}));
+  h+=rfC('D8.21 ボグ判定(DR + DRM ≧ 12 でボグ)',rfT(['DRM','理由'],[['+1','接地圧が中'],['+2','接地圧が高(○)'],['+1','砲(76〜107mm 迫撃砲は別)・トレーラーを引いている'],['+1','地面が柔らかい・泥・雪(舗装道路・建物、雪かきした道は別)'],['+1','深雪(同上)・吹きだまりを越える(E3.752)'],['+1','全装軌でない'],['+1','トラック型の MP'],['+1','急な高度の変化(Abrupt)'],['+1','深い小川から出る(水陸両用・防水でない)'],['+1','上がって林に入る'],['+1','Light Woods に MP の 1/3 で入る'],['+2','鉄条網に入る・中で VCA を変える'],['+3','林・墓地・木造建物・瓦礫に MP の半分で入る'],['+4','石造建物に MP の半分で入る']],{left:[1],lw:240})+rfN('同じ Factory の中で瓦礫でないヘクスへ動くときは、+3・+4 の代わりに +1(B23.742)。'));
+  h+=rfC('D8.3 ボグから出る',rfT(['色 dr','結果'],[['1〜4','出られる'],['5','Mired(以後の色 dr +1)'],['6〜7','走行不能']],{left:[1]})+rfN('始動の MP は色 dr×白 dr か ALL(全装軌でなければ ×2)。CE の AFV が手伝えば色 dr −1。'));
+  h+=rfC('C7.346 AFV への DC の位置 DR',rfT(['修正後 DR','結果'],[['5 以下','上面の AF(Aerial AF)を使う'],['6〜8','AF を使う'],['9〜11','乗員などへの攻撃だけ(効果の DR を振り直す)'],['12 以上','装甲のない部隊に地域射撃だけ']],{left:[1],lw:220})+rfT(['DRM','理由'],[['+2','Motion・停止していない AFV、隠蔽した目標'],['+2','投げた DC(停止していない乗り物から投げたら +3)'],['+1','CX'],['+1','車体の前面から'],['+1','AFV が CE'],['+1','AFPh に投げた(Opportunity Fire は別)'],['−1','車体の背面から'],['−2','走行不能の AFV、OT の AFV(それぞれ)'],['−2','同じヘクスで Bypass 中の車両'],['−1 / −2','高い所から(Case B、C7.22)']],{left:[1],lw:240}));
+  h+=rfC('Shock・Stun・Recall(C7.4・D5.34)',rfT(['','起きるとき','効果'],[['Shock','砲塔の TK# と同じ、HE・DC・FFE で TK# +1、P.Sh の NTC に失敗','すぐ停止・BU。動けない・撃てない。RPh の終わりに dr 2 以下で回復、3 以上で UK'],['UK','Shock が続く','次の RPh の終わりに dr 3 以下で回復、4 以上で残骸(乗員は助からない)'],['Stun','CE の乗員が MC に失敗、MG の TK# と同じ、Sniper の dr 2 など','すぐ停止・BU。その手番は動けない・撃てない。次の RPh から +1'],['Recall','CE の乗員に K/KIA・CR、Sniper の dr 1、1MT の Stun、2 回目の Stun','Stun と同じ。次の MPh から味方の盤端へ出る']],{left:[1,2],lw:200}));
+  return h;
+}
+function REF_TH_DRM(){
+  return rfC('C5 撃つ側の TH DRM',rfT(['Case','条件','DRM'],[
+    ['A <sup>S</sup>','CA を変えて撃つ、1 ヘクススパインごと(林・建物・瓦礫の中は 2 倍)。Bounding First Fire にはなし','T +1/+1/+1<br>ST +2/+1/+1<br>NT +3/+1/+1'],['B','AFPh に、その手番に新しいヘクスに入らないで撃つ(林・建物・瓦礫の中は +3)','+2'],['C <sup>L</sup>','Bounding Fire: Case B に足す','安定化 +1<br>T・ST +2<br>NT +3'],['C1 †<sup>L</sup>','Bounding First Fire、目標の LOS 内で 2.5〜3 MP','C +1'],['C2 †<sup>L</sup>','同、2 MP 以下','C +2'],['C3 †<sup>L</sup>','LATW を AFPh に / 瓦礫・1 階の建物から後方爆風の武器(それぞれ)','+2'],['C4 †<sup>L</sup>','Motion・停止していない射手: C・C1・C2 に足す','安定化 +1<br>ほか 小さい dr ×2'],['D <sup>L</sup>','Pin した射手・観測者(ROF・Case F なし)','+2'],['E †<sup>S</sup>','同じヘクスを撃つ(林・建物・瓦礫の中は 2 倍。J3・J4・L・M なし)','+2'],['F <sup>S</sup>','集中射撃(B# −2。B・D・AFPh・Stun・Pin はできない)','+2'],['G †<sup>L</sup>','Deliberate Immobilization(6 ヘクス以内、Case N なし、車体の命中が必要)','+5'],['H <sup>L</sup>','鹵獲・慣れない歩兵の操作(両方なら +4)。B# −2、赤の TH#','+2'],['I','BU の AFV(MA・SA だけ)','+1'],
+    {sep:'ほか'},['<sup>L</sup>','過積載: 車両・分隊 1 つ超えるごと(A5.12)','+1'],['<sup>L</sup>','包囲されている(A7.7)','+1'],['<sup>L</sup>','CX(A4.51)','+1'],['','観測射撃(C9.31)','+2'],['','VBM 中に TCA を側面へ・側面を越えて変える(D2.321)','+1'],['','VBM 中に TCA が側面と同じ(Case N があれば別)','Case A'],['','Stun(D5.34)','+1'],['<sup>L</sup>','指揮修正(A7.531)','±x']],{left:[1],lw:230}))
+  +rfC('C6 目標側の TH DRM',rfT(['Case','条件','DRM'],[
+    ['J <sup>L</sup>','動いている・Motion の車両、Dash の歩兵','+2'],['J1 <sup>L</sup>','動いている車両への First Fire、射手の LOS 内で 3 MP 以下','J +1'],['J2 <sup>L</sup>','同、1 MP 以下(J1 なし)','J +2'],['J3 <sup>L</sup>','FFNAM(J なし)','−1'],['J4 <sup>L</sup>','FFMO(J なし)','−1'],['K <sup>L</sup>','隠蔽した目標(地域射撃 C.4)','+2'],['L †','近距離 1 ヘクス / 2 ヘクス(停止していない・Motion の射手、目標にはなし)','−2 / −1'],['M','Bore Sight した Location(N・E なし)','−2'],['N <sup>G</sup>','捕捉した目標(G なし)','−1 / −2'],['O <sup>L</sup>','危険な移動をした目標(J はどれもなし)','−2'],['P <sup>L</sup>','目標の大きさ: とても小さい +2・小さい +1・大きい −1・とても大きい −2','+2〜−2'],['Q †<sup>L</sup>','TEM','TEM'],['R <sup>L</sup>','LOS の妨害・視界','妨害の数'],
+    {sep:'ほか'},['<sup>L</sup>','過積載の歩兵、分隊 1 つ超えるごと(A5.131)','−1'],['<sup>L</sup>','二輪に乗った兵(D15.5)','−1'],['<sup>L</sup>','騎兵(A13.5)','−2'],['<sup>L</sup>','水の中を進む車両(G13.422)','+2']],{left:[1],lw:230})
+    +rfN('† ATT では使わない / L 自分の TH 表を使う LATW にも使う / S SW には使わない / G 迫撃砲以外の SW には使わない'));
+}
+function REF_GUN_DRM_SECTION(){
+  var b=function(a,r){return a===r?'<b style="color:#ff7a6a">'+r+'</b>':a+' <b style="color:#ff7a6a">'+r+'</b>';};
+  return rfC('C3 TH 表(基本の TH#)',rfT(['目標','0-6','7-12','13-18','19-24','25-30','31-36','37-42','43-48','49-54','55+'],[
+    ['車両(VTT)','10 '+b(10,10),b(9,8),b(8,7),b(7,6),b(6,5),b(6,4),b(5,3),b(4,2),b(3,1),b(2,0)],['歩兵ほか(ITT)','8 '+b(8,8),b(7,6),b(6,5),b(5,4),b(4,3),b(3,2),b(2,1),b(1,0),b(0,-1),b(-1,-2)],['地域(ATT)'].concat([7,7,8,8,7,7,6,6,5,5].map(function(v){return b(v,v);})),
+    {sep:'C4 砲・弾による基本 TH# の修正'},['* の砲','0','0','−1','−1','−1','−1','−1','−1','−1','−1'],['L の砲','0','0','+1','+1','+1','+1','+1','+1','+1','+1'],['LL の砲','0','0','+1','+1','+2','+2','+2','+2','+2','+2'],['APDS・APCR','0','0','−1','−1','−2','−2','−3','−3','−4','−4'],['煙幕','+2','+2','0','0','0','0','0','0','0','0'],['57mm 以下','0','0','−1','−1','−2','−2','−3','−3','−4','−4'],['40mm 以下','0','0','−1','−1','−1','−1','−1','−1','−1','−1']])
+    +rfN('修正した DR ≦ TH# で命中。白 = 黒の TH#、<b style="color:#ff7a6a">赤</b> = 赤の TH#。40mm 以下の砲は 57mm 以下の行も足す。'))
+  +rfC('黒・赤の TH#(A25 国籍表)',rfT(['国籍','TH#'],[['独・英・日・米(1944〜)','黒'],['仏','黒(車両は赤)'],['米(〜1943)・ソ・伊・芬・枢軸小国・連合小国(ポーランドも)・中・パルチザン','赤'],['鹵獲した砲(A21.12)','赤'],['ATT','どの国も赤だけ'],['ATR・MG カウンター','黒(鹵獲は赤)']],{w0:200}))
+  +REF_TH_DRM()
+  +rfC('ROF',rfT(['','条件'],[{sep:'なくなる'},['・','残留 FP を置いた(A8.23)'],['・','迫撃砲以外が ATT で撃つ(C3.33)'],['・','AFPh に Opportunity Fire でなく撃つ(C5.2・A9.2)'],['・','Pin(C5.4)'],['・','Subsequent First Fire(A8.3)'],['・','ROF 0 の砲が CA を変えて撃つ(C2.5)。集中射撃のカウンターを置く'],{sep:'1 下がる(それぞれ)'},['・','IFE(C2.29)'],['・','鹵獲・慣れない操作(A21.12)'],['・','車両でない NT の砲が CA を変えて撃つ(76〜82mm 迫撃砲は別、C2.5)'],['・','迫撃砲の観測射撃(C9.31)'],['・','独軍砲の H#[9](German Ordnance Note B)']],{left:[1],lw:260}))
+  +rfC('CH・ありえない命中・複数命中',rfT(['','条件'],[['CH: ATT・VTT','原 TH DR 2(Deliberate Immobilization と MG の TK にはなし、C3.7)'],['CH: ITT','修正後 DR が修正後 TH# の半分未満。または原 DR 2 で、次の dr が 1 か修正後 TH# の半分以下'],['CH: FFE','原 IFT DR 2'],['ありえない命中(C3.6)','どう振っても当たらないとき、原 TH DR 2 で次の dr: 1 CH・2 砲塔・3 車体・4〜6 外れ'],['複数命中(C3.8)','40mm 以下など。CH でない命中がゾロ目なら、効果の DR を 2 つ振って選ぶ'],['過積載の車両(A5.132)','TH# を超えた数が車両の数未満なら、ほかの車両に命中'],['不発(C7.35)','TK の原 DR 12 は効果なし']],{left:[1],lw:240}));
+}
+function REF_GUN_DESTRUCT_SECTION(){
+  return rfC('C11.6 砲の撃破表',rfT(['','砲・爆弾・OBA','MG・IFE・小火器・FT・MOL・OVR','DC'],[['修正後 DR が KIA','撃破','SW・砲の無作為破壊','撃破'],['修正後 DR が K','故障と損耗(AP なら撃破)','—','故障と損耗'],['CH','撃破','—','—']])
+    +rfN('撃破 = 砲と操作部隊を除く。故障と損耗 = 砲は故障し、操作部隊は損耗。無作為破壊は A9.74。<br>KIA・K は、砲の盾の DRM を足す前の DR で見る(C11.4)。盾は FT・MOL だけの攻撃にはない(C11.51)。<br>引かれている・つないでいる途中の砲は、車両が撃破されたときだけ壊れる(C10.1〜.12)。Location に歩兵がいれば、誰も持っていない砲は間接射撃の KIA で無作為破壊を見る。'))
+  +rfC('C8.31 AP・HEAT の HE 相当 FP',rfT(['弾','FP'],[['AP 37mm 未満','1'],['AP 37mm 以上','2'],['BAZ・PIAT(HEAT)','8'],['PSK・PFk・独 37mm の H#[9]','12'],['PF','16'],['ほかの砲の HEAT','HE の 1 列左']])+rfN('AP は残留 FP を残さない。ATR が使えるのは 20mm だけ。PF・PFk・H#[9] も残留 FP を残さない。'))
+  +rfC('C8.4 Canister の FP',rfT(['砲','FP'],[['37mm','12'],['57mm','16'],['75mm','20'],['105mm','24']]))
+  +rfC('C6.5 捕捉を失う',rfT(['','条件'],[['・','砲がヘクスを出る、捕捉した目標に Bounding First Fire する(スタビライザーは別)'],['・','捕捉した目標を撃たずに CA を変える'],['・','砲(別の砲塔でない CMG も)がほかの目標を撃つ'],['・','故障、煙幕・Canister を撃つ、IFE を使う'],['・','操作部隊が混乱・Stun・Shock、固有の FP・SW を撃つ'],['・','目標が LOS からいなくなる(C6.15)']],{left:[1],lw:260}));
+}
 function REF_CCT_CARD(){
   var h="";
   // ─── CCT ───
@@ -32552,9 +32673,9 @@ function REF_SMC_MMC_COUNTER_DIAGRAM(){
     ["1",T("1人=SMC（指揮官）")],["2",T("士気値（9）")],["3",T("指揮修正値（-2）")],
     ["4",T("士気値。枠で囲まれている＝自己回復(Self-Rally)可能")],
     ["5",T("兵科クラス（E/1/2/C/G）")],["6",T("煙幕指数（Smoke Exponent）")],
-    ["7",T("火力（Firepower）。下線＝強行射撃(Assault Fire)可")],["8",T("通常射程（Normal Range）。下線があっても無視する")],
-    ["9",T("士気値（7/8）。下線＝ELR適用対象外")],["10",T("3人=分隊(Squad)／2人=半個分隊(HS)")],
-    ["11",T("未使用（表示のみ・ゲーム上の意味なし）")],["12",T("混乱時士気値。下線＝ELR適用対象外")]
+    ["7",T("火力（Firepower）。下線＝強行射撃(Assault Fire)可")],["8","通常射程(A1.22)。下線＝Spraying Fire ができる(A7.34)"],
+    ["9","士気値(A1.23)。下線＝ELR 5。ELR を超えた分隊は混乱した HS 2 つに、HS は壊乱になる(A19.13)"],["10",T("3人=分隊(Squad)／2人=半個分隊(HS)")],
+    ["11","BPV(A1.4)"],["12","混乱しているときの士気値(A1.4)。枠囲み＝自己回復できる(A10.63)"]
   ];
   h+='<div style="display:grid;grid-template-columns:16px 1fr;gap:5px 6px;font-size:14px;color:#8899aa;border-top:1px solid #1a1a2e;padding-top:6px;align-items:center">';
   legend.forEach(function(l){
@@ -32572,7 +32693,7 @@ function REF_SMC_CARD(){
   h+='<div class="btns" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">';
   h+='<button class="b sm xs'+(S.refSmcSub==="counter"?" on":"")+'" onclick="RefSmcSub(\'counter\')">'+T('カウンター')+'</button>';
   h+='<button class="b sm xs'+(S.refSmcSub==="elr"?" on":"")+'" onclick="RefSmcSub(\'elr\')">ELR/'+T('損耗')+'</button>';
-  h+='<button class="b sm xs'+(S.refSmcSub==="leader"?" on":"")+'" onclick="RefSmcSub(\'leader\')">'+T('指揮官発生/CX')+'</button>';
+  h+='<button class="b sm xs'+(S.refSmcSub==="leader"?" on":"")+'" onclick="RefSmcSub(\'leader\')">'+'指揮官誕生'+'</button>';
   h+='</div></div>';
   if(S.refSmcSub==="counter")h+=REF_SMC_COUNTER_SECTION();
   else if(S.refSmcSub==="elr")h+=REF_SMC_ELR_SECTION();
@@ -32633,7 +32754,7 @@ function REF_SMC_ELR_SECTION(){
   h+='<div style="background:#000000;padding:4px 7px;color:#cc4444;border-top:1px solid #1a1a2e">'+T('重傷・除去')+'</div>';
   h+='<div style="background:#000000;padding:4px 7px;color:#8899aa;border-top:1px solid #1a1a2e">'+T('カウンター除去。LLMC/LLTCが発生する可能性あり')+'</div>';
   h+='</div>';
-  h+='<div style="font-size:14px;color:#c8a032">※ '+T('指揮官にはELR超過クラス低下は発生しない。損耗後は能力値が1悪化するのみ')+'</div>';
+  h+='<div style="font-size:14px;color:#c8a032">※ '+'混乱していない指揮官が ELR を超えて MC に失敗すると、1 つ下の指揮官(9-2→9-1→8-1…)に替わって混乱する(A19.13)。6+1 は壊乱になる(A19.12)。操作班・英雄・コミッサール・もう混乱している部隊は替わらない(A19.11)'+'</div>';
   h+='</div>';
   return h;
 }
@@ -32642,7 +32763,7 @@ function REF_SMC_LEADER_SECTION(){
   var h="";
   // ── LEADER CREATION ──
   h+='<div class="card"><div class="sh">LEADER CREATION'+(S.lang==='en'?'':'（'+T('指揮官発生')+'）')+'</div>'; // v11.292: 英語表示で「LEADER CREATION (LEADER CREATION)」と重複していた
-  h+='<div style="font-size:14px;color:#556677;margin-bottom:5px">'+T('MMCの自己回復DRまたは白兵戦（CC）DRが原2の場合に判定（A18.11・A18.12）')+'</div>';
+  h+='<div style="font-size:14px;color:#556677;margin-bottom:5px">'+'その RPh の最初の MMC の自己回復 DR か、MMC の CC の DR が原 2 のとき(A18.11・A18.12)。芬蘭軍・日本軍にはなし'+'</div>';
   h+='<div style="display:grid;grid-template-columns:auto 1fr;gap:1px;background:#1a1a2e;border:1px solid #404040;border-radius:3px;overflow:hidden;font-size:14px;margin-bottom:8px">';
   h+='<div style="background:#000000;padding:4px 6px;color:#8899aa">dr</div><div style="background:#000000;padding:4px 6px;color:#8899aa">'+T('発生する指揮官')+'</div>';
   [["≥7",T("発生なし")],["6","6+1"],["4, 5","7-0"],["2, 3","8-0"],["≤1","8-1"]].forEach(function(r,i){
@@ -32653,7 +32774,7 @@ function REF_SMC_LEADER_SECTION(){
   h+='</div>';
   h+='<div style="font-size:14px;color:#8899aa;margin-bottom:3px">'+T('drへのDRM')+'</div>';
   h+='<div style="display:grid;grid-template-columns:auto 1fr;gap:1px;background:#1a1a2e;border:1px solid #404040;border-radius:3px;overflow:hidden;font-size:14px">';
-  [["-1",T("米軍・英軍・独軍")],["-1",T("戦闘比が1-1未満")],["-1",T("基準部隊の士気値≥8")],["+1",T("基準部隊の士気値≤6")],["+1",T("基準部隊が混乱状態")],["+1",T("ソ連軍・伊軍")]].forEach(function(r,i){
+  [["-1",T("米軍・英軍・独軍")],["-1","CC の戦闘比が 1-1 から 1 列下がるごと(1-2 で −1、1-4 で −2…)、または AFV への CC"],["-1",T("基準部隊の士気値≥8")],["+1",T("基準部隊の士気値≤6")],["+1",T("基準部隊が混乱状態")],["+1","ソ連軍・伊軍・中国国民党軍"]].forEach(function(r,i){
     var bg=i%2===0?'#0d0d14':'#0a0e18';
     var vc=r[0][0]==="-"?"#4499ee":"#cc4444";
     h+='<div style="background:'+bg+';padding:4px 6px;color:'+vc+';text-align:center;border-top:1px solid #1a1a2e;font-weight:bold">'+r[0]+'</div>';
@@ -32661,19 +32782,6 @@ function REF_SMC_LEADER_SECTION(){
   });
   h+='</div></div>';
 
-  // ── CX状態 早見 ──
-  h+='<div class="card"><div class="sh">CX '+T('状態早見')+'</div>';
-  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
-  h+='<div><div style="font-size:14px;color:#4499ee;margin-bottom:3px">'+T('CX状態が発生する条件')+'</div>';
-  [T("倍速移動（Double Timing）"),T("困難地形への前進")].forEach(function(t){
-    h+=(S.lang==='en'?'<div style="font-size:14px;color:#8899aa;line-height:1.7">• ':'<div style="font-size:14px;color:#8899aa;line-height:1.7">・')+t+'</div>';
-  });
-  h+='</div>';
-  h+='<div><div style="font-size:14px;color:#c8a032;margin-bottom:3px;font-weight:bold">'+T('CX状態による効果')+'</div>';
-  [T("IPCが1減少"),T("IFT/CC攻撃・命中判定(TH)に+1DRM（参加数によらず最大+1）"),T("CX対象へのCC攻撃は-1DRM"),T("SW回収・待伏せ・煙幕手榴弾配置に+1drm"),T("MC/PTCにはDRMなし")].forEach(function(t){
-    h+=(S.lang==='en'?'<div style="font-size:14px;color:#8899aa;line-height:1.7">• ':'<div style="font-size:14px;color:#8899aa;line-height:1.7">・')+t+'</div>';
-  });
-  h+='</div></div></div>';
   return h;
 }
 
@@ -32752,9 +32860,9 @@ function REF_GUN_COUNTER_DIAGRAM(){
   var legend=[
     ["1",T("Unit ID（部隊識別記号）")],["2",T("360°旋回可（白文字表記）")],["3",T("砲種別　AA=対空／AT=対戦車／MTR=迫撃砲／ART=野砲")],
     ["4",T("Rate of Fire（ROF）")],["5",T("砲口径(mm)")],["6",T("Gun Velocity（NA=非該当）")],["7",T("IFE（対歩兵火力相当値、括弧内数値）")],
-    ["8",T("砲種別　AA=対空／AT=対戦車／MTR=迫撃砲／ART=野砲")],["9",T("NA（360°旋回不可＝右上が空欄になる、Limbered例）")],["10",T("人力移動番号（Manhandling Number）")],
+    ["8",T("砲種別　AA=対空／AT=対戦車／MTR=迫撃砲／ART=野砲")],["9",T("NA（360°旋回不可＝右上が空欄になる、Limbered例）")],["10","人力移動番号(M#)。白い丸の中＝小さい目標(TH +1)、赤い数字＝大きい目標(TH −1)(C2.271)"],
     ["11",T("AP NA＝上線／HE NA＝下線（口径表記の上下線で対応弾種のN/Aを示す）")],["12",T("射程 [最小-最大]")],
-    ["13",T("Repair Number（修理番号）")],["14",T("故障状態＝白文字表記（Malfunctioned, white on counter）")],["15",T("Quick Set Up（QSU＝設置済みのまま移動可）")],["16",T("特殊弾薬　IR=SK#2非該当／s#=煙幕（残数）")],["17",T("Elimination Number（永久除去ナンバー）")]
+    ["13",T("Repair Number（修理番号）")],["14",T("故障状態＝白文字表記（Malfunctioned, white on counter）")],["15",T("Quick Set Up（QSU＝設置済みのまま移動可）")],["16","特殊弾薬　IR＝照明弾を撃てる(C8.7・E1.93)／s#＝煙幕の Depletion Number"],["17",T("Elimination Number（永久除去ナンバー）")]
   ];
   h+='<div style="display:grid;grid-template-columns:16px 1fr;gap:5px 6px;font-size:14px;color:#8899aa;border-top:1px solid #1a1a2e;padding-top:6px;align-items:center">';
   legend.forEach(function(l){
@@ -32910,46 +33018,12 @@ function refAfvRowsTable(head,rows,firstLeft){
   });
   return h+'</table></div>';
 }
-function REF_AFV_THDRM_SECTION(){
-  var h='';
-  h+='<div class="card"><div class="sh">'+T('TO HIT DRM（車両関連のCase、SK#3）')+'</div>';
-  h+='<div style="font-size:12px;color:#8899aa;margin-bottom:4px">'+T('番号はQRDC(SK3 To Hit Chart裏)の通し番号。砲と共通のCase 1〜7・17〜21・23はGUN/LATWのDRM/ROF(SK#2版の番号)を参照。')+'</div>';
-  h+='<div style="font-size:14px;color:#c8a032;font-weight:bold;margin:6px 0 3px">'+T('射手ベース（砲・車両）')+'</div>';
-  h+=refAfvRowsTable(['#',T('条件'),'DRM'],[
-    ['8',T('CA変更（ヘクススパインごと。射手が林・建物内なら×2）')+'<br>NT / ST / '+T('360°マウントまたはT'),'+3/+1/+1<br>+2/+1/+1<br>+1/+1/+1'],
-    ['9',T('集中射撃（Intensive Fire）'),'+2'],
-    ['10',T('自ヘクスへの射撃（林・建物内なら×2）'),'+2'],
-    ['11',T('APCR/APDSを射程13以上で射撃'),'+1']
-  ],false);
-  h+='<div style="font-size:14px;color:#c8a032;font-weight:bold;margin:6px 0 3px">'+T('射手ベース（車両のみ）')+'</div>';
-  h+=refAfvRowsTable(['#',T('条件'),'DRM'],[
-    ['13',T('BU（密閉）'),'+1'],
-    ['14',T('Bounding (First) Fire')+'<br>'+T('AFPhまたはBFFでLOS内>3MP')+'<br>'+T('BFFでLOS内2.5〜3MP')+'<br>'+T('BFFでLOS内≦2MP'),(S.lang==='en'?'<br>T/ST +4 NT +5<br>T/ST +5 NT +6<br>T/ST +6 NT +7':'<br>T/ST +4　NT +5<br>T/ST +5　NT +6<br>T/ST +6　NT +7')],
-    ['15',T('Stun'),'+1'],
-    ['16',T('Motion Fire：Case 14を加え、低い方のダイスを2倍')+'<br>'+T('さらにITTなら射程1ヘクス+2（射程2ヘクス+1）'),'—<br>+2 / +1']
-  ],false);
-  h+='<div style="font-size:14px;color:#c8a032;font-weight:bold;margin:6px 0 3px">'+T('目標ベース')+'</div>';
-  h+=refAfvRowsTable(['#',T('条件'),'DRM'],[
-    ['22',T('砲/車両の目標サイズ')+'<br>'+T('大型／超大型')+'<br>'+T('小型／超小型'),'<br>-1 / -2<br>+1 / +2'],
-    ['24',T('Motion状態または移動中の車両')+'<br>'+T('Motion、または射手のLOS内で>3MP')+'<br>'+T('射手のLOS内で≦3MP')+'<br>'+T('射手のLOS内で≦1MP'),'<br>+2<br>+3<br>+4'],
-    ['25',T('停止車両への射程1ヘクス（射程2ヘクスは-1）')+'<br>'+T('［ATT・ATR以外のLATW・停止していない射手には不適用］'),'-2']
-  ],false);
-  h+='</div>';
-  h+='<div class="card"><div class="sh">'+T('VEHICLE HIT LOCATION（車両の命中部位）')+'</div>';
-  h+=refAfvRowsTable([T('命中部位'),T('条件（TH DRの2個のダイス）')],[
-    [T('砲塔（Turret）'),T('色付きdr ＜ 白dr')],
-    [T('車体（Hull）'),T('色付きdr ≧ 白dr')]
-  ],true);
-  h+='<div style="font-size:12px;color:#8899aa">'+T('ATTで車両に命中した場合は、原IFT DRで命中部位を決める（AFV破壊表の注2）。')+'</div>';
-  h+='</div>';
-  return h;
-}
 function REF_AFV_TK_SECTION(){
   var h='';
-  var fmt=function(r,i){var a=r.ap[i],c=r.apcr?r.apcr[i]:undefined;if(a==null)return '—';return c===undefined?String(a):(a+'('+(c==null?'—':c)+')');};
+  var fmt=function(r,i){var a=r.ap?r.ap[i]:null,c=r.apcr?r.apcr[i]:undefined;if(a==null)return c==null?'—':'—('+c+')';return c===undefined?String(a):(a+'('+(c==null?'—':c)+')');};
   // ── AP (APCR/APDS) To Kill表 ──
   h+='<div class="card"><div class="sh">'+T('AP (APCR/APDS) TO KILL TABLE（射程別TK#）')+'</div>';
-  h+='<div style="font-size:12px;color:#8899aa;margin-bottom:4px">'+T('( )内はAPCR/APDSのTK#。「r」はソ連軍の行（ATR・76L）。')+'</div>';
+  h+='<div style="font-size:12px;color:#8899aa;margin-bottom:4px">'+'( )内は APCR・APDS の TK#。「r」は、ATR はソ連・芬蘭・日本など、76L はソ連の行(C7.31・C7.32)。MG は通常射程の内で、FP が半分でないときだけ。射程 37 以上は判定の画面で計算'+'</div>';
   var rows=[
     ['MG','6','5','5','4','4','—','—','—'],
     ['ATR','7','6','6','5','—','—','—','—'],
@@ -32967,7 +33041,8 @@ function REF_AFV_TK_SECTION(){
   h+=refAfvRowsTable([T('武器＼射程')].concat(TK_BAND_LBL),rows,true);
   h+='<div style="font-size:14px;color:#c8a032;font-weight:bold;margin:6px 0 3px">'+T('TK# MODIFIERS（破壊ナンバー修正）')+'</div>';
   h+=refAfvRowsTable([T('条件'),T('修正')],[
-    [T('背面への命中'),'TK# +1'],
+    ['A 背面への命中','TK# +1'],
+    ['B 高い所から(航空機・DC・MOL、C7.22)','TK# +1、OT なら +2'],
     [T('致命的命中（CH）　※MG射撃ではCHは生じない'),'TK# ×2'],
     [T('最終TK#'),T('修正後TK# − 装甲値(AF)')]
   ],true);
@@ -32979,8 +33054,9 @@ function REF_AFV_TK_SECTION(){
   hh.push('DC');hr.push(String(HE_TO_KILL_TABLE.dc));
   hh.push('FT');hr.push(HE_TO_KILL_TABLE.ft+'*');
   h+=refAfvRowsTable(hh,[hr],true);
-  h+='<div style="font-size:12px;color:#8899aa">* '+T('遠距離射撃なら半減、目標AFVがCEなら+1、装甲値(AF)は使わない')+'</div>';
+  h+='<div style="font-size:12px;color:#8899aa">* '+'遠距離なら半分、CE +1・OT +2、背面 +1。AF は使わない。MOL は TK# 6(CE の CT +1・OT +2、動く目標 −2、背面 +1、高い所から +1/+2)、MOL 発射器は 6(OT +1、CH で 2 倍)'+'</div>';
   h+='</div>';
+  h+=rfC('装甲なしの目標の最終 TK#(CH で 2 倍)',rfT(['弾','TK#'],[['AP: ATR〜28mm','7'],['AP: 37〜57mm','8'],['AP: 65〜84mm','9'],['AP: 85〜95mm','10'],['AP: 100mm〜','11'],['IFE・MG・15mm 以下','IFT の ★車両の行'],['HE: 20+ / 30+ / 40+ / 50+','6 / 8 / 9 / 10'],['HE: 70+ / 80+ / 100+','12 / 14 / 16'],['HE: 120+ / 150+','18 / 20'],['HEAT','11(CH は 22)']]))+rfC('C7.12 上面の AF(Aerial AF)',rfT(['AF','0','1','2','3','4','6','8','11 以上'],[['上面','0','0','1','2','3','3','4','4']])+rfN('航空機・底の命中(D4.3)・位置 DR 5 以下の DC。対戦車地雷の DRM にも使う(B28.52)。'));
   // ── HEAT To Kill表 ──
   var HEAT_HE_EQ={37:12,75:8,76:8,95:12,105:16,122:20,PSK:12,PF:16,PIAT:8,BAZ43:8,"BAZ44/45":8}; // SK_EXP1訳表「HE相当」行(PF 16はQRDC2のPF HE equivalencyと一致)
   var kk=Object.keys(HEAT_TO_KILL_TABLE),th=[T('砲の口径/兵器')],tr=['TK#'],te=[T('HE相当FP')];
@@ -32988,61 +33064,6 @@ function REF_AFV_TK_SECTION(){
   h+='<div class="card"><div class="sh">'+T('HEAT TO KILL TABLE')+'</div>';
   h+=refAfvRowsTable(th,[tr,te],true);
   h+='<div style="font-size:12px;color:#8899aa">'+T('HE相当FPは歩兵(建物内)・砲に命中した場合のIFT火力。独37mm(PAK35/36・FlaK36/37)のHEATはStielgranate 41で12FP、残留火力なし。')+'</div>';
-  h+='</div>';
-  return h;
-}
-function REF_AFV_DESTRUCT_SECTION(){
-  var h='';
-  // ── AFV DESTRUCTION TABLE ──
-  h+='<div class="card"><div class="sh">'+T('AFV DESTRUCTION TABLE（車両の破壊判定）')+'</div>';
-  var IS='Im<sup>H</sup>/Sh<sup>T</sup>';
-  h+=refAfvRowsTable([T('最終効果DR'),T('直接射撃'),T('地域目標(ATT)')+'²','DC³','FT','MG','CC'],[
-    ['&lt; TK# / K / 1KIA / CCV','ELIM','ELIM','ELIM','ELIM','ELIM','ELIM'],
-    ['= TK# / K / 1KIA / CCV',IS,IS,IS,'ELIM','Stun','Im'],
-    [(S.lang==='en'?'HE: ':'HE：')+T('最終TK#より1大きい')+' / K',IS,IS,IS,'N/A','N/A','N/A'],
-    [T('HE以外')+(S.lang==='en'?'¹: ':'¹：')+T('最終TK#より1大きい'),'P.Sh','N/A','N/A','N/A','N/A','N/A']
-  ],true);
-  h+='<div style="font-size:12px;color:#8899aa;line-height:1.6">'
-    +'¹ '+T('HEATを含む')+'<br>'
-    +'² '+T('命中部位は原IFT DRで決める。全AF≦4ならTK DRM −1、全AF≧8ならTK DRM +1')+'<br>'
-    +'³ '+T('位置DRが必要（下のDC PLACEMENT vs. AFV DR）')+'<br>'
-    +'H='+T('車体命中')+(S.lang==='en'?' T=':'　T=')+T('砲塔命中')+(S.lang==='en'?' Im=':'　Im=')+T('走行不能')+(S.lang==='en'?' Sh=':'　Sh=')+T('衝撃(Shock)')+(S.lang==='en'?' P.Sh=':'　P.Sh=')+T('衝撃の可能性(Possible Shock)')
-    +'</div></div>';
-  // ── BOG CHECK / BOG REMOVAL ──
-  h+='<div class="card"><div class="sh">'+T('BOG CHECK（ボグ判定）')+'</div>';
-  h+='<div style="font-size:14px;color:#c8d0e0;margin-bottom:4px">'+T('DR + DRM ≧ 12 でボグ')+'</div>';
-  h+=refAfvRowsTable(['DRM',T('原因')],[
-    ['+1',T('車両の接地圧が中(Normal)')],
-    ['+2',T('車両の接地圧が高(High)')],
-    ['+1',T('全装軌車両でない')],
-    ['+1',T('高度を上げて林に進入')],
-    ['+3',T('半分のMPで林・木造建物に進入')],
-    ['+4',T('半分のMPで石造建物に進入')]
-  ],false);
-  h+='</div>';
-  h+='<div class="card"><div class="sh">'+T('BOG REMOVAL（ボグ解消）')+'</div>';
-  h+='<div style="font-size:14px;color:#c8d0e0;margin-bottom:4px">'+T('車両のMPh開始時にDRを行い、色付きdrで判定（Mired状態なら色付きdrに+1）')+'</div>';
-  h+=refAfvRowsTable([T('色付きdr'),T('結果')],[
-    ['1-4',T('ボグ解消。始動MP＝色付きdr×白dr（またはALL）、全装軌でなければ始動MP×2')],
-    ['5',T('Mired（以後の解消判定の色付きdrに+1）')],
-    ['6-7',T('走行不能（Immobilized）')]
-  ],false);
-  h+='</div>';
-  // ── DC PLACEMENT vs. AFV DR ──
-  h+='<div class="card"><div class="sh">'+T('DC PLACEMENT vs. AFV DR（対AFV爆薬の位置DR）')+'</div>';
-  h+=refAfvRowsTable([T('位置DR'),T('結果')],[
-    ['≦ 8',T('装甲値(AF)を使う（HE TK表のDC、TK#16）')],
-    ['9-11',T('CE乗員のみに全力の攻撃（新たにDR）')],
-    ['≧ 12',T('装甲のないユニットのみに地域攻撃')]
-  ],false);
-  h+=refAfvRowsTable(['DRM',T('原因')],[
-    ['+2',T('Motion／停止していないAFV')],
-    ['+1','CX'],
-    ['+1',T('目標AFVがCE')],
-    ['+1',T('車体前面の目標向きから配置')],
-    ['-1',T('車体背面の目標向きから配置')],
-    ['-2',T('走行不能のAFV')]
-  ],false);
   h+='</div>';
   return h;
 }
@@ -33063,103 +33084,6 @@ function REF_GUN_CARD(){
   else if(S.refGunSub==="destruct")h+=REF_GUN_DESTRUCT_SECTION();
   else if(S.refGunSub==="thchart")h+=REF_GUN_THCHART_SECTION();
   else if(S.refGunSub==="data")h+=REF_GUN_DATA_SECTION();
-  return h;
-}
-
-function REF_GUN_DRM_SECTION(){
-  var h='';
-  // ── TH DRM Case一覧（SK#2 Ordnance範囲。車両専用Caseは除外） ──
-  h+='<div class="card"><div class="sh">'+T('TO HIT DICE ROLL MODIFIERS（射手/目標 DRM一覧）')+'</div>';
-  h+='<div style="font-size:14px;color:#4499ee;margin:2px 0 3px">'+T('Firer Based To Hit DRM（Guns, SW Mortars, & LATW）')+'</div>';
-  h+='<div style="display:grid;grid-template-columns:auto 1fr auto;gap:1px;background:#1a1a2e;border:1px solid #404040;border-radius:3px;overflow:hidden;font-size:14px;margin-bottom:6px">';
-  [
-    ["1",T("AFPh(前進射撃フェイズ)での射撃（砲・迫撃砲は同フェイズ内で移動不可）"),"+2"],
-    ["2",T("釘付け状態の射手"),"+2"],
-    ["3",T("非熟練操作（Non-Qualified Use）"),"+2"],
-    ["4",T("鹵獲兵器の使用（Captured use）"),"+2"],
-    ["5","CX","+1"],
-    ["6",T("指揮官修正（Leadership／砲には不適用）"),"+x"],
-    ["7",T("煙幕（射程13ヘクス未満）"),"-2"],
-    ["8",T("Gunのみ：CA変更（ヘクススパイン毎／360°旋回砲は倍額軽減）"),"+3/+1/+1"],
-    ["9",T("Gunのみ：集中射撃（Intensive Fire）"),"+2"],
-    ["10",T("LATWのみ：建物内でのバックブラスト回避")+" ","+2"]
-  ].forEach(function(r,i){
-    var bg=i%2===0?'#0d0d14':'#0a0e18';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#c8a032;font-weight:bold;border-top:1px solid #1a1a2e">'+r[0]+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#8899aa;line-height:1.4;border-top:1px solid #1a1a2e">'+r[1]+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#ccddee;text-align:center;border-top:1px solid #1a1a2e;white-space:nowrap">'+r[2]+'</div>';
-  });
-  h+='</div>';
-  h+='<div style="font-size:14px;color:#4499ee;margin:2px 0 3px">'+T('Target Based To Hit DRM')+'</div>';
-  h+='<div style="display:grid;grid-template-columns:auto 1fr auto;gap:1px;background:#1a1a2e;border:1px solid #404040;border-radius:3px;overflow:hidden;font-size:14px">';
-  [
-    ["11",T("TEM（ATTには不適用）"),T("TEM分")],
-    ["12",T("LOS妨害（Hindrance）"),T("妨害分")],
-    ["13","FFNAM","-1"],
-    ["14","FFMO","-1"],
-    ["15",T("捕捉目標（Acquired Target／LATWには不適用）"),T("捕捉個数分")],
-    ["16",T("危険移動を行った目標（FFMO/FFNAMには不適用）"),"-2"],
-    ["17",T("Gun目標サイズ：小型目標")+" / "+T("大型目標"),"-1 / +1"],
-    ["18",T("地域射撃（Area Fire・空ヘクス）"),"+2"]
-  ].forEach(function(r,i){
-    var bg=i%2===0?'#0d0d14':'#0a0e18';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#c8a032;font-weight:bold;border-top:1px solid #1a1a2e">'+r[0]+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#8899aa;line-height:1.4;border-top:1px solid #1a1a2e">'+r[1]+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#ccddee;text-align:center;border-top:1px solid #1a1a2e;white-space:nowrap">'+r[2]+'</div>';
-  });
-  h+='</div>';
-  h+='<div style="font-size:14px;color:#556677;margin-top:6px">'+T('番号はQRDC(早見表カード)の通し番号に対応。車両(BU・Bounding Fire等)専用のCaseはSK#2範囲外のため掲載していません。')+'</div>';
-  h+='</div>';
-
-  // ── RED TO HIT NUMBERS ──
-  h+='<div class="card"><div class="sh">'+T('赤TH#を使用する場合')+'</div>';
-  h+='<div style="font-size:14px;color:#8899aa;margin-bottom:4px">'+T('To Hit Chartの赤字数値（黒字と異なる場合）を使用する条件：')+'</div>';
-  h+='<div style="font-size:14px;color:#ccddee;line-height:1.9">';
-  [T("地域射撃（Area Target Type）を試みる場合"),T("米軍砲（〜1943/12）"),T("非熟練操作・鹵獲使用"),T("ソ連・伊・ポーランド・スロバキア軍の砲/MA")].forEach(function(t,i){
-    h+=(S.lang==='en'?'<div>• ':'<div>・')+t+'</div>';
-  });
-  h+='</div></div>';
-
-  // ── RATE OF FIRE (ROF) ──
-  h+='<div class="card"><div class="sh">'+T('Rate of Fire（ROF）')+'</div>';
-  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
-  h+='<div><div style="font-size:14px;color:#cc4444;margin-bottom:3px;font-weight:bold">'+T('ROFを喪失する場合')+'</div>';
-  [T("残留射撃の配置"),T("迫撃砲以外がArea Target Typeで射撃"),T("釘付け"),T("後続First Fire"),T("AFPh")].forEach(function(t){
-    h+=(S.lang==='en'?'<div style="font-size:14px;color:#8899aa;line-height:1.7">• ':'<div style="font-size:14px;color:#8899aa;line-height:1.7">・')+t+'</div>';
-  });
-  h+='</div>';
-  h+='<div><div style="font-size:14px;color:#c8a032;margin-bottom:3px;font-weight:bold">'+T('ROFが1減少する場合（各条件毎に1）')+'</div>';
-  [T("非旋回砲でのCA変更（76mm〜82mm迫撃砲は非該当）"),T("IFE使用"),T("鹵獲兵器・非熟練操作")].forEach(function(t){
-    h+=(S.lang==='en'?'<div style="font-size:14px;color:#8899aa;line-height:1.7">• ':'<div style="font-size:14px;color:#8899aa;line-height:1.7">・')+t+'</div>';
-  });
-  h+='</div></div></div>';
-  return h;
-}
-
-function REF_GUN_DESTRUCT_SECTION(){
-  var h='';
-  // ── GUN DESTRUCTION TABLE ──
-  h+='<div class="card"><div class="sh">'+T('GUN DESTRUCTION TABLE（砲の破壊判定）')+'</div>';
-  h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;background:#1a1a2e;border:1px solid #404040;border-radius:3px;overflow:hidden;font-size:14px">';
-  h+='<div style="background:#000000;padding:4px 6px;color:#8899aa"></div><div style="background:#000000;padding:4px 6px;color:#8899aa;text-align:center">Ordnance</div><div style="background:#000000;padding:4px 6px;color:#8899aa;text-align:center">MG/IFE/'+T('小火器')+'/FT</div><div style="background:#000000;padding:4px 6px;color:#8899aa;text-align:center">DC</div>';
-  [
-    [T("Final KIA#以下"),"ELIM",T("後続ダイス"),"ELIM"],
-    [T("Final K#と一致"),"MALF-CR",T("該当なし"),"MALF-CR"],
-    [T("Final CH")+" (=2)","ELIM",T("該当なし"),T("該当なし")]
-  ].forEach(function(r,i){
-    var bg=i%2===0?'#0d0d14':'#0a0e18';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#ccddee;border-top:1px solid #1a1a2e">'+r[0]+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#cc4444;font-weight:bold;text-align:center;border-top:1px solid #1a1a2e">'+r[1]+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#c8a032;text-align:center;border-top:1px solid #1a1a2e">'+r[2]+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#cc4444;font-weight:bold;text-align:center;border-top:1px solid #1a1a2e">'+r[3]+'</div>';
-  });
-  h+='</div>';
-  h+='<div style="font-size:14px;color:#8899aa;margin-top:6px;line-height:1.6">'
-    +'ELIM = '+T('砲と操作歩兵を除去')+'<br>'
-    +'MALF-CR = '+T('砲が故障し、操作歩兵は損耗（CR：Casualty Reduction）')+'<br>'
-    +T('同一IFT列での後続ダイス：KIA=除去／K=故障')+'<br>'
-    +''+T('ガンシールドはFT単独攻撃には不適用')+(S.lang==='en'?' ':'　')+T('ガンシールドDRM適用前のFinal KIA')+(S.lang==='en'?' ':'　')+T('K結果＝AP弾使用時は砲が除去される')
-    +'</div></div>';
   return h;
 }
 
@@ -33238,7 +33162,7 @@ function REF_GUN_DATA_SECTION(){
   GUN_DATA.forEach(function(gd,i){
     var bg=i%2===0?'#0d0d14':'#0a0e18';
     h+='<div style="background:'+bg+';padding:4px 6px;color:#ccddee;border-top:1px solid #1a1a2e">'+T(gd.lbl)+'</div>';
-    h+='<div style="background:'+bg+';padding:4px 6px;color:#c8a032;text-align:center;border-top:1px solid #1a1a2e">'+gd.b+'</div>';
+    h+='<div style="background:'+bg+';padding:4px 6px;color:#c8a032;text-align:center;border-top:1px solid #1a1a2e">'+(gd.b<99?gd.b:12)+'</div>';
     h+='<div style="background:'+bg+';padding:4px 6px;color:#cc4444;text-align:center;border-top:1px solid #1a1a2e">'+(gd.x<99?gd.x:'—')+'</div>';
     h+='<div style="background:'+bg+';padding:4px 6px;color:#4499ee;text-align:center;border-top:1px solid #1a1a2e">'+(gd.m!=null?gd.m:'—')+'</div>'; // v11.292: M#の無いSW迫撃砲(45mmブリクシア・46mm wz.36)で「undefined」と表示されていた
   });
@@ -51901,7 +51825,7 @@ function ccNm(s){return s==='A'?'攻撃側('+(NATJ[CCG.aNat]||CCG.aNat)+')':'防
 function ccHtH(){var m=S.cc.cc_mode;S.cc.cc_mode='inf';var r=aslHtH();S.cc.cc_mode=m;return r;}
 function ccOdds(c){var a=(c.cc_atkPin?(c.af*0.5+(c.afGood||0)):c.af)*(c.cc_defConc?0.5:1),d=c.df;if(!(a>0&&d>0))return null;var r=a/d,i;
   if(r>10)i=13;else if(r>=10)i=12;else if(r>=8)i=11;else if(r>=6)i=10;else if(r>=4)i=9;else if(r>=3)i=8;else if(r>=2)i=7;else if(r>=1.5)i=6;else if(r>=1)i=5;else if(r>=0.5)i=4;else if(r>=1/4)i=3;else if(r>=1/6)i=2;else if(r>=1/8)i=1;else i=0;
-  return {a:a,d:d,r:CCT_R[i],k:CCT_N[i]+(c.cc_mode==='inf'&&ccHtH()?2:0),low:r<1};}
+  return {a:a,d:d,r:CCT_R[i],k:CCT_N[i]+(c.cc_mode==='inf'&&ccHtH()?2:0),low:Math.max(0,5-i)};}
 function ccDrm(c){var amb=c.cc_ambush==='success'?-1:c.cc_ambush==='victim'?1:0;return (c.cc_ldrPresent?c.cc_ldr:0)+(c.cc_cx?1:0)+(c.cc_def_cx?-1:0)+(c.cc_broken?-2:0)+amb+(window.ASLFULL_CAP20_DRM?ASLFULL_CAP20_DRM(c):0);}
 /* ---- 組み分け(A11.14): 指揮官は上に乗る MMC と一緒に攻撃・防御。付け先が決まっていなければ単独(SK3 と同じ) ---- */
 function ccHost(s,x){if(x.kind!=='smc')return x.pid;var v=(CCG.pair[s]||{})[x.pid];if(!v)return x.pid;var h=ccU(v);return h&&!h.gone&&h.kind!=='smc'?v:x.pid;}
@@ -51940,7 +51864,7 @@ function ccApplySide(s,log){var G=CCG,eff=[];G.atk[s].forEach(function(k,j){var 
     if(!(ccAmbFor(s)==='success'&&R.st==='elim'))Z.A.forEach(function(x){if(x.conc)eff.push({x:x,unc:true});}); /* A11.19 */Z.D.forEach(function(x){if(x.brk)eff.push({x:x,dm:true});}); /* A10.62 */
     if(R.st==='elim')Z.D.forEach(function(x){eff.push({x:x,gone:true,t:cap?'捕虜':'除去'});});
     if(R.st==='cas'){var tg=k.cr?ccU(k.cr):Z.D[Math.floor(Math.random()*Z.D.length)];eff.push({x:tg,cr:true,cap:cap});}
-    if(R.pro){var mm=Z.A.filter(function(x){return x.kind!=='smc';}).sort(function(a,b){return (ccMor(b)||0)-(ccMor(a)||0);})[0];if(mm)G.promo.push({s:s,pid:mm.pid,low:Z.od.low,dr:0});}
+    if(R.pro){var mm=Z.A.filter(function(x){return x.kind!=='smc';}).sort(function(a,b){return (ccMor(b)||0)-(ccMor(a)||0);})[0];if(mm&&mm.nat!=='FIN')G.promo.push({s:s,pid:mm.pid,low:Z.od.low,dr:0});}
     if(R.st==='elim'&&!cap)log.push('除去した部隊の SW・砲: この DR の赤の dr が 1 なら、ごとに dr を振り黒の除去# '+(R.elim-(ccHtH()?2:0))+' 以下で除去(A11.13)');});
   return eff;}
 function ccDoEff(E){E.forEach(function(e){var x=e.x;if(!x||x.gone)return;if(e.unc){x.conc=false;return;}if(e.dm){x.dm=true;return;}if(e.gone){x.gone=true;x.log.push(e.t);return;}x.conc=false;
@@ -52030,7 +51954,7 @@ function ccRight(){var G=CCG,h=ccStages();
   if(G.amb.on&&!G.amb.res&&!G.amb.mel)return h+'<div class="rmNote" style="color:#ffcc66">不意打ちの dr を両方入れるか、結果を手で選んでください</div>';
   if(G.applied){h+=okBox(true,'結果を反映しました','');h+='<div class="rmNote">'+G.log.map(esc).join('<br>')+'</div>';
     G.A.concat(G.D).forEach(function(x){if(x.needWound||x.wdr)h+=it(esc(x.lbl)+' の負傷判定','dr 4 以下で負傷・5 以上で除去'+(x.wnd&&!x.wdr?'(負傷中 +1)':''),ryD6(x.wdr||0,"mfCcWound("+x.pid+",",0));});
-    (G.promo||[]).forEach(function(p,i){var x=ccU(p.pid),pd=promoCalc(x.nat,ccMor(x)||7,false)-(p.low?1:0);h+=it('指揮官誕生(原 DR2)',esc(x.lbl0)+'・drm '+sg(pd)+(p.low?'(1:1 未満 −1 込み)':''),ryD6(p.dr||0,"mfCcPromo("+i+",",null,null));if(p.dr){var Lp=promoResult(p.dr,pd);h+=okBox(!!Lp,Lp?'指揮官誕生: '+Lp:'誕生なし','dr '+p.dr+' ('+sg(pd)+')');}});
+    (G.promo||[]).forEach(function(p,i){var x=ccU(p.pid),pd=promoCalc(x.nat,ccMor(x)||7,false)-(p.low||0);h+=it('指揮官誕生(原 DR2)',esc(x.lbl0)+'・drm '+sg(pd)+(p.low?'(1:1 から '+p.low+' 列下 −'+p.low+' 込み)':''),ryD6(p.dr||0,"mfCcPromo("+i+",",null,null));if(p.dr){var Lp=promoResult(p.dr,pd);h+=okBox(!!Lp,Lp?'指揮官誕生: '+Lp:'誕生なし','dr '+p.dr+' ('+sg(pd)+')');}});
     var a=G.A.some(function(x){return !x.gone;}),d=G.D.some(function(x){return !x.gone;});
     h+='<div class="rmNote">'+(a&&d?'両軍が残ったので混戦(Melee、A11.15)。次の CCPh にまた白兵戦':'白兵戦は終わり')+'。Infiltration: 原 DR2 を出した部隊・原 DR12 で攻撃された部隊は離れられる(A11.22)</div>';
     h+='<div class="rmBtns" style="justify-content:flex-start;margin:6px 0">'+(a&&d?bt(false,'次の CCPh(混戦を続ける)',"mfCcNext()"):'')+bt(false,'車両との白兵戦へ',"ccToVeh()")+'</div>';return h+ryMiss();}
@@ -52052,7 +51976,7 @@ function ccvCtx(){var G=CCG,V=G.vs,att=G.A.filter(function(x){return !x.gone&&!x
   return {att:att,c:c,ccv:ccv,drm:drm,ld:ld,mmc:mmc,amb:amb};}
 window.mfCvV=function(k,v){CCG.vs[k]=v;CCG.vres=null;ryDraw();};
 window.mfCvDr=function(dr){var X=ccvCtx();if(!X.att.length){RY.miss=['攻撃できる部隊がない'];ryDraw();return;}if(!dr)dr=2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6);var mod=dr+X.drm,st=mod<X.ccv?'kill':(mod===X.ccv?'immob':'miss');
-  CCG.vres={dr:dr,mod:mod,st:st,ccv:X.ccv,drm:X.drm,ex:0,pro:dr===2&&X.mmc?{dr:0}:null};
+  CCG.vres={dr:dr,mod:mod,st:st,ccv:X.ccv,drm:X.drm,ex:0,pro:dr===2&&X.mmc&&!X.att.every(function(x){return x.kind==='smc'||x.nat==='FIN';})?{dr:0}:null};
   try{logResult(function(){return {tabLbl:T('対車両CC'),text:'DR'+dr+'→'+mod+'(CCV'+X.ccv+') : '+({kill:'撃破',immob:'走行不能',miss:'効果なし'}[st]),color:st==='kill'?'#cc3333':(st==='immob'?'#c8a032':'#8899aa'),detail:null};});}catch(e){}ryDraw();};
 window.mfCvEx=function(dr){if(!CCG.vres)return;CCG.vres.ex=ryRoll(dr);ryDraw();};
 window.mfCvPro=function(dr){if(!CCG.vres||!CCG.vres.pro)return;CCG.vres.pro.dr=ryRoll(dr);ryDraw();};
@@ -52072,7 +51996,7 @@ function cvRight(){var G=CCG,V=G.vs,h='';h+=ccAmbHTML();if(G.amb.on&&!G.amb.res)
   else{h+=okBox(r.st!=='miss',r.st==='kill'&&r.mod<=Math.floor(r.ccv/2)?'撃破(炎上する残骸)':{kill:'撃破',immob:'走行不能',miss:'効果なし'}[r.st],'DR '+r.dr+' ('+sg(r.drm)+') → '+r.mod+'　CCV '+r.ccv+(r.st==='kill'?'・CCV の半分('+Math.floor(r.ccv/2)+')以下なら Burning Wreck(A11.5)':''));
     if(r.dr===2){h+=it('原 DR2 の追加 dr','1〜2 撃破・3 走行不能',ryD6(r.ex||0,'mfCvEx(',2,4));if(r.ex)h+=okBox(r.ex<=3,r.ex<=2?'撃破':r.ex===3?'走行不能':'効果なし','dr '+r.ex);}
     if(r.dr===12)h+='<div class="rmNote" style="color:#ff8a70">原 DR12: 乗員のいる車両が Shock・Stun でなければ、攻撃した部隊が全部損耗(A11.621)</div>';
-    if(r.pro){var mm=X.att.filter(function(x){return x.kind!=='smc';})[0],pd=promoCalc(mm?mm.nat:'GER',mm?ccMor(mm):7,false);h+=it('指揮官誕生(原 DR2・MMC)','drm '+sg(pd),ryD6(r.pro.dr||0,'mfCvPro(',null,null));if(r.pro.dr){var Lp=promoResult(r.pro.dr,pd);h+=okBox(!!Lp,Lp?'指揮官誕生: '+Lp:'誕生なし','dr '+r.pro.dr+sg(pd));}}
+    if(r.pro){var mm=X.att.filter(function(x){return x.kind!=='smc';})[0],pd=promoCalc(mm?mm.nat:'GER',mm?ccMor(mm):7,false)-(G.vs&&G.vs.unarm?0:1);h+=it('指揮官誕生(原 DR2・MMC)','drm '+sg(pd)+(G.vs&&G.vs.unarm?'':'(AFV への CC −1 込み)'),ryD6(r.pro.dr||0,'mfCvPro(',null,null));if(r.pro.dr){var Lp=promoResult(r.pro.dr,pd);h+=okBox(!!Lp,Lp?'指揮官誕生: '+Lp:'誕生なし','dr '+r.pro.dr+sg(pd));}}
     h+=it('','',bt(false,'やり直し',"CCG.vres=null;ryDraw()"));}
   h+=ryMiss();return h;}
 /* ---- 車両が歩兵を ---- */
@@ -55457,7 +55381,7 @@ function nmTvBody(k){try{return k==='scen'?SCEN_PAGE():REF_PAGE();}catch(e){cons
 function nmTvOpen(k){['mfMn','mfOtPop','mfTxP','nmScV'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove();});if(k==='scen'&&S.scen&&S.scen.sel){S.scen.kitFilter=null;S.scen.viewRecords=false;}
   var o=document.getElementById('nmTv');if(o)o.remove();NM_TV=k;var v=document.createElement('div');v.id='nmTv';v.className='mfTv';v.style.cssText='position:fixed;inset:0;z-index:9600;background:#000a;display:flex;align-items:center;justify-content:center;font-family:AppFont,AppJP,monospace';v.onclick=function(e){if(e.target===v)nmTvClose();};
   v.innerHTML='<div class="tvBox" onclick="event.stopPropagation()"><div class="tvHd"><b>'+(k==='scen'?'シナリオ選択':'ルール')+'</b><button class="nmRnd" onclick="nmTvClose()"><span>✕</span></button></div><div id="nmTvBody"></div></div>';document.body.appendChild(v);tvFill();}
-function tvFill(){var b=document.getElementById('nmTvBody');if(!b||(NM_TV!=='scen'&&NM_TV!=='ref'))return;var st=b.scrollTop,key=NM_TV+(NM_TV==='ref'?S.refSub:'');b.innerHTML=nmTvBody(NM_TV);if(NM_TV==='ref'){var c=b.querySelector('.card .sh');if(c)c.remove();tvIft(b);}tvFlat(b);b.scrollTop=b.__k===key?st:0;b.__k=key;}
+function tvFill(){var b=document.getElementById('nmTvBody');if(!b||(NM_TV!=='scen'&&NM_TV!=='ref'))return;var st=b.scrollTop,key=NM_TV+(NM_TV==='ref'?[S.refSub,S.refTer,S.refMf,S.refSmk,S.refSmcSub,S.refGunSub,S.refAfvSub].join():'');b.innerHTML=nmTvBody(NM_TV);if(NM_TV==='ref'){var c=b.querySelector('.card .sh');if(c)c.remove();tvIft(b);}tvFlat(b);b.scrollTop=b.__k===key?st:0;b.__k=key;}
 /* IFT: 結果で色分け、列・行をタップで十字に強調(SK3 と同じ) */
 function tvIft(b){if((S.refSub||'ift')!=='ift')return;var t=b.querySelector('table');if(!t)return;t.classList.add('iftC');[].forEach.call(t.rows,function(r){[].forEach.call(r.cells,function(c,ci){var x=c.textContent.trim(),k=/KIA/.test(x)?'k':/^K\/?\d/.test(x)?'c':/MC/.test(x)?'m':/PTC/.test(x)?'p':'';if(k&&ci&&r.rowIndex)c.classList.add('i'+k);c.onclick=function(){var ri=r.rowIndex,same=t.__s===ri+','+ci;t.__s=same?'':ri+','+ci;[].forEach.call(t.rows,function(r2){[].forEach.call(r2.cells,function(d,i2){d.classList.toggle('ihi',!same&&((ri&&r2.rowIndex===ri)||(ci&&i2===ci)));d.classList.toggle('ihx',!same&&!!ri&&!!ci&&r2.rowIndex===ri&&i2===ci);});});};});});}
 window.nmScenViewClose=function(){var o=document.getElementById('nmScV');if(o)o.remove();};
