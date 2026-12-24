@@ -3,6 +3,11 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-24 返事待ち: sample-ui44(v0.579、③オンライン対戦の 1〜3)。「実施」なら main に入れて、次は 4〜5(相手の判定結果をこちらに出す・相手の移動中に臨機射撃を宣言)= sample-ui45、その次に 6(隠蔽・HIP を相手に見せない)】** 確認 dev/t66.js(2 台・偽 Firebase、51 項目 OK)・t45/t47/t55〜t59/t61〜t65 ERR 0。作り方 dev/a2_on_glue.html+a2_build44.py(<script id="mfOnUi">・帯 #mfOnl)。
+  - 状態 ON(localStorage aslfull_onl、セーブ用の写し S.aslOnl): ep(やり直しの回数)・k(0 先に置く/1 あとに置く/2 隠蔽と開始/3 対戦中)・dn(済ませた段階の番号)・t(対戦のターン。S.turn が判定の画面などで変わっても guard で戻す)。相手には地図の同期の map.onl で送る。両方の dn がそろったら、それぞれが自分で step() する(どちらかが親ではない)。オンライン中は nmTurnAccept を使わない。
+  - 初期配置の間は自分の部隊・編成を送らない(nmsPayloadMap・nmGsOwn)。置き終わったら一番上のカウンターと位置だけ(pos、A2.9)。先に置く側の既定はシナリオの OB の並び順(データに「Sets Up First」がないので、帯で選び直せる)。
+  - 段階を終える時の片付け(自分の部隊だけ): RPh=DM・MPh=残留火力・DFPh/AFPh=射撃済・CCPh=従来の mfTurn(PIN・CX・移動済)。
+  - まだ: 隠蔽した部隊の中身・HIP は開始後に編成の同期で届く(6 で)。A12.12 の「?」の条件は手で確かめる。煙幕手榴弾は MPh の終わりに手で外す(A24.11)。フェイズを戻しても部隊は戻らない。実機 2 台は未確認。
 - **【2026-12-24 v578(ダルマ「実施」)で sample-ui43(早見表をフル版のルールで作り直す)を main に。次は sample-ui44 = ③オンライン対戦の 1〜3(同期常時・初期配置は「配置完了」で見せる・手番/フェイズの進行)(作業中)】** 確認 dev/t65.js(27 項目 OK)・t47/t52/t55/t56/t58/t59/t61/t62/t63/t64 ERR 0。作り方 dev/a2_ref_glue.js+a2_ref_mid.js+a2_build43.py。
   - 出典: B Terrain Chart(2024、表裏)・A12.121/.122/.152・A24・A25 国籍表・C3〜C8/C10/C11 の表・D2/D5/D8 の表。中身は RF_TER(47 行ほど)・REF_TEM_CARD・REF_MF_CARD・REF_CONC_CARD・REF_SMK_CARD・REF_TH_DRM ほか。表の部品は rfT/rfC/rfN/rfS。MF の表は aslMoveMf から。
   - 判定も直した: 指揮官誕生の drm(A18.2) 米・英 −1、伊 +1、CC の戦闘比は 1 列ごと −1、AFV への CC −1、芬蘭は CC でもなし。「To Kill表」が APCR だけの砲の行で落ちて開かなかったのも直した。
