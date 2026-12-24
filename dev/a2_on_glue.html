@@ -1,0 +1,153 @@
+<script id="mfOnUi">
+/* v579(sample-ui44): オンライン対戦 1〜3。①同期はいつもオール ②初期配置: 先に置く側→あとの側→「?」→開始(A12.12・A2.9)。置き終わるまで相手に送らず、開始までは一番上のカウンターだけ見せる ③手番とフェイズ(A3)を両方の「済み」で進める。
+   自分の印(ON.dn=済ませた段階の番号)だけを送り、両方の印がそろったら、それぞれの iPad が自分で次へ進む。ep はやり直しの回数(大きい方が新しい)。状態は aslfull_onl(この端末)、送るのは地図の同期の中の onl。作り方 dev/a2_build44.py */
+(function(){
+var HOLD=false,KEY='aslfull_onl',ON=null,OPP=null,UI={min:false,ask:null,last:null},IDS=['rph','pfph','mph','dfph','afph','rtph','aph','ccph'],NM={rph:'回復',pfph:'準備射撃',mph:'移動',dfph:'防御射撃',afph:'前進射撃',rtph:'潰走',aph:'突撃',ccph:'白兵戦'};
+/* 段階を終えるのに要る「済み」: A=手番の側 D=相手。2 つ目の字は、1 つ目が済んでから(A3.1〜3.8) */
+var NEED={rph:{w:'AD'},pfph:{w:'A'},mph:{w:'AD',seq:1},dfph:{w:'D'},afph:{w:'A'},rtph:{w:'AD',seq:1},aph:{w:'A'},ccph:{w:'AD'}};
+function on(){try{return mfMode()==='online';}catch(e){return false;}}
+function sid(){return (S.scen&&S.scen.sel)||null;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function load(){if(!ON){try{ON=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}}var s=sid();if(!ON||ON.sc!==s){var c=curScen();ON={sc:s,ep:1,k:0,dn:-1,fs:c&&c.f?Object.keys(c.f)[0]:'',fa:0,rq:null,act:null,no:null,fix:0,seen:-1};OPP=null;keep();}return ON;}
+function tcp(){var t=S.turn||{};return {cur:t.cur||1,half:t.half||0,phase:t.phase||'rph',ended:!!t.ended};}
+function keep(){try{S.aslOnl={k:ON.k,fs:ON.fs,t:ON.t||null};}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(ON));}catch(e){}}
+function me(){try{return nmMyNatNow()||'';}catch(e){return '';}}
+function same(a,b){return !!a&&!!b&&nmSameSide(a,b);}
+function att(){var c=curScen();if(!c||!c.f)return '';var d=Object.keys(c.f).filter(function(n){return !same(n,c.atk);})[0];return (S.turn&&S.turn.half===1)?d:c.atk;}
+function isA(){return same(me(),att());}
+function isF(){return same(me(),ON.fs);}
+function sec(){var c=curScen();return c&&c.f?Object.keys(c.f).filter(function(n){return !same(n,ON.fs);})[0]:'';}
+function ph(){return (S.turn&&S.turn.phase)||'rph';}
+/* 判定の画面やターンの自動更新が S.turn を変えても、対戦のターンは ON.t が正 */
+function guard(){if(ON.k!==3||HOLD)return;if(!ON.t){ON.t=tcp();keep();return;}var a=ON.t,b=S.turn||(S.turn={});if(a.cur!==b.cur||a.half!==b.half||a.phase!==b.phase||!!a.ended!==!!b.ended){b.cur=a.cur;b.half=a.half;b.phase=a.phase;b.ended=!!a.ended;try{syncAutoSideFromHalf();renderPhaseTracker();}catch(e){}}}
+function ord(){load();guard();return ON.k<3?ON.k:nmTurnOrd(S.turn);}
+function ready(){return !!(sid()&&me()&&nmsRole()&&GIST_CONFIGURED());}
+function live(){return on()&&ready()&&!!load();}
+function play(){return live()&&ON.k===3&&!(S.turn&&S.turn.ended);}
+function sameEp(){return !!OPP&&OPP.ep===ON.ep&&OPP.sc===ON.sc;}
+function oDone(){var o=ord();return sameEp()&&(OPP.dn>=o||OPP.ord>o);}
+function mDone(){return ON.dn>=ord();}
+/* この段階で要る人: [自分, 相手, 自分はいま押せるか] */
+function need(){var m,o,r=true;if(ON.k===0){m=isF();o=!m;}else if(ON.k===1){m=!isF();o=!m;}else if(ON.k===2){m=o=true;}else{var N=NEED[ph()],c=isA()?'A':'D',d=c==='A'?'D':'A';m=N.w.indexOf(c)>=0;o=N.w.indexOf(d)>=0;if(N.seq&&c==='D')r=oDone();}return {m:m,o:o,r:r};}
+function pos(){if(ON.k>=3)return null;var my=isF()?0:1;if(!(ON.k>my||ON.dn>=my))return null;var n=me(),L=nmSideList(nmSuSide(n)),R=[];L.forEach(function(e){if(!e||e.hip||nmOppTmp(e)||/^相手/.test(e.grp||''))return;var t='',nt=n,q=false,kd='u';if(e.veh||e.gun){t=e.veh||e.gun;kd=e.veh?'v':'g';nt=e.nat||n;q=!!(e.st&&e.st.conc);}else if(e.grp){var g=nmGeList(e.grp),it=(nmGrpItems(e.grp)||[])[0]||(g.items||[])[0];if(!it)return;t=it.label;nt=it.nat||g.nat||n;q=(g.items||[]).length>0&&g.items.every(function(x){return x.conc;});}else return;R.push([e.boardId,e.col,e.row,q?'':nt,q?'?':kd+':'+t]);});return R;}
+function pub(){load();var t=S.turn||{};return {v:1,sc:ON.sc,nat:me(),ep:ON.ep,k:ON.k,ord:ord(),dn:ON.dn,t:{cur:t.cur||1,half:t.half||0,phase:t.phase||'rph',ended:!!t.ended},fs:ON.fs,fa:ON.fa,rq:ON.rq,act:ON.act,no:ON.no,fix:ON.fix?1:0,pos:pos()};}
+/* 送信: 初期配置の間は、自分の部隊と編成を入れない */
+var oPay=nmsPayloadMap;nmsPayloadMap=function(){var o=oPay.apply(this,arguments);if(!on())return o;if(!live())return o;if(ON.k<3){var k=nmSuSide(me())==='f'?'friendHexes':'enemyHexes';o.friendHexes=[];o.enemyHexes=[];o.mySide=k==='friendHexes'?'f':'e';o.groups={};o.mOpp=null;}o.onl=pub();return o;};
+var oOwn=nmGsOwn;nmGsOwn=function(G){if(live()&&ON.k<3)return {};return oOwn.apply(this,arguments);};
+var oAcc=nmTurnAccept;nmTurnAccept=function(t){return on()?false:oAcc.apply(this,arguments);};
+var oApp=nmsApply;nmsApply=function(P,rl){var r=oApp.apply(this,arguments);if(live())try{recv(P&&P.map&&P.map.onl);}catch(e){console.log('onl',e);}return r;};
+function push(){setTimeout(function(){NMS.lastHash='(未送信)';NMS.dirtyAt=Date.now()-5000;},30);}
+function turnSet(t){if(!S.turn)S.turn={};var h=S.turn.cur!==t.cur||S.turn.half!==t.half;S.turn.cur=t.cur;S.turn.half=t.half;S.turn.phase=t.phase;S.turn.ended=!!t.ended;ON.t=tcp();if(h)try{nmTurnClrCore('相手に合わせた');}catch(e){}try{syncAutoSideFromHalf();renderPhaseTracker();}catch(e){}}
+function recv(m){if(!m||m.sc!==ON.sc){OPP=null;return;}var was=JSON.stringify(OPP),n0=ON.ep+'/'+ord();OPP=m;
+  if(ON.k===0&&m.k===0&&m.ep===ON.ep&&(m.fa||0)>(ON.fa||0)&&ON.dn<0){ON.fs=m.fs;ON.fa=m.fa;}
+  if(m.ep>ON.ep||(m.ep===ON.ep&&m.ord>ord())){
+    var A=m.act;if(m.ep>ON.ep&&A&&A.t==='new'&&ON.rq&&ON.rq.id===A.id)wipe();
+    if(m.ep===ON.ep&&mDone())step(true); /* 相手が先に進んだ: 同じ片付けをして進む */
+    if(m.ep>ON.ep||m.ord>ord()){ON.ep=m.ep;ON.k=m.k;ON.fs=m.fs;ON.fa=m.fa;ON.dn=-1;if(m.k===3)turnSet(m.t);}
+    ON.rq=null;ON.fix=0;ON.seen=ord();keep();}
+  if(ON.rq&&m.no===ON.rq.id){ON.rq=null;keep();btToast('相手が断りました');push();}
+  tick();if(was!==JSON.stringify(m)||n0!==ON.ep+'/'+ord()){if(n0!==ON.ep+'/'+ord())push();try{saveState();}catch(e){}if(ON.k<3)try{Draw();}catch(e){}ui();}}
+/* 両方の「済み」がそろったら進む */
+function tick(){if(!live())return;var o=ord();
+  if(ON.seen!==o){ON.seen=o;keep();}
+  if(ON.k===3&&S.turn&&S.turn.ended)return;var N=need();if((!N.m||mDone())&&(!N.o||oDone())){step();push();ui();}}
+function own(f){var L=nmSideList(nmSuSide(me()));L.forEach(function(e){if(e&&!nmOppTmp(e)&&!/^相手/.test(e.grp||''))f(e);});}
+function items(f){var c=0;own(function(e){if(!e.grp||e.veh||e.gun)return;var h=0;(nmGeList(e.grp).items||[]).forEach(function(x){if(f(x))h++;});if(h){c+=h;try{var g=nmGeActive(e.grp);if(g)fgRecomputeFromPicker(g);}catch(z){}nmGeSync(e.grp);}});return c;}
+function fired(){var c=0;own(function(e){if(e.st&&e.st.fired){delete e.st.fired;c++;}try{c+=nmUFiredOff(e);}catch(z){}});return c;}
+function step(q){var m='';
+  if(ON.k<2){ON.k++;}
+  else if(ON.k===2){ON.k=3;try{resetPlayerTurnFlags();}catch(e){}turnSet({cur:1,half:0,phase:'rph',ended:false});m='ゲーム開始　';}
+  else{var p=ph(),i=IDS.indexOf(p),c=0,a=isA();
+    if(p==='rph'){c=items(function(x){if(x.dm){x.dm=false;return 1;}});if(c)m='DM を外しました('+c+'、A10.62)　';}
+    else if(p==='mph'){if(Object.keys(S_LOS.residFP||{}).length){S_LOS.residFP={};m='残留火力を外しました(A8.2)　';}}
+    else if(p==='dfph'&&!a||p==='afph'&&a){c=fired();if(c)m='射撃済を外しました　';}
+    if(i<7){S.turn.phase=IDS[i+1];if(IDS[i+1]==='dfph'||IDS[i+1]==='afph')try{resetGunTurnFlags();}catch(e){}try{renderPhaseTracker();}catch(e){}}
+    else{HOLD=true;try{oTurn(1);}finally{HOLD=false;}}ON.t=tcp();}
+  ON.fix=0;ON.seen=ord();keep();try{nmStSave();}catch(e){}try{saveState();}catch(e){}
+  btToast(m+(ON.k<3?['','置く順番が変わりました','両方の配置が終わりました'][ON.k]:S.turn.ended?'ゲーム終了':'▶ '+NM[ph()]+'フェイズ'));try{Draw();}catch(e){}}
+function wipe(){nmBkSnap('オンライン対戦を最初から');S_LOS.friendHexes=[];S_LOS.enemyHexes=[];nmMapPut({});NM_MAP_FORT.forEach(function(k){S_LOS[k]={};});S_LOS.dropSw={};if(S.savedGroups)S.savedGroups[sid()]={};try{(S.fire&&S.fire.grps||[]).forEach(function(g){g.activeGroupSlot=null;g.pickerItems=[];g.sw=[];fgRecomputeFromPicker(g);});}catch(e){}turnSet({cur:1,half:0,phase:'rph',ended:false});}
+function prevT(){var t=S.turn,i=IDS.indexOf(ph());if(t.ended){var c=curScen();return {cur:t.cur,half:c&&c.endsOnFront?0:1,phase:'ccph'};}if(i>0)return {cur:t.cur,half:t.half,phase:IDS[i-1]};if(t.half===1)return {cur:t.cur,half:0,phase:'ccph'};if(t.cur>1)return {cur:t.cur-1,half:1,phase:'ccph'};return null;}
+function agree(){var R=OPP&&OPP.rq;if(!R)return;ON.ep++;ON.dn=-1;ON.rq=null;ON.act={id:R.id,t:R.t};if(R.t==='new'){wipe();ON.k=0;}else if(R.t==='back'&&ON.k===3)turnSet(R.to);ON.seen=ord();keep();try{saveState();}catch(e){}push();try{Draw();}catch(e){}ui();}
+/* セーブを読んだ時: セーブの段階から */
+var oJ=window.nmJsvApply2;if(typeof oJ==='function')window.nmJsvApply2=nmJsvApply2=function(){var r=oJ.apply(this,arguments);if(on()&&load()){var q=S.aslOnl||{k:3};ON.ep++;ON.dn=-1;ON.rq=null;ON.k=q.k==null?3:q.k;if(q.fs)ON.fs=q.fs;ON.t=ON.k===3?tcp():null;ON.seen=ord();keep();push();ui();}return r;};
+/* ---------- 操作 ---------- */
+window.mfOn=window.mfOn||null;
+window.mfOnl=function(a,v){load();
+  if(a==='done'){var N=need();if(!N.m||!N.r)return;if(ON.k<2&&!v){var c=0;own(function(){c++;});if(!c){UI.ask='empty';ui();return;}}UI.ask=null;ON.dn=ord();ON.fix=0;keep();try{NM_SUPL&&nmSuPlaceEnd();}catch(e){}tick();push();}
+  else if(a==='undo'){ON.dn=-1;keep();push();}
+  else if(a==='first'){if(ON.k===0&&ON.dn<0&&!(OPP&&sameEp()&&OPP.dn>=0)){ON.fs=v;ON.fa=Date.now();keep();push();}}
+  else if(a==='fix'){ON.fix=ON.fix?0:1;keep();push();btToast(ON.fix?'手直し中: 手番・フェイズに関係なく動かせます(相手にも表示)':'手直しを終えました');}
+  else if(a==='min'){UI.min=!UI.min;}
+  else if(a==='ask'){UI.ask=UI.ask===v?null:v;}
+  else if(a==='req'){var t=v==='back'?prevT():null;if(v==='back'&&!t){btToast('これより前には戻せません');return;}ON.rq={id:Date.now().toString(36),t:v,to:t,ep:ON.ep};UI.ask=null;keep();push();if(!OPP&&v==='new'){wipe();ON.ep++;ON.k=0;ON.dn=-1;ON.rq=null;keep();}}
+  else if(a==='noreq'){ON.rq=null;keep();push();}
+  else if(a==='agree'){agree();}
+  else if(a==='deny'){if(OPP&&OPP.rq){ON.no=OPP.rq.id;keep();push();}}
+  ui();};
+/* ---------- 制限 ---------- */
+function mvWhy(sd){if(!live()||ON.fix)return '';if(sd&&sd!==nmSuSide(me()))return '';
+  if(ON.k<3){if(ON.k===2||ON.dn>=(isF()?0:1)||ON.k>(isF()?0:1))return '配置は終わっています。直す時は「済みを取り消す」か「手直し」';return '';}
+  if(S.turn.ended)return '';var p=ph();if(p==='rtph'||p==='ccph')return '';if((p==='mph'||p==='aph')&&isA())return mDone()?'もう「済み」にしています':'';
+  return 'いまは'+NM[p]+'フェイズ('+nmNatLbl(att())+'の手番)。動かせるのは手番の側の移動・突撃フェイズです';}
+function fireWhy(){if(!live()||ON.fix)return '';if(ON.k<3)return 'まだ始まっていません';if(S.turn.ended)return '';var p=ph(),a=isA();if(a?(p==='pfph'||p==='afph'):(p==='mph'||p==='dfph'))return mDone()?'もう「済み」にしています':'';
+  return 'いまは'+NM[p]+'フェイズ('+nmNatLbl(att())+'の手番)。'+({pfph:'撃てるのは手番の側',afph:'撃てるのは手番の側',mph:'撃てるのは相手の側(First Fire)',dfph:'撃てるのは相手の側'}[p]||'射撃のフェイズではありません');}
+var UJ={rally:'rph',repair:'rph',recover:'rph',rout:'rtph',adv:'aph',cc:'ccph',ccv:'ccph',ccva:'ccph'};
+function ujWhy(a){if(!live()||ON.fix)return '';if(ON.k<3)return 'まだ始まっていません';var p=ph();if(a==='adv'&&p==='aph'&&!isA())return '突撃は手番の側だけです(A3.7)';if(a==='smk'&&!(p==='mph'&&isA()))return '煙幕手榴弾は自分の移動フェイズに使います(A24.1)';if(UJ[a]&&UJ[a]!==p&&!(a==='recover'&&p==='mph'&&isA()))return NM[UJ[a]]+'フェイズの判定です。いまは'+NM[p]+'フェイズ';return '';}
+function stop(w){if(!w)return false;btToast(w);return true;}
+var oMv=window.mfMvStart;window.mfMvStart=function(sd){if(stop(mvWhy(sd)))return;return oMv.apply(this,arguments);};
+var oVm=window.mfVMvStart;window.mfVMvStart=function(sd){if(stop(mvWhy(sd)))return;return oVm.apply(this,arguments);};
+var oUj=window.mfUj;window.mfUj=function(a){if(stop(ujWhy(a)))return;return oUj.apply(this,arguments);};
+var oPl=window.nmSuPlace;window.nmSuPlace=nmSuPlace=function(){if(live()&&NM_SU){if(!same(NM_SU.nat,me())){btToast('相手の部隊は相手の iPad で置きます');return;}var w=ON.fix?'':ON.k<3?mvWhy():(ph()==='mph'&&isA()&&!mDone())?'':'盤に入れるのは自分の移動フェイズです';if(stop(w))return;}return oPl.apply(this,arguments);};
+var oIj=window.mfIjOpen;window.mfIjOpen=function(){var w=fireWhy();if(w){btToast(w);mfIjClose();return;}var r=oIj.apply(this,arguments);if(play()){var p={pfph:'pfph',mph:'dff',dfph:'dfph',afph:'afph'}[ph()];if(p)try{mfIjPh(p);}catch(e){}}return r;};
+var oTurn=window.mfTurn;window.mfTurn=function(d){if(live()){btToast('オンライン対戦のターンは、両方の「済み」で進みます。戻すのは「⋯」から');return;}return oTurn.apply(this,arguments);};
+/* ---------- 相手の配置(開始まで): 一番上のカウンターだけ ---------- */
+var oSvg=window.losWreckHexOverlaySVG;window.losWreckHexOverlaySVG=function(dl){var h=oSvg.apply(this,arguments);try{if(live()&&ON.k<3&&sameEp()&&OPP.pos)OPP.pos.forEach(function(q){var g=losColRowToGlobalCanon(q[0],q[1],q[2]);if(!g)return;var d=losCanonicalToDisplay(g.x,g.y,dl),c=(UNITS[OPP.nat]&&UNITS[OPP.nat].col)||'#c0583a',s=null,t=q[4];try{if(t!=='?')s=nmVaslSrc(t.charAt(0)==='u'?'u:'+q[3]+'|'+t.slice(2):t);}catch(e){}
+  h+='<g class="onPos" transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')"><rect x="'+(d.x-23)+'" y="'+(d.y-23)+'" width="46" height="46" rx="4" fill="'+(t==='?'?'#2b3442':c)+'" stroke="#000" stroke-width="1.5"/>'+(s?'<image href="'+s+'" x="'+(d.x-23)+'" y="'+(d.y-23)+'" width="46" height="46"/>':'<text x="'+d.x+'" y="'+(d.y+(t==='?'?9:4))+'" text-anchor="middle" font-size="'+(t==='?'?26:9)+'" font-weight="900" fill="'+(t==='?'?'#ffd24a':'#111')+'">'+esc(t==='?'?'?':t.charAt(0)==='v'?'車両':t.charAt(0)==='g'?'砲':t.slice(2))+'</text>')+'</g>';});}catch(e){console.log('onlPos',e);}return h;};
+/* ---------- 帯 ---------- */
+function bt(t,f,c,d){return '<button class="onB '+(c||'')+'"'+(d?' disabled':'')+' onclick="event.stopPropagation();'+f+'">'+t+'</button>';}
+function who(n){var c=(UNITS[n]&&UNITS[n].col)||'#cfd8e3';return '<b style="color:'+c+'">'+esc(nmNatLbl(n))+'</b>';}
+function setupHTML(){var r='';try{r=nmsRole();}catch(e){}var L=[[!!sid(),'シナリオ',"nmTvOpen('scen')",'選ぶ'],[GIST_CONFIGURED(),'同期の方法(2 台で同じルーム鍵)','nmSyCfgOpen()','設定'],[!!r,'この iPad は 1P か 2P か','nmSyCfgOpen()','選ぶ'],[!!me(),'この iPad の国','nmSyCfgOpen()','選ぶ']];
+  return '<div class="onT">始める前に</div>'+L.map(function(q){return '<div class="onL"><span class="'+(q[0]?'ok':'ng')+'">'+(q[0]?'✓':'✕')+'</span><span style="flex:1">'+q[1]+'</span>'+(q[0]?'':bt(q[3],q[2],'go'))+'</div>';}).join('');}
+function html(){if(!ready())return setupHTML();load();var N=need(),m=mDone(),od=oDone(),opp=OPP&&OPP.nat?OPP.nat:'',h='',msg='',b='',a=ON.k===3?att():'';
+  if(ON.k<3){var S3=['① '+nmNatLbl(ON.fs)+'が置く','② '+nmNatLbl(sec())+'が置く','③ 隠蔽「?」・開始'];
+    h+='<div class="onR"><span class="onT">初期配置</span>'+S3.map(function(t,i){return '<span class="onC'+(i===ON.k?' cur':i<ON.k?' ok':'')+'">'+esc(t)+'</span>';}).join('')+'<span class="onSp"></span>'+tail()+'</div>';
+    if(ON.k===0&&!m){var c=curScen(),ns=Object.keys(c.f),two=[ns[0],ns.filter(function(n){return !same(n,ns[0]);})[0]];h+='<div class="onR"><span class="onH">先に置く側(シナリオカードの「Sets Up First」)</span>'+two.map(function(n){return bt(esc(nmNatLbl(n)),"mfOnl('first','"+n+"')",same(n,ON.fs)?'sel':'');}).join('')+'</div>';}
+    if(ON.k===2)msg=m?'相手の「開始」を待っています':'敵の 16 ヘクス以内の LOS の外にいるか、敵から 17 ヘクス以上の部隊に「?」を置けます(A12.12)。部隊のメニューの「隠蔽」で付けてから開始';
+    else msg=m?'配置を終えました。相手を待っています':N.m?'「部隊の準備」から置いてください。置いている間、相手には見えません(A12.12)'+(ON.k===1?'。相手の配置は一番上のカウンターだけ見えます(A2.9)':''):'相手が置いています(まだ見えません)。先に部隊を分けておけます';
+    if(N.m)b=m?bt('済みを取り消す',"mfOnl('undo')"):UI.ask==='empty'?'<span class="onH" style="color:#ffcc66">まだ 1 つも置いていません</span>'+bt('それでも完了',"mfOnl('done',1)",'go'):bt(ON.k===2?'ゲーム開始 ▶':'配置完了 ✓',"mfOnl('done')",'go');
+  }else{var t=S.turn,p=ph();
+    h+='<div class="onR"><span class="onT">T'+t.cur+(t.half?' 裏':' 表')+'</span><span>'+(t.ended?'ゲーム終了':who(a)+' の手番')+'</span>'+(t.ended?'':IDS.map(function(x){return '<span class="onC'+(x===p?' cur':IDS.indexOf(x)<IDS.indexOf(p)?' ok':'')+'">'+NM[x]+'</span>';}).join(''))+'<span class="onSp"></span>'+tail()+'</div>';
+    if(!t.ended){var A=isA();msg=({rph:'両方が回復・修理・回収をします(A3.1)',pfph:A?'準備射撃・Opportunity Fire の宣言・Labor(A3.2)':'相手の準備射撃です',mph:A?'自分の部隊を動かします(A3.3)。終わったら相手の First Fire を待ちます':(od?'相手の移動は終わりました。最後の First Fire がなければ「済み」':'相手が動いています。First Fire ができます(A→B)'),dfph:A?'相手の防御射撃です':'防御射撃(A3.4)。First Fire の印のある部隊は隣の敵だけ',afph:A?'準備射撃をしなかった部隊が撃てます(A3.5)':'相手の前進射撃です',rtph:A?'混乱した部隊を、手番の側から先に潰走させます(A3.6)':(od?'自分の混乱した部隊を潰走させます(A3.6)':'相手が先に潰走します'),aph:A?'歩兵を隣のヘクスへ 1 つ前進できます(A3.7)':'相手の突撃です',ccph:'同じ Location の敵と白兵戦をします(A3.8)'})[p];
+      if(N.m){if(m){msg='相手の「済み」を待っています';b=bt('済みを取り消す',"mfOnl('undo')");}else b=bt((p==='mph'&&!A?'First Fire 済み':NM[p]+' 済み')+' ✓',"mfOnl('done')",'go',!N.r);}
+      else msg+='。相手の「済み」で次へ進みます';}}
+  if(ON.fix)msg='<span style="color:#ffcc66">手直し中: 手番・フェイズの制限なし</span>';
+  if(sameEp()&&OPP.fix)msg+='　<span style="color:#ffcc66">相手が手直し中</span>';
+  if(!UI.min){h+='<div class="onR"><span class="onM">'+msg+'</span>'+b+'</div>';
+    if(OPP&&same(OPP.nat,me()))h+='<div class="onM" style="color:#ff9a9a">相手の iPad も同じ国('+esc(nmNatLbl(OPP.nat))+')です。同期の設定で国を選び直してください</div>';
+    else if(!OPP)h+='<div class="onM" style="color:#ffcc66">相手の iPad とまだつながっていません('+esc(NMS.remoteScen&&NMS.remoteScen!==sid()?'相手は別のシナリオ '+NMS.remoteScen:'相手もオンライン対戦にして、同じシナリオを選んでください')+')</div>';
+    var R=OPP&&OPP.rq;if(R&&R.ep===ON.ep&&R.id!==ON.no)h+='<div class="onR onQ"><span class="onM">相手から: '+(R.t==='new'?'最初からやり直したい(地図の部隊を全部片付けます。バックアップは残ります)':'T'+R.to.cur+(R.to.half?' 裏 ':' 表 ')+NM[R.to.phase]+'フェイズに戻したい(部隊は戻りません)')+'</span>'+bt('同意する',"mfOnl('agree')",'go')+bt('断る',"mfOnl('deny')")+'</div>';
+    if(ON.rq)h+='<div class="onR onQ"><span class="onM">'+(ON.rq.t==='new'?'最初からやり直す':'フェイズを戻す')+': 相手の同意を待っています</span>'+bt('やめる',"mfOnl('noreq')")+'</div>';
+    if(UI.ask==='more')h+='<div class="onR onQ">'+bt(ON.fix?'手直しを終える':'手直し(制限を外す)',"mfOnl('fix')",ON.fix?'sel':'')+(ON.k===3?bt('フェイズを 1 つ戻す',"mfOnl('req','back')"):'')+bt('最初からやり直す',"mfOnl('req','new')",'warn')+bt('同期の設定','nmSyCfgOpen()')+'<span class="onH">戻す・やり直すは相手の同意が要ります</span></div>';}
+  else if(b)h+='<div class="onR"><span class="onSp"></span>'+b+'</div>';
+  return h;}
+function tail(){var l=false;try{l=nmFbOn()?!!NM_FB.live:GIST_CONFIGURED();}catch(e){}return '<span class="onH" title="同期" style="color:'+(l&&OPP?'#6fe08a':'#ffb020')+'">● '+(OPP?'相手 '+esc(nmNatLbl(OPP.nat)):'相手なし')+'</span>'+bt('⋯',"mfOnl('ask','more')",UI.ask==='more'?'sel':'')+bt(UI.min?'▲':'▼',"mfOnl('min')");}
+function ui(){var el=document.getElementById('mfOnl'),R=document.documentElement,s=on()&&R.classList.contains('mf-on');R.classList.toggle('mf-onl',s);if(!s){if(el)el.remove();UI.last=null;return;}
+  if(!el){el=document.createElement('div');el.id='mfOnl';document.body.appendChild(el);UI.last=null;}var h='';try{h=html();}catch(e){console.log('onlUi',e);h='<div class="onM">表示できませんでした</div>';}if(h!==UI.last){UI.last=h;el.innerHTML=h;}el.style.display=document.getElementById('mfMvBar')?'none':'';} /* 移動の小窓と重ねない */
+window.MF_ON={s:function(){return load();},opp:function(){return OPP;},ord:ord,need:need,mv:mvWhy,fire:fireWhy,uj:ujWhy,ui:ui,pub:pub};
+var oSync=window.mfSync;window.mfSync=function(){var r=oSync.apply(this,arguments);ui();return r;};
+setInterval(function(){if(!on())return;try{if(live())tick();ui();}catch(e){console.log('onlT',e);}},1500);
+var oMs=window.mfModeSet;window.mfModeSet=function(m){var was=on();if(m==='online'&&!was)try{nmBkSnap('オンライン対戦に入る前');}catch(e){}var r=oMs.apply(this,arguments);if(m==='online'||was){try{nmsStart();nmFbOn()&&nmAsKick();}catch(e){}if(m==='online'&&!was){OPP=null;NMS.remoteAt=0;NMS.pushed1=0;btToast('オンライン対戦モード: 同期はいつもオールです');}try{Draw();}catch(e){}ui();}return r;};
+window.addEventListener('load',function(){setTimeout(ui,1500);});
+})();
+</script>
+<style id="mfOnCss">
+#mfOnl{position:fixed;left:6px;bottom:54px;z-index:8900;width:min(940px,calc(100vw - 86px));box-sizing:border-box;background-color:#1c1f27;background-image:radial-gradient(circle,#000a 1px,#0000 1.35px),radial-gradient(circle at 50% 70%,#ffffff14 1px,#0000 1.4px);background-size:4px 4px;border:1px solid #4a5566;border-radius:12px;padding:7px 10px;color:#e8eef4;font:700 13px AppFont,AppJP,monospace;box-shadow:0 6px 24px #000a}
+#mfOnl .onR{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#mfOnl .onR+.onR{margin-top:6px}
+#mfOnl .onT{color:#ffd24a;font-size:15px;font-weight:900;white-space:nowrap}#mfOnl .onSp{flex:1}
+#mfOnl .onC{padding:3px 8px;border-radius:9px;background:#11161e;border:1px solid #2e3644;color:#8899aa;font-size:12px;white-space:nowrap}#mfOnl .onC.ok{color:#5f8f73}#mfOnl .onC.cur{background:#ffd24a;color:#14171d;border-color:#ffd24a;font-weight:900}
+#mfOnl .onM{flex:1;min-width:180px;font-size:13px;line-height:1.5;color:#d5dee8}#mfOnl .onH{font-size:12px;color:#9fb2c8;white-space:nowrap}
+#mfOnl .onB{min-height:34px;padding:0 13px;border:0;border-radius:8px;background:#14171d;color:#e8eef4;font:inherit;box-shadow:#0e0e0c 0 3px 0,#2a2f3a 0 0 0 .5px;cursor:pointer;white-space:nowrap}#mfOnl .onB.go{background:#1f6b3a;color:#fff;box-shadow:#0b2a17 0 3px 0}#mfOnl .onB.sel{color:#ffd24a;outline:1px solid #ffd24a;outline-offset:-1px}#mfOnl .onB.warn{color:#ff9a9a}#mfOnl .onB:disabled{opacity:.4}
+#mfOnl .onQ{padding:6px 8px;background:#0a0c108c;border:1px solid #2e3644;border-radius:9px}
+#mfOnl .onL{display:flex;align-items:center;gap:8px;margin-top:5px}#mfOnl .ok{color:#6fe08a}#mfOnl .ng{color:#ff9a9a}
+@media(max-width:600px){#mfOnl{width:calc(100vw - 70px);padding:6px 8px}#mfOnl .onC:not(.cur){display:none}#mfOnl .onH{white-space:normal}}
+</style>
