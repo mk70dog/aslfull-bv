@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-24 返事待ち: sample-ui45(v0.580、オンライン対戦 4〜5)。「実施」なら main に入れて、次は 6(隠蔽・HIP を相手に見せない)= sample-ui46】** 確認 dev/t67.js(2 台・偽 Firebase、36 項目 OK)・t67v.js(車両)・t45/t47/t52/t55〜t59/t61〜t66 ERR 0。作り方 dev/a2_on2_glue.html+a2_build45.py(<script id="mfOn2Ui">、札 #mfOnEv・一覧 #mfOnLg)。
+- **【2026-12-24 v580(ダルマ「実施」)で sample-ui45(オンライン対戦 4〜5)を main に。次は sample-ui46 = 6(隠蔽・HIP を相手に見せない)(作業中)】** 確認 dev/t67.js(2 台・偽 Firebase、36 項目 OK)・t67v.js(車両)・t45/t47/t52/t55〜t59/t61〜t66 ERR 0。作り方 dev/a2_on2_glue.html+a2_build45.py(<script id="mfOn2Ui">、札 #mfOnEv・一覧 #mfOnLg)。
   - 送るもの(map.onl.x): ev 判定の知らせ(logResult の写し)・od 頼んだ判定・oa 受けた番号・mv 動いている部隊(q=MF/MP を使うたび +1)・ff 返事(id・q・hold)。保存は aslfull_onl2。
   - 射撃の結果(MC・K・KIA)は「…を相手に送る →」(mfOnOrder)で目標の持ち主へ。持ち主が「自分で判定する →」(mfMcFromB に h0・sd0 を渡す)。車両への TK などの結果は知らせだけ。
   - 移動: 1 歩ごとに相手の返事(通す/宣言、10 秒・5 秒の自動)を待つ(A8.1・A8.11)。gate() が Draw の前に経路を見て、待つ間・2 ヘクス以上は戻す。撃たれたヘクスより前へは戻せない。First Fire の目標は動いている部隊のヘクスだけ。FFNAM(Assault Movement の宣言がなければ)・FFMO(開豁地で妨害なし)は自動で入る。
