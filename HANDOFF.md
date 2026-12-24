@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-24 返事待ち: sample-ui42(v0.577)。次は 早見表(TEM など)を B 章で作り直す】** 確認 dev/t64.js(12 項目 OK、地図の読み込み losLoadBoard を待ってから)・t63/t45/t46/t47/t52/t55/t56/t58/t59/t61 ERR 0。作り方 dev/a2_hb_glue.js+a2_build42.py。
+- **【2026-12-24 v577(ダルマ「実施」)で sample-ui42 を main に。次は sample-ui43 = 早見表(TEM など)を B 章で作り直す(作業中)】** 確認 dev/t64.js(12 項目 OK、地図の読み込み losLoadBoard を待ってから)・t63/t45/t46/t47/t52/t55/t56/t58/t59/t61 ERR 0。作り方 dev/a2_hb_glue.js+a2_build42.py。
   - K/KIA: 射撃結果の「…を部隊に入れる →」(mfMcFromB → lkKill、無作為選択 A.9、K は残りに MC、KIA の SW は A9.74)。IFT の「MC」(=NMC)の時に「判定 →」が出ていなかったのも直した(iftKind)。
   - Heat of Battle: MC・LLMC・指揮官回復の原 DR2 で hobHTML(DRM は自動+手直し、英雄/戦闘慣れ(辞退可)/狂乱+指揮官の NTC A15.41/降伏=壊乱)。阻止の NMC は「その他の修正」から手で。
   - クラス低下: mgElrSet/mgReplace(指揮官も・下線は ELR 5 で混乱 HS 2 個・下がれなければ壊乱 disr)。Fanatic(fanatic)の札。
