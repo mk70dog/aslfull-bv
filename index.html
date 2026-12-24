@@ -50378,7 +50378,7 @@ function vehList(H){var X={boardId:H.bd,col:H.col,row:H.row},L=[];['f','e'].forE
 function vUmHTML(H){var L=vehList(H);RM.v=L;var h='';L.forEach(function(o,k){var eh=o.eh,v=nmAfv(eh.veh)||{},st=nmStOf(eh),src=vehImg(eh.veh),col=o.sd==='f'?'#7ec8e3':'#ff9d7a';
   h+='<div class="rmIt"><span class="rmIc" style="width:44px">'+(src?'<img src="'+src+'" style="width:40px;height:40px">':'')+'</span><span class="rmTx"><span class="rmT"><span style="color:'+col+'">'+esc(NATJ0[v.nat]||v.nat)+'</span>: '+esc(v.lbl||eh.veh)+'</span><span class="rmSub">MP '+v.mp+'　'+(eh.ce?'CE':'BU')+(st.mv==='mot'?'・Motion':st.mv?'・移動済み':'')+'</span></span></div>';
   h+='<div class="umTiles">'+[['fire','攻撃','atk'],['route','移動','mv'],['ctr','向き','face'],['x','消去','del']].map(function(t){return '<button class="umTl'+(t[2]==='del'?' umRed':'')+'" onclick="event.stopPropagation();mfVm(\''+t[2]+'\','+k+')"><span class="umTc">'+(IC[t[0]]||'')+'</span><span>'+t[1]+'</span></button>';}).join('')+'</div>';
-  h+='<div class="umRow"><span class="umLb">ハッチ</span><span class="umBs">'+umBtn('BU',"mfVm('ce',"+k+",0)",!eh.ce)+umBtn('CE',"mfVm('ce',"+k+",1)",!!eh.ce)+'</span></div>';if(vTur(v))h+='<div class="umRow"><span class="umLb">砲塔</span><span class="umBs">'+umBtn('車体と同じ',"mfVm('tca',"+k+",-1)",eh.tca==null)+[0,1,2,3,4,5].map(function(d){return umBtn(['↑','↗','↘','↓','↙','↖'][d]+' '+d,"mfVm('tca',"+k+","+d+")",eh.tca===d);}).join('')+'</span></div>';if(window.NM_IJTCA!==false)h+='<div class="mvH" style="font-size:11px;color:#9fb0c4;margin:-2px 0 4px">砲塔を回せるのは: 移動中に MP を使った時・砲塔の武器を射界の外へ撃った時・味方の射撃フェイズの終わり(撃てる状態で、Intensive Fire なし)(D3.12・C3.22)</div>';
+  h+='<div class="umRow"><span class="umLb">ハッチ</span><span class="umBs">'+umBtn('BU',"mfVm('ce',"+k+",0)",!eh.ce)+umBtn('CE',"mfVm('ce',"+k+",1)",!!eh.ce)+'</span></div>';if(vTur(v))h+='<div class="umRow"><span class="umLb">砲塔</span><span class="umBs">'+umBtn('車体と同じ',"mfVm('tca',"+k+",-1)",eh.tca==null)+[0,1,2,3,4,5].map(function(d){return umBtn(['↑','↗','↘','↓','↙','↖'][d]+' '+d,"mfVm('tca',"+k+","+d+")",eh.tca===d);}).join('')+'</span></div>';
   h+='<div class="umRow"><span class="umLb">'+(IC.fire||'')+'<span>射撃済</span></span><span class="umBs">'+[['準備','準備射撃'],['臨機','臨機射撃'],['防御','防御射撃']].map(function(q){return umBtn(q[1],"mfVm('fired',"+k+",'"+q[0]+"')",st.fired===q[0]);}).join('')+'</span></div>';
   if(vChkOn())h+='<div class="umRow"><span class="umLb">状態</span><span class="umBs">'+[['bog','ボグ'],['mired','Mired'],['imm','走行不能'],['shock','ショック'],['uk','UK'],['stun','スタン'],['recall','リコール'],['mal','主砲故障']].map(function(q){return umBtn(q[1],"mfVm('stt',"+k+",'"+q[0]+"')",!!st[q[0]]);}).join('')+'</span></div>';
   if(RM.vf===k)h+='<div class="umRow"><span class="umLb">向き</span><span class="umBs">'+[0,1,2,3,4,5].map(function(d){return umBtn(['↑','↗','↘','↓','↙','↖'][d]+' '+d,"mfVm('setf',"+k+","+d+")",eh.facing===d);}).join('')+'</span></div>';});return h;}
@@ -50395,7 +50395,7 @@ window.mfVm=function(a,k,v){var o=(RM.v||[])[k];if(!o)return;var eh=o.eh;
 /* 地図の車両のマーカー(前が向きの方へ。CE・状態の札) */
 window.mfVehSVG=function(dl){var h='';[['f',S_LOS.friendHexes||[]],['e',S_LOS.enemyHexes||[]]].forEach(function(P){P[1].forEach(function(eh){if(!eh||!eh.veh)return;var g=null;try{g=losColRowToGlobalCanon(eh.boardId,eh.col,eh.row);}catch(e){}if(!g)return;var d=losCanonicalToDisplay(g.x,g.y,dl),src=vehImg(eh.veh),S0=50;
     var ang=eh.facing!=null?(eh.facing*60+(losBoardRotById(eh.boardId)||0)+30):0;
-    h+='<g transform="rotate('+ang+' '+d.x+' '+d.y+')">'+(src?'<rect x="'+(d.x-S0/2+2)+'" y="'+(d.y-S0/2+2)+'" width="'+S0+'" height="'+S0+'" rx="3" fill="#000" opacity=".35"/><image href="'+src+'" x="'+(d.x-S0/2)+'" y="'+(d.y-S0/2)+'" width="'+S0+'" height="'+S0+'"/>':'<rect x="'+(d.x-20)+'" y="'+(d.y-20)+'" width="40" height="40" fill="'+(P[0]==='f'?'#7ec8e3':'#ff9d7a')+'"/>')+'<path d="M'+d.x+' '+(d.y-S0/2-12)+'l-7 9h14z" fill="#ffd24a" stroke="#111" stroke-width="1.5"/></g>'+vTurSVG(eh,d);
+    h+='<g transform="rotate('+ang+' '+d.x+' '+d.y+')">'+(src?'<rect x="'+(d.x-S0/2+2)+'" y="'+(d.y-S0/2+2)+'" width="'+S0+'" height="'+S0+'" rx="3" fill="#000" opacity=".35"/><image href="'+src+'" x="'+(d.x-S0/2)+'" y="'+(d.y-S0/2)+'" width="'+S0+'" height="'+S0+'"/>':'<rect x="'+(d.x-20)+'" y="'+(d.y-20)+'" width="40" height="40" fill="'+(P[0]==='f'?'#7ec8e3':'#ff9d7a')+'"/>')+'<path d="M'+d.x+' '+(d.y-S0/2-12)+'l-7 9h14z" fill="#ffd24a" stroke="#111" stroke-width="1.5"/></g>'+vTurSVG(eh,d)+vCaBadgeSVG(eh,d,dl);
     var l=[];try{l=nmStList(eh);}catch(e){}if(l.length)h+=umTagSVG({st:eh.st,veh:eh.veh,ce:eh.ce,grp:null},d);});});return h;};
 /* 車両の移動 */
 window.mfVMvStart=function(sd,eh){if(vChkOn()){var sX=nmStOf(eh),nX=sX.imm?'走行不能(Immobilized)':sX.shock?'ショック(C7.42)':sX.uk?'UK(C7.42)':sX.stun?'スタン(D5.34)':'';if(nX){btToast(nX+'なので動けません');return;}}MF_MV={eh:eh,sd:sd,veh:1,orig:{b:eh.boardId,c:eh.col,r:eh.row,f:eh.facing,t:eh.tca,ce:!!eh.ce,st:deepCopy(eh.st||{})},extra:0,exl:[]};
@@ -50413,9 +50413,19 @@ window.mfVTur=function(d){var M=MF_MV;if(!M)return;if(M.chk){btToast(vChkMsg(M))
   if(!q.ok){if(!M.stopped){btToast('砲塔は MP を使った時に回せます(進む・車体の向き・停止の MP と同時、D3.12)');return;}var U=mvUsed()+(M.extra||0);if(v.mp!=null&&U+q.delay>v.mp){btToast('MP が足りません(遅延 '+q.delay+'MP)');return;}
     M.extra=(M.extra||0)+q.delay;M.delay=(M.delay||0)+q.delay;(M.exl||(M.exl=[])).push({n:((S_LOS.route&&S_LOS.route.hexes)||[]).length,mp:q.delay});}
   M.eh.tca=d===M.eh.facing?null:d;M.tcaU=mvUsed()+(M.extra||0);try{saveState();}catch(e){}Draw();btToast('砲塔を回しました'+(q.ok?'(MP の追加なし)':'(遅延 '+q.delay+'MP)'));};
-function vTurSVG(eh,d){if(eh.tca==null||eh.tca===eh.facing)return '';var v=nmAfv(eh.veh);if(!vTur(v))return '';var a=(eh.tca*60+(losBoardRotById(eh.boardId)||0)+30)*Math.PI/180,ux=Math.sin(a),uy=-Math.cos(a),r1=10,r2=44;
-  var x1=d.x+ux*r1,y1=d.y+uy*r1,x2=d.x+ux*r2,y2=d.y+uy*r2,h='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#111" stroke-width="9" stroke-linecap="round"/><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#ffd040" stroke-width="5" stroke-linecap="round"/>';
-  var tx=d.x+ux*(r2+14),ty=d.y+uy*(r2+14);h+='<g transform="rotate('+(-(S_LOS.viewRot||0))+' '+tx+' '+ty+')"><rect x="'+(tx-17)+'" y="'+(ty-9)+'" width="34" height="18" rx="4" fill="#ffd040" stroke="#111" stroke-width="1.5"/><text x="'+tx+'" y="'+(ty+5)+'" text-anchor="middle" font-size="12" font-weight="800" fill="#111">砲塔</text></g>';return h;}
+function vTurSVG(eh,d){if(eh.tca==null||eh.tca===eh.facing)return '';var v=nmAfv(eh.veh);if(!vTur(v))return '';var a=(eh.tca*60+(losBoardRotById(eh.boardId)||0)+30)*Math.PI/180,ux=Math.sin(a),uy=-Math.cos(a),r1=26,r2=50;
+  var x1=d.x+ux*r1,y1=d.y+uy*r1,x2=d.x+ux*r2,y2=d.y+uy*r2,ln=function(w,c){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';};
+  return ln(8,'#000')+ln(5,'#ffd040')+'<g transform="rotate('+(-(S_LOS.viewRot||0))+' '+x2+' '+y2+')"><circle cx="'+x2+'" cy="'+y2+'" r="11" fill="#ffd040" stroke="#000" stroke-width="1.5"/><text x="'+x2+'" y="'+(y2+4.5)+'" text-anchor="middle" font-size="13" font-weight="bold" fill="#000">砲</text></g>';}
+/* v567(sample-ui32、D3.12・C5.1): A→B の A に車両がいて、目標 B がその射界(砲塔のある車両は TCA、ない車両は VCA)の外なら、SK3 と同じ CA のバッジ(撃つ側の上にオレンジの丸「CA n」、B の手前にオレンジの矢じり)。
+   n は射界に入れるのに回す目盛りの数(射界は頂点方向 ±30 度・境界の列を含む、C3.2)。NM_VCABADGE=false で出さない */
+function vCaK(eh,bg){var g=losColRowToGlobalCanon(eh.boardId,eh.col,eh.row);if(!g||!bg)return null;var dx=bg.x-g.x,dy=bg.y-g.y;if(Math.abs(dx)<1e-6&&Math.abs(dy)<1e-6)return null;
+  var v=nmAfv(eh.veh),cur=(vTur(v)&&eh.tca!=null)?eh.tca:eh.facing;if(cur==null)return null;var rot=losBoardRotById(eh.boardId)||0,br=Math.atan2(dx,-dy)*180/Math.PI,k=9;
+  for(var f=0;f<6;f++){var df=Math.abs(((br-(f*60+rot+30))%360+540)%360-180);if(df<=30.5){var n=Math.abs(f-cur)%6;n=Math.min(n,6-n);if(n<k)k=n;}}return k===9?null:k;}
+function vCaBadgeSVG(eh,d,dl){if(window.NM_VCABADGE===false||!S_LOS.pxA||!S_LOS.pxB)return '';var ia=null,ib=null;try{ia=losHexIdentityAtGlobal(Math.round(S_LOS.pxA.x),Math.round(S_LOS.pxA.y));ib=losHexIdentityAtGlobal(Math.round(S_LOS.pxB.x),Math.round(S_LOS.pxB.y));}catch(e){}
+  if(!ia||!ib||String(ia.boardId)!==String(eh.boardId)||ia.col!==eh.col||ia.row!==eh.row)return '';var bg=null;try{bg=losColRowToGlobalCanon(ib.boardId,ib.col,ib.row);}catch(e){}var k=vCaK(eh,bg);if(!k)return '';
+  var c=losCanonicalToDisplay(bg.x,bg.y,dl),dx=c.x-d.x,dy=c.y-d.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,bx=c.x-ux*30,by=c.y-uy*30,h='';
+  h+='<line x1="'+d.x+'" y1="'+d.y+'" x2="'+bx+'" y2="'+by+'" stroke="#ff9020" stroke-width="4" stroke-dasharray="14 6"/><polygon points="'+(c.x-ux*14)+','+(c.y-uy*14)+' '+(bx-uy*9)+','+(by+ux*9)+' '+(bx+uy*9)+','+(by-ux*9)+'" fill="#ff9020" stroke="#000" stroke-width="1"/>';
+  return h+'<g transform="rotate('+(-(S_LOS.viewRot||0))+' '+d.x+' '+d.y+')"><circle cx="'+d.x+'" cy="'+(d.y-30)+'" r="18" fill="#ff9020" stroke="#000" stroke-width="1.5"/><text x="'+d.x+'" y="'+(d.y-25.5)+'" text-anchor="middle" font-size="12.5" font-weight="900" fill="#111">CA'+k+'</text></g>';}
 /* v565(sample-ui30): 移動中の判定。始動の DR(D2.51 機械的信頼性・失速)、林・建物などに入った時のボグ判定(D8.21)、ボグ中の車両のボグ解消(D8.3)。
    判定が済むまで次のヘクス・向き・停止/発進・砲塔・終えるは止める(取り消す・ボグなら 1ヘクス取り消すはできる)。目を選ばなければアプリが振る。試し移動では判定しない。NM_VCHK=false で出さない */
 function vChkOn(){return window.NM_VCHK!==false;}
@@ -50873,26 +50883,6 @@ function losLine(){var r=S_LOS.result;if(!r||!r.dataReady)return 'LOS 判定中�
 function natBtns(side,h){var st=h&&stackAt(h);return natList().map(function(n){var on=st&&st.nat===n;return '<button class="ijNat'+(on?' on':'')+'" onclick="event.stopPropagation();mfIjNat(\''+side+'\',\''+n+'\')">'+(NATJ[n]||n)+'</button>';}).join('');}
 function stackCard(side,h){var st=h&&stackAt(h);if(!st)return '';var L=stackList(st),fp=stackFP(st);
   return '<div class="ijStk"><div class="ijImgs">'+L.slice(0,6).map(function(u){return u.src?'<img src="'+u.src+'">':'<span class="ijTxt">'+esc(u.lbl)+'</span>';}).join('')+(L.length>6?'<span class="ijTxt">+'+(L.length-6)+'</span>':'')+'</div><div class="ijTag"><span>'+((st.grps&&st.grps.length)?st.grps.map(function(g){try{return nmGrpLbl(g);}catch(e){return '部隊'+g;}}).join('・'):(NATJ[st.nat]||st.nat))+'</span><b>'+(fp?'FP '+fp:esc((L[0]||{}).lbl||''))+'</b></div></div>';}
-/* v567(sample-ui32): 撃つ側 A の砲塔の向き(D3.12・C3.2・C5.1)。A のヘクスの砲塔のある車両ごとに、目標 B が砲塔の射界(TCA、頂点方向 ±30 度・境界の列を含む)の中か外かを出す。
-   外なら最も少なく回す向きと Case A(T: 1 目盛り +1、ST/RST: 最初 +2・以後 +1)を出し、「砲塔を目標へ向ける」で地図の砲塔を回す(D3.12: 射界の外へ撃つと砲塔は目標へ向く)。車体の射界(VCA)の外なら車体の武器は撃てないと出す。NM_IJTCA=false で出さない */
-function ijTurrets(h){var L=[];if(!h)return L;['friendHexes','enemyHexes'].forEach(function(k){(S_LOS[k]||[]).forEach(function(e){if(e&&e.veh&&String(e.boardId)===String(h.bd)&&e.col===h.col&&e.row===h.row){var v=(window.AFV_DATA||[]).filter(function(x){return x.id===e.veh;})[0];if(v&&v.turretType&&v.turretType!=='NT'&&v.afFront&&v.afFront.turret!=null&&e.facing!=null)L.push({e:e,v:v});}});});return L;}
-function ijCaDirs(e,b){var g1=losColRowToGlobalCanon(e.boardId,e.col,e.row),g2=losColRowToGlobalCanon(b.bd,b.col,b.row);if(!g1||!g2)return null;var dx=g2.x-g1.x,dy=g2.y-g1.y;if(Math.abs(dx)<1e-6&&Math.abs(dy)<1e-6)return 'same';
-  var bd=(S_LOS.boards||[]).filter(function(q){return String(q.id)===String(e.boardId);})[0],rot=(bd&&bd.rot)||0,br=Math.atan2(dx,-dy)*180/Math.PI,o=[];
-  for(var d=0;d<6;d++){var c=d*60+rot+30,df=Math.abs(((br-c)%360+540)%360-180);if(df<=30.5)o.push(d);}return o;}
-function ijSp(a,b){var n=Math.abs(a-b)%6;return Math.min(n,6-n);}
-function ijTcaHTML(a,b){if(window.NM_IJTCA===false||!a||!b)return '';var T=ijTurrets(a);if(!T.length)return '';var h='';
-  T.forEach(function(t){var e=t.e,v=t.v,cur=e.tca!=null?e.tca:e.facing,D=ijCaDirs(e,b),nm=v.lbl||e.veh,slow=/^(ST|RST)$/.test(v.turretType);
-    h+='<div style="margin:6px 0;padding:8px 10px;border:1px solid #c9a227;border-radius:8px;background:#221d0c;color:#f0e2b0;font-size:12px;line-height:1.5"><b style="color:#ffd040">砲塔 '+esc(nm)+'</b> ';
-    if(!D||D==='same'){h+='同じヘクス: 目標の面は命中 DR の色付きの目で決まる(D3.2)</div>';return;}
-    var vca=D.indexOf(e.facing)>=0?'':'<br>車体の射界(VCA)の外: 車体の武器(BMG)は撃てない';
-    if(D.indexOf(cur)>=0){h+='目標は砲塔の射界(TCA)の中。回さずに撃てる'+vca+'</div>';return;}
-    var best=D.slice().sort(function(p,q){return ijSp(cur,p)-ijSp(cur,q);})[0],n=ijSp(cur,best),dr=slow?n+1:n;
-    h+='目標は砲塔の射界(TCA)の外。砲塔を <b>'+n+'</b> 目盛り回す<br>Case A(C5.1、'+(slow?'低速旋回: 最初 +2・以後 +1':'高速旋回: 1 目盛り +1')+'): <b style="color:#ffd040">+'+dr+'</b>'+vca
-      +'<br><span style="color:#b8a878">移動中に撃つ(Bounding First Fire)時は Case A なし。撃つ前に MP を使って回しておく(C5.13・D3.12)</span>'
-      +'<br><button class="ijTb" style="margin-top:6px" onclick="event.stopPropagation();mfIjTca(\''+e.boardId+'\','+e.col+','+e.row+',\''+e.veh+'\','+best+')">🎯 砲塔を目標へ向ける</button></div>';});
-  return h;}
-window.mfIjTca=function(bd,c,r,veh,d){var e=null;['friendHexes','enemyHexes'].forEach(function(k){(S_LOS[k]||[]).forEach(function(x){if(!e&&x&&x.veh===veh&&String(x.boardId)===String(bd)&&x.col===c&&x.row===r)e=x;});});if(!e)return;
-  e.tca=(d===e.facing)?null:d;try{if(typeof saveState==='function')saveState();}catch(x){}IJ.dirty=true;try{Draw();}catch(x){}draw();};
 function step1HTML(){var a=hexOfPx(S_LOS.pxA),b=hexOfPx(S_LOS.pxB);
   var h='<div class="ijHd"><span class="ijTi">⚡ スポット判定</span><span class="ijAb">A '+esc(hNm(a))+' → B '+esc(hNm(b))+'</span><span style="flex:1"></span><button class="ijTb" onclick="event.stopPropagation();mfIjSwap()">⇄ 攻撃側と目標を入れ替え</button><button class="ijTb" onclick="event.stopPropagation();mfIjHide()">マップを確認</button><button class="ijTb" onclick="event.stopPropagation();mfIjAbOff()">A→B解除 ✕</button><button class="ijX" onclick="event.stopPropagation();mfIjClose()">✕</button></div>';
   h+='<div class="ijLos">'+losLine()+'</div><div class="ijCols">';
@@ -50900,7 +50890,7 @@ function step1HTML(){var a=hexOfPx(S_LOS.pxA),b=hexOfPx(S_LOS.pxB);
     h+='<div class="ijFs ijFs'+x[0].toUpperCase()+'"><span class="ijLg">'+x[2]+'</span><div class="ijStep">'+esc(x[3])+'</div><div class="ijNats">'+natBtns(x[0],x[1])+'</div>'+((st&&st.pfAuto&&x[0]==='a')?'<div style="margin:0 0 6px;padding:6px 10px;border:1px solid #2f8f5b;border-radius:8px;background:#10261b;color:#bfe9cf;font-size:12px"><b style="color:#5fd38d">ℹ PF が使えます</b> このシナリオは独軍の歩兵が PF(パンツァーファウスト)を撃てます。ステップ2の「撃つ武器」で PF を選ぶ(PF チェックあり)</div>':'')+'<div class="ijRow">'+stackCard(x[0],x[1])
       +'<button class="ijAdd" onclick="event.stopPropagation();mfIjPick(\''+x[0]+'\')">＋ カウンターを選択<small>歩兵・SW を数で選ぶ</small></button>'
       +(x[0]==='b'?'<button class="ijTerr'+(IJ.terrOnly?' on':'')+'" onclick="event.stopPropagation();mfIjTerr()"><span class="ijHex">'+esc(x[1]?losHexNameFromColRow(x[1].col,x[1].row):'')+'</span>地形のみ(目標なし)</button>':'')+'</div>'
-      +(st?'<button class="ijEd" onclick="event.stopPropagation();mfIjPick(\''+x[0]+'\')">✎ 編集</button>':'')+(x[0]==='a'?ijTcaHTML(x[1],b):'')+((x[0]==='b'&&!IJ.terrOnly&&kindsIn(st,'afv').length)?faceHTML():'')+'</div>';});
+      +(st?'<button class="ijEd" onclick="event.stopPropagation();mfIjPick(\''+x[0]+'\')">✎ 編集</button>':'')+((x[0]==='b'&&!IJ.terrOnly&&kindsIn(st,'afv').length)?faceHTML():'')+'</div>';});
   h+='</div><div class="ijFt"><button class="ijClr" onclick="event.stopPropagation();mfIjClear()">クリア</button><span style="flex:1"></span><button class="ijGo" onclick="event.stopPropagation();mfIjStep2()">ステップ2へ ▶<small>次の画面で出目を入れて判定</small></button></div>';
   return h;}
 function f(){return getFireState();}
@@ -52790,9 +52780,28 @@ function draw(){if(IJ.prepping)return;var on=IJ.open&&!IJ.hidden&&document.docum
   else{if(!P2){P2=document.createElement('div');P2.id='mfIj2';P2.onclick=function(e){e.stopPropagation();};document.body.appendChild(P2);}var sc=P2.scrollTop;P2.innerHTML=step2HTML();P2.style.maxHeight=(window.innerHeight-70)+'px';P2.scrollTop=sc;}}
 window.mfIjDraw=draw;
 window.mfIjOpen=function(){if(!(S_LOS.pxA&&S_LOS.pxB)){toast('先に A と B を決めてください(A→B でヘクスを2つタップ)');try{LosActivateABMode();}catch(e){}return;}IJ.open=true;IJ.hidden=false;IJ.step=1;IJ.res=null;IJ.miss=null;IJ.lastKey=abKey();IJ.prepKey=null;draw();};
-window.mfIjClose=function(){IJ.open=false;IJ.closedKey=abKey();draw();};
+window.mfIjClose=function(){IJ.open=false;IJ.closedKey=abKey();draw();try{abBoard();}catch(e){}};
 window.mfIjHide=function(){IJ.hidden=true;draw();};
-window.mfIjAbOff=function(){IJ.open=false;S_LOS.pxA=null;S_LOS.pxB=null;S_LOS.result=null;try{Draw();}catch(e){}draw();};
+/* v567(sample-ui32、SK3 の nmAbBoard と同じ): A→B の小窓。B の近く(A と反対側)に LOS OK/NG・距離・妨害・地形・高低差と ⚡判定・⇄・✕。
+   スポット判定が開いている間・移動中・メニューが開いている間・対戦中は出さない。地図の左上の LOS の結果のパネル(14 セグ)は SK3 にないので出さない(NM_LOSRES=true で戻す)。NM_ABBD=false で小窓を出さない */
+function abPt(p){var w=document.getElementById('losMapWrap');if(!w||!p)return null;var R=w.getBoundingClientRect();if(!R.width)return null;var dl=losComputeDisplayLayout(),d=losCanonicalToDisplay(p.x,p.y,dl),z=S_LOS.zoom||1,cx=d.x*z-dl.totalW*z/2,cy=d.y*z-dl.totalH*z/2,px,py,vr=S_LOS.viewRot||0;
+  if(vr===90){px=-cy;py=cx;}else if(vr===180){px=-cx;py=-cy;}else if(vr===270){px=cy;py=-cx;}else{px=cx;py=cy;}return {x:R.left+R.width/2+px,y:R.top+R.height/2+py};}
+function abBoard(){var H=document.documentElement,el=document.getElementById('mfAbBd'),r=S_LOS.result;H.classList.toggle('mf-losres',window.NM_LOSRES===true);
+  var w=document.getElementById('losScrollWrap');if(w&&!w.__abL){w.__abL=1;w.addEventListener('scroll',function(){try{abBoard();}catch(e){}},{passive:true});}
+  var hide=window.NM_ABBD===false||!H.classList.contains('mf-on')||H.classList.contains('mf-bt')||IJ.open||!S_LOS.pxA||!S_LOS.pxB||!r||r.error||!r.dataReady||S_LOS.routeMode||document.getElementById('mfRm')||document.getElementById('mfMvBar');
+  if(hide){if(el)el.remove();return;}var b=abPt(S_LOS.pxB),a=abPt(S_LOS.pxA);if(!b){if(el)el.remove();return;}
+  if(!el){el=document.createElement('div');el.id='mfAbBd';el.onclick=function(e){e.stopPropagation();};document.body.appendChild(el);el.style.cssText='position:fixed;z-index:9100;background:#141922ee;border:1.5px solid #ff00ff;border-radius:10px;padding:5px 7px;box-shadow:0 4px 14px #000a;color:#e8eef4;font-size:12px;line-height:1.3;display:flex;align-items:center;gap:6px';}
+  var hin=r.hindranceDrm||0;try{hin+=aslLvHind(r.range);}catch(e){}var fail=r.blocked||hin>=6,eA=(r.groundA!=null)?r.groundA:r.elevA,eB=(r.groundB!=null)?r.groundB:r.elevB,ed=(eB||0)-(eA||0);
+  var bt=function(lb,fn,c){return '<button onclick="event.stopPropagation();'+fn+'" style="font:inherit;font-weight:900;font-size:13px;padding:5px 9px;border-radius:8px;border:1px solid '+(c||'#4a5262')+';background:'+(c||'#2a313d')+';color:'+(c?'#0d2233':'#e8eef4')+'">'+lb+'</button>';},sep='<span style="width:1px;height:26px;background:#39414f;margin:0 1px"></span>';
+  var html='<div style="white-space:nowrap"><b style="color:'+(fail?'#ff6060':'#3ca878')+'">LOS '+(fail?'NG':'OK')+'</b> 距離'+r.range+'<br><span style="color:#aab4c0">妨害+'+hin+'・地形'+(r.temB==null?'—':r.temB)+'・高低差'+(ed>0?'+':'')+ed+'</span></div>'+sep+bt('⚡判定','mfIjOpen()','#7ec8e3')+bt('⇄','mfAbSwap()')+bt('✕','mfIjAbOff()');
+  if(el.__h!==html){el.__h=html;el.innerHTML=html;}
+  var W=el.offsetWidth||160,Hh=el.offsetHeight||40,dx=a?b.x-a.x:1,dy=a?b.y-a.y:0,g=26,x,y;
+  if(Math.abs(dx)>=Math.abs(dy)){x=dx>=0?b.x+g:b.x-g-W;y=b.y-Hh/2;}else{x=b.x-W/2;y=dy>=0?b.y+g:b.y-g-Hh;}
+  x=Math.max(6,Math.min(innerWidth-62-W,x));y=Math.max(6,Math.min(innerHeight-54-Hh,y));el.style.left=Math.round(x)+'px';el.style.top=Math.round(y)+'px';}
+window.mfAbSwap=function(){var a=S_LOS.pxA;S_LOS.pxA=S_LOS.pxB;S_LOS.pxB=a;try{LosRunPixel();}catch(e){}try{saveState();}catch(e){}try{Draw();}catch(e){}};
+(function(){var D0=window.Draw;window.Draw=function(){var r=D0.apply(this,arguments);try{abBoard();}catch(e){}return r;};})();
+(function(){var st=document.createElement('style');st.id='mfAbBdCss';st.textContent='html.mf-on:not(.mf-losres) #main>.mfLosRes{display:none!important}';document.head.appendChild(st);})();
+window.mfIjAbOff=function(){IJ.open=false;S_LOS.pxA=null;S_LOS.pxB=null;S_LOS.result=null;try{Draw();}catch(e){}draw();try{abBoard();}catch(e){}};
 window.mfIjSwap=function(){IJ.fx={};IJ.fxStk=null;var a=S_LOS.pxA;S_LOS.pxA=S_LOS.pxB;S_LOS.pxB=a;IJ.lastKey=abKey();IJ.prepKey=null;IJ.dirty=true;try{LosRunPixel();}catch(e){}draw();};
 window.mfIjNat=function(side,n){var h=hexOfPx(side==='a'?S_LOS.pxA:S_LOS.pxB);if(!h)return;mfPkOpen(hk(h),n,function(){draw();});};
 window.mfIjPick=function(side){var h=hexOfPx(side==='a'?S_LOS.pxA:S_LOS.pxB);if(!h)return;if(side==='b')IJ.terrOnly=false;mfPkOpen(hk(h),null,function(){IJ.dirty=true;draw();});};
