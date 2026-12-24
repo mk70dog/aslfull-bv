@@ -1,0 +1,98 @@
+<script id="mfOn2Ui">
+/* v580(sample-ui45): オンライン対戦 4〜5。④相手の判定を知らせる札(#mfOnEv)と、射撃の結果(MC・K・KIA)を目標の持ち主の iPad へ送って判定してもらう ⑤相手の移動を 1 歩ずつ見て臨機射撃を宣言する(A8.1・A8.11: 撃つ機会を与えてから次へ。元のヘクスへは戻さない)。
+   送るもの: MF_ON.ext(地図の同期の onl の中)= ev 判定の知らせ / od 頼んだ判定 / oa 受けた判定の番号 / mv 動いている部隊(q=MF を使うたびに +1) / ff 返事(どの mv の q まで見たか・止めているか)。作り方 dev/a2_build45.py */
+(function(){
+var K2='aslfull_onl2',X=null,UI2={cards:[],t0:0,k0:'',wt:null},GATE=false;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function sid(){return (S.scen&&S.scen.sel)||null;}
+function ld(){if(!X){try{X=JSON.parse(localStorage.getItem(K2)||'null');}catch(e){}}var s=sid();if(!X||X.sc!==s)X={sc:s,ev:[],seen:null,log:[],od:[],oa:[],pend:[],mv:null,ff:null,mode:'ask',pass:null};return X;}
+function sv(){try{localStorage.setItem(K2,JSON.stringify(X));}catch(e){}}
+function P(){return MF_ON.play();}
+function mph(){return P()&&S.turn.phase==='mph';}
+function opX(){var o=MF_ON.opp();return (o&&o.x)||null;}
+function send(){sv();MF_ON.push();MF_ON.ui();}
+function hx(b,c,r){try{return btHexName(b,c,r);}catch(e){return b+losHexNameFromColRow(c,r);}}
+function near(p){if(!p)return null;var B=null,D=1e9;(S_LOS.boards||[]).forEach(function(b){for(var c=0;c<33;c++)for(var r=0;r<11;r++){var g=null;try{g=losColRowToGlobalCanon(b.id,c,r);}catch(e){}if(!g)continue;var d=Math.abs(g.x-p.x)+Math.abs(g.y-p.y);if(d<D){D=d;B=[String(b.id),c,r];}}});return D<60?B:null;}
+MF_ON.ext=function(){ld();return {ev:X.ev,od:X.od,oa:X.oa,mv:X.mv,ff:X.ff};};
+/* ---------- 4 判定の知らせ ---------- */
+function plain(s){var d=document.createElement('div');d.innerHTML=String(s==null?'':s).replace(/<span style="font-size:80%">[^<]*<\/span>/g,'赤').replace(/<span style="display:inline-block;width:0\.85em[^>]*><\/span>/g,'白');return d.textContent.replace(/\s+/g,' ').trim();}
+var oL=window.logResult;window.logResult=logResult=function(){var r=oL.apply(this,arguments);try{if(P()){ld();var e=S.log[0];if(e){var l=plain(e.t),h='';if(/射撃|砲撃|LATW|対戦車|Panzer|ROF/.test(l)&&S_LOS.pxA&&S_LOS.pxB){var a=near(S_LOS.pxA),b=near(S_LOS.pxB);if(a&&b)h=hx(a[0],a[1],a[2])+' → '+hx(b[0],b[1],b[2]);}
+  X.ev.push({a:Math.max(Date.now(),(X.ev.length?X.ev[X.ev.length-1].a:0)+1),l:l,x:plain(e.x).slice(0,160),c:e.c||'#8899aa',h:h});if(X.ev.length>12)X.ev.splice(0,X.ev.length-12);send();}}}catch(z){console.log('onlEv',z);}return r;};
+/* 射撃の結果を目標の持ち主へ */
+MF_ON.tgtOpp=function(){if(!P()||MF_ON.s().fix)return false;var b=near(S_LOS.pxB);if(!b)return false;var sd=nmSuSide(nmMyNatNow()),op=sd==='f'?'e':'f',at=function(s){return nmSideList(s).some(function(e){return e&&e.grp&&!nmOppTmp(e)&&String(e.boardId)===b[0]&&e.col===b[1]&&e.row===b[2];});};return at(op)&&!at(sd)||at(op)&&!!near(S_LOS.pxA)&&near(S_LOS.pxA).join()===b.join()&&at(op);};
+window.mfOnOrder=function(t,ci){ld();var b=near(S_LOS.pxB);if(!b)return;X.od.push({id:Date.now().toString(36)+Math.floor(Math.random()*99),t:t,ci:ci,h:b,n:hx(b[0],b[1],b[2])});try{mfIjClose();}catch(e){}btToast(hx(b[0],b[1],b[2])+' の '+t+' を相手に送りました。相手が判定します');send();};
+MF_ON.recvX=function(m){ld();var x=m.x;if(!x)return;var ch=false;
+  var E=x.ev||[],mx=E.length?E[E.length-1].a:0;if(X.seen==null||X.opp!==m.nat){X.seen=mx;X.opp=m.nat;ch=true;}
+  else E.forEach(function(e){if(e.a>X.seen){X.seen=e.a;ch=true;X.log.unshift(e);if(X.log.length>30)X.log.length=30;UI2.cards.push({e:e,t:Date.now()});if(UI2.cards.length>4)UI2.cards.shift();try{S.log.unshift({t:'相手 '+e.l,x:esc((e.h?e.h+'　':'')+e.x),c:e.c,ts:Date.now(),d:null});if(S.log.length>25)S.log.length=25;}catch(z){}}});
+  var ids=(x.od||[]).map(function(q){return q.id;});(x.od||[]).forEach(function(q){if(X.oa.indexOf(q.id)<0){X.oa.push(q.id);X.pend.push(q);ch=true;UI2.snd=1;}});
+  X.oa=X.oa.filter(function(i){return ids.indexOf(i)>=0||X.pend.some(function(q){return q.id===i;});});
+  var n0=X.od.length;X.od=X.od.filter(function(q){return (x.oa||[]).indexOf(q.id)<0;});if(X.od.length!==n0)ch=true;
+  var ff=x.ff;if(ff&&ff.hold&&mph()&&MF_ON.isA())hold();
+  if(ch)send();else sv();cards();};
+window.mfOnPend=function(id,skip){ld();var q=X.pend.filter(function(z){return z.id===id;})[0];X.pend=X.pend.filter(function(z){return z.id!==id;});sv();cards();if(!q||skip)return;mfMcFromB(q.t,q.ci,{bd:String(q.h[0]),col:q.h[1],row:q.h[2]},nmSuSide(nmMyNatNow()));};
+window.mfOnCard=function(i){UI2.cards.splice(i,1);cards();};
+function cards(){var el=document.getElementById('mfOnEv'),show=document.documentElement.classList.contains('mf-onl')&&P(),now=Date.now();UI2.cards=UI2.cards.filter(function(c){return now-c.t<14000;});var L=show?ld().pend:[],C=show?UI2.cards:[];
+  if(!L.length&&!C.length){if(el)el.remove();return;}if(!el){el=document.createElement('div');el.id='mfOnEv';document.body.appendChild(el);}
+  var h=L.map(function(q){return '<div class="evC evP"><div class="evT">相手の射撃: '+esc(q.n)+' の自分の部隊に <b>'+esc(q.t)+'</b></div><div class="onR"><button class="onB go" onclick="mfOnPend(\''+q.id+'\')">自分で判定する →</button><button class="onB" onclick="mfOnPend(\''+q.id+'\',1)">済ませた</button></div></div>';}).join('')
+   +C.map(function(c,i){return '<div class="evC" style="border-left-color:'+esc(c.e.c)+'" onclick="mfOnCard('+i+')"><div class="evT">相手の'+esc(c.e.l)+(c.e.h?'　<small>'+esc(c.e.h)+'</small>':'')+'</div><div class="evX">'+esc(c.e.x)+'</div></div>';}).join('');
+  if(el.__h!==h){el.__h=h;el.innerHTML=h;}}
+window.mfOnLog=function(){var o=document.getElementById('mfOnLg');if(o){o.remove();return;}ld();o=document.createElement('div');o.id='mfOnLg';o.onclick=function(e){if(e.target===o)o.remove();};o.innerHTML='<div class="bx"><div class="onR"><span class="onT">相手の判定</span><span class="onSp"></span><button class="onB" onclick="mfOnLog()">✕</button></div>'+(X.log.length?X.log.map(function(e){var d=new Date(e.a);return '<div class="evC" style="border-left-color:'+esc(e.c)+'"><div class="evT">'+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' '+esc(e.l)+(e.h?'　<small>'+esc(e.h)+'</small>':'')+'</div><div class="evX">'+esc(e.x)+'</div></div>';}).join(''):'<div class="evX" style="margin-top:8px">まだありません</div>')+'</div>';document.body.appendChild(o);};
+/* ---------- 5 動く側 ---------- */
+function acked(){var m=X.mv,o=opX(),f=o&&o.ff;return !m||m.q===0||!!(f&&f.id===m.id&&f.q>=m.q&&!f.hold);}
+function held(){var o=opX();return !!(o&&o.ff&&o.ff.hold);}
+function lbl(eh){try{if(eh.veh)return (AFV_DATA.filter(function(v){return v.id===eh.veh;})[0]||{}).lbl||'車両';var it=nmGrpItems(eh.grp)||[];if(nmGeList(eh.grp).items.every(function(x){return x.conc;}))return '「?」';return it.map(function(x){return x.label;}).slice(0,4).join('・');}catch(e){return '部隊';}}
+function gate(){if(!MF_ON.live())return;ld();var M=MF_MVA();if(!M||M.test||!mph()||!MF_ON.isA()||MF_ON.s().fix)return;var rh=S_LOS.route&&S_LOS.route.hexes;if(!rh||!rh.length)return;
+  if(!M.on){M.on={id:Date.now().toString(36),q:0,len:1,sig:null,lock:0,asl:0};X.mv=null;}var O=M.on,pop=function(n){GATE=true;try{while(S_LOS.route&&S_LOS.route.hexes.length>n)LosRouteUndo();}finally{GATE=false;}rh=S_LOS.route.hexes;};
+  if(rh.length>O.len){if(!acked()||held()){pop(O.len);btToast(held()?'相手が臨機射撃をしています。終わるまで待ってください':'相手が撃つかどうかを待っています(A8.11)');}else if(rh.length>O.len+1){pop(O.len+1);btToast('相手が撃てるように、1 ヘクスずつ進みます(A8.1)');}
+    if(O.asl&&rh.length>2){pop(2);btToast('Assault Movement は 1 Location だけです(A4.61)');}}
+  O.len=rh.length;var u=0;try{u=MF_MVU();}catch(e){}var L=rh[rh.length-1],sg=[rh.length,u,L.vca,M.stopped?1:0,M.extra||0].join();
+  if(sg!==O.sig){var st=O.sig===null;O.sig=sg;if(!(st&&rh.length===1&&!u)){O.q++;pubMv(M,1);}else pubMv(M,1);}}
+function pubMv(M,st){var O=M.on,rh=(S_LOS.route&&S_LOS.route.hexes)||[],u=0,cap=0;try{u=MF_MVU()+(M.veh?M.extra||0:0);cap=losCurrentUnitMF()||0;}catch(e){}var P0=rh.map(function(h){return [String(h.boardId),h.col,h.row];}),L=P0[P0.length-1]||[String(M.eh.boardId),M.eh.col,M.eh.row],i=rh.length-1,ht=0;while(i>0&&String(rh[i].boardId)===L[0]&&rh[i].col===L[1]&&rh[i].row===L[2]){ht+=rh[i].cost||0;i--;}if(i<=0&&rh[0]&&String(rh[0].boardId)===L[0]&&rh[0].col===L[1]&&rh[0].row===L[2])ht=u; /* 始動・その場の MP も(A8.12) */
+  X.mv={id:O.id,q:O.q,n:lbl(M.eh),v:M.veh?1:0,u:Math.round(u*10)/10,cap:M.veh?0:cap,ht:Math.round(ht*10)/10,st:st,asl:O.asl,og:/Open/i.test((rh[rh.length-1]||{}).terrain||'')?1:0,h:L,p:P0.slice(-14)};send();}
+function hold(){var M=MF_MVA();if(!M||M.test||!M.on)return;M.on.lock=M.on.len;if(!M.atk){try{if(M.veh)mfVAtk('start');else mfMaStart();}catch(e){}}}
+var oD=window.Draw;window.Draw=function(){if(GATE)return;try{gate();}catch(e){GATE=false;console.log('onlGate',e);}return oD.apply(this,arguments);};try{Draw=window.Draw;}catch(e){}
+function wrapMv(n){var o=window[n];if(typeof o!=='function')return;window[n]=function(){if(mph()&&MF_ON.isA()&&!MF_ON.s().fix){ld();if(X.mv&&X.mv.st===2&&!acked()){btToast('前の部隊への First Fire を待っています(A8.11)');return;}if(held()){btToast('相手が臨機射撃をしています');return;}}X.mv=null;return o.apply(this,arguments);};}
+ld();wrapMv('mfMvStart');wrapMv('mfVMvStart');
+(function(){['mfMvEnd','mfVEnd'].forEach(function(nm){var o=window[nm];window[nm]=function(){var M=MF_MVA(),t=M&&!M.test&&M.on&&mph()?M:null,k=t?{on:t.on,eh:t.eh,veh:t.veh}:null,m0=X&&X.mv;var r=o.apply(this,arguments);if(k&&!MF_MVA()&&m0){k.on.q++;X.mv=Object.assign({},m0,{q:k.on.q,st:2});if(k.on.q<=1&&m0.u===0)X.mv=null;send();}return r;};});
+ var u=window.mfMvUndo1;window.mfMvUndo1=function(){var M=MF_MVA();if(M&&M.on&&M.on.lock&&S_LOS.route&&S_LOS.route.hexes.length<=M.on.lock&&!MF_ON.s().fix){btToast('ここで撃たれたので、戻せません(A8.11)');return;}return u.apply(this,arguments);};
+ ['mfMvCancel','mfVCancel'].forEach(function(nm){var c=window[nm];window[nm]=function(){var M=MF_MVA();if(M&&M.on&&M.on.lock&&!M.test&&!MF_ON.s().fix){btToast('撃たれた移動は取り消せません。「ここで止まる」で終えてください');return;}var r=c.apply(this,arguments);if(X&&X.mv){X.mv=null;send();}return r;};});})();
+window.mfOnAsl=function(){var M=MF_MVA();if(!M||!M.on||M.veh)return;if(M.on.len>1){btToast('Assault Movement は動く前に宣言します(A4.61)');return;}M.on.asl=M.on.asl?0:1;pubMv(M,1);};
+/* ---------- 5 撃つ側 ---------- */
+function cur(){var o=opX();return (o&&o.mv)||null;}
+window.mfOnFf=function(a,v){ld();var m=cur();if(a==='mode'){X.mode=v;UI2.k0='';}
+  else if(a==='hold'){X.ff={id:m?m.id:'',q:m?m.q-1:0,hold:1};btToast(m?'臨機射撃を宣言しました。A→B で撃ってください(B は '+hx(m.h[0],m.h[1],m.h[2])+')':'相手の移動を止めました');}
+  else if(a==='pass'){X.ff={id:m?m.id:'',q:m?m.q:0,hold:0};}
+  else if(a==='all'){X.pass=m?m.id:null;X.ff={id:m?m.id:'',q:m?m.q:0,hold:0};}send();};
+function autoFf(){if(!mph()||MF_ON.isA())return;ld();var m=cur(),f=X.ff;if(f&&f.hold)return;if(!m||m.q===0||(f&&f.id===m.id&&f.q>=m.q)){UI2.k0='';return;}
+  if(X.pass===m.id&&m.st!==2){mfOnFf('pass');return;}if(X.mode==='ask'){return;}var k=m.id+'/'+m.q;if(UI2.k0!==k){UI2.k0=k;UI2.t0=Date.now();}if(Date.now()-UI2.t0>=(+X.mode)*1000){UI2.k0='';mfOnFf('pass');}}
+/* 撃てるのは、いま動いている部隊だけ(A8.1)。開いた時に宣言していなければ宣言する */
+MF_ON.fireX=function(){if(!P()||S.turn.phase!=='mph')return '';if(MF_ON.isA()){var M=MF_MVA(),a=S_LOS.pxA,b=S_LOS.pxB;return M&&a&&b&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<2?'ok':'';}
+  var m=cur();if(!m||m.q===0)return 'いま動いている部隊がありません。First Fire は動いている部隊にだけできます(A8.1)';var h=near(S_LOS.pxB);if(!h||h.join()!==m.h.join())return 'First Fire の目標は、いま動いている部隊のいる '+hx(m.h[0],m.h[1],m.h[2])+' だけです(A8.1)';
+  var f=ld().ff;if(f&&f.id===m.id&&f.q>=m.q&&!f.hold)return 'このヘクスでの射撃はもう「通す」にしました';if(!(f&&f.hold))mfOnFf('hold');return '';};
+/* 目標の移動の修正を入れておく: FFNAM は Assault Movement でなければ、FFMO は開豁地で妨害がなければ(A4.6)。画面で直せる */
+MF_ON.setMv=function(){if(S.turn.phase!=='mph'||MF_ON.isA())return;var m=cur();if(!m||m.v)return;var r=S_LOS.result||{},hd=+(r.hindranceDrm||0);mfIjFx('ffnam',!m.asl);mfIjFx('ffmo',!!m.og&&!hd);};
+MF_ON.row=function(bt){if(!mph())return '';ld();var h='';
+  if(MF_ON.isA()){var M=MF_MVA();if(held())h='<div class="onR onQ"><span class="onM" style="color:#ff8a65">🎯 相手が臨機射撃をしています。結果が届いたら自分で判定します</span></div>';
+    else if(X.mv&&!acked())h='<div class="onR onQ"><span class="onM">相手の返事を待っています(撃つか通すか、A8.11)</span></div>';
+    else if(M&&M.on&&!M.test&&!M.veh&&M.on.len===1)h='<div class="onR onQ">'+bt((M.on.asl?'✓ ':'')+'Assault Movement を宣言(A4.61)',"mfOnAsl()",M.on.asl?'sel':'')+'</div>';return h;}
+  var m=cur(),f=X.ff,md=[['ask','返事するまで待つ'],['10','10 秒'],['5','5 秒']];
+  if(f&&f.hold)h='<div class="onR onQ"><span class="onM" style="color:#ff8a65">🎯 臨機射撃中'+(m?': 目標は '+esc(hx(m.h[0],m.h[1],m.h[2]))+' の '+esc(m.n):'')+'。A→B で撃ちます。何回でも撃てます</span>'+bt('射撃おわり・通す ✓',"mfOnFf('pass')",'go')+'</div>';
+  else if(m&&m.q>0&&!(f&&f.id===m.id&&f.q>=m.q)){var w=X.mode==='ask'?'':' ('+Math.max(0,Math.ceil(+X.mode-(Date.now()-(UI2.k0?UI2.t0:Date.now()))/1000))+')';
+    h='<div class="onR onQ"><span class="onM"><b style="color:#ffd24a">'+esc(m.n)+'</b> '+(m.st===2?'が '+esc(hx(m.h[0],m.h[1],m.h[2]))+' で止まりました(次の部隊が動くまで撃てます)':'→ '+esc(hx(m.h[0],m.h[1],m.h[2]))+'　このヘクスで '+m.ht+(m.v?'MP':'MF')+'・合計 '+m.u+(m.cap?'/'+m.cap:''))+(m.asl?'　Assault Movement(FFNAM なし)':m.v?'':'　FFNAM あり')+'</span>'+bt('🎯 臨機射撃を宣言',"mfOnFf('hold')",'fire')+bt('通す ✓'+w,"mfOnFf('pass')",'go')+(m.st===2?'':bt('止まるまで通す',"mfOnFf('all')"))+'</div>';}
+  else h='<div class="onR onQ"><span class="onM">'+(m?'通しました。次の一歩を待っています':'相手はまだ動いていません')+'</span>'+bt('✋ 待って',"mfOnFf('hold')")+'</div>';
+  return h+'<div class="onR"><span class="onH">返事がない時</span>'+md.map(function(q){return bt(q[1],"mfOnFf('mode','"+q[0]+"')",X.mode===q[0]?'sel':'');}).join('')+'<span class="onH">(秒数の時は、過ぎたら自動で通します)</span></div>';};
+/* 相手の移動の道すじ */
+var oS=window.losWreckHexOverlaySVG;window.losWreckHexOverlaySVG=function(dl){var h=oS.apply(this,arguments);try{if(mph()&&!MF_ON.isA()){var m=cur();if(m&&m.q>0){var Q=m.p.map(function(q){var g=losColRowToGlobalCanon(q[0],q[1],q[2]);return g&&losCanonicalToDisplay(g.x,g.y,dl);}).filter(Boolean),e=Q[Q.length-1];h+='<g class="onMv" pointer-events="none"><polyline points="'+Q.map(function(d){return d.x+','+d.y;}).join(' ')+'" fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round" opacity=".45"/><polyline points="'+Q.map(function(d){return d.x+','+d.y;}).join(' ')+'" fill="none" stroke="#ffd24a" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round"/>'+(e?'<circle cx="'+e.x+'" cy="'+e.y+'" r="31" fill="none" stroke="#ff6a3a" stroke-width="4"/>':'')+'</g>';}}}catch(z){}return h;};
+MF_ON.newPh=function(){ld();X.mv=null;X.ff=null;X.pass=null;UI2.k0='';sv();};
+setInterval(function(){try{if(!MF_ON.live()){cards();return;}if(mph()&&MF_ON.isA()&&ld().mv&&X.mv.st===1&&!MF_MVA()){X.mv.st=2;X.mv.q++;send();} /* 走行不能・除去・開き直しなどで移動が終わった */autoFf();cards();if(UI2.k0)MF_ON.ui();}catch(e){console.log('onl2',e);}},500);
+window.MF_ON2={x:ld,acked:acked,held:held};
+})();
+</script>
+<style id="mfOn2Css">
+#mfOnEv{position:fixed;left:70px;top:10px;z-index:9350;width:min(420px,calc(100vw - 150px));display:flex;flex-direction:column;gap:6px;font:700 13px AppFont,AppJP,monospace}
+.evC{background:#141a22f5;border:1px solid #3a4454;border-left:5px solid #8899aa;border-radius:10px;padding:7px 10px;color:#e8eef4;box-shadow:0 4px 16px #000a;margin-top:6px}#mfOnEv .evC{margin:0}.evC.evP{border-color:#ffd24a;border-left-color:#ff6a3a}.evT{font-size:14px;color:#ffe08a}.evT small{color:#9fb2c8;font-size:12px}.evX{font-size:13px;line-height:1.45;color:#d5dee8}
+:is(#mfOnEv,#mfOnLg) .onR{display:flex;gap:6px;margin-top:6px;align-items:center}:is(#mfOnEv,#mfOnLg) .onB{min-height:34px;padding:0 13px;border:0;border-radius:8px;background:#232a35;color:#e8eef4;font:inherit;cursor:pointer}:is(#mfOnEv,#mfOnLg) .onB.go{background:#1f6b3a}#mfOnl .onB.fire{background:#8a2f1c;color:#fff}
+#mfOnLg{position:fixed;inset:0;z-index:9700;background:#000a;display:flex;align-items:center;justify-content:center;font:700 13px AppFont,AppJP,monospace}#mfOnLg .bx{width:min(560px,94vw);max-height:84vh;overflow:auto;background:#1c1f27;border:1px solid #4a5566;border-radius:14px;padding:12px 14px}#mfOnLg .onT{color:#ffd24a;font-size:16px}#mfOnLg .onSp{flex:1}
+#mfOnl.nar{width:min(620px,calc(100vw - 310px))}#mfOnl.narL{left:222px}#mfOnl.nar .onC:not(.cur){display:none}
+@media(max-width:600px){#mfOnl.nar{width:calc(100vw - 70px);left:6px;top:6px;bottom:auto}#mfOnEv{left:8px;width:calc(100vw - 80px)}}
+</style>
