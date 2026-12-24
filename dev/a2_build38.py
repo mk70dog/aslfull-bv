@@ -4,9 +4,10 @@ p='/home/claude/aslfull-bv/index.html'; s=open(p,encoding='utf-8').read(); SK=js
 def rep(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(a[:100],c); s=s.replace(a,b)
-V='NM_JSV_KEY NM_JSV_SIG NM_JSV_PH NM_JSV_MIG NM_BU_PFX NM_SAVE_ST'.split()
+V='NM_JSV_KEY NM_JSV_SIG NM_JSV_PH NM_JSV_MIG NM_BU_PFX NM_SAVE_ST NM_DBG_KEY NM_LS'.split()
 FN='''nmJsvList nmJsvPut nmJsvAdd nmJsvCp nmJsvNat nmJsvNatLbl nmJsvDt nmJsvSig nmJsvSeen nmJsvSave nmJsvFileOut nmJsvFileIn nmJsvGhF nmJsvGhHdr nmJsvGhName nmJsvGhPut nmJsvGhLoad nmJsvLoad nmJsvDel nmJsvRecv nmJsvAskShow nmJsvAskNo nmJsvAskOk nmJsvOpen nmJsvDraw
-nmBuKeys nmBuInfo nmBuExport nmBuImport nmBuRestore nmBuSum nmBuOpen nmSvList nmSvMarkers nmSvSave nmSvLoad nmSvRenOk nmSvDel nmSvExport nmSvImport nmSvHTML nmStateSaveLS'''.split()
+nmBuKeys nmBuInfo nmBuExport nmBuImport nmBuRestore nmBuSum nmBuOpen nmSvList nmSvMarkers nmSvSave nmSvLoad nmSvRenOk nmSvDel nmSvExport nmSvImport nmSvHTML nmStateSaveLS
+nmDbg nmDbgPack nmRepoRole nmB64U nmRepoPut nmRepoAskTok nmRepoDo nmDbgRepoGo nmLsClose nmLsThumbs nmLsPick nmLsSend nmLsZ nmLsShell nmLsMk nmClSetOpen nmClSetDraw nmLsIc nmLsRow nmLsChip nmLsTa nmLsGoBtn nmLsDraw nmLsCopy nmLsOpen0 nmLogSendOpen nmDbgSave nmDbgDl nmShotFiles nmShotJpg nmShotSend'''.split()
 src={n:SK[n]['src'] for n in FN+V}
 def r1(n,a,b,c=1):
     assert src[n].count(a)==c,(n,a[:80],src[n].count(a)); src[n]=src[n].replace(a,b)
@@ -26,16 +27,26 @@ r1('nmBuRestore',"try{btRecSave=function(){};}catch(e){}",""); r1('nmBuRestore',
 r1('nmBuSum',"^aslsk_map_[a-z]+_(S\\d+)","^aslfull_map_myat_(\\w+)"); r1('nmBuSum',"state_v1|jsaves|jsv_|bt_saves|records|bt_rec)/.test(k)","state_v1|jsaves|jsv_|bt_saves|records|bt_rec)|^aslfull-cnt-saves/.test(k)")
 r1('nmSvExport',"'aslsk-group-saves'","'aslfull-group-saves'"); r1('nmSvImport',"'aslsk-group-saves'","'aslfull-group-saves'"); r1('nmSvImport','編成のセーブファイルではありません','ASLフルの編成のセーブファイルではありません')
 r1('nmSvLoad',"try{saveState();}catch(e){}Draw();","NM_OPPL=null;try{saveState();}catch(e){}Draw();")
-i=src['nmStateSaveLS'].index("    function(){var L=get(NM_DBG_KEY)"); j=src['nmStateSaveLS'].index("\n",i); src['nmStateSaveLS']=src['nmStateSaveLS'][:i]+src['nmStateSaveLS'][j+1:]
+r1('nmClSetOpen','nmFtMn','mfMn'); r1('nmLogSendOpen','nmFtMn','mfMn'); r1('nmRepoAskTok','aslsk_3-exp1','aslfull-bv')
+r1('nmClSetDraw','GitHub の Fine-grained token(aslsk_3-exp1・Contents 読み書き)','GitHub の Fine-grained token(対象に aslfull-bv・Contents 読み書き)。SK3 のトークンは、GitHub で対象に aslfull-bv を足せばそのまま使えます')
+r1('nmClSetDraw',"'✓ '+T('Claude に送れます')","'✓ '+T(nmRepoTokOwn()?'トークンが入っています':'SK3 のトークンを使います')")
+r1('nmClSetDraw',"nmLsChip(T('保存'),true,'nmClSetSave()')","nmLsChip(T('保存'),true,'nmClSetSave()')+nmLsChip(T('テスト'),false,'nmClTest()')")
+r1('nmClSetDraw','value="\'+String(tk)','value="\'+String(nmRepoTokOwn())'); r1('nmClSetDraw','GIST_SETTINGS_EXPORT()','nmClExport()')
+a0=src['nmClSetDraw'].index('GIST_SETTINGS_IMPORT(this)');b0=src['nmClSetDraw'].index('800)',a0)+4;src['nmClSetDraw']=src['nmClSetDraw'][:a0]+'nmClImport(this)'+src['nmClSetDraw'][b0:]
+r1('nmLsTa','S29 で部隊Aを全滅させた後、ROFでまた撃てた','BV126 で部隊Aを移動させた後、残留火力の判定が出なかった')
 glue=open('/home/claude/work/a2/save_glue.js',encoding='utf-8').read()
-body='\n'.join(src[n] for n in V+FN).replace('aslsk_','aslfull_').replace('ASLSK','ASLFULL')
-print('left',sorted(set(re.findall(r'aslsk\w*',body))))
+body=('\n'.join(src[n] for n in V+FN)+'\nNM_DBG.on=true;\n'+json.load(open('/home/claude/work/a2/sk_x.json'))[131]['src']).replace('aslsk_','aslfull_').replace('ASLSK','ASLFULL')
+assert not re.search(r'aslsk_',body),'aslsk_ のキーが残っている';print('left',sorted(set(re.findall(r'aslsk\w*',body))))
 k=s.index('<script id="nmSuGlue">')
 s=s[:k]+'<script id="nmSvPort">\n/* A-2 ③(v573、sample-ui38): SK3(v1898)の判定モードのセーブ(nmJsv*)・バックアップ(nmBu*)・部隊のセーブ/ロード(nmSv*)・容量不足の時の保存(nmStateSaveLS)。作り方は dev/a2_build38.py、フル版に合わせた所は dev/a2_save_glue.js */\n'+body+'\n'+glue+'</script>\n'+s[k:]
 rep("localStorage.setItem('aslfull_state_v1', JSON.stringify(toSave));","var js0=JSON.stringify(toSave);if(typeof nmStateSaveLS==='function')nmStateSaveLS(js0);else localStorage.setItem('aslfull_state_v1',js0);")
 rep("""mb('セーブ',"mfLater(3,'セーブ')",'バックアップ',1,W)""","""mb('セーブ',"nmJsvOpen()",'バックアップ',0,W)""")
 rep("""mb('🗂 データの管理',"mfLater(3,'データの管理')",null,1,L)""","""mb('🗂 データの管理',"nmDmOpen()",null,0,L)""")
 rep("window.mfMvTestOn=function(){return !!(MF_MV&&MF_MV.test);};","window.mfMvTestOn=function(){return !!(MF_MV&&MF_MV.test);};window.mfMvDrop=function(){MF_MV=null;};")
+# システムログ: SK3 と同じ「Claude に送る」画面へ(同期のログは nmDbgText に入るので、操作ログに付けていた分はやめる)
+i=s.index("(function(){var o=window.OpLogBuildText;if(typeof o==='function')window.OpLogBuildText="); j=s.index("\n",i); s=s[:i]+s[j+1:]
+rep('(Claudeへ)</span>\',"OpLogShowAndCopy()"','(Claudeへ)</span>\',"nmLogSendOpen()"')
+rep("line-height:1.5;z-index:10000;box-shadow:0 6px 20px rgba(0,0,0,0.5);max-width:88vw","line-height:1.5;z-index:2147483600;box-shadow:0 6px 20px rgba(0,0,0,0.5);max-width:88vw")
 # 消す操作の前に残す
 rep("if(a==='del'){var L=nmSideList(o.sd),j=L.indexOf(eh);","if(a==='del'){nmBkSnap('車両を消去');var L=nmSideList(o.sd),j=L.indexOf(eh);")
 rep("if(a==='kill'){var Lk=","if(a==='kill'){nmBkSnap('車両を撃破');var Lk=")

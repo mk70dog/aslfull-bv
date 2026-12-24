@@ -1,0 +1,16 @@
+// v573 sample-ui38 Claudeに送る設定・システムログとスクショの送信(GitHub は偽物)
+const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/aslfull-bv/samples/';
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const E=[];p.on('pageerror',x=>E.push(String(x&&x.stack||x).slice(0,300)));const FS={};let mode=200;
+await p.route('https://api.github.com/**',r=>{const q=r.request(),u=new URL(q.url()),CO={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'*'};if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:CO});const f=u.pathname.split('/contents/')[1];
+ if(q.method()==='GET')return r.fulfill({status:FS[f]?200:404,headers:CO,contentType:'application/json',body:JSON.stringify({sha:'s'})});if(mode!==200)return r.fulfill({status:mode,headers:CO,body:'{}'});const j=JSON.parse(q.postData());FS[f]={t:Buffer.from(j.content,'base64').toString('utf8'),br:j.branch,repo:u.pathname.split('/contents')[0],sha:j.sha};r.fulfill({status:201,headers:CO,contentType:'application/json',body:'{}'});});
+await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await p.waitForTimeout(5000);await p.evaluate(()=>{localStorage.setItem('aslfull_nmMode','judge');SSEL('BV126');});await p.waitForTimeout(2500);await p.evaluate(()=>document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove()));
+const T=t=>p.waitForTimeout(t||700),msg=()=>p.evaluate(()=>document.getElementById('nmLs').innerText.replace(/\s+/g,' ').slice(0,150));
+await p.evaluate(()=>{nmFbSet('room','secretroom1234567890ab');nmDbg('room secretroom1234567890ab github_pat_ABCDEF123456');nmClSetOpen();});await T();console.log('none',await msg());
+await p.evaluate(()=>{localStorage.setItem('aslsk_repo_token','github_pat_SK3TOKEN123');nmClSetDraw();});console.log('sk3',await msg());
+mode=403;await p.evaluate(()=>nmClTest());await T();console.log('403',await msg());mode=200;
+await p.evaluate(()=>{document.getElementById('nmClTk').value='github_pat_FULLTOKEN999';nmClSetSave();});await p.evaluate(()=>nmClTest());await T();console.log('ok',await msg());await p.screenshot({path:OUT+'sample-ui38-7.png'});
+await p.evaluate(()=>nmLsClose());await p.evaluate(()=>mfMenuOpen());await p.click('text=システムログ');await T();const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.evaluate(()=>nmLsPick())]);await fc.setFiles('/tmp/s38/sample-ui38-1.png');await T();await p.fill('#nmLsTa','テストのコメント');await p.screenshot({path:OUT+'sample-ui38-8.png'});
+await p.evaluate(()=>nmLsSend());await T(3000);for(const k in FS)console.log(k,FS[k].repo,FS[k].br,FS[k].t.length);const L=FS['log_'+Object.keys(FS).find(k=>/^log_/.test(k)).slice(4)].t;console.log(L.slice(0,900));console.log('LEAK',/secretroom|TOKEN|github_pat/.test(L),'toast',await p.evaluate(()=>document.getElementById('btToast').textContent));
+await p.evaluate(()=>nmDmOpen());await T(3000);await p.screenshot({path:OUT+'sample-ui38-2.png'});console.log('BU token excl',await p.evaluate(()=>nmBuKeys().join(',')));
+console.log('SK3 KEYS(aslsk_repo_token だけなら OK)',await p.evaluate(()=>Object.keys(localStorage).filter(k=>/^aslsk/.test(k)).join(',')));
+console.log('ERR',E.length,E.join('\n'));await b.close();})();
