@@ -3,6 +3,10 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-24 返事待ち: sample-ui43(v0.578、早見表をフル版のルールで作り直す)。「実施」なら main に入れて、次は ③オンライン対戦の 1〜3(sample-ui44)】** 確認 dev/t65.js(27 項目 OK)・t47/t52/t55/t56/t58/t59/t61/t62/t63/t64 ERR 0。作り方 dev/a2_ref_glue.js+a2_ref_mid.js+a2_build43.py。
+  - 出典: B Terrain Chart(2024、表裏)・A12.121/.122/.152・A24・A25 国籍表・C3〜C8/C10/C11 の表・D2/D5/D8 の表。中身は RF_TER(47 行ほど)・REF_TEM_CARD・REF_MF_CARD・REF_CONC_CARD・REF_SMK_CARD・REF_TH_DRM ほか。表の部品は rfT/rfC/rfN/rfS。MF の表は aslMoveMf から。
+  - 判定も直した: 指揮官誕生の drm(A18.2) 米・英 −1、伊 +1、CC の戦闘比は 1 列ごと −1、AFV への CC −1、芬蘭は CC でもなし。「To Kill表」が APCR だけの砲の行で落ちて開かなかったのも直した。
+  - まだ: IFT・CCT の DRM の一覧は表に入れていない。砂漠(F)・PTO(G)の地形なし。英語表示は新しい表だけ日本語のまま。
 - **【2026-12-24 v577(ダルマ「実施」)で sample-ui42 を main に。次は sample-ui43 = 早見表(TEM など)を B 章で作り直す(作業中)】** 確認 dev/t64.js(12 項目 OK、地図の読み込み losLoadBoard を待ってから)・t63/t45/t46/t47/t52/t55/t56/t58/t59/t61 ERR 0。作り方 dev/a2_hb_glue.js+a2_build42.py。
   - K/KIA: 射撃結果の「…を部隊に入れる →」(mfMcFromB → lkKill、無作為選択 A.9、K は残りに MC、KIA の SW は A9.74)。IFT の「MC」(=NMC)の時に「判定 →」が出ていなかったのも直した(iftKind)。
   - Heat of Battle: MC・LLMC・指揮官回復の原 DR2 で hobHTML(DRM は自動+手直し、英雄/戦闘慣れ(辞退可)/狂乱+指揮官の NTC A15.41/降伏=壊乱)。阻止の NMC は「その他の修正」から手で。
