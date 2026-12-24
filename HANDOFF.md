@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-24 返事待ち: sample-ui46(オンライン対戦 6: 隠蔽・HIP・ダミーを相手に見せない、APP_VERSION 0.581)】** 確認 dev/t68.js(2 台・偽 Firebase、46 項目 OK)・t45/t47/t52/t55〜t59/t61〜t67 ERR 0。作り方 dev/a2_on3_glue.html+a2_build46.py(<script id="mfOn3Ui">)。
+- **【2026-12-25 v581(ダルマ「実施」)で sample-ui46(オンライン対戦 6: 隠蔽・HIP・ダミーを相手に見せない)を main に。オンライン対戦の 1〜6 はそろった。次は sample-ui47 = 隠蔽の得失の自動(A12.121 の表)(作業中)】** 確認 dev/t68.js(2 台・偽 Firebase、46 項目 OK)・t45/t47/t52/t55〜t59/t61〜t67 ERR 0。作り方 dev/a2_on3_glue.html+a2_build46.py(<script id="mfOn3Ui">)。
   - 送る前に置きかえる: nmGsOwn(編成)・nmsPayloadMap(地図)・nmOppLblPack。隠蔽したユニットは印 msk の「?」1 個に、隠蔽した車両も同じ「?」の編成(qid)に。持ち主が隠蔽・持ち主なしの SW は送らない。HIP(e.hip・e.hipAt)は何も送らない。引き継ぎ用の写しは map.prv(XOR+base64、暗号ではない)で、nmGsTakeover だけが nmPrvOpen で開く。
   - 白兵戦フェイズに敵と同じ Location の「?」は中身を送る(A11.19)。HIP は「?」で出し、ダミーは取り除く。動く HIP は「?」で出る(A12.32)。
   - 何も見えないヘクスも撃てる(IJ.tAuto、½)。隠れた部隊がいる時だけ持ち主に札が出る。ダミーは kind:'dmy'(初期配置だけ、A12.11)。撃たれたダミーは札で除去か士気 7(A12.14)。
