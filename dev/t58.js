@@ -48,5 +48,5 @@ const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/
  // 引き継ぎ: 3 台目が 1P を引き継ぐ
  const C=await mk('3','p1');await C.p.evaluate((r)=>{nmFbSet('url','https://fake-rtdb.example.com');nmFbSet('key','AIzaTEST');nmFbSet('room',r);nmFbSet('on','1');nmGsTakeover('p1');},ROOM);await T(C,4000);console.log('TAKE C',await st(C),await C.p.evaluate(()=>(document.getElementById('btToast')||{}).textContent));A.E.push(...C.E);
  console.log('DB',Object.keys((DB.aslfull||{})[ROOM]||{}).join(' '),'root',Object.keys(DB).join(','),'writes',wr);
- console.log('LOG',await B.p.evaluate(()=>OpLogBuildText().split('同期のログ')[1].slice(0,1500)));
+ console.log('LOG',await B.p.evaluate(()=>nmDbgText().split('今回の記録')[1].slice(0,1500)));
  console.log('ERR',A.E.length+B.E.length,A.E.concat(B.E).slice(0,6).join('\n'));await b.close();})();
