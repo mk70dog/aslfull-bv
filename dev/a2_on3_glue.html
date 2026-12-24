@@ -1,0 +1,122 @@
+<script id="mfOn3Ui">
+/* v581(sample-ui46): オンライン対戦 6。隠蔽(?)した部隊の中身・HIP・ダミーを相手に送らない(A12.11・A12.16・A12.3)。
+   送る前に置きかえる(編成の同期=nmGsOwn、地図の同期=nmsPayloadMap)。相手には印 msk の「?」だけが届く。自分の iPad を替える時の写し(prv)は読めない形で入れ、「引き継ぎ」だけが開く。
+   白兵戦フェイズに敵と同じ Location にいる「?」は中身を見せる(A11.19: Strength Factor を先に見せる)。作り方 dev/a2_build46.py */
+(function(){
+var R={rem:null,HL:[]},DM='ダミー';
+function live(){try{return !!MF_ON.live();}catch(e){return false;}}
+function P(){try{return !!MF_ON.play();}catch(e){return false;}}
+function me(){try{return nmMyNatNow()||'';}catch(e){return '';}}
+function side(){return nmSuSide(me());}
+function op(){return side()==='f'?'e':'f';}
+function mine(){return (nmSideList(side())||[]).filter(function(e){return e&&!nmOppTmp(e)&&!/^相手/.test(e.grp||'');});}
+function foes(){return (nmSideList(op())||[]).filter(function(e){return e&&!nmOppTmp(e);});}
+function isU(e){return !!(e.veh||e.gun);}
+function its(e){return isU(e)?[]:(nmGeList(e.grp).items||[]);}
+function at(e,h){return String(e.boardId)===String(h[0])&&e.col===h[1]&&e.row===h[2];}
+function hexOf(e){return [String(e.boardId),e.col,e.row];}
+function key(e){return hexOf(e).join(':');}
+function cAll(e){if(isU(e))return !!(e.st&&e.st.conc);var L=its(e);return L.length>0&&L.every(function(x){return x.conc;});}
+function cAny(e){if(isU(e))return !!(e.st&&e.st.conc);return its(e).some(function(x){return x.conc;});}
+function real(e){return isU(e)||its(e).some(function(x){return !x.dmy;});}
+/* A11.19: 白兵戦フェイズに敵のいる Location */
+function cc(e){return P()&&S.turn.phase==='ccph'&&foes().some(function(f){return at(f,hexOf(e));});}
+function hx(h){try{return btHexName(h[0],h[1],h[2]);}catch(e){return h[0]+losHexNameFromColRow(h[1],h[2]);}}
+function upd(){try{nmStSave();}catch(e){}try{saveState();}catch(e){}try{Draw();}catch(e){}if(live()){try{nmAsKick();}catch(e){}MF_ON.push();MF_ON.ui();}}
+/* ---------- 送る前に隠す ---------- */
+var QI={kind:'mmc',label:'?',pid:9001,conc:true,msk:1};
+function qItem(n){return Object.assign({},QI,{nat:n});}
+function mkG(g){var I=g.pickerItems||[],v=I.filter(function(x){return !x.conc;}),ok={},own=g.swOwner||{},so={},sw;v.forEach(function(x){ok[String(x.pid)]=1;});
+  sw=(g.sw||[]).filter(function(u){return own[u]!=null&&ok[String(own[u])];});sw.forEach(function(u){so[u]=own[u];});
+  return {pickerNat:g.pickerNat,pickerItems:v.concat([qItem(g.pickerNat)]),sw:sw,swOwner:so,latw:(g.latw||[]).filter(function(q){return q&&ok[String(q.pid)];})};}
+function qid(e){if(!e.qid)e.qid='q'+Math.random().toString(36).slice(2,8);return e.qid;}
+function unat(e){var x=e.nat;if(!x)x=me();return String(x).split('/')[0];}
+function maskG(G){var M=mine(),hip={},shw={},o={};M.forEach(function(e){if(e.grp&&!isU(e)){if(e.hip)hip[e.grp]=1;if(cc(e))shw[e.grp]=1;}});
+  Object.keys(G).forEach(function(k){if(hip[k])return;var g=G[k];o[k]=g&&!shw[k]&&(g.pickerItems||[]).some(function(x){return x.conc;})?mkG(g):g;});
+  M.forEach(function(e){if(isU(e)&&!e.hip&&cAll(e)&&!cc(e))o[qid(e)]={pickerNat:unat(e),pickerItems:[qItem(unat(e))],sw:[],swOwner:{},latw:[]};});return o;}
+function maskE(L){var M=mine(),o=[];(L||[]).forEach(function(e){if(M.indexOf(e)<0){if(!e.hip)o.push(e);return;}if(e.hip)return;if(!cAll(e)||cc(e)){var y=nmMapCp(e);delete y.qid;delete y.hipAt;o.push(y);return;}
+  o.push({boardId:e.boardId,col:e.col,row:e.row,grp:isU(e)?qid(e):e.grp,st:{}});});return o;}
+function raw(G){var o={};Object.keys(G||{}).forEach(function(k){if(!/^相手/.test(k))o[k]=G[k];});return o;}
+var o1=nmGsOwn;nmGsOwn=function(G){var o=o1.apply(this,arguments);try{return P()?maskG(o):o;}catch(e){console.log('onl3 grp',e);return {};}};
+var o2=nmsPayloadMap;nmsPayloadMap=function(){var o=o2.apply(this,arguments);if(!P())return o;var k=side()==='f'?'friendHexes':'enemyHexes';try{o[k]=maskE(S_LOS[k]);}catch(e){console.log('onl3 map',e);o[k]=[];}return o;};
+var o3=nmOppLblPack;nmOppLblPack=function(){var o=o3.apply(this,arguments);if(P())try{var G=nmGsOwn((S.savedGroups&&S.savedGroups[S.scen.sel])||{});Object.keys(o).forEach(function(k){var I=(G[k]&&G[k].pickerItems)||[];if(I.length&&I.every(function(x){return x.msk;}))o[k]='?';});}catch(e){}return o;};
+/* この iPad を替える時(引き継ぎ)の写し */
+function xo(b,s){var K='aslfull-prv',r='';for(var i=0;i<b.length;i++)r+=String.fromCharCode(b.charCodeAt(i)^K.charCodeAt(i%K.length));return r;}
+window.nmGsSnapTx=function(){var m=nmMapSnap();if(!live())return m;var G=raw((S.savedGroups&&S.savedGroups[S.scen.sel])||{});return {prv:btoa(xo(unescape(encodeURIComponent(JSON.stringify({g:G,m:m})))))};};
+window.nmPrvOpen=function(q){if(!q||!q.map||!q.map.prv)return;try{var d=JSON.parse(decodeURIComponent(escape(xo(atob(q.map.prv)))));q.groups=d.g||{};q.map=d.m||null;}catch(e){console.log('prv',e);q.map=null;}};
+/* 相手の「?」は、こちらでは変えない。こちらの「?」・HIP を、相手の古い内容で上書きしない */
+var o4=nmGsScanEdits;nmGsScanEdits=function(G){if(live())try{var Rv=nmGsSt('nmOppRcv');Object.keys(Rv).forEach(function(k){if(/"msk":1/.test(Rv[k])&&nmGsGrpSig(G[k])!==Rv[k]){G[k]=JSON.parse(Rv[k]);G[k].opp=1;}});}catch(e){console.log('onl3 ed',e);}return o4.apply(this,arguments);};
+var o5=nmGsApplyEdit;nmGsApplyEdit=function(sc,k,e){if(live()){var g=S.savedGroups[sc]&&S.savedGroups[sc][k];if(e&&e.g&&(e.g.pickerItems||[]).some(function(x){return x.msk;}))return;if(g&&(g.pickerItems||[]).some(function(x){return x.conc;}))return;}return o5.apply(this,arguments);};
+/* 知らせの文から、隠している部隊の名前を消す */
+MF_ON.msk=function(t){try{var N={};mine().forEach(function(e){if(isU(e)){if(cAll(e)||e.hip){var v=e.veh&&AFV_DATA.filter(function(q){return q.id===e.veh;})[0];if(v)N[v.lbl]=1;}return;}its(e).forEach(function(x){if(x.conc||e.hip){N[x.label]=1;N[String(x.label).replace(/\[.*$/,'')]=1;}});});
+  Object.keys(N).sort(function(a,b){return b.length-a.length;}).forEach(function(n){if(!n)return;t=t.replace(new RegExp('(^|[^0-9A-Za-z-])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![0-9-])','g'),'$1「?」');});}catch(e){}return t;};
+MF_ON.hipAt=function(h){return !!h&&mine().some(function(e){return e.hip&&at(e,h);});};
+MF_ON.hasOwn=function(h){return mine().some(function(e){return at(e,h);});};
+MF_ON.empty=function(h){return !(S_LOS.friendHexes||[]).concat(S_LOS.enemyHexes||[]).some(function(e){return e&&!nmOppTmp(e)&&at(e,h);});};
+/* 動いている部隊の名前(相手に送る) */
+MF_ON.mvN=function(e){if(isU(e))return cAll(e)?'「?」':'';var n={},o=[];its(e).forEach(function(x){var l=x.conc?'?':x.label;if(!n[l]){n[l]=1;o.push(l);}});return cAll(e)?'「?」':o.sort(function(a,b){return (a==='?')-(b==='?');}).slice(0,4).join('・');};
+MF_ON.mvC=cAll;
+/* ---------- 絵: 相手の「?」とダミー、自分の HIP ---------- */
+function qImg(d){return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="3" fill="#2b3442"/><rect x="1.5" y="1.5" width="45" height="45" rx="2" fill="none" stroke="#5b6b80" stroke-width="1.5"/><text x="24" y="'+(d?31:35)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+(d?26:32)+'" font-weight="900" fill="#ffd24a">?</text>'+(d?'<text x="24" y="43" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#cfd8e3">ダミー</text>':'')+'</svg>');}
+var Q0=qImg(0),Q1=qImg(1),o6=nmVaslSrc;nmVaslSrc=function(id){var t=String(id);if(/\|\?$/.test(t))return Q0;if(/\|ダミー$/.test(t))return Q1;return o6.apply(this,arguments);};
+var o7=window.losWreckHexOverlaySVG;window.losWreckHexOverlaySVG=function(dl){var h=o7.apply(this,arguments);try{if(live())mine().forEach(function(e){var q=isU(e)&&cAll(e);if(!e.hip&&!q)return;var g=losColRowToGlobalCanon(e.boardId,e.col,e.row);if(!g)return;var d=losCanonicalToDisplay(g.x,g.y,dl);
+  h+='<g class="onHip" pointer-events="none" transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')">'+(e.hip?'<rect x="'+(d.x-27)+'" y="'+(d.y-27)+'" width="54" height="54" rx="6" fill="#0a0c1055" stroke="#c79bff" stroke-width="2.5" stroke-dasharray="6 4"/>':'')+'<rect x="'+(d.x-17)+'" y="'+(d.y+15)+'" width="34" height="15" rx="4" fill="#14171d" stroke="'+(e.hip?'#c79bff':'#ffd24a')+'"/><text x="'+d.x+'" y="'+(d.y+26.5)+'" text-anchor="middle" font-size="12" font-weight="900" fill="'+(e.hip?'#c79bff':'#ffd24a')+'">'+(e.hip?'HIP':'?')+'</text></g>';});}catch(z){}return h;};
+/* 相手の「?」には編成の記号を付けない(車両か歩兵かが分からないように) */
+function mskAll(g){if(!/^相手/.test(String(g)))return false;var L=nmGeList(g).items||[];return L.length>0&&L.every(function(x){return x.msk;});}
+var oa=nmGrpBadge;nmGrpBadge=function(d,S0,g){return mskAll(g)?'':oa.apply(this,arguments);};
+var ob=nmGrpBadgeTx;nmGrpBadgeTx=function(g){return mskAll(g)?'?':ob.apply(this,arguments);};
+var oc=nmStList;nmStList=function(e){return e&&e.grp&&!isU(e)&&mskAll(e.grp)?[]:oc.apply(this,arguments);};
+/* ---------- 隠蔽・HIP の操作 ---------- */
+function setC(e,v){if(isU(e)){var s=nmStOf(e);if(v)s.conc=1;else delete s.conc;return;}its(e).forEach(function(x){x.conc=!!v;});try{nmGeSync(e.grp);}catch(z){}}
+function drop(e){var L=nmSideList(side()),i=L.indexOf(e);if(i>=0)L.splice(i,1);try{if(!isU(e)&&S.savedGroups[S.scen.sel])delete S.savedGroups[S.scen.sel][e.grp];}catch(z){}}
+function noDmy(e){if(isU(e))return false;var d=nmGeList(e.grp),L=d.items||[],n=L.length;for(var i=L.length-1;i>=0;i--)if(L[i].dmy)L.splice(i,1);if(L.length===n)return false;if(!L.length)drop(e);else try{nmGeSync(e.grp);}catch(z){}return true;}
+function show(e,full){delete e.hip;delete e.hipAt;if(full){if(noDmy(e)&&!its(e).length)return;setC(e,0);}else setC(e,1);}
+var CT0='隠蔽地形(地形表の赤字)';
+window.mfHip=function(a,i){var e=R.HL[i];if(!e)return;try{nmBkSnap('隠蔽・HIP');}catch(z){}
+  if(a==='hip'){if(!isU(e)&&its(e).some(function(x){return x.dmy;})){btToast('ダミーは HIP にできません');return;}e.hip=1;e.hipAt=key(e);setC(e,1);btToast('HIP にしました(相手には何も届きません)。SSR で許された部隊だけ、'+CT0+'だけです(A12.3)。据えつけた砲は SSR がなくても使えます(A12.34)');}
+  else if(a==='q'){show(e,0);btToast('「?」の下に出しました(A12.32)');}
+  else if(a==='un'){show(e,0);btToast('HIP をやめて「?」にしました');}
+  else if(a==='all'){show(e,1);btToast('全部見せました(A12.31)');}
+  else if(a==='c'){setC(e,!cAll(e));}
+  else if(a==='del'){noDmy(e);btToast('ダミーを取り除きました');}
+  R.rem=null;try{mfRmClose();}catch(z){}upd();};
+function B(t,f,c){return '<button class="umB'+(c?' umOn':'')+'" onclick="event.stopPropagation();'+f+'">'+t+'</button>';}
+MF_ON.hipRow=function(sd,e){if(!live()||sd!==side()||/^相手/.test(e.grp||''))return '';var i=R.HL.indexOf(e);if(i<0){if(R.HL.length>60)R.HL=[];i=R.HL.push(e)-1;}var s=MF_ON.s(),set=s.k<3||s.fix,b='';
+  if(e.hip)b=set&&s.k<3?B('HIP をやめる',"mfHip('un',"+i+")",1):B('「?」で出す',"mfHip('q',"+i+")")+B('全部見せる',"mfHip('all',"+i+")");
+  else{if(isU(e)||its(e).length>1)b+=B(isU(e)?'隠蔽 ?':'全員 隠蔽 ?',"mfHip('c',"+i+")",cAll(e));if(set)b+=B('HIP にする',"mfHip('hip',"+i+")");if(!isU(e)&&its(e).some(function(x){return x.dmy;}))b+=B('ダミーを取り除く',"mfHip('del',"+i+")");}
+  return b?'<div class="umRow"><span class="umLb"><span>'+(e.hip?'HIP 中':'隠蔽・HIP')+'</span></span><span class="umBs">'+b+'</span></div>':'';};
+/* 相手の「?」のメニュー */
+MF_ON.mskMenu=function(o,k){if(!live()||!o.eh.grp||!/^相手/.test(o.eh.grp))return '';var L=nmGeList(o.eh.grp).items||[];if(!L.length||!L.every(function(x){return x.msk;}))return '';
+  return '<div class="rmIt"><span class="rmIc" style="width:44px"><img src="'+Q0+'" style="width:40px;height:40px"></span><span class="rmTx"><span class="rmT">相手の「?」</span><span class="rmSub">中は見られません(A12.11)。ダミーかもしれません。撃つと FP ½、砲は命中 DRM +2(Case K)</span></span></div><div class="umTiles"><button class="umTl" onclick="event.stopPropagation();mfUm(\'atk\','+k+')"><span>攻撃</span></button></div>';};
+/* ---------- ダミー(A12.11) ---------- */
+window.mfDmy=function(){if(!live())return;var s=MF_ON.s(),n=me();if(MF_ON.mv(side())||!(s.k<2||s.fix)){btToast('ダミーを作れるのは初期配置の時だけです(A12.11)');return;}
+  var k=nmGeFreeSlot();if(!k){btToast('編成の空きがありません');return;}var g=nmGeSaved(k,n);if(!g)return;g.pickerNat=n;g.pickerItems=[{kind:'dmy',label:DM,nat:n,pid:1,conc:true,dmy:1}];g.sw=[];g.swOwner={};g.latw=[];
+  try{nmSuOpen(n);nmSuPlace(k);btToast('OB の「?」の数までです。'+CT0+'に置きます(A12.12)');}catch(e){console.log('dmy',e);}};
+function dOnly(h){var L=mine().filter(function(e){return at(e,h);});return L.length>0&&L.every(function(e){return !real(e);});}
+MF_ON.dmyCard=function(q){if(!dOnly(q.h))return '';var k=/KIA|K/.test(String(q.t));return '<div class="evC evP"><div class="evT">相手の射撃: '+hx(q.h)+' の <b>ダミー</b>に '+String(q.t).replace(/[<>&"]/g,'')+'</div><div class="evX">'+(k?'K・KIA は取り除きます(A12.14)':'敵の Good Order の地上部隊から LOS があれば取り除きます。なければ士気 7 で 1 回以上(何回振るかは自分が決める)判定し、失敗か PIN で取り除きます(A12.14)')+'</div><div class="onR"><button class="onB go" onclick="mfDmyR(\''+q.id+'\',\'rm\')">取り除く</button>'+(k?'':'<button class="onB" onclick="mfDmyR(\''+q.id+'\',\'dr\')">LOS なし: 士気 7 で振る</button><button class="onB" onclick="mfOnPend(\''+q.id+'\',1)">残す・おわり</button>')+'</div></div>';};
+window.mfDmyR=function(id,a){var X=MF_ON2.x(),q=X.pend.filter(function(z){return z.id===id;})[0];if(!q)return;var rm=a==='rm';
+  if(a==='dr'){var d=[Math.ceil(Math.random()*6),Math.ceil(Math.random()*6)],t=String(q.t),m=/PTC/.test(t)?0:+((/(\d+)MC/.exec(t)||[0,0])[1]),r=d[0]+d[1],f=r+m;rm=f>=7;btToast('ダミーの DR '+d.join('+')+(m?'+'+m:'')+' = '+f+'　士気 7: '+(f>7?'失敗':f===7?'PIN':'成功')+(rm?' → 取り除きました':' → 残ります'));}
+  if(rm){mine().filter(function(e){return at(e,q.h);}).forEach(noDmy);if(a==='rm')btToast('ダミーを取り除きました');mfOnPend(id,1);upd();}};
+/* ---------- 決まりどおりに HIP・ダミーをやめる ---------- */
+function chk(){if(!live())return;var s=MF_ON.s(),ch=0,p=P();mine().forEach(function(e){
+  if(e.hip){var u=isU(e),mv=e.hipAt!==key(e);
+    if(!p||s.fix){if(mv){e.hipAt=key(e);ch=1;}if(!cAll(e)){setC(e,1);ch=1;}}
+    else if(!cAll(e)){delete e.hip;delete e.hipAt;ch=1;btToast(hx(hexOf(e))+': HIP の部隊が見つかりました(A12.31)');}
+    else if(mv){show(e,0);ch=1;btToast(hx(hexOf(e))+': 動いたので「?」で出しました(A12.32)');}
+    else if(cc(e)){show(e,0);ch=1;btToast(hx(hexOf(e))+': 白兵戦の前に HIP を「?」で出しました(A11.19)');}}
+  if(p&&cc(e)&&noDmy(e)){ch=1;btToast('白兵戦の前にダミーを取り除きました(A11.19)');}});if(ch)upd();}
+setInterval(function(){try{chk();}catch(e){console.log('onl3',e);}},700);
+['mfMvStart','mfVMvStart'].forEach(function(n){var o=window[n];window[n]=function(sd,eh){var r=o.apply(this,arguments);try{var M=MF_MVA();if(P()&&M&&!M.test&&M.eh===eh&&eh.hip){show(eh,0);btToast('HIP の部隊は「?」の下に出してから動きます(A12.32)');upd();}}catch(e){}return r;};});
+/* 撃った部隊が「?」・HIP の時の確かめ */
+var o8=window.logResult;window.logResult=logResult=function(){var r=o8.apply(this,arguments);try{if(P()&&S_LOS.pxA&&/射撃|砲撃|LATW|対戦車|Panzer/.test(String((S.log[0]||{}).t))){var E=mine().filter(function(e){if(!e.hip&&!cAny(e))return false;var g=losColRowToGlobalCanon(e.boardId,e.col,e.row);return g&&Math.abs(g.x-S_LOS.pxA.x)+Math.abs(g.y-S_LOS.pxA.y)<60;});if(E.length){R.rem=E[0];MF_ON.ui();}}}catch(e){}return r;};
+window.mfHipRem=function(a){var e=R.rem;R.rem=null;if(!e||mine().indexOf(e)<0){MF_ON.ui();return;}if(a){show(e,a==='all');upd();}else MF_ON.ui();};
+/* ---------- 帯に足す行 ---------- */
+var o9=MF_ON.row;MF_ON.row=function(bt){var h='',s=MF_ON.s(),e=R.rem;
+  if(s.k<2){var N=MF_ON.need();if(N.m&&!MF_ON.mv(side()))h+='<div class="onR onQ">'+bt('ダミーの「?」を置く','mfDmy()')+'<span class="onM">HIP は、置いた部隊のメニューの「HIP にする」。相手には何も見えません</span></div>';}
+  if(P()){if(e&&mine().indexOf(e)>=0&&(e.hip||cAny(e)))h+='<div class="onR onQ"><span class="onM"><b style="color:#ffd24a">'+hx(hexOf(e))+'</b> の'+(e.hip?' HIP の':'「?」の')+'部隊が撃ちました。'+(e.gun?'据えつけた砲は、色 dr ≥5 で 16 ヘクス以内(6 なら 17 以上)に LOS のある Good Order の敵がいれば見つかり、ほかは「?」(A12.34)':'16 ヘクス以内に LOS のある Good Order の敵がいれば「?」を失います(A12.14)')+'</span>'+bt('全部見せる',"mfHipRem('all')",'go')+(e.hip?bt('「?」で出す',"mfHipRem('q')"):'')+bt('そのまま',"mfHipRem()")+'</div>';
+    if(/^(mph|rtph)$/.test(S.turn.phase)){var o=MF_ON.opp(),m=!MF_ON.isA()&&o&&o.x&&o.x.mv&&o.x.mv.h,C=mine().filter(function(x){return (x.hip||cAny(x))&&(m&&at(x,m)||foes().some(function(f){return at(f,hexOf(x))&&!cc(x);}));});
+      if(C.length&&!MF_ON.isA()){var i=R.HL.indexOf(C[0]);if(i<0)i=R.HL.push(C[0])-1;h+='<div class="onR onQ"><span class="onM" style="color:#ff8a65">敵の歩兵が '+hx(hexOf(C[0]))+' の'+(C[0].hip?' HIP の':'「?」の')+'部隊の Location に入ろうとしています(A12.15)。'+(C[0].hip?'まず「?」で出し、':'')+'1 ユニット以上を見せると(どれかは Random Selection)、敵は前の Location に戻って移動が終わります。ダミーだけなら取り除き、敵はそのまま進めます</span>'+(C[0].hip?bt('「?」で出す',"mfHip('q',"+i+")",'go'):'')+bt(real(C[0])?'全部見せる':'ダミーを取り除く',"mfHip('all',"+i+")")+'</div>';}}}
+  return h+(o9?o9.apply(this,arguments):'');};
+window.MF_ON3={mine:mine,show:show,hx:hx};
+})();
+</script>
