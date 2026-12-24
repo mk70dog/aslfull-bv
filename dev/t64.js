@@ -1,0 +1,38 @@
+// v577 sample-ui42 K/KIA・Heat of Battle・クラス低下・落ちた SW・ボグ
+const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/aslfull-bv/samples/';
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const E=[];p.on('pageerror',x=>E.push(String(x&&x.stack||x).slice(0,500)));p.on('console',m=>{if(/^(uj|um|lk|grpStack|fg |sm|ij|nm)/.test(m.text()))E.push(m.text());});const T=t=>p.waitForTimeout(t||500);const shot=n=>p.screenshot({path:OUT+n+'.png'});
+let ok=0,ng=0;const A=(n,v,x)=>{const g=JSON.stringify(v)===JSON.stringify(x);g?ok++:ng++;if(!g)console.log('NG',n,JSON.stringify(v),'≠',JSON.stringify(x));};
+await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await T(5000);await p.evaluate(()=>{localStorage.setItem('aslfull_nmMode','judge');SSEL('BV126');});await T(2500);
+await p.evaluate(()=>{document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());try{nmTvClose();}catch(e){}NAVTAB('los');});await T(1000);await p.evaluate(()=>Promise.all(S_LOS.boards.map(b=>losLoadBoard(b.id))));await T(1500);
+await p.evaluate(()=>{window.G=(nat,col,row,L,sw)=>{var s=nmGeFreeSlot();L.forEach(u=>nmGeAddCore(s,nat,u[0],u[1]));nmGeSync(s);(sw||[]).forEach(q=>{var u=nmGeSwUsed(),j=0;while(u[q[0]+'_'+j])j++;nmSwGrpIn(s,q[0]+'_'+j,nmGeList(s).items[q[1]].pid);});nmSideList(nmSuSide(nat)).push({boardId:S_LOS.boards[0].id,col,row,st:{},grp:s});saveState();Draw();return s;};
+ window.M=(col,row)=>{var g=losColRowToGlobalCanon(S_LOS.boards[0].id,col,row),dl=losComputeDisplayLayout(),d=losCanonicalToDisplay(g.x,g.y,dl),m=document.getElementById('losMapWrap').getBoundingClientRect(),r=((S_LOS.viewRot||0)%360+360)%360,x=d.x/dl.totalW,y=d.y/dl.totalH;var q=r===0?[m.left+x*m.width,m.top+y*m.height]:r===90?[m.left+(1-y)*m.width,m.top+x*m.height]:r===270?[m.left+y*m.width,m.top+(1-x)*m.height]:[m.left+(1-x)*m.width,m.top+(1-y)*m.height];return mfRmOpen(q[0],q[1]);};
+ window.I=s=>nmGeList(s).items.map(x=>[x.label,!!x.broken,!!x.dm,!!x.berserk,!!x.hero,!!x.disr,!!x.fanatic,!!x.wounded]);window.AB=(a,b)=>{var x=losColRowToGlobalCanon(S_LOS.boards[0].id,a[0],a[1]),y=losColRowToGlobalCanon(S_LOS.boards[0].id,b[0],b[1]);S_LOS.pxA={x:x.x,y:x.y};S_LOS.pxB={x:y.x,y:y.y};LosRunPixel();Draw();};});
+// 1 KIA: 2KIA を 9-1・4-6-7(LMG)・8-3-8 に
+const a=await p.evaluate(()=>G('SOV',28,5,[['mmc','5-2-7[1]']]));const g=await p.evaluate(()=>G('GER',30,5,[['smc','9-1'],['mmc','4-6-7[1]'],['mmc','8-3-8[E]']],[['lmg38_ge',1]]));console.log('sw',await p.evaluate(g=>JSON.stringify(nmGeList(g).sw)+' '+JSON.stringify(nmGeList(g).own),g));
+await p.evaluate(()=>{AB([28,5],[30,5]);mfIjOpen();mfIjStep2();mfIjPh('dfph');});await T(900);
+await p.evaluate(()=>mfMcFromB('1KIA',3));await T();await p.evaluate(()=>{var u=MF_MG.g().units;mfKiaDr(u[0].pid,2);mfKiaDr(u[1].pid,6);mfKiaDr(u[2].pid,4);});await shot('sample-ui42-1');
+await p.evaluate(()=>{window.R0=Math.random;Math.random=()=>0.99;mfKiaGo();Math.random=R0;});await T();A('KIA',await p.evaluate(g=>I(g).map(x=>x.slice(0,3)),g),[['9-1',true,true],['8-3-8[E]',true,true]]);A('dropSw',await p.evaluate(()=>Object.values(S_LOS.dropSw)[0].map(x=>x.id)),['lmg38_ge']);await shot('sample-ui42-2');
+await p.evaluate(()=>{mfMcClose();mfIjClose();mfIjAbOff();});
+// K/2: 指揮官が当たる(負傷)→残りは 2MC
+const g2=await p.evaluate(()=>G('GER',30,8,[['smc','8-1'],['mmc','4-6-7[1]']]));await p.evaluate(()=>{AB([28,5],[30,8]);mfIjOpen();mfIjStep2();mfIjPh('dfph');});await T(900);
+await p.evaluate(()=>{mfMcFromB('K2',3);var u=MF_MG.g().units;mfKiaDr(u[0].pid,5);mfKiaDr(u[1].pid,5);mfKiaGo();});let q=await p.evaluate(()=>{var G=MF_MG.g();return [G.type,G.units.map(u=>[u.lbl,!!u.needWound,!!u.res])];});A('K tie',q,['2MC',[['8-1',true,true],['2-4-7[1](HS)',false,false]]]);await p.evaluate(()=>{mfMgWound(MF_MG.g().units[0].pid,3);mfMcClose();mfIjClose();mfIjAbOff();});
+// クラス低下: 指揮官・下線
+const g3=await p.evaluate(()=>G('GER',26,3,[['smc','9-1'],['mmc','8-3-8[E]'],['mmc','4-3-6[C]']]));await p.evaluate(()=>{M(26,3);mfUj('mc',0);mfMgSet('elr',2);mfMgSet('type','4MC');var u=MF_MG.g().units;mfMgDr(u[0].pid,11);mfMgDr(u[1].pid,11);mfMgDr(u[2].pid,11);});await T();
+q=await p.evaluate(g=>I(g).map(x=>[x[0],x[1],x[5]]),g3);console.log(JSON.stringify(q));A('ELR',q,[['8-1',true,false],['3-3-8[E](HS)',true,false],['4-3-6[C]',true,true],['3-3-8[E](HS)',true,false]]);await shot('sample-ui42-3');await p.evaluate(()=>mfMcClose());
+// HOB: 英雄+戦闘慣れ / 指揮官の狂乱と NTC
+const g4=await p.evaluate(()=>G('GER',26,8,[['smc','8-1'],['mmc','4-6-7[1]']]));await p.evaluate(()=>{M(26,8);mfUj('mc',0);mfMgSet('type','NMC');var u=MF_MG.g().units;mfMgDr(u[0].pid,3);mfMgDr(u[1].pid,2);});await T(800);await shot('sample-ui42-4');
+await p.evaluate(()=>{var h=MF_MG.g().hob[0];if(h.noLos)mfHob('tog',0,'noLos');mfHob('dr',0,5);});await T();await shot('sample-ui42-5');await p.evaluate(()=>mfHob('bh',0,0));A('HOB',(await p.evaluate(g=>I(g),g4)).map(x=>x[0]),['8-1','4-6-8[E]','1-4-9']);
+await p.evaluate(()=>{var u=MF_MG.g().units;mfMgHob(u[0].pid);var h=MF_MG.g().hob[1];if(h.noLos)mfHob('tog',1,'noLos');mfHob('dr',1,10);mfNtc(0,u[1].pid,4);});await T();q=await p.evaluate(g=>I(g).map(x=>x[3]),g4);A('bsk ntc',q,[true,true,false]);await shot('sample-ui42-6');await p.evaluate(()=>mfMcClose());
+// 回収
+await p.evaluate(()=>{var L=Object.keys(S_LOS.dropSw)[0].split(':');window.dg=G('GER',+L[1],+L[2],[['mmc','4-6-7[1]']]);M(+L[1],+L[2]);mfDw('open',0);});await T();await p.evaluate(()=>{var e=[...document.querySelectorAll('#mfRm .umRow')].filter(x=>/落ちている/.test(x.innerText))[0];e&&e.scrollIntoView({block:'center'});});await shot('sample-ui42-7');
+A('no pin',await p.evaluate(()=>{mfDw('dr',0,6);return Object.keys(S_LOS.dropSw).length;}),1);A('recover',await p.evaluate(()=>{mfDw('dr',0,2);return [Object.keys(S_LOS.dropSw).length,nmGeList(dg).sw.length];}),[0,1]);
+// 潰走で捨てる: HMG(4PP)+LMG(1PP)
+const g5=await p.evaluate(()=>G('GER',27,9,[['mmc','4-6-7[1]']],[['hmg716_ge',0],['lmg38_ge',0]]));console.log('g5',await p.evaluate(g=>JSON.stringify(nmGeList(g).sw)+JSON.stringify(SWT.filter(x=>x.nat.includes('GER')).map(x=>x.id+x.pp)),g5));
+await p.evaluate(g=>{var s=nmGeList(g).items[0];s.broken=true;s.dm=true;nmStSave(g);M(27,9);mfUj('rout',0);},g5);await T(5000);await p.evaluate(()=>{var R=MF_RT.s(),d=R.R.dests.filter(q=>!q.inter.length&&!(q.to.col===R.h0.col&&q.to.row===R.h0.row))[0]||R.R.crawl[0];R.pick=d;mfRtInt();});await T();await shot('sample-ui42-8');
+q=await p.evaluate(g=>{mfRtCommit();return [nmGeList(g).sw.length,Object.values(S_LOS.dropSw).map(L=>L.map(x=>x.id))];},g5);console.log('drop',JSON.stringify(q));A('A10.4',q[0],1);
+// 保存に残る
+A('save',await p.evaluate(()=>{saveState();return Object.keys(localStorage).some(k=>/aslfull/.test(k)&&/"dropSw":\{"/.test(localStorage[k]));}),true);
+// ボグ
+await p.evaluate(()=>{SSEL('BV127');});await T(2500);await p.evaluate(()=>{document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());try{nmTvClose();}catch(e){}NAVTAB('los');mfHqGo('repair');});await T();const v=await p.evaluate(()=>{var n=Object.keys(scenarioNats())[0],id=null;AFV_DATA.some(x=>{try{var o=scenarioAfvIdsByVehId();}catch(e){}return false;});var b=[...document.querySelectorAll('[onclick*="mfRpPick(\'veh\'"]')][0];if(b)b.click();return !!b;});await T();A('veh',v,true);await p.evaluate(()=>{[...document.querySelectorAll('button')].filter(b=>/ボグ判定へ/.test(b.innerText))[0].click();});await T();await shot('ui42-bog');A('bog',await p.evaluate(()=>/ボグ/.test(document.body.innerText)&&S.tab),'los');
+await p.evaluate(()=>mfRyClose());await shot('ui42-map');
+console.log('OK',ok,'NG',ng,'ERR',E.length,[...new Set(E)].slice(0,6).join('\n'));await b.close();})();
