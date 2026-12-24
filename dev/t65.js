@@ -1,0 +1,14 @@
+// v578 sample-ui43 早見表(B 章の地形表・移動力・隠蔽・煙幕・砲・車両)、指揮官誕生の drm
+const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/aslfull-bv/samples/';
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const E=[];p.on('pageerror',x=>E.push(String(x&&x.stack||x).slice(0,500)));p.on('console',m=>{if(/^(tv|uj|um|lk|ij|nm)/.test(m.text()))E.push(m.text());});const T=t=>p.waitForTimeout(t||400);const shot=n=>p.screenshot({path:OUT+n+'.png'});
+let ok=0,ng=0;const A=(n,v,x)=>{const g=JSON.stringify(v)===JSON.stringify(x);g?ok++:ng++;if(!g)console.log('NG',n,JSON.stringify(v),'≠',JSON.stringify(x));};
+await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await T(5000);await p.evaluate(()=>{SSEL('BV126');});await T(2500);
+await p.evaluate(()=>{document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());NAVTAB('los');nmTvOpen('ref');});await T();
+const V=[['tem',{refTer:'inf'}],['tem',{refTer:'veh'}],['tem',{refTer:'key'}],['tem',{refTer:'rr'}],['mf',{refMf:'inf'}],['mf',{refMf:'veh'}],['cct',{}],['smc',{refSmcSub:'counter'}],['smc',{refSmcSub:'elr'}],['smc',{refSmcSub:'leader'}],['conc',{}],['gun',{refGunSub:'counter'}],['gun',{refGunSub:'drm'}],['gun',{refGunSub:'destruct'}],['gun',{refGunSub:'thchart'}],['gun',{refGunSub:'data'}],['afv',{refAfvSub:'counter'}],['afv',{refAfvSub:'thdrm'}],['afv',{refAfvSub:'tk'}],['afv',{refAfvSub:'destruct'}],['smk',{refSmk:'smk'}],['smk',{refSmk:'fire'}],['smk',{refSmk:'rub'}],['ift',{}]];
+let k=0;for(const [t,o] of V){await p.evaluate(([t,o])=>{Object.assign(S,o);RefSub(t);},[t,o]);await T(250);const r=await p.evaluate(()=>{const b=document.getElementById('nmTvBody');return {n:b.innerText.length,bad:/undefined|NaN|\[object|表示できませんでした/.test(b.innerText),sk:(b.innerText.match(/SK#\d|SK3|QRDC/g)||[]),ow:b.scrollWidth>b.clientWidth+2};});A(t+JSON.stringify(o),[r.n>150,r.bad,r.sk,r.ow],[true,false,[],false]);k++;await shot('ui43-'+String(k).padStart(2,'0')+'-'+t);}
+A('MF 表',await p.evaluate(()=>{S.refMf='inf';RefSub('mf');return [...document.querySelectorAll('#nmTvBody .rfT')][0].rows[4].innerText.split('\t').slice(1).map(Number);}),[2,3,5,6,5]);
+A('地形',await p.evaluate(()=>[RF_TER.length,RF_TER.every(r=>r.length===16),RF_TER.filter(r=>/c/.test(r[2])).length]),[await p.evaluate(()=>RF_TER.length),true,20]);
+A('誕生',await p.evaluate(()=>[promoCalc('ITA',7,false),promoCalc('USA',7,false),promoCalc('SOV',6,true),promoCalc('GER',8,false),promoCalc('POL',7,false)]),[1,-1,3,-2,0]);
+await p.evaluate(()=>nmTvClose());
+await p.setViewportSize({width:390,height:844});await p.evaluate(()=>{S.refTer='inf';S.refSub='tem';nmTvOpen('ref');});await T();await shot('ui43-phone');
+console.log('OK',ok,'NG',ng,'ERR',E.length,[...new Set(E)].slice(0,6).join('\n'));await b.close();})();
