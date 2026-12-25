@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 sample-ui60(v595、返事待ち)】** ブランチ sample-ui60 = 同じヘクスの射撃(A7.21・A7.211・A7.212)・撃ち下ろし(D6.61・D5.311)・Unlikely Kill(A7.309)・乗員への射撃の結果(D5.34・D5.341)。**12-26 ダルマ「実施」で 4 つを追加(まだ main に入れていない)**: A7.212 で止める・乗員の士気チェック・OT を上から撃つ To Kill・空中炸裂。「実施」なら merge → 次は sample-ui61 = 乗客への付随攻撃(FT・砲撃・DC・地雷)と乗客の LATW(C13.8)。確認 dev/t83.js(22、追加の分)・t82.js(24)・t30・t35・t52・t56・t63〜t68・t72・t74〜t81。作り方 dev/a2_rf3_glue.js(前の rf_glue を置き換え)+a2_sh3_glue.js+a2_sh2_glue.js+a2_build60.py。
+- **【2026-12-26 v595(ダルマ「実施」)で sample-ui60 を main に。次は sample-ui61 = 乗客への付随攻撃(FT・砲撃・DC・地雷)・上から撃った後の OT の乗員への付随攻撃・OBA の空中炸裂・乗客の LATW(C13.8)(作業中)→ 砲の牽引(C10)】** 内容: 同じヘクスの射撃(A7.21・A7.211・A7.212)・撃ち下ろし(D6.61・D5.311)・Unlikely Kill(A7.309)・乗員への射撃の結果(D5.34・D5.341)。**12-26 ダルマ「実施」で 4 つを追加**: A7.212 で止める・乗員の士気チェック・OT を上から撃つ To Kill・空中炸裂。「実施」なら merge → 次は sample-ui61 = 乗客への付随攻撃(FT・砲撃・DC・地雷)と乗客の LATW(C13.8)。確認 dev/t83.js(22、追加の分)・t82.js(24)・t30・t35・t52・t56・t63〜t68・t72・t74〜t81。作り方 dev/a2_rf3_glue.js(前の rf_glue を置き換え)+a2_sh3_glue.js+a2_sh2_glue.js+a2_build60.py。
   - 同じ Location: 撃つ側は IJ.sA={h,sd}。hexOfPx が ab('A'|'B')を付け、grpAt が shSkip で軍を分ける。⇄ は IJ.sA を入れ替える。部隊のメニューの「同じ Location の敵 撃つ」(mfShHere)。上の階から乗っている部隊へは TPBF(徒歩には PBF、fx().tpb で選ぶ)、下から上へは PBF で BU の乗客も撃ち返せる(A7.212 の EX)。
   - 撃ち下ろし: shAdv=高さの差(S_LOS.result.elevA−elevB、階を含む)と距離。差>距離なら BU の HT の乗客・OT の乗員に当たり CE は 2−(差−距離)、OT の車両は ★ Vehicle の行(D5.311)。rc.bv=1 で BU の乗客も士気チェックへ。
   - CE の修正は「CE の修正」の行で手でも変えられる(IJ.ceV、目標の車両ごと)。H 章の注が届いたら車両のデータに入れる。
