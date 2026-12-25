@@ -8425,7 +8425,7 @@ var APP_VERSION_HIST_v11243="ASLSK3M-v11.243";
 var APP_VERSION_HIST_v11244="ASLSK3M-v11.244";
 var APP_VERSION_HIST_v11245="ASLSK3M-v11.245";
 var APP_VERSION_HIST_v11246="ASLSK3M-v11.246";
-var APP_VERSION="ASLFULL-v0.581"; // v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊から(sample-ui22)。 v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* を移植)と地図の自軍・敵軍のカウンター(sample-ui21)。v555 は sample-ui20 で使用(未取り込み)
+var APP_VERSION="ASLFULL-v0.582"; // v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊から(sample-ui22)。 v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* を移植)と地図の自軍・敵軍のカウンター(sample-ui21)。v555 は sample-ui20 で使用(未取り込み)
  // v554: (ダルマ指摘「パネルのデザインが SK3 とあっていない」→ SK3 を実測して作り直し: 射撃は指示カードの上の 1 行(攻撃 ▶ 合計→列/DRM ▶ 目標 ▶ 結果の見込み ▶ 🎲射撃/取消)、確認の画面なし、結果は SK3 の結果カード(ダイス・国籍の絵・ユニットごと)、分割はカードの中、ボタンは SK3 の btBtn、LOS の結果カードは出さない) 対戦 ② 射撃パネル(地図の上で判定 → 目標に反映、両軍とも)・指示カードに状態・中身を直す・DC・Set DC・Low Crawl・Opportunity Fire・分割・白兵戦。対戦の処理のポップアップを SK3 の見た目に。対戦中はスポット判定を自動で開かない。 v553: ⑥ 対戦モードの土台(SK3 の準備のポップアップ・下のバー・指示カード・対戦メニュー。進行と判定はフル版の対戦 S.solo)。BV126 を対戦に足す(OB の範囲に置く・「?」)。 v552: マルチ判定 OBA(C1。接触・維持・札・AR→SR→FFE・誤差・FFE の解決。判定は旧 OBA と同じ S.oba を使い、目印は地図をタップ)を新しい画面で。ボグ・煙幕の 🎲 が効かなかった不具合を直す。 v551: マルチ判定 ボグ判定・ボグ解消(D8.21・D8.3・B23.41)・人力移動(C10.3)・煙幕を置く(歩兵の煙幕手榴弾 A24.1・車両の煙幕装置 D13・車両の煙幕手榴弾 D13.35)を新しい画面で。 v550: マルチ判定 爆薬(置く・投げる A23.6・爆発・AFV への Position DR)を新しい画面で。インラインのボタンからマルチ判定の状態が見えなかった不具合(v546〜v549)を直す(ダルマ「実施」)。 v549: マルチ判定 白兵戦(SK3 と同じ部隊分け: 組み分け・複数の攻撃・不意打ち→攻撃→反映。歩兵が車両を・車両が歩兵を)・PAATC・車両が相手の AFV のヘクスへ(D2.6)を新しい画面で。潰走に敵ユニット選択・砲/車両の向き(CA)・LOS 妨害マーカー・手で引く経路(SK3 と再照合。ダルマ「実施」)。 v548: マルチ判定 潰走・阻止を新しい画面で(SK3 と同じ地図の流れ: 潰走ヘクス→敵を置く→行き先の番号・匍匐・阻止の赤→経路→阻止の NMC。経路は対戦の潰走と同じ計算 ASLFULL_RT_API、A10.5〜A10.533。ダルマ「実施」)。 v547: マルチ判定 回復・修理・回収を新しい画面で(回復は SK3 と同じ部隊でまとめて判定。指揮官回復・自己回復を自動で選ぶ(A10.6・A10.63・A18.11)・原DR12 の損耗・指揮官誕生。修理は SW・砲・車両の主砲/機銃・Shock/UK、回収は CX・夜。ダルマ「実施」)。 v546: マルチ判定 MC・PTC を新しい画面で(SK3 と同じ部隊でまとめて判定。指揮官が先・指揮修正は自動・LLMC/LLTC・ELR はシナリオから。1 ユニットずつ・クラス低下・損耗も。スポット判定の結果から B のユニットで開く。ダルマ「実施」)。 v545: マルチ判定のボード(SK3 v1351 の nmHq と同じ形・実測値。フル版のタイル: OBA・煙幕を置く・回収・カウンターを足し、車両が目標の AFV へは外した。射撃の 4 つはスポット判定、ほかは作り直すまで旧タブ。ダルマ「実施」)。 v544: スポット判定の軽対戦車兵器を作り込み(旧軽対戦車兵器タブの設定を全部・画面は新規。目標の種類 歩兵/砲/車両・PF チェック・撃つ側・目標・付随攻撃/NTC)。地図の高さが軽対戦車兵器の計算に入っていなかったのを直した(ダルマ「実施」)。 v543: スポット判定の砲・車両の主砲・車載機銃を作り込み(旧砲撃/装甲戦闘車両タブの設定を全部・画面は新規。使える項目は旧タブの画面から判定。特別な判定=始動・煙幕の展張・Motion Status Attempt、結果のあとの Possible Shock の NTC・CE 乗員への付随攻撃。ダルマ「わかりやすく 使いやすく 実施」)。 v542: スポット判定の目標の地形・LOS の妨害をタイルでまとめて操作(合計を見出しに・自動に戻す)・「その他の修正」は右の列のボタンで開き全幅に・撃つ側と目標を左右 2 列(ダルマ「実施」)。 v541: スポット判定の歩兵・SW の射撃を作り込み(旧射撃タブでできた設定を全部、画面は新規。旧タブへのリンクは外した。ROF の続き・残留 FP 攻撃も。ROF の続きの隣接 PBF・同ヘクス TPBF を A7.21 どおりに。ダルマ「実施」)。 v540: スポット判定 ③-2(車両の主砲・機銃・砲・軽対戦車兵器。砲撃/装甲戦闘車両/軽対戦車兵器タブの計算をそのまま使う。向きは車体・砲塔、命中の場所は C3.9。ダルマ「実施」)。 v539: スポット判定(③-1 歩兵・SW の射撃。フル版の射撃タブの計算をそのまま使う)・カウンター配置(ダルマ「実施」、DRM は B)。 v538: ヘクスメニュー(長押し/右クリック。LOS・移動・残骸・煙幕は種類から(A24)・火災・マーク・情報。ダルマ「実施」)。 v537: メインマップ中心の画面(SK3 v1351 のツールバー・ステータスバー・メインメニューを移植。旧タブは右の「旧タブ」から。ダルマ「実施」)。 v536: 白兵戦の攻撃を分ける(A11.12: ATTACKER が先に宣言、ユニットは 1 回だけ)・SMC の単独攻撃(A11.14)・Infiltration は攻撃ごと(A11.22)。 v535: Set DC(A23.7: 全 MF・Hazardous Movement −2・dr ≤ US#。後のプレイヤーターンの射撃フェイズに 6 ヘクス以内・LOS・2 ヘクス以上・NTC で起爆、36 FP −3・TEM なし)。 v534: アプリが Opportunity Fire を指定する(A7.25: PFPh の最後に、撃たず・動かない部隊)。アプリの見込みで Opportunity Firer は AFPh の半減・Assault Fire なし(A7.24・A7.36)。 v533: 潰走のときに姿を見せる隠蔽の部隊をユニットごとに選ぶ(A10.533・A12.11、残りは ? のまま)。アプリも必要なユニットだけ見せる。 v532: DC を上下の階の Location にも置く(階段で上・下の階は 1 MF、上の階からは同じ建物の隣のヘクスの同じ階。置く階が 2 つ以上ならあなたが選ぶ)。 v531: アプリが DC を置くために敵の隣まで動く(A23.3、置く MF は隣に着いた残りの MF で払う・急速歩移動も使う・目標は ? の中身を見ずに選ぶ)。 v530: 潰走などは Known の敵だけ(A10.533)・隠蔽の敵の Location への潰走は押し戻し(A12.15)・隠蔽の部隊は潰走の時に姿を見せられる・アプリは ? の中身を見ずに目標を選ぶ(A12.11、OB でいちばん多い分隊 1 個とみなす)。 v525〜v529: ダルマ提供の版。 v524: iPad 横のカウンター 45px・編成ボタン 45×45・選択中の状態ボタンを正方形・軽対戦車兵器 45px・UPDATE のポップアップ・MAP の選択枠・編成の登録でポップアップなし。 v523: 英雄の −1 は Normal Range のときだけ(A15.24)。 v522: 射撃相手の移動と ASL 射撃方法を 1 列 4 ボタンに。 v521: アプリのアイコンを Squad Leader の箱絵に。 v520: SS の部隊のカウンターを実物と同じ独軍の色(SS の印つき)に。 v519: 国名「フィンランド軍」を「芬蘭軍」に、ASLAKEX の呼び名を ASL_SK3_EX に。 v518: iPad の画面の余白・タブ・ターン表(高さ 80)を ASL_SK3_EX v260 に合わせる。 v517: 最上部の画像を差し替え(EN・JA・LOG・UPDATE・FULL、OUTPUT に14セグ表示)、電子パネルの縦幅・文字14px・余白6px、同じ3連ボタンの電子パネルを統合、3連ボタンの行を固定、JUDGE の右を ROLL DICE、最下部のボタンを非表示、iPad 横の判定を修正。 v516: iPad 横でも MAP タブのツールバーを常時表示。 v515: 空の枠を隠す、余白を 6px にそろえる。 v514: ターン表の右の画像でシナリオの日本語訳カードへ。 v513: en/ja に緑のランプ、ターン表のフォルダー画像でシナリオカードを開く。 v512: 最上部の画像を差し替え、log・en・ja・MEMORY スイッチ(最新版に更新)を押せるように。 v511: iPad 横でもメインタブとフェイズのボタンを固定、固定の top を env() で直接。 v510: ステータスバーの分だけ下げる(帯で塞ぐ)・シナリオカードの閉じる・タブを移ったら最上部へ。 v509: 臨機射撃以外の目標車両の移動は「Motion +2」、最下部に「最新版に更新」。 v508: iPad 横で Elite と未熟な乗員のカードを横 1 列に。 v507: フォルダー画像をターン表の左端に、捕捉を目標・砲・車両の変更でリセット。 v506: ヘッダーの LOG・EN・AUTO・HELP を非表示。 v505: 車両煙幕展張判定・自車の車両ステータスを折りたたみ式に、車両・砲のカウンターのボタンをカウンターの幅に、名前の色と選択表示。 v504: ターン表の右端のフォルダー画像を枠の縦幅いっぱいに。 v503: ターン表の右端に選んでいるシナリオのフォルダーの画像。 v502: iPad 縦のターン表のマスを 24×24 に。 v501: iPad 縦の 7 セグ表示の縦を 28 に(カウンタータブの国ごとの合計もパネルごと 28)。 v500: iPad 縦の 7 セグ表示の縦を 32 に。 v499: 砲撃タブの射撃ユニットの位置(林/建物)を見やすく。 v498: デジタルパネルの横幅を均等に。 v497: 折りたたみの見出しで用語の文字が離れる不具合(Terrain & DRM など)。 v496: 保存の見出しの字の大きさ・積み重ねの超過のデザイン・デジタルパネルを自動縮小で 1 列。 v495: iPad 縦のテンキー 6×2(32×32)・デジタルパネルの自動折り返しと高さそろえ。 v494: 射撃タブの左右を同じ幅・車両と砲のチップを VASL のカウンターに。 v493: カウンタータブの決め方を隠す・選択中の説明を折りたたみ・設定は初めオフ。 v492: 全タブの縦幅 40 のボタンを 32 に。 v491: メインタブのボタンの縦幅を 32 に。 v490: 射撃タブ(iPad 縦)の選択中のユニットのボタンをカウンターの幅に。 v489: 射撃タブ(iPad 縦)の選択中の状態ボタンを 32×32 で固定。 v488: 全タブのユニット・SW のチップを VASL のカウンター画像に(SVG から 4 倍で描き直し)。 v487: 射撃タブ(iPad 縦)のレンジのテンキー 3×4・選択中を 1 列・FP とレンジの表示を 2 桁。 v486: Field Promotion の士気(Morale Level、Fanatic +1)と Fanatic の指揮官(A10.8・A18.2)。 v485: Opportunity Fire(A7.25)・Field Promotion(A18.11)。 v484: 英雄の FP・DRM(A15.24)、アプリの DC 設置(A23.3)。 v483: ダミー(A12.11)。 v482: 隠蔽(A12)の取得・喪失・発見。 v481: Heat of Battle(A15)の自動化と狂乱(A15.4)。 v480: DC(A23)の設置・起爆・投げる。 v479: 射撃タブの過積載・負傷した SMC(A17)・射撃タブの選択中の表示。 v478: 先攻をダイスで決める(シナリオ B)。 v477: FT のある射撃の自動判定(エリート・目標の FT 数)。 v476: LLMC/LLTC(A10.2)を自動で。 v475: 対戦モードの条文チェック(範囲外・A4.14・A10.4・A8.1・士気値・Control・Fanatic・工場)。 v474: 狙撃兵の画面の説明・マップを見る・盤の外の目標(A14.21)・射撃パネル中のお知らせを後回し。 v473: あなたの射撃をマップだけで完結(射撃パネル)。 v472: 過積載の反映もれ(アプリの移動計画・潰走・射撃タブ)。 v471: 過積載の攻撃 +1・防御 −1 DRM(A5.12・A5.131)。 v470: 過積載の Location に入る +MF(A5.11)。 v469: あなたの突撃・白兵戦の条文チェック。 v468: あなたの部隊の潰走に A10.4〜A10.53 を掛けた。 v467: 撃つを押したとき、撃てる敵へ LOS OK の線を出す。 v466: 対戦中の MAP タブでツールバーと帯を常時表示(iPad 縦)。 v465: アプリの部隊をあなたが撃たせられた不具合を修正。 v464: 対戦中の MAP タブではメインタブを固定しない(iPad 縦)。 v463: 合流ボタンを LOS の右に(下のまとめるは外す)。 v462: 対戦中のポップアップを日本語の文に・CLR で選択を全解除・分割をポップアップに。 v461: 狙撃兵の置けるヘクスを地図に表示するボタン。 v460: iPad 縦でポップアップがメインタブ・固定ボタンの下に隠れないように。 v459: 日本語のメッセージに OK ボタン(押すと消える)。 v458: 狙撃兵を置くときの案内をひとつに。 v457: プレイ前に狙撃兵を置くまで回復フェイズを始めない・進めない(A14.2)。 v456: フェイズの 4 ボタンの固定を射撃・砲撃・車両・軽対戦車兵器タブで。 v455: 射撃フェイズの 4 ボタンの固定は射撃タブだけ(タブを変えたら必ず消す)。 v454: iPad 縦の射撃フェイズの 4 ボタンを全タブで常時表示。 v453: アプリの潰走を階ごとに(A10.51)、階段越しの射撃(B23.26)。 v452: iPad 縦の射撃フェイズのボタンを射撃タブだけ、メインタブの直下に固定(ラベルは含めない)。 v451: 狙撃兵を地図で置くときに確認のポップアップ。 v450: App 自動の速さを一段遅く(遅い 2.8 秒・普通 1.6 秒・速い 0.9 秒)。 v449: 英訳のない日本語のトーストを日本語の文で表示。 v448: 部隊の階(地上・レベル 1・レベル 2、B23.2・B23.4・B23.42)。 v447: 狙撃兵の有効な攻撃を見送って置き直す(A14.2)。 v446: シナリオのボタンに APP(アプリと対戦のポップアップ)、対戦開始で MAP へ移って自動スクロール。 v445: ↕ の x1.5・x2.0 は表示枠だけを広げる(拡大率は変えない)。 v444: 「次へ(App)」をポップアップの中に。 v443: Heat of Battle の画面の色を落ち着いた色に。 v442: ↕ ボタンに倍率を足して表示。 v441: マップの ↕ で表示枠の高さ x1.5・x2.0、NORMAL/LARGE を廃止。 v440: iPad 縦のキット 2 列・帯の折り返し、狙撃兵の置き場所の条件(A14.2)と置き直し。 v439: iPad 縦向き(メインタブ 5・5・6、マップ下の段の並び、射撃のフェイズを上に固定)。 v438: iPad 縦向き(ASL_SK3_EX v181 と同じやり方)・MAP とシナリオの縦向きの並び。 v437: iPad 縦向きの判定(幅の上限なし)・メインタブの固定を fixed で。 v436: iPad 縦向き(メインタブ 6 列・上に固定・LOG/EN/AUTO/HELP を隠す)。 v435: 用語のポップアップ(ルールガイドの用語集・タップで表示)。 v434: 一時停止中はカウンターを隠す・Gusts の延焼は現れたターンの Blaze を除く。 v433: 煙のカウンター(種類・置いた側・漂う煙)、風と Gusts、Blaze からの脱出の選択、白兵戦の撤退の選択。 v432: 煙と火災をアプリと対戦の判断・進行に(煙 +1 MF・FFMO なし・消える時期、Blaze に入れない/出る、AFPh の延焼)。 v431: 白兵戦の Infiltration をその場で・Partial Kill の Random Selection・捕獲は守る側が選ぶ・Ambush の撤退を選べる。 v430: 白兵戦の Ambush・SW の破壊・Infiltration・捕獲、狙撃兵の振った側ボタン。 v429: 狙撃兵を地図で選ぶ間はポップアップを出さず案内の帯。 v428: DM を残す(A10.62)・潰走前の SW 放棄(A10.4)・指揮官の同行潰走(A10.711)。 v427: 回復フェイズの注記の直し。 v426: 回復フェイズにあなたの回収・回復・修理の一覧・狙撃兵の配置の案内・手動にするを外す。 v425: 長押しの詳細からあなたの回復・フェイズが変わったら A/B を消す。 v424: App の自動操作に ▶️1手ずつ(▶️ 次へ)・App の狙撃兵が自動で始まらない不具合・狙撃兵の地図で選ぶ。 v423: 帯の App の右にアプリの国籍。 v422: Melee のヘクスへの射撃は両軍に効く(A11.15)・Melee の部隊は妨害しない・隠蔽した部隊は Melee に縛られない・混乱した護衛/Disrupted の撤退(A11.16)。 v421: 潰走の降伏(A20.21)・捕虜と護衛(A20.5)・No Quarter(A20.3)。 v420: シナリオタブの やり直す/やめる を削除し MAP の帯へ一本化・やり直し後は MAP の先頭へ。 v419: 監査修正(古いポップアップ・リスタート時の掃除)+帯に 対戦開始/対戦終了。 v418: 最上部タイトル画像を差し替え。 v417: アプリの白兵戦フェイズ(A11: CCT・指揮官は一人でないとき・CX/混乱/撤退の DRM・SMC FP1・混乱は撤退か除去・生き残れば Melee)。 v416: アプリの突撃フェイズ(A4.7: 混乱/Pin/Melee は前進不可・困難地形は CX(A4.72)・敵ヘクスへ入ると白兵戦)。 v415: アプリの潰走(A10.5〜A10.53: 6MF・最寄りの森/建物・敵に近づかない/隣に入らない・Interdiction・Low Crawl・潰走できなければ除去)を段階表示。
 // v414: アプリの前進射撃フェイズ(AFPh)を段階表示。AFPh の FP ½(A7.24)、MPh に動いた MMG/HMG は撃てない(A4.41)。
 // v413: アプリの防御射撃フェイズ(DFPh)を 1 射撃ずつ段階表示(準備射撃と同じ型)。
@@ -50176,7 +50176,7 @@ function umHTML(H){var L=umList(H);RM.u=L;if(!L.length)return '';var h='';
   L.forEach(function(o,k){var m3=window.MF_ON&&MF_ON.mskMenu?MF_ON.mskMenu(o,k):'';if(m3){h+=m3;return;}var eh=o.eh,g=eh.grp,d=nmGeList(g),nat=d.nat,st=nmStOf(eh),src=(nmGrpSrcs(g)||[])[0];var col=o.sd==='f'?'#7ec8e3':'#ff9d7a';
     h+='<div class="rmIt" onclick="event.stopPropagation();mfUm(\'ed\','+k+')"><span class="rmIc" style="width:44px">'+(src?nmGrpImgHTML(src,(function(){try{return nmGrpTagOf(g)||g;}catch(e){return g;}})()):'')+'</span><span class="rmTx"><span class="rmT"><span style="color:'+col+'">'+esc(nmNatShortOf?nmNatShortOf(nat,nat):nat)+'</span>: '+esc(nmGrpLbl(g))+'</span><span class="rmSub">'+esc(nmGrpText(g)||'(中身なし)')+'　タップで編集</span></span></div>';
     h+='<div class="umTiles">'+[['fire','攻撃','atk'],['route','移動','mv'],['ctr','編成','ed'],['x','消去','del']].map(function(t){return '<button class="umTl'+(t[2]==='del'?' umRed':'')+'" onclick="event.stopPropagation();mfUm(\''+t[2]+'\','+k+')"><span class="umTc">'+(IC[t[0]]||'')+'</span><span>'+t[1]+'</span></button>';}).join('')+'</div>';
-    if(window.MF_ON&&MF_ON.hipRow)h+=MF_ON.hipRow(o.sd,eh);
+    if(window.MF_ON&&MF_ON.hipRow)h+=MF_ON.hipRow(o.sd,eh);if(window.MF_CON)h+=MF_CON.row(o.sd,eh);
     if(window.NM_SPLMRG!==false){var sn=(d.items||[]).length,so=smOth(o).length,sa=[];if(sn>=2)sa.push('2つに分ける');if(so)sa.push('同じヘクスの部隊('+so+')とまとめる');if(sa.length)h+=it('ctr','分割・合流',sa.join('・'),"mfSm('open',"+k+")");}
     try{var G0=ghOn();if(G0&&G0.grp===g)h+=it('x','試しの線を消す','試し移動の点線と番号を消す',"mfGhClear();mfRmClose()");}catch(e){}
     h+='<div class="umRow"><span class="umLb">'+(IC.fire||'')+'<span>射撃済</span></span><span class="umBs">'+[['準備','準備射撃'],['臨機','臨機射撃'],['防御','防御射撃']].map(function(q){return umBtn(q[1],"mfUm('fired',"+k+",'"+q[0]+"')",st.fired===q[0]);}).join('')+'</span></div>';
@@ -50227,7 +50227,7 @@ function umTagSVG(eh,d){if(window.NM_UMENU===0)return '';var l=[];try{l=nmStList
   var T=l.map(function(t){return t==='準備'?'準備射撃済':t==='臨機'?'臨機射撃済':t==='防御'?'防御射撃済':t;}),tw=T.map(function(t){return t.length*11+10;}),tot=tw.reduce(function(a,b){return a+b+3;},-3),cx=x-tot/2;
   T.forEach(function(t,i){var c=/射撃/.test(t)?'#c0392b':/移動|Motion/.test(t)?'#2f7d4f':/混乱|DM/.test(t)?'#7a2a2a':/狂乱/.test(t)?'#b8261e':/英雄/.test(t)?'#8a6a10':'#3a4656';h+='<rect x="'+cx+'" y="'+y+'" width="'+tw[i]+'" height="17" rx="4" fill="'+c+'" stroke="#000" stroke-width="1"/><text x="'+(cx+tw[i]/2)+'" y="'+(y+13)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+t+'</text>';cx+=tw[i]+3;});
   return h+'</g>';}
-window.umTagSVG=umTagSVG;window.MF_MVA=function(){return MF_MV;};window.MF_MVU=mvUsed; /* v580 */
+window.umTagSVG=umTagSVG;window.MF_MVA=function(){return MF_MV;};window.MF_MVU=mvUsed;
 /* v561(SK3 v1809/v1806/v1819): 移動中に「ここで攻撃を受ける」(結果を入れる・混乱/PIN を分けて残す・移動を続ける)と「試し移動」(元に戻す・道すじを点線で残す) */
 var MF_GH=null;
 window.mfMaStart=function(){var M=MF_MV;if(!M||M.test)return;mvSync();var eh=M.eh,hx='';try{hx=eh.boardId+losHexNameFromColRow(eh.col,eh.row);}catch(e){}M.atk={hx:hx};try{saveState();}catch(e){}Draw();btToast(hx+' で止めました。相手が撃ったら結果(混乱・PIN・除去)を入れてください');};
@@ -50302,7 +50302,7 @@ function vUmHTML(H){var L=vehList(H);RM.v=L;var h='';L.forEach(function(o,k){var
   h+='<div class="rmIt"><span class="rmIc" style="width:44px">'+(src?'<img src="'+src+'" style="width:40px;height:40px">':'')+'</span><span class="rmTx"><span class="rmT"><span style="color:'+col+'">'+esc(NATJ0[v.nat]||v.nat)+'</span>: '+esc(v.lbl||eh.veh)+'</span><span class="rmSub">MP '+v.mp+'　'+(eh.ce?'CE':'BU')+(st.mv==='mot'?'・Motion':st.mv?'・移動済み':'')+'</span></span></div>';
   h+='<div class="umTiles">'+[['fire','攻撃','atk'],['route','移動','mv'],['rot','方向','dir'],['x','消去','del']].map(function(t){return '<button class="umTl'+(t[2]==='del'?' umRed':'')+'" onclick="event.stopPropagation();mfVm(\''+t[2]+'\','+k+')"><span class="umTc">'+(IC[t[0]]||'')+'</span><span>'+t[1]+'</span></button>';}).join('')+'</div>';
   h+='<div class="umRow"><span class="umLb">'+(IC.fire||'')+'<span>射撃済</span></span><span class="umBs">'+[['準備','準備射撃'],['臨機','臨機射撃'],['防御','防御射撃']].map(function(q){return umBtn(q[1],"mfVm('fired',"+k+",'"+q[0]+"')",st.fired===q[0]);}).join('')+'</span></div>';
-  if(window.MF_ON&&MF_ON.hipRow)h+=MF_ON.hipRow(o.sd,eh);
+  if(window.MF_ON&&MF_ON.hipRow)h+=MF_ON.hipRow(o.sd,eh);if(window.MF_CON)h+=MF_CON.row(o.sd,eh);
   var sb=function(q){return umBtn(q[1],"mfVm('stt',"+k+",'"+q[0]+"')",!!st[q[0]]);};
   if(vChkOn()){h+='<div class="umRow"><span class="umLb">'+(IC.mark||'')+'<span>状態</span></span><span class="umBs">'+[['imm','走行不能'],['shock','ショック'],['mal','主砲故障']].map(sb).join('')+'</span></div>';
     h+='<div class="umRow"><span class="umLb" style="font-size:12px;padding-left:6px">状態(続き)</span><span class="umBs">'+[['stun','スタン'],['recall','リコール'],['uk','UK'],['bog','BOG'],['mired','Mired']].map(sb).join('')+'</span></div>';}
@@ -56074,7 +56074,7 @@ function chk(){if(!live())return;var s=MF_ON.s(),ch=0,p=P();mine().forEach(funct
 setInterval(function(){try{chk();}catch(e){console.log('onl3',e);}},700);
 ['mfMvStart','mfVMvStart'].forEach(function(n){var o=window[n];window[n]=function(sd,eh){var r=o.apply(this,arguments);try{var M=MF_MVA();if(P()&&M&&!M.test&&M.eh===eh&&eh.hip){show(eh,0);btToast('HIP の部隊は「?」の下に出してから動きます(A12.32)');upd();}}catch(e){}return r;};});
 /* 撃った部隊が「?」・HIP の時の確かめ */
-var o8=window.logResult;window.logResult=logResult=function(){var r=o8.apply(this,arguments);try{if(P()&&S_LOS.pxA&&/射撃|砲撃|LATW|対戦車|Panzer/.test(String((S.log[0]||{}).t))){var E=mine().filter(function(e){if(!e.hip&&!cAny(e))return false;var g=losColRowToGlobalCanon(e.boardId,e.col,e.row);return g&&Math.abs(g.x-S_LOS.pxA.x)+Math.abs(g.y-S_LOS.pxA.y)<60;});if(E.length){R.rem=E[0];MF_ON.ui();}}}catch(e){}return r;};
+var o8=window.logResult;window.logResult=logResult=function(){var r=o8.apply(this,arguments);try{if(P()&&S_LOS.pxA&&/射撃|砲撃|LATW|対戦車|Panzer/.test(String((S.log[0]||{}).t))){var E=mine().filter(function(e){if(!e.hip&&!cAny(e))return false;var g=losColRowToGlobalCanon(e.boardId,e.col,e.row);return g&&Math.abs(g.x-S_LOS.pxA.x)+Math.abs(g.y-S_LOS.pxA.y)<60;});if(E.length&&!window.MF_CON){R.rem=E[0];MF_ON.ui();}}}catch(e){}return r;};
 window.mfHipRem=function(a){var e=R.rem;R.rem=null;if(!e||mine().indexOf(e)<0){MF_ON.ui();return;}if(a){show(e,a==='all');upd();}else MF_ON.ui();};
 /* ---------- 帯に足す行 ---------- */
 var o9=MF_ON.row;MF_ON.row=function(bt){var h='',s=MF_ON.s(),e=R.rem;
@@ -56086,5 +56086,131 @@ var o9=MF_ON.row;MF_ON.row=function(bt){var h='',s=MF_ON.s(),e=R.rem;
 window.MF_ON3={mine:mine,show:show,hx:hx};
 })();
 </script>
+<script id="mfConUi">
+/* v582(sample-ui47): 隠蔽の得失(A12.121 の表・A12.122 の dr・A12.14・A12.2)。
+   失う: 移動(1 歩ごと)・突撃・射撃・ほかの行動・隠蔽地形の外の車両。LOS のある Good Order の敵の地上部隊とその距離で見る。敵が「?」だけなら、敵が見せるかを選べる(A12.14)ので尋ねる。
+   取る: 自分のプレイヤーターンの終わり。混乱していない敵(ダミーも)の LOS と距離で Case I・J・K。判定モードは両方の側、オンライン対戦は自分の側だけ。作り方 dev/a2_build47.py */
+(function(){
+var C={q:[],id:0,adv:null,sig:'',g:null};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function onl(){try{return nmModeNow()==='online';}catch(e){return false;}}
+function onP(){try{return MF_ON.play();}catch(e){return false;}}
+function mode(){try{return nmModeNow();}catch(e){return '';}}
+function ok(){return onl()?onP()&&!MF_ON.s().fix:mode()==='judge';}
+function sides(){if(onl())return [nmSuSide(nmMyNatNow())];var k='';try{k=nmOppLockSd();}catch(e){}return ['f','e'].filter(function(s){return s!==k;});}
+function L(sd){return (nmSideList(sd)||[]).filter(function(e){return e&&!nmOppTmp(e);});}
+function op(sd){return sd==='f'?'e':'f';}
+function isU(e){return !!(e.veh||e.gun);}
+function its(e){return isU(e)?[]:(nmGeList(e.grp).items||[]);}
+function hp(e){return {bd:String(e.boardId),col:e.col,row:e.row};}
+function hk(h){return h.bd+':'+h.col+':'+h.row;}
+function hx(h){try{return btHexName(h.bd,h.col,h.row);}catch(e){return h.bd+losHexNameFromColRow(h.col,h.row);}}
+function sideOf(e){return L('f').indexOf(e)>=0?'f':L('e').indexOf(e)>=0?'e':null;}
+function cAny(e){return isU(e)?!!(e.st&&e.st.conc):its(e).some(function(x){return x.conc;});}
+function has(e){return e.hip||cAny(e);}
+/* ---------- 地形 ---------- */
+function ter(h){try{return losHexTerrainInfoGlobal({boardId:h.bd,col:h.col,row:h.row,id:h.bd+':'+h.col+':'+h.row});}catch(e){return null;}}
+function nm(h){var t=ter(h),n=t?t.name:'';if(n==='Grain'&&S_LOS.grainSeason===false)n='Open Ground';if(n==='Brush'&&window.ASLFULL_SNOW_MODE&&ASLFULL_SNOW_MODE()==='deep')n='Open Ground';return n;}
+/* 隠蔽地形 = Terrain Chart の赤い名前(A12.12) */
+function conT(h){return /Building|Multiple|Woods|Orchard|Brush|Grain|Marsh|Swamp|Rubble|Debris|Vineyard/.test(nm(h));}
+function elev(h){try{return losHexElevAt(h.bd,h.col,h.row)||0;}catch(e){return 0;}}
+/* ---------- 見ている敵 ---------- */
+/* 1 つのカウンターの状態: go=Good Order の見えているユニットがいる、q=「?」だけ、un=混乱していない(ダミー・「?」も) */
+function stOf(e,sd){var h=hk(hp(e)),mel=L(op(sd)).some(function(f){return hk(hp(f))===h&&!f.hip;})&&(!S.turn||S.turn.phase!=='mph');
+  if(isU(e)){var s=e.st||{},bad=s.stun||s.shock||s.uk||s.brk;return {go:!bad&&!s.conc,q:!bad&&!!s.conc,un:!bad};}
+  var I=its(e).filter(function(x){return x.kind==='mmc'||x.kind==='smc'||x.dmy;}),u=I.filter(function(x){return !x.broken;}),g=mel?[]:u.filter(function(x){return !x.berserk&&!x.dmy;});
+  return {go:g.some(function(x){return !x.conc;}),q:g.some(function(x){return x.conc;}),un:u.length>0};}
+function los(a,b){var p=losColRowToGlobalCanon(a.bd,a.col,a.row),q=losColRowToGlobalCanon(b.bd,b.col,b.row),r=null;if(!p||!q)return null;if(hk(a)===hk(b))return {range:0,hind:0,see:true,tem:0};
+  try{r=losCheckLOSGlobal(p.x,p.y,q.x,q.y,S_LOS.orchardSeason,S_LOS.grainSeason);}catch(e){}if(!r||r.error||r.dataReady===false)return null;var hd=(+r.hindranceDrm||0);try{hd+=scenSnowHind(r.range)||0;}catch(e){}return {range:r.range,hind:hd,see:!r.blocked&&hd<6,tem:+r.temB||0};}
+/* ヘクス h の、side sd の部隊を見ている敵。og=その敵から見て開豁地(FFMO が付く、A10.531) */
+function eyes(h,sd){var o={go:[],q:[],un:[],d16:false,bad:0},M={};L(op(sd)).forEach(function(e){if(e.hip)return;var s=stOf(e,op(sd));if(!s.un)return;var k=hk(hp(e)),r=M[k]===undefined?(M[k]=los(hp(e),h)):M[k];if(!r){o.bad++;return;}
+  if(r.range<=16)o.d16=true;if(!r.see)return;var w={r:r.range,n:hx(hp(e)),og:!conT(h)&&/^(Open Ground|Dirt Road|Paved Road|PlowedFields)$/.test(nm(h))&&!r.hind&&!(r.tem>0)&&elev(h)<=elev(hp(e))};
+  o.un.push(w);if(s.go)o.go.push(w);else if(s.q)o.q.push(w);});['go','q','un'].forEach(function(k){o[k].sort(function(a,b){return a.r-b.r;});});return o;}
+/* ---------- 失う条件 ---------- */
+/* act: {na:Assault でない, og:開豁地を見る, fire, c:ほかの行動, mp:車両が MP を使った, cc}。返り: null か {why, who:'go'|'q'} */
+function lose(e,h,sd,act){var E=eyes(h,sd),u=isU(e),t=conT(h),f=function(A){if(!A.length)return null;var n=A.filter(function(w){return w.r<=16;}),w=n[0];
+    if(u){if(!t)return 'H: 隠蔽地形の外で '+A[0].n+' から見える(A12.2)';if(act.mp||act.fire)return (act.fire?'撃った':'MP を使った')+'(B・D)。'+A[0].n+' から '+A[0].r+' ヘクス';if(act.c&&w)return 'C: '+act.c+'。'+w.n+' から '+w.r+' ヘクス';return null;}
+    if(!w)return null;if(act.fire)return 'B: 撃った。'+w.n+' から '+w.r+' ヘクス';if(act.og){var g=n.filter(function(z){return z.og;})[0];if(g)return 'B: 開豁地に入った。'+g.n+' から '+g.r+' ヘクス';}
+    if(act.na)return 'A: Assault Movement でない移動。'+w.n+' から '+w.r+' ヘクス';if(act.c)return 'C: '+act.c+'。'+w.n+' から '+w.r+' ヘクス';return null;},a=f(E.go);
+  if(a)return {why:a,who:'go'};a=f(E.q);if(a)return {why:a,who:'q'};return E.bad?{bad:1}:null;}
+function snap(e){return {hip:e.hip,at:e.hipAt,c:isU(e)?!!(e.st&&e.st.conc):its(e).map(function(x){return [x.pid,!!x.conc];}),pk:isU(e)||!its(e).some(function(x){return x.dmy;})?null:1};}
+function name(e){if(isU(e))return (AFV_DATA.filter(function(v){return v.id===e.veh;})[0]||{}).lbl||'砲';var o=its(e).filter(function(x){return x.conc;}).map(function(x){return x.label.replace(/\[.*$/,'');});return o.slice(0,4).join('・')+(o.length>4?' ほか':'');}
+/* 「?」を外す。only=ユニットの番号の表(なければ全部)。ダミーは取り除く(A12.11) */
+function off(e,only){var sd=sideOf(e);if(!sd)return;delete e.hip;delete e.hipAt;if(isU(e)){nmStOf(e);delete e.st.conc;return;}var d=nmGeList(e.grp),A=d.items||[];
+  A.forEach(function(x){if(!only||only[String(x.pid)])x.conc=false;});if(!only)for(var i=A.length-1;i>=0;i--)if(A[i].dmy)A.splice(i,1);
+  if(!A.length){var Q=nmSideList(sd),j=Q.indexOf(e);if(j>=0)Q.splice(j,1);try{delete S.savedGroups[S.scen.sel][e.grp];}catch(z){}}else try{nmGeSync(e.grp);}catch(z){}}
+function save(){try{nmStSave();}catch(e){}try{saveState();}catch(e){}try{Draw();}catch(e){}if(onl())try{nmAsKick();MF_ON.push();MF_ON.ui();}catch(e){}}
+function add(c){c.id=++C.id;c.t=Date.now();C.q=C.q.filter(function(z){return !(z.ask&&c.ask&&z.e===c.e);});C.q.push(c);if(C.q.length>4)C.q.shift();draw();}
+function hit(e,h,sd,act,only){if(!has(e))return false;var r=lose(e,h,sd,act);if(!r)return false;var n=name(e);
+  if(r.bad){return false;}
+  if(r.who==='q'){add({ask:1,e:e,only:only,t1:hx(h)+' の「?」('+n+')',t2:'見ているのは敵の「?」だけです。敵が中の本物を一時見せれば失います(A12.14)。'+r.why});return false;}
+  try{nmBkSnap('隠蔽を失う前');}catch(z){}var s=snap(e),dmy=!isU(e)&&its(e).every(function(x){return x.dmy;}),wasH=e.hip;off(e,only);add({e:e,s:dmy?null:s,t1:hx(h)+': '+(dmy?'ダミーを取り除きました':(wasH?'HIP':'「?」')+'を失いました('+n+')'),t2:r.why});save();return true;}
+window.mfConC=function(id,a){var c=C.q.filter(function(z){return z.id===id;})[0];C.q=C.q.filter(function(z){return z.id!==id;});if(c){if(a==='off'){try{nmBkSnap('隠蔽を失う前');}catch(z){}off(c.e,c.only);save();}
+  else if(a==='back'&&c.s&&sideOf(c.e)){var e=c.e,s=c.s;if(isU(e)){nmStOf(e);if(s.c)e.st.conc=1;}else{s.c.forEach(function(q){its(e).forEach(function(x){if(x.pid===q[0])x.conc=q[1];});});try{nmGeSync(e.grp);}catch(z){}}if(s.hip){e.hip=s.hip;e.hipAt=s.at;}save();}}draw();};
+function draw(){var el=document.getElementById('mfCon'),n=Date.now();C.q=C.q.filter(function(c){return c.ask||n-c.t<15000;});if(!C.q.length||!ok()){if(el)el.remove();return;}if(!el){el=document.createElement('div');el.id='mfCon';el.onpointerdown=el.onclick=function(e){e.stopPropagation();};document.body.appendChild(el);}
+  var b=function(t,f,g){return '<button class="'+(g?'go':'')+'" onclick="event.stopPropagation();'+f+'">'+t+'</button>';},h=C.q.map(function(c){return '<div class="cnC"><div class="cnT">'+esc(c.t1)+'</div><div class="cnX">'+esc(c.t2)+'</div><div class="cnB">'+(c.ask?b(c.y||'失う',"mfConC("+c.id+",'off')",1)+b(c.n||'そのまま',"mfConC("+c.id+")"):b('OK',"mfConC("+c.id+")",1)+(c.s?b('元に戻す',"mfConC("+c.id+",'back')"):''))+'</div></div>';}).join('');if(el.__h!==h){el.__h=h;el.innerHTML=h;}}
+/* ---------- 移動: 1 歩ごと ---------- */
+function mvChk(end){var M=null;try{M=MF_MVA();}catch(e){}if(!M||M.test||!M.eh)return;var e=M.eh,sd=sideOf(e);if(!sd||sides().indexOf(sd)<0||!has(e))return;var rh=(S_LOS.route&&S_LOS.route.hexes)||[];if(!rh.length)return;var u=0,cap=0;try{u=MF_MVU()+(M.extra||0);cap=losCurrentUnitMF()||0;}catch(z){}
+  var K=M.con||(M.con={n:0,na:0,vu:0}),h=function(q){return {bd:String(q.boardId),col:q.col,row:q.row};};
+  if(isU(e)){if(u>K.vu||rh.length-1>K.n){var a=Math.max(0,K.n);K.vu=u;K.n=rh.length-1;for(var i=a;i<rh.length;i++)if(hit(e,h(rh[i]),sd,{mp:1}))return;}return;}
+  if(rh.length<2)return;var na=rh.length>2||(cap>0&&u>=cap)||(onl()&&M.on&&!M.on.asl&&S.turn.phase==='mph');
+  if(na&&!K.na){K.na=1;K.n=0;}for(var j=K.n+1;j<rh.length;j++){K.n=j;if(hit(e,h(rh[j]),sd,{og:1,na:na}))return;}
+  if(end&&!na&&!onl()&&!C.q.some(function(c){return c.ask&&c.e===e;})){var r=lose(e,h(rh[1]),sd,{na:1});if(r&&!r.bad)add({ask:1,e:e,y:'ふつうの移動(失う)',n:'Assault Movement',t1:hx(h(rh[1]))+' の「?」('+name(e)+')','t2':'1 ヘクスだけ動きました。Assault Movement(A4.61)でなければ失います。'+r.why});}}
+['mfMvEnd','mfVEnd'].forEach(function(n){var o=window[n];window[n]=function(){if(ok())try{mvChk(1);}catch(e){console.log('con mv',e);}var r=o.apply(this,arguments);C.sig='';return r;};});
+/* ---------- 突撃・ほかの行動 ---------- */
+var CA={smk:'煙幕手榴弾',rally:'回復・指揮',recover:'SW の回収',dc:'爆薬を置く'};
+var o1=window.mfUj;window.mfUj=function(a,k){var o=((window.MF_RM&&MF_RM.u)||[])[k],e=o&&o.eh,sd=o&&o.sd,r=o1.apply(this,arguments);try{if(ok()&&e&&sides().indexOf(sd)>=0&&has(e)){if(a==='adv')C.adv={e:e,k:hk(hp(e)),sd:sd};
+  else if(/^cc/.test(a))add({ask:1,e:e,t1:hx(hp(e))+' の「?」('+name(e)+')',t2:'白兵戦で攻撃したら「?」を失います。不意打ちで目標を除去・捕獲した時は残ります(A11.19・A11.4)'});
+  else if(CA[a]){var q=lose(e,hp(e),sd,{c:CA[a]});if(q&&!q.bad)add({ask:1,e:e,t1:hx(hp(e))+' の「?」('+name(e)+')',t2:'行うと失います。'+(q.who==='q'?'見ているのは敵の「?」だけなので、敵が見せた時だけ。':'')+q.why});}}}catch(z){console.log('con uj',z);}return r;};
+/* ---------- 射撃 ---------- */
+function firers(){var T={};try{(getFireState().grps||[]).forEach(function(g){(g.pickerItems||[]).forEach(function(x){if(x.label)T[x.label]=1;});});}catch(e){}return T;}
+function fgHex(){var R=[];try{(S_LOS.fg||[]).forEach(function(h){if(!(h.los&&h.los.ok))return;R.push(String(h.boardId!=null?h.boardId:h.bd)+':'+h.col+':'+h.row);});}catch(e){}return R;}
+var o2=window.logResult;window.logResult=logResult=function(){var r=o2.apply(this,arguments);try{if(ok()&&S_LOS.pxA){var t=String((S.log[0]||{}).t);if(/射撃|砲撃|LATW|対戦車|Panzer/.test(t)&&!/残留|Sniper|狙撃/.test(t)){var F=firers(),X=fgHex();sides().forEach(function(sd){L(sd).slice().forEach(function(e){if(!has(e))return;var g=losColRowToGlobalCanon(e.boardId,e.col,e.row);if(!g)return;var at=Math.abs(g.x-S_LOS.pxA.x)+Math.abs(g.y-S_LOS.pxA.y)<60;if(!at&&X.indexOf(hk(hp(e)))<0)return;
+  if(isU(e)){if(/射撃/.test(t)&&!/戦車|車両|砲/.test(t)&&L(sd).some(function(z){return z!==e&&!isU(z)&&hk(hp(z))===hk(hp(e));}))return;hit(e,hp(e),sd,{fire:1});return;}
+  var on={},n=0;its(e).forEach(function(x){if(x.conc&&F[x.label]){on[String(x.pid)]=1;n++;}});var all=!n||n===its(e).length;if(!hit(e,hp(e),sd,{fire:1},all?null:on)&&e.hip&&!C.q.some(function(c){return c.e===e;}))btToast('HIP のまま撃ちました(16 ヘクス以内に LOS のある Good Order の敵がいません)');});});}}}catch(z){console.log('con fire',z);}return r;};
+/* ---------- 見張り: 突撃で動いた・車両(H) ---------- */
+function tick(){draw();if(!ok())return;mvChk();var A=C.adv;if(A){if(!sideOf(A.e)){C.adv=null;}else if(hk(hp(A.e))!==A.k){C.adv=null;hit(A.e,hp(A.e),A.sd,{og:1});}}
+  var mv=null;try{mv=MF_MVA();}catch(e){}if(mv&&(mv.test||!onl()))return;var s='',V=[];sides().forEach(function(sd){L(sd).forEach(function(e){if(isU(e)&&has(e))V.push([e,sd]);});});if(!V.length||(!onl()&&C.sig!==''))return;['f','e'].forEach(function(sd){L(sd).forEach(function(e){s+=hk(hp(e))+(has(e)?'?':'')+';';});});if(s===C.sig)return;C.sig=s;V.forEach(function(q){if(!q[0].hip)hit(q[0],hp(q[0]),q[1],{});});}
+setInterval(function(){try{tick();}catch(e){console.log('con',e);}},500);
+/* ---------- 取る(自分のプレイヤーターンの終わり) ---------- */
+function us(x,e){if(x==='v'){var v=AFV_DATA.filter(function(q){return q.id===e.veh;})[0]||{},z=String(v.targetSize||'');return /large|^vl|^l/i.test(z)?5:4;}if(x.kind==='smc')return 1;var u=null;try{u=MF_CON.ud(x.nat||nmGeList(e.grp).nat,x.label,'mmc');}catch(z){}return (u&&(u.hs||u.crew))||/HS|crew|乗員|操作/i.test(x.label)||(+(String(x.label).split('-')[0])<=3&&/^2-|^1-/.test(x.label))?2:3;}
+function ldr(l){var m=/^\d+([+-]\d+)/.exec(String(l).replace(/^(\d+)-0.*/,'$1-0'));return m&&!/^\d+-\d+-\d+/.test(l)?+m[1]:null;}
+function cand(sd){var R=[];L(sd).forEach(function(e){if(e.hip)return;var h=hp(e),mel=L(op(sd)).some(function(f){return hk(hp(f))===hk(h);}),E=null,put=function(x){if(!E)E=eyes(h,sd);var ct=conT(h),n=E.un[0],o={e:e,x:x,h:h,sd:sd,n:x==='v'?name(e):x.label.replace(/\[.*$/,''),mod:0};
+    var bad=x==='v'?(e.st&&(e.st.stun||e.st.shock||e.st.uk)):(x.broken||x.berserk);if(bad||mel){o.no=mel?'Melee(Good Order でない)':'Good Order でない';}
+    else if(n&&n.r<=16)o.no=n.n+' から LOS('+n.r+' ヘクス)';else if(n&&(x==='v'||!ct))o.no=n.n+' から LOS('+n.r+' ヘクス)';
+    else if(n)o.c='I';else if(ct)o.c='J';else o.c='K',o.auto=!E.d16;if(o.c==='J')o.auto=true;
+    if(o.c&&!o.auto){var P=[],s=us(x,e),b=null,tn=nm(h),tem=0;P.push(['US#',s]);if(x!=='v'){L(sd).forEach(function(z){if(hk(hp(z))!==hk(h))return;its(z).forEach(function(y){if(y===x||y.kind!=='smc'||y.broken||y.berserk)return;var v=ldr(y.label);if(v!=null&&(b===null||v<b))b=v;});});if(b)P.push(['指揮',b]);
+        var u=null;try{u=MF_CON.ud(x.nat||nmGeList(e.grp).nat,x.label,x.kind);}catch(z){}var nat=x.nat||nmGeList(e.grp).nat;if(x.hero||/^1-4-9/.test(x.label)||(nat==='FIN'&&!(u&&u.green)))P.push(['Stealthy',-1]);else if(u&&u.green)P.push(['Lax',1]);}
+      try{tem=+LOS_TEM_BY_TERRAIN[tn]||0;}catch(z){}var t=ter(h);if(t&&t.hin||/Orchard|Brush|Grain|Marsh/.test(tn))tem+=1;if(tem)P.push(['TEM・妨害',-tem]);o.P=P;}
+    if(E.bad)o.warn=1;R.push(o);};
+  if(isU(e)){if(!cAny(e))put('v');}else its(e).forEach(function(x){if((x.kind==='mmc'||x.kind==='smc')&&!x.conc&&!x.msk&&!x.dmy)put(x);});});return R;}
+function sum(o){return o.P.reduce(function(a,p){return a+p[1];},0)+o.mod;}
+function give(o){if(o.x==='v'){nmStOf(o.e).conc=1;}else{o.x.conc=true;try{nmGeSync(o.e.grp);}catch(e){}}o.done='「?」を取りました';}
+window.mfConG=function(sd){var s=sd||sides()[0];try{mfRmClose();}catch(e){}if(onl()&&sides().indexOf(s)<0)return;try{nmBkSnap('隠蔽を取る前');}catch(z){}C.g={sd:s,L:cand(s)};C.ch=0;gd();};
+window.mfConGa=function(a,i,v){var G=C.g;if(!G)return;if(a==='x'){C.g=null;var el=document.getElementById('mfConG');if(el)el.remove();if(C.ch)save();return;}
+  var f=function(o){if(!o.c||o.done)return;C.ch=1;if(o.auto){give(o);return;}var d=v||Math.ceil(Math.random()*6),t=d+sum(o);o.d=d;if(t<=5)give(o);else o.done='取れません';o.done+='(dr '+d+(sum(o)?(sum(o)>0?'+':'−')+Math.abs(sum(o)):'')+' = '+t+')';};
+  if(a==='all')G.L.forEach(f);else if(a==='one')f(G.L[i]);else if(a==='m'){G.L[i].mod+=v;}gd();};
+function gd(){var G=C.g,el=document.getElementById('mfConG');if(!G)return;if(!el){el=document.createElement('div');el.id='mfConG';el.onclick=function(e){if(e.target===el)mfConGa('x');};document.body.appendChild(el);}
+  var b=function(t,f,g){return '<button class="'+(g?'go':'')+'" onclick="event.stopPropagation();'+f+'">'+t+'</button>';},Y=G.L.map(function(o,i){return [o,i];}).filter(function(q){return q[0].c;}),N=G.L.filter(function(o){return !o.c;}),nat='';try{var e0=G.L[0]&&G.L[0].e;nat=e0&&!isU(e0)?nmNatLbl(nmGeList(e0.grp).nat):'';}catch(z){}
+  var h='<div class="bx"><div class="cnB"><b style="color:#ffd24a;font-size:16px;flex:1">隠蔽を取る(A12.121)'+(nat?' — '+esc(nat):'')+'</b>'+b('✕ 閉じる',"mfConGa('x')")+'</div><div class="cnX">自分のプレイヤーターンの終わり(白兵戦のあと)だけ。混乱していない敵の地上部隊(「?」・ダミーも)の LOS で決まります。'+(onl()?'相手の HIP は、「?」で出れば妨げられます(A12.32)。':'')+'</div>';
+  if(Y.some(function(q){return !q[0].done;}))h+='<div class="cnB">'+b('まとめて判定('+Y.filter(function(q){return !q[0].done;}).length+')',"mfConGa('all')",1)+'</div>';
+  h+=Y.map(function(q){var o=q[0],i=q[1],s=o.auto?'':' '+o.P.map(function(p){return p[0]+' '+(p[1]>0?'+':'−')+Math.abs(p[1]);}).join('・')+(o.mod?'・手直し '+(o.mod>0?'+':'−')+Math.abs(o.mod):'');return '<div class="cnR"><div style="flex:1;min-width:170px"><div class="cnT">'+hx(o.h)+'　'+esc(o.n)+'</div><div class="cnX">Case '+o.c+': '+(o.auto?'dr なしで取れる':'dr'+(sum(o)>=0?'+':'−')+Math.abs(sum(o))+' ≦ 5 で取れる('+s.trim()+')')+(o.warn?'　LOS を測れない敵がいます':'')+'</div></div>'+(o.done?'<b style="color:'+(/取りました/.test(o.done)?'#6fe08a':'#ff9a9a')+'">'+o.done+'</b>':(o.auto?'':b('−1',"mfConGa('m',"+i+",-1)")+b('+1',"mfConGa('m',"+i+",1)"))+b(o.auto?'「?」を付ける':'🎲 振る',"mfConGa('one',"+i+")",1))+'</div>';}).join('')||'<div class="cnX" style="margin-top:8px">取れる部隊はありません</div>';
+  if(N.length)h+='<details style="margin-top:8px"><summary>取れない部隊 '+N.length+'</summary>'+N.map(function(o){return '<div class="cnX">'+hx(o.h)+' '+esc(o.n)+': '+esc(o.no)+'</div>';}).join('')+'</details>';
+  el.innerHTML=h+'<div class="cnX" style="margin-top:8px;color:#9fb2c8">±1 は煙の妨害・Lax・Stealthy など(A12.122)。夜(E1.3)は手で</div></div>';}
+/* ---------- 入口 ---------- */
+window.MF_CON={ud:function(n,l,k){var d=UNITS[n]||{};return (d[k]||[]).filter(function(x){return x.lbl===l;})[0]||null;},lose:lose,eyes:eyes,cand:cand,conT:conT,q:function(){return C.q;},row:function(sd,e){if(onl()||mode()!=='judge'||sides().indexOf(sd)<0)return '';return '<div class="umRow"><span class="umLb"><span>隠蔽</span></span><span class="umBs"><button class="umB" onclick="event.stopPropagation();mfConG(\''+sd+'\')">ターンの終わりに「?」を取る</button>'+(isU(e)?'<button class="umB'+(cAny(e)?' umOn':'')+'" onclick="event.stopPropagation();mfConV(\''+sd+'\','+L(sd).indexOf(e)+')">隠蔽 ?</button>':'')+'</span></div>';}};
+window.mfConV=function(sd,i){var e=L(sd)[i];if(!e||!isU(e))return;var s=nmStOf(e);if(s.conc)delete s.conc;else s.conc=1;try{mfRmClose();}catch(z){}save();};
+var o3=MF_ON.row;MF_ON.row=function(bt){var h='';if(onP()&&S.turn.phase==='ccph'&&MF_ON.isA()&&MF_ON.s().dn<MF_ON.ord())h='<div class="onR onQ"><span class="onM">白兵戦のあと、「済み」の前に(ターンの終わり、A12.121)</span>'+bt('隠蔽「?」を取る',"mfConG()")+'</div>';return h+(o3?o3.apply(this,arguments):'');};
+})();
+</script>
+<style id="mfConCss">
+#mfCon{position:fixed;right:78px;top:10px;z-index:9340;width:min(330px,calc(100vw - 96px));display:flex;flex-direction:column;gap:6px;font:700 13px AppFont,AppJP,monospace}
+#mfCon .cnC{background:#141a22f5;border:1px solid #3a4454;border-left:5px solid #ffd24a;border-radius:10px;padding:7px 10px;box-shadow:0 4px 16px #000a}
+.cnT{font-size:14px;color:#ffe08a}.cnX{font-size:13px;line-height:1.45;color:#d5dee8}.cnB{display:flex;gap:6px;margin-top:6px;align-items:center;flex-wrap:wrap}
+:is(#mfCon,#mfConG) button{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#232a35;color:#e8eef4;font:inherit;cursor:pointer}:is(#mfCon,#mfConG) button.go{background:#1f6b3a}
+#mfConG{position:fixed;inset:0;z-index:9700;background:#000a;display:flex;align-items:center;justify-content:center;font:700 13px AppFont,AppJP,monospace;color:#e8eef4}
+#mfConG .bx{width:min(640px,94vw);max-height:84vh;overflow:auto;background:#1c1f27;border:1px solid #4a5566;border-radius:14px;padding:12px 14px}
+.cnR{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px;padding:7px 9px;background:#0a0c108c;border:1px solid #2e3644;border-radius:9px}
+</style>
 </body>
 </html>
