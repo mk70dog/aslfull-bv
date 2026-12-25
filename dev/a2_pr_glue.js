@@ -29,7 +29,10 @@ function prdMg(V){return V.v.unarmored?[]:prdOn(V).filter(function(x){return prd
 function prdLd(V,mg){var L=prdOn(V).filter(function(x){return mg['p'+x.pid]&&!V.use['p'+x.pid]&&!x.gone;});if(!L.some(function(x){return x.kind!=='smc';}))return 0;return L.filter(function(x){return x.kind==='smc'&&!x.pin&&!isHr(x)&&!x.bsk;}).map(ccCmd).sort(function(a,b){return a-b;})[0]||0;}
 /* ---- 車両の捕獲 ---- */
 function vcpArm(V){var v=V.v,m=v.mg||{};return !!(v.ma||m.cmg||m.bmg||m.rmg||m.aamg);}
-function vcpWho(s){return ccSide(s).filter(function(x){return !x.gone&&!x.brk&&!x.bsk&&!x.una&&!x.esc&&!x.rd&&!x.wd&&!x.needWound;});}
+/* 攻撃しない捕獲は「any Infantry unit」(A21.2)・「opposing Infantry」(A11.52)。Infantry=徒歩の SMC・MMC 全部(索引)なので、混乱・狂乱・非武装も入る。乗っている兵と捕虜は入らない */
+function vcpWho(s){return ccSide(s).filter(function(x){return !x.gone&&!x.esc&&!x.rd&&!x.wd&&!x.needWound;});}
+/* 捕獲を試みる攻撃(A20.22 +1): 乗員のいる AFV と Motion 以外。乗客のいる車両は乗客を捕虜にする(A11.52)。狂乱は宣言できない */
+function vcpTry(V,A){var st=sqSt(V);if(st.mv==='mot'||!(st.aband||V.v.unarmored)||prdOn(V).some(function(x){return !x.gone;}))return false;return !A.some(function(x){return x.bsk;});}
 /* 攻撃しなくても捕獲できるか。un=武装も護衛もない、止まった装甲なしの車両はすぐ(A11.52)・ab=放棄された車両は、敵の兵がいなければフェイズの終わりに(A21.2) */
 function vcpWhy(s,V,end){if(V.gone||V.noc||ccSide(ccOp(s)).some(function(x){return !x.gone;}))return '';var st=sqSt(V);if(st.aband)return end?'ab':'';if(V.v.unarmored&&st.mv!=='mot'&&(V.pcap||!vcpArm(V)))return 'un';return '';}
 function vcpFind(end){var Q=CCG.sq,R=null;['A','D'].forEach(function(s){if(R||!vcpWho(s).length)return;Q.V[ccOp(s)].forEach(function(V){var w=R?'':vcpWhy(s,V,end);if(w)R={s:s,V:V,w:w,P:vcpWho(s).map(function(x){return x.pid;})};});});return R;}
@@ -46,8 +49,8 @@ window.mfVcp=function(pid,hs){var G=CCG,Q=G.sq,C=Q.capq;if(!C)return;var V=C.V,e
   var st=nmStOf(e);delete st.aband;delete st.mv;e.capd={n:V.nat,by:by};e.ce=false;if(j>=0)L.splice(j,1);nmSideList(sd).push(e);V.gone=true;V.out='捕獲された';Q.capq=null;
   G.log.push(nm+': '+V.lbl+' を捕獲。'+(by.k==='drv'?'操縦手はただ('+lb+' はそのまま、A21.21)':'乗員: '+by.lbl+'(A21.22)'));try{logResult(function(){return {tabLbl:T('白兵戦'),text:nm+' '+V.lbl+' を捕獲(乗員 '+by.lbl+')',color:'#c8a032',detail:null};});}catch(z){}
   try{saveState();Draw();}catch(z){}sqNext();};
-function vcpHTML(){var C=CCG.sq.capq,V=C.V,arm=vcpArm(V),L=C.P.map(ccU).filter(function(x){return x&&!x.gone;}),h=okBox(true,esc(V.lbl)+' を捕獲',{un:V.pcap?'乗客が全部捕虜になった(A11.52)':'武装も護衛もない止まった車両なので、すぐに捕獲(A11.52)',ab:'放棄された車両だけが残った(A21.2)',at:'捕獲の攻撃に成功(A21.2)'}[C.w]);
-  h+=it('だれが乗るか',arm?'乗る部隊のカウンターは外れて、車両の乗員になる。分隊は HS だけ乗せてもよい(A21.22)':'分隊・HS・乗員なら操縦手がただで付き、部隊はそのまま。指揮官は車両に入る(A21.21)',L.map(function(x){return (arm&&vcpHs(x)?bt(false,esc(x.lbl)+' から HS',"mfVcp("+x.pid+",1)"):'')+bt(false,esc(x.lbl),"mfVcp("+x.pid+")");}).join('')+(C.w==='ab'?bt(false,'捕獲しない',"mfVcp(0)"):''),'ij2W');
+function vcpHTML(){var C=CCG.sq.capq,V=C.V,arm=vcpArm(V),L=C.P.map(ccU).filter(function(x){return x&&!x.gone;}),h=okBox(true,esc(V.lbl)+' を捕獲',{un:V.pcap?'乗客が全部捕虜になった(A11.52)':'武装も護衛もない止まった車両なので、すぐに捕獲(A11.52)',ab:'放棄された車両だけが残った(A21.2)',at:'捕獲の攻撃に成功(A20.22・A21.2)'+(sqSt(V).aband||!arm?'':'。乗員も捕虜(カウンターは手で)')}[C.w]);
+  h+=it('だれが乗るか',arm?'乗る部隊のカウンターは外れて、車両の乗員になる。分隊は HS だけ乗せてもよい(A21.22)':'分隊・HS・乗員なら操縦手がただで付き、部隊はそのまま。指揮官は車両に入る(A21.21)',L.map(function(x){return (arm&&vcpHs(x)?bt(false,esc(x.lbl)+' から HS',"mfVcp("+x.pid+",1)"):'')+bt(false,(x.una?'非武装 ':'')+esc(x.lbl)+(x.brk?'(混乱)':''),"mfVcp("+x.pid+")");}).join('')+(C.w==='ab'?bt(false,'捕獲しない',"mfVcp(0)"):''),'ij2W');
   return h+'<div class="rmNote">捕獲した車両(手で): '+(arm?'乗員が 車両の乗員なら 捕獲した火器の罰則と赤い MP(D2.51)、HS・分隊なら MP 半分・始動の前に dr 4 以下(5 動けない・6 以上ボグ、ソ連と日本は +1)で火器の罰則は 2 倍、歩兵の乗員なら MP の制限と普通の罰則。指揮官だけなら走行不能で、CE のとき AAMG だけ(A21.22)':'乗員が代わるまで操縦手だけ(A21.21)')+'。シナリオの終わりに持っていれば CVP は 2 倍(A26.222)</div>';}
 (function(){var o=window.ASLFULL_CAP20_DRM;window.ASLFULL_CAP20_DRM=function(c){return (o?o.apply(this,arguments):0)+(c&&c.prd||0);};})();
 window.MF_PRD={set:function(pid,s,i,k){ccU(pid).rd=k?{k:k,V:CCG.sq.V[s][i]}:null;},why:prdWhy,vp:function(e){var b=e.capd&&e.capd.by;if(!b)return 2;return {drv:0,hs:1,sq:2,crew:2}[b.k]!=null?{drv:0,hs:1,sq:2,crew:2}[b.k]:1+Math.max(0,-(parseInt((/([+-]\d)$/.exec(b.lbl)||[])[1],10)||0));}};
