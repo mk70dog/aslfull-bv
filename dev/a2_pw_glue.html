@@ -101,7 +101,7 @@ window.mfPwA=function(a,id,v){var r=P()[id];if(!r)return;var M=U.m||{};
 /* イタリア・日本・枢軸小国は、放されるまで逃げない(A20.55) */
 function cEsc(n){return !/^(ITA|JPN|AXM|HUN|ROM|ROU|SLK|BUL|CRO)$/.test(n);}
 function tk(){return S.turn?S.turn.cur+'/'+S.turn.half:'';}
-function defM(r){if(r.ty==='smc'){var m=/^(\d+)/.exec(r.l);return m?+m[1]:7;}var u=ud(r.n,green(r.n,r.ty));return u?u.mor:6;}
+function defM(r){if(r.ty==='smc'){var m=/^(\d+)/.exec(r.l);return (m?+m[1]:7)-(r.w?1:0);}return 6;} /* 非武装のカウンターは (1)-0-6(A20.5) */
 window.mfPwNq=function(n){MF_VC.setV('nq:'+n,V('nq:'+n)?0:1);done();draw();};
 window.mfPwMo=function(k,d){if(k==='mel')U.m.mel=!U.m.mel;draw();};
 window.mfPwOpen=function(){try{mfRmClose();}catch(e){}try{mfRyClose();}catch(e){}U.m={t:'list'};draw();};
@@ -144,16 +144,16 @@ function draw(){var el=document.getElementById('mfPw'),M=U.m;if(!M){if(el)el.rem
       if(r.es)h+=r.es.ok?'<span class="cnX" style="color:#6fe08a">'+(r.es.d?'NTC '+r.es.d+' ≦ '+r.es.m+' 合格':'Melee')+': 護衛を攻撃できる</span>'+b('⚔ 白兵戦へ'+(all(function(z){return z.es&&z.es.ok&&z.n===r.n&&z.h.join()===r.h.join();}).length>1?'(まとめて)':''),"mfPwEsc('"+r.id+"')",'go')+b('やめる',"mfPwA('esr','"+r.id+"')"):'<span class="cnX" style="color:#ff9a9a">NTC '+r.es.d+' ＞ '+r.es.m+' 失敗</span>'+b('OK',"mfPwA('esr','"+r.id+"')");
       else{if(mn)C.forEach(function(z,j){if(q&&z.x===q.x)return;h+=b('→ '+esc(z.x.label.replace(/\[.*$/,'')),"mfPwA('tr','"+r.id+"',"+j+")");});if(mn)h+=b('放す',"mfPwA('ab','"+r.id+"')");if(me&&cEsc(r.n)&&ph()==='ccph'&&r.et!==tk())h+=b(M.mel||r.mel?'逃げる(Melee)':'逃げる(NTC 士気 '+defM(r)+')',"mfPwA('es','"+r.id+"')");if(me&&ph()==='ccph'&&r.et===tk())h+='<span class="cnX">この CCPh は攻撃・NTC 済み</span>';if(me&&r.mel&&ph()==='ccph')h+=b('撤退・浸透で離れた',"mfPwA('esr','"+r.id+"','free')");if(mn&&ms)h+=b('始末する',"mfPwA('ms','"+r.id+"')",'ng');}h+='</div>';});
     if(F.length)h+='<div class="cnX" style="margin-top:8px;color:#ffcc66">相手の返事を待っている降伏 '+F.length+'</div>';
-    h+='<div class="cnX" style="margin-top:9px;color:#9fb2c8">捕虜は護衛と一緒に歩兵の速さで動きます(A20.53)。外からの射撃は護衛と捕虜の両方に当たり、捕虜は混乱のかわりに損耗します(A20.54、手で)</div>';}
+    h+='<div class="cnX" style="margin-top:9px;color:#9fb2c8">捕虜は護衛と一緒に歩兵の速さで動きます(A20.53)。外からの射撃は護衛と捕虜の両方に当たり、捕虜は混乱のかわりに損耗します(A20.54、士気チェックの画面に捕虜も出ます)</div>';}
   el.innerHTML=h+'</div>';}
 /* ---------- 非武装・捕虜の白兵戦(v588、A20.5・A20.52・A20.54・A20.55・A20.551) ---------- */
 function gone(r){r.s='gone';delete r.es;touch(r);}
 function unaU(x,n){var r=P()[x.rec],sm=x.us===1;return {kind:sm?'smc':'mmc',lbl:sm?(r&&r.l)||x.label.replace(/^非武装 /,''):x.label,nat:n,una:1,us:x.us,rec:x.rec,mpA:!!(r&&r.mp&&r.mp===tk()),brk:false,pin:!!x.pinned,wnd:!!x.wounded,cx:!!x.cx,dm:false,bsk:false,hro:false,conc:false,fan:false,dis:false,by:null,log:[]};}
 function unaEnd(x,ar){var r=P()[x.rec];if(r&&r.s==='free'){gone(r);if(ar)r.ar=1;}}
 function unaCas(x,u){if(u.us===x.us)return;x.us=u.us;x.vp=1;x.label=u.lbl;var r=P()[x.rec];if(r){r.us=u.us;r.ty='hs';r.vp=1;touch(r);}}
-function mor(x){return x.kind==='smc'?defM({ty:'smc',l:x.lbl}):defM({n:x.nat,ty:x.us===2?'hs':'sq'});}
+function mor(x){return x.kind==='smc'?defM({ty:'smc',l:x.lbl}):6;} /* 非武装のカウンターは (1)-0-6 */
 /* 逃げる: NTC に合格した捕虜(同じ場所・同じ国)をまとめて白兵戦へ */
-window.mfPwEsc=function(id){var r0=P()[id];if(!r0||!mine(r0.n))return;if(ph()!=='ccph'){btToast('逃げるのは白兵戦フェイズだけです(A20.55)');return;}var i=50,E=all(function(r){return r.s==='pris'&&r.es&&r.es.ok&&r.n===r0.n&&r.h.join()===r0.h.join();}).map(function(r){return {pid:++i,kind:r.ty==='smc'?'smc':'mmc',lbl:r.ty==='smc'?r.l:'非武装 '+TN[r.ty],nat:r.n,una:1,us:r.us,esc:r.id,egk:r.ng?'':r.g+'/'+r.gp,brk:false,pin:false,wnd:!!r.w,cx:false,conc:false,log:[]};});if(!E.length)return;U.m=null;draw();try{nmBkSnap('捕虜の逃走');}catch(e){}MF_LKCC(hO(r0.h),nmSuSide(r0.n),{esc:E});};
+window.mfPwEsc=function(id){var r0=P()[id];if(!r0||!mine(r0.n))return;if(ph()!=='ccph'){btToast('逃げるのは白兵戦フェイズだけです(A20.55)');return;}var i=50,E=all(function(r){return r.s==='pris'&&r.es&&r.es.ok&&r.n===r0.n&&r.h.join()===r0.h.join();}).map(function(r){return {pid:++i,kind:r.ty==='smc'?'smc':'mmc',lbl:r.ty==='smc'?r.l:'非武装 '+TN[r.ty],nat:r.n,una:1,us:r.us,esc:r.id,egk:r.ng?'':r.g+'/'+r.gp,brk:false,pin:!!((gOf(r)||{x:{}}).x.pinned),wnd:!!r.w,cx:false,conc:false,log:[]};});if(!E.length)return;U.m=null;draw();try{nmBkSnap('捕虜の逃走');}catch(e){}MF_LKCC(hO(r0.h),nmSuSide(r0.n),{esc:E});};
 /* 護衛を除去するまでは、護衛を同じ攻撃の目標に入れる(A20.55) */
 function escWhy(G,s,j){if(!G.pr||s!=='A'||G.done1)return '';var k=G.atk.A[j],bad='';k.a.forEach(function(i){var x=G.A.filter(function(y){return y.pid===i;})[0];if(!x||!x.esc||!x.egk)return;var g=G.D.filter(function(y){return y.gk===x.egk;})[0];if(!g||g.gone||k.t.indexOf(g.pid)>=0)return;
   if(G.atk.A.some(function(o,q){return q!==j&&o.dr&&o.t.indexOf(g.pid)>=0&&window.MF_CCR('A',o)==='elim';}))return;bad='先に護衛('+g.lbl.replace(/\[.*$/,'')+')を除去するか、護衛も同じ攻撃の目標に入れてください(A20.55)';});return bad;}
@@ -182,6 +182,12 @@ function unaNo(e,sd,h){if(!run()||!onU(e))return false;return foeAt(sd,h||MF_FL.
 function bar(M,rh,B){if(!run()||M.veh||M.test||!rh||rh.length<2)return '';var h=MF_FL.hOf(M.eh);if(unaNo(M.eh,M.sd))return '<div class="mvH" style="color:#ff9a9a">非武装は、既知の敵のいるヘクスに入れない(A20.54)</div>';if(onU(M.eh))return '';var F=foeAt(M.sd,h);if(!F.length||F.some(function(f){return !una(f).length||(nmGeList(f.grp).items||[]).some(function(x){return x.kind!=='una';});}))return '';return B('⚔ 非武装の敵を攻撃','mfPwMv()',0,'すぐ白兵戦。失敗したら Melee で止まる(A20.54)');}
 window.mfPwMv=function(){var M=MF_MVA();if(!M)return;MF_LKCC(MF_FL.hOf(M.eh),M.sd,{eh:M.eh});};
 function pic(l){return nmVaslSrc('|'+l);}
-window.MF_PW={unaU:unaU,unaEnd:unaEnd,unaCas:unaCas,mor:mor,escWhy:escWhy,ccAfter:ccAfter,ccEnd:ccEnd,unaNo:unaNo,bar:bar,pic:pic,row:row,extra:extra,exLoad:exLoad,all:all,units:units,load:load,green:green,never:never,rtChk:rtChk,take:take,rec:rec,mk:mkRec,ui:U,captAdj:captAdj};
+/* ---------- 射撃・士気チェックの捕虜(v589、A20.54) ---------- */
+function mcU(L,id0){var R=[],id=id0;if(!run())return R;var A=all(function(r){return r.s==='pris';});L.forEach(function(u){if(!u.lk||u.una)return;var g=String(u.lk.g).replace(/^相手/,'');A.forEach(function(r){if(r.g!==g||r.gp!==u.lk.pid||nmSuSide(r.c)!==nmSuSide(u.nat))return;R.push({pid:++id,kind:r.ty==='smc'?'smc':'mmc',lbl:r.ty==='smc'?r.l:'非武装 '+TN[r.ty],nat:r.n,una:1,pris:r.id,us:r.us,brk:false,pin:false,wnd:!!r.w,cx:false,dm:false,bsk:false,hro:false,conc:false,fan:false,dis:false,by:null,log:[]});});});return R;}
+/* 自分の側の射撃で失った捕虜・非武装は 2 倍に数える */
+function dbl(r,n){var k='cv:'+r.c,D=MF_VC.def();if(n>0&&D&&(D.V||[]).some(function(v){return v.k===k;})){MF_VC.setV(k,V(k)+n);btToast('自分の側の射撃で失った捕虜・非武装は 2 倍: '+lbl(r.c)+' CVP +'+n+'(A20.54)');}}
+function ownF(G,u,cas){if(!G||!G.fs||!G.type&&!G.kia||G.fs!==nmSuSide(u.nat))return;dbl({c:opp(u.nat)},cas?1:MF_VC.uv(u.lbl,u.kind,u.nat));}
+function mcAfter(G){var ch=0;(G.units||[]).forEach(function(x){if(!x.pris||x.end)return;var r=P()[x.pris];if(!r)return;var mineF=G.fs===nmSuSide(r.n);if(x.gone){x.end=1;if(mineF)dbl(r,r.vp);gone(r);ch=1;return;}if(!!r.w!==!!x.wnd){r.w=x.wnd?1:0;touch(r);ch=1;}if(x.us<r.us){if(mineF)dbl(r,1);r.us=x.us;r.ty='hs';r.vp=1;touch(r);ch=1;}});if(ch)done();}
+window.MF_PW={mcU:mcU,mcAfter:mcAfter,ownF:ownF,side:nmSuSide,unaU:unaU,unaEnd:unaEnd,unaCas:unaCas,mor:mor,escWhy:escWhy,ccAfter:ccAfter,ccEnd:ccEnd,unaNo:unaNo,bar:bar,pic:pic,row:row,extra:extra,exLoad:exLoad,all:all,units:units,load:load,green:green,never:never,rtChk:rtChk,take:take,rec:rec,mk:mkRec,ui:U,captAdj:captAdj};
 })();
 </script>
