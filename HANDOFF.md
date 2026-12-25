@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-25 返事待ち: sample-ui48(建物の階の記録、B23.2〜.26・B23.4・B23.42、APP_VERSION 0.583)】** 確認 dev/t70.js(26 項目)・t68(2 台 49 項目)・t67・t69・t30/t45/t47/t52〜t59/t61〜t66 ERR 0。作り方 dev/a2_fl_glue.html+a2_build48.py(<script id="mfFlUi">、window.MF_FL)。
+- **【2026-12-25 v583(ダルマ「実施」)で sample-ui48(建物の階の記録)を main に。次は sample-ui49 = 勝利条件のヘクス・Control(作業中)】** 確認 dev/t70.js(26 項目)・t68(2 台 49 項目)・t67・t69・t30/t45/t47/t52〜t59/t61〜t66 ERR 0。作り方 dev/a2_fl_glue.html+a2_build48.py(<script id="mfFlUi">、window.MF_FL)。
   - eh.floor(0=1階 Level 0・1=2階・2=3階・+½=屋上)と eh.flK(決めたヘクス。ヘクスが変わると 1 階)。Location=ヘクス+階で、h.lv を grpAt・lkGrps・lkVehs・hexOfPx に渡して同じ階だけを扱う(射撃・MC・回復・白兵戦・合流・隠蔽・オンラインの頼み q.h[3]・mv.f)。残留火力の鍵は '盤:列:行:階'。
   - A・B の階は前からの S_LOS.floorA/floorB。ヘクスを選んだ時に部隊のいる階を自動で入れ(MF_FL.auto)、スポット判定の「階」で変えられる。階段ごし(同じヘクス)は部隊のメニューから、PBF(B23.26・A7.21)。
   - 移動は小窓の昇る・降りる(1MF)、突撃は帯のボタン、潰走は上の階から(行き先のヘクスを続けてタップすると次の階)。
