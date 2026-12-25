@@ -26752,6 +26752,55 @@ function _losVehicleRouteMarkerImgSK(isStart){
   return isStart?(en?LOS_ROUTE_VEHICLE_START_DEFAULT_EN_IMG_B64:LOS_ROUTE_VEHICLE_START_DEFAULT_IMG_B64):LOS_ROUTE_VEHICLE_MARKER_IMG_B64;
 }
 
+/* 行軍の道すじ(SK3 v1901 と同じ): 起点=0、途中=番号と MF、行き先=カウンター(なければピン)。地図の部隊を動かしている間の行き先はその部隊のカウンター */
+function nmRtLive(){try{var M=MF_MVA();return !!(M&&M.live!==0&&S_LOS.routeMode);}catch(e){return false;}}
+function nmRouteCtrSrc(){
+  if(S_LOS.mfEntityType==='vehicle')return S_LOS.mfVehicleId?nmVaslSrc(S_LOS.mfVehicleId):null;
+  var g=null;try{g=losPrimaryFireGroup();}catch(e){}var it=(g&&g.pickerItems)||[],src=null;
+  ['mmc','smc'].some(function(k){return it.some(function(x){if(x.kind!==k)return false;var v=nmVaslSrc('u:'+x.nat+'|'+x.label);if(v){src=v;return true;}return false;});});
+  return src;
+}
+function nmRouteCtrSVG(src,d,o){
+  var Z=46,h='<g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')"'+(o.start||o.last?'':' opacity="0.8"')+'>';
+  h+='<rect x="'+(d.x-Z/2-2)+'" y="'+(d.y-Z/2-2)+'" width="'+(Z+4)+'" height="'+(Z+4)+'" rx="4" fill="none" stroke="#4499ee" stroke-width="2"/>';
+  h+='<image href="'+src+'" x="'+(d.x-Z/2)+'" y="'+(d.y-Z/2)+'" width="'+Z+'" height="'+Z+'"/>';
+  if(o.start)h+='<rect x="'+(d.x-13)+'" y="'+(d.y-Z/2-15)+'" width="26" height="13" rx="3" fill="#0f0f0f" stroke="#fff" stroke-width="1.2"/><text x="'+d.x+'" y="'+(d.y-Z/2-5)+'" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="AppFont,AppJP,monospace">'+(S.lang==='en'?'START':'起点')+'</text>';
+  if(o.cx){var cxs=typeof btVcImg==='function'&&btVcImg('MS/cx.gif');if(cxs)h+='<image href="'+cxs+'" x="'+(d.x+Z/2-18)+'" y="'+(d.y-Z/2-4)+'" width="22" height="22"/>';}
+  return h+'</g>';
+}
+function nmRtPerson(x,y,k,col){k=k||1;col=col||'#fff';var sw=2.6*k;
+  return '<g fill="none" stroke="'+col+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round">'
+    +'<circle cx="'+x+'" cy="'+(y-9*k)+'" r="'+(3.4*k)+'" fill="'+col+'" stroke="none"/>'
+    +'<path d="M'+(x-1*k)+' '+(y-4.5*k)+' L'+(x+1.5*k)+' '+(y+3*k)+' L'+(x-3*k)+' '+(y+11*k)+' M'+(x+1.5*k)+' '+(y+3*k)+' L'+(x+6*k)+' '+(y+10*k)+' M'+(x-0.5*k)+' '+(y-2.5*k)+' L'+(x+5.5*k)+' '+(y+0.5*k)+' M'+(x-0.5*k)+' '+(y-2.5*k)+' L'+(x-5.5*k)+' '+(y+1*k)+'"/>'
+    +'<path d="M'+(x+2*k)+' '+(y-8*k)+' L'+(x+9*k)+' '+(y+3*k)+'" stroke-width="'+(1.8*k)+'"/></g>';}
+function nmRtEndSVG(sty,d,cx){var x=d.x,y=d.y,h='<g transform="rotate('+(-S_LOS.viewRot)+' '+x+' '+y+')">',C=cx?'#e0782a':'#2f7fd8';
+  if(sty==='pict'){h+='<circle cx="'+x+'" cy="'+y+'" r="21" fill="'+C+'" stroke="#fff" stroke-width="3"/>'+nmRtPerson(x,y+1,1.05);}
+  else if(sty==='pin'){var P=cx?'#e0782a':'#2f7fd8';h+='<path d="M'+x+' '+(y+20)+' C'+(x-6)+' '+(y+8)+' '+(x-20)+' '+(y+2)+' '+(x-20)+' '+(y-11)+' A20 20 0 1 1 '+(x+20)+' '+(y-11)+' C'+(x+20)+' '+(y+2)+' '+(x+6)+' '+(y+8)+' '+x+' '+(y+20)+'Z" fill="'+P+'" stroke="#fff" stroke-width="2.5"/><circle cx="'+x+'" cy="'+(y-11)+'" r="13" fill="#fff"/>'+nmRtPerson(x,y-10,0.75,P);}
+  else if(sty==='nato'){h+='<rect x="'+(x-21)+'" y="'+(y-16)+'" width="42" height="32" rx="4" fill="'+C+'" stroke="#fff" stroke-width="2.5"/><rect x="'+(x-14)+'" y="'+(y-10)+'" width="28" height="18" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M'+(x-14)+' '+(y-10)+' L'+(x+14)+' '+(y+8)+' M'+(x+14)+' '+(y-10)+' L'+(x-14)+' '+(y+8)+'" stroke="#fff" stroke-width="2.2"/>';}
+  else if(sty==='hex'){var Y=cx?'#ff9a3a':'#ffd04a',r=24,pts=[];for(var i=0;i<6;i++){var a=Math.PI/3*i;pts.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1));}
+    h+='<polygon points="'+pts.join(' ')+'" fill="'+Y+'40" stroke="'+Y+'" stroke-width="4"/><circle cx="'+x+'" cy="'+y+'" r="14" fill="#1a2230" stroke="'+Y+'" stroke-width="2"/>'+nmRtPerson(x,y+1,0.8,Y);}
+  else if(sty==='foot'){h+='<circle cx="'+x+'" cy="'+y+'" r="21" fill="'+(cx?'#e0782a':'#2a8a5a')+'" stroke="#fff" stroke-width="3"/>';
+    var fp=function(fx,fy,rot){return '<g transform="rotate('+rot+' '+fx+' '+fy+')"><ellipse cx="'+fx+'" cy="'+fy+'" rx="3.6" ry="6" fill="#fff"/><circle cx="'+fx+'" cy="'+(fy+8.5)+'" r="2.6" fill="#fff"/></g>';};
+    h+=fp(x-5,y-4,-12)+fp(x+5,y+1,12);}
+  /* CXは色(オレンジ)で示す。CXの文字は従来のMFの札に出る */
+  return h+'</g>';}
+function nmRtPill(x,y,t,col,anchor){var fs=10,w=Math.round(t.length*fs*0.6)+8,h=14,x0=anchor==='l'?x:x-w/2;
+  return '<rect x="'+x0+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="7" fill="'+(col||'#0f141c')+'" stroke="#fff" stroke-width="1.2"/><text x="'+(x0+w/2)+'" y="'+(y+0.5)+'" text-anchor="middle" dominant-baseline="middle" font-family="AppFont,AppJP,monospace" font-size="'+fs+'" font-weight="900" fill="#fff">'+t+'</text>';}
+function nmRtStartSVG(sty,d,src){var lb=S.lang==='en'?'START':'起点',h='<g>'+'<g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')">';
+  if(sty==='flag'){h+='<circle cx="'+d.x+'" cy="'+(d.y-4)+'" r="13" fill="#1f9d55" stroke="#fff" stroke-width="2"/><path d="M'+(d.x-4)+' '+(d.y+3)+' V'+(d.y-12)+' L'+(d.x+6)+' '+(d.y-8)+' L'+(d.x-4)+' '+(d.y-4)+'" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>'+nmRtPill(d.x,d.y+16,lb,'#1f9d55');}
+  else if(sty==='zero'){h+='<circle cx="'+d.x+'" cy="'+(d.y-4)+'" r="12" fill="#0f141c" stroke="#fff" stroke-width="2"/><text x="'+d.x+'" y="'+(d.y-3.5)+'" text-anchor="middle" dominant-baseline="middle" font-family="AppFont,AppJP,monospace" font-size="13" font-weight="900" fill="#fff">0</text>'+nmRtPill(d.x,d.y+16,lb);}
+  else if(sty==='ring'){h+='<circle cx="'+d.x+'" cy="'+(d.y-4)+'" r="14" fill="none" stroke="#2f7fd8" stroke-width="3"/><circle cx="'+d.x+'" cy="'+(d.y-4)+'" r="7" fill="#2f7fd8" stroke="#fff" stroke-width="1.5"/>'+nmRtPill(d.x,d.y+16,lb,'#2f7fd8');}
+  else if(sty==='mini'){var Z=26,sr=src||('data:image/webp;base64,'+LOS_ROUTE_NORMAL_MARKER_IMG_B64);h+='<rect x="'+(d.x-Z/2-1.5)+'" y="'+(d.y-Z/2-6.5)+'" width="'+(Z+3)+'" height="'+(Z+3)+'" rx="3" fill="#000" stroke="#1f9d55" stroke-width="2.5"/><image href="'+sr+'" x="'+(d.x-Z/2)+'" y="'+(d.y-Z/2-5)+'" width="'+Z+'" height="'+Z+'"/>'+nmRtPill(d.x,d.y+16,lb,'#1f9d55');}
+  return h+'</g></g>';}
+function nmRtStySVG(sty,d,cell,idx,rt,lay,cx,u){var mf=(Math.round(cell.cum*10)/10)+u+(cell.climbing?'▲':'')+(cell.bogRequired?'⚠':''),col=cx?'#e07020':'#2f7fd8',h='<g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')">';
+  if(sty==='dot'){h+='<circle cx="'+d.x+'" cy="'+d.y+'" r="7" fill="'+col+'" stroke="#fff" stroke-width="2"/>'+nmRtPill(d.x+11,d.y,(cx?'CX ':'')+mf,null,'l');}
+  else if(sty==='step'){h+='<circle cx="'+d.x+'" cy="'+(d.y-4)+'" r="12" fill="'+col+'" stroke="#fff" stroke-width="2"/><text x="'+d.x+'" y="'+(d.y-3.5)+'" text-anchor="middle" dominant-baseline="middle" font-family="AppFont,AppJP,monospace" font-size="13" font-weight="900" fill="#fff">'+idx+'</text>'+nmRtPill(d.x,d.y+16,(cx?'CX ':'')+mf);}
+  else if(sty==='mini'){var src=nmRouteCtrSrc()||('data:image/webp;base64,'+(cx?LOS_ROUTE_CX_MARKER_IMG_B64:LOS_ROUTE_NORMAL_MARKER_IMG_B64)),Z=26;
+    h+='<rect x="'+(d.x-Z/2-1.5)+'" y="'+(d.y-Z/2-6.5)+'" width="'+(Z+3)+'" height="'+(Z+3)+'" rx="3" fill="#000" stroke="'+col+'" stroke-width="2" opacity=".85"/><image href="'+src+'" x="'+(d.x-Z/2)+'" y="'+(d.y-Z/2-5)+'" width="'+Z+'" height="'+Z+'" opacity=".85"/>'+nmRtPill(d.x,d.y+16,(cx?'CX ':'')+mf);}
+  else if(sty==='arrow'){var nx=rt.hexes[idx+1],ang=0;try{var g=losColRowToGlobalCanon(nx.boardId,nx.col,nx.row),e=losCanonicalToDisplay(g.x,g.y,lay);ang=Math.atan2(e.y-d.y,e.x-d.x)*180/Math.PI+S_LOS.viewRot;}catch(_){}
+    h+='<g transform="rotate('+ang+' '+d.x+' '+(d.y-4)+')"><path d="M'+(d.x-9)+' '+(d.y-14)+' L'+(d.x+7)+' '+(d.y-4)+' L'+(d.x-9)+' '+(d.y+6)+' L'+(d.x-4)+' '+(d.y-4)+' Z" fill="'+col+'" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></g>'+nmRtPill(d.x,d.y+16,(cx?'CX ':'')+mf);}
+  else if(sty==='mf'){h+=nmRtPill(d.x,d.y,(cx?'CX ':'')+mf,col);}
+  return h+'</g>';}
 function losMoveRouteOverlaySVG(dispLayout){
   var rt=S_LOS.route;
   if(!rt||!rt.hexes||!rt.hexes.length)return '';
@@ -26791,10 +26840,7 @@ function losMoveRouteOverlaySVG(dispLayout){
       // 動的バッジ描画(Arial Black指定・和文非対応でフォールバックし見た目が不一致だった)
       // を廃止し、兵士版と完全に同一デザイン(Noto Sans CJK JP Black焼き込み)に統一する。
       var startImg=(S_LOS.mfEntityType==='vehicle')?losVehicleRouteMarkerImg(true):(S.lang==="en"?LOS_ROUTE_START_MARKER_EN_IMG_B64:LOS_ROUTE_START_MARKER_IMG_B64); // 2026-09追加(Kato指示「起点マーカー英語対応: 方針1」): 歩兵用起点マーカーもS.lang==="en"時はバッジ部分を「START」に差し替え済みのEN版を使用
-      h+='<g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')">';
-      h+='<image href="data:image/webp;base64,'+startImg+'" x="'+(d.x-siw/2)+'" y="'+(d.y-sih/2)+'" width="'+siw+'" height="'+sih+'" preserveAspectRatio="xMidYMid meet"/>';
-      h+=ASLFULL_MFBADGE(d.x-siw/2,d.y+sih/2,'START');
-      h+='</g>';
+      h+=nmRtStartSVG('zero',d,null);
       // 2026-09追加(ダルマ指摘「行軍の際に最初に向きの設定ができない、敵軍と同じ仕組みで向きを
       // 設定できるようにする」): 起点ヘクスに初期VCA(cell.vca)が設定済みの場合、敵軍マーカーと
       // 全く同じ頂点向きモデル(fOffset=盤面回転+固定30度)で方角矢印を描画する。アイコンの
@@ -26818,11 +26864,16 @@ function losMoveRouteOverlaySVG(dispLayout){
     // 2026-08修正(ダルマ提供画像「車両root用マーク」): 対象種別が車両の場合は、通常/CXの
     // 区別なく専用の車両マーカー画像を使う(車両用のCX/通常の区別画像は未提供のため)。
     var riw=48,rih=48;
-    if(!beyond){
+    var nmSty=(!cell.vcaChange&&idx<rt.hexes.length-1)?'step':'',nmSrcR=null;try{nmSrcR=nmRouteCtrSrc();}catch(e){}
+    if(!beyond&&nmSty){h+=nmRtStySVG(nmSty,d,cell,idx,rt,dispLayout,inCX,(S_LOS.mfEntityType==='vehicle')?'MP':'MF');}
+    else if(!beyond){
       var routeImg=(S_LOS.mfEntityType==='vehicle')?losVehicleRouteMarkerImg():(inCX?LOS_ROUTE_CX_MARKER_IMG_B64:LOS_ROUTE_NORMAL_MARKER_IMG_B64);
       // 2026-09追加(ダルマ指示「移動時の車両方向変更にも使用」): 向き変更ステップ(vcaChange)は
       // 直前のヘクスと同座標のため、マーカー画像は重ねて描かない(MPバッジと矢印のみ更新する)。
-      if(!cell.vcaChange){
+      if(cell.vcaChange||nmRtLive()){}
+      else if(nmSrcR)h+=nmRouteCtrSVG(nmSrcR,d,{cx:inCX,last:idx===rt.hexes.length-1});
+      else if(S_LOS.mfEntityType!=='vehicle')h+=nmRtEndSVG('pin',d,inCX);
+      else{
       h+='<g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')">';
       h+='<image href="data:image/webp;base64,'+routeImg+'" x="'+(d.x-riw/2)+'" y="'+(d.y-rih/2)+'" width="'+riw+'" height="'+rih+'" preserveAspectRatio="xMidYMid meet"/>';
       h+='</g>';
@@ -26862,7 +26913,7 @@ function losMoveRouteOverlaySVG(dispLayout){
     var valueLbl=(Math.round(cell.cum*10)/10)+unitLbl+climbMark+bogMark;
     // 直後に同座標の向き変更ステップがある場合、MPバッジは最新のステップ側だけに表示する。
     var nextTurn=!!(rt.hexes[idx+1]&&rt.hexes[idx+1].vcaChange);
-    var mfLines=nextTurn?[]:(inCX?['CX',valueLbl]:[valueLbl]);
+    var mfLines=(nextTurn||(nmSty&&!beyond))?[]:(inCX?['CX',valueLbl]:[valueLbl]);
     var mfFontSize=9;
     var mfPadX=2,mfPadY=1;
     var mfGap=1;
@@ -26874,6 +26925,7 @@ function losMoveRouteOverlaySVG(dispLayout){
     var mfTotalH=mfLines.length*mfBoxH+(mfLines.length-1)*mfGap;
     h+='<g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')">';
     var mfRowY=d.y+rih/2-mfMargin-mfTotalH;
+    if(nmSrcR||nmRtLive())mfRowY=d.y+rih/2+1; /* カウンターの数値を隠さない */
     for(var mfi=0;mfi<mfLines.length;mfi++){
       var mfTxt=mfLines[mfi];
       var mfBoxW=Math.round(mfTxt.length*mfFontSize*0.62)+mfPadX*2;

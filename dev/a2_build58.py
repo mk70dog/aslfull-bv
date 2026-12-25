@@ -44,5 +44,6 @@ rep("var oVm=window.mfVMvStart;window.mfVMvStart=function(sd){if(stop(mvWhy(sd))
 rep("if(eh.st.mvRt)delete eh.st.mvRt;if(eh.st.pin)","if(eh.st.mvRt)delete eh.st.mvRt;['mfU','noLv','mpu'].forEach(function(k){if(eh.st[k]!=null)delete eh.st[k];});if(eh.st.pin)")
 rep("cT('fanatic','Fan'); ","cT('fanatic','Fan');if(eh.rd)o.push(eh.rd.k==='r'?'上に乗車':'乗車'); ")
 rep("'CX':['CX','','#f0ead6','#111'],'DM'","'CX':['CX','','#f0ead6','#111'],'乗車':['PAS-','SNGR','#1c5aa8','#fff'],'上に乗車':['RIDER','','#1c5aa8','#fff'],'DM'")
+import sys;sys.path.insert(0,'/home/claude/work/a2');import rt;rt.apply(rep)
 s,n=re.subn(r'var APP_VERSION="ASLFULL-v0\.592"','var APP_VERSION="ASLFULL-v0.593"',s);assert n==1
 open(p,'w',encoding='utf-8').write(s)
