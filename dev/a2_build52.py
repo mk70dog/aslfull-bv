@@ -25,6 +25,18 @@ rep("+u+'/'+(cap||'?')+'MF</div>'","+u+'/'+(cap?(cap<0.1?0:cap):'?')+'MF</div>'"
 rep("階の上り下りも前進(A4.7)</div>'","階の上り下りも前進(A4.7)'+(window.MF_ENC&&MF_ADV.eh&&MF_ENC.at(MF_ADV.h,nmGeList(MF_ADV.eh.grp).nat)?'<br><b style=\"color:#ff9a3d\">包囲されているので、入る MF は 2 倍で数える(A7.7)</b>':'')+'</div>'")
 rep("if(window.MF_VC)h+=MF_VC.row(o.sd,eh);","if(window.MF_ENC)h+=MF_ENC.row(o.sd,eh);if(window.MF_VC)h+=MF_VC.row(o.sd,eh);",2)
 rep("(window.MF_FL?MF_FL.ab():'')","(window.MF_FL?MF_FL.ab():'')+(window.MF_ENC?MF_ENC.ab():'')")
+# 独軍の兵士の実物(2026-12-25 ダルマの写真): 裏の枠は乗員だけ。A10.6 で自己回復は芬蘭・指揮官・乗員(と手番ごとに MMC 1 個)。8-3-8 は火力に下線=Assault Fire
+def ed(nat,end,L,f,t):
+    global s
+    i=s.index(nat);j=s.index(end,i);x=s[i:j]
+    for l in L:
+        k=x.index('{lbl:"'+l+'"');e=x.index('}',k);u=x[k:e];assert f in u,(l,u[:200]);x=x[:k]+u.replace(f,t).replace(' 自己回復','')+x[e:]
+    s=s[:i]+x+s[j:]
+G=s[s.rindex('GER:{',0,s.index('壊乱時の士気 10(ダルマが実物カウンターで確認、2026-12-25)')):][:40]
+ed(G,'SOV:{lbl:"ソ連"',['4-6-8[E]','2-4-8[E](HS)'],'sr:true','sr:false'); ed(G,'SOV:{lbl:"ソ連"',['8-3-8[E]'],'af:false','af:true')
+ed('SOV:{lbl:"ソ連"','elr:[',['4-5-8[E]','4-4-7[1]','2-4-8[E](HS)'],'sr:true','sr:false')
+i=s.index('SOV:{lbl:"ソ連"');j=s.index('elr:[',i);x=s[i:j];x=re.sub(r'(\{lbl:"2-3-7\[1\]\(HS\)"[^}]*)sr:true',r'\1sr:false',x);s=s[:i]+x+s[j:]
+rep('  if(!UNITS.GER.mmc.some(function(u){return u.lbl==="1-2-7(乗員)";})){','  if(!UNITS.SOV.mmc.some(function(u){return u.lbl==="1-2-7(乗員)";})){ UNITS.SOV.mmc.push({lbl:"1-2-7(乗員)",fp:1,rng:2,mor:7,bm:7,smk:0,sr:true,ei:false,hs:true,af:false,green:false,crew:true,note:"車両の乗員。表裏ともダルマが実物カウンターで確認(2026-12-25)"}); un++; }\n  if(!UNITS.GER.mmc.some(function(u){return u.lbl==="1-2-7(乗員)";})){')
 i=s.rindex('</body>'); s=s[:i]+g+s[i:]
 s=re.sub(r'(var APP_VERSION=)"ASLFULL-v0\.586"',r'\1"ASLFULL-v0.587"',s,count=1); assert 'APP_VERSION="ASLFULL-v0.587"' in s
 open(p,'w',encoding='utf-8').write(s)
