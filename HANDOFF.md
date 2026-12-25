@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-25 sample-ui55(車両がいる Location の白兵戦 A11.31、v590)を push。ダルマの返事待ち】** 確認 dev/t77.js(26 項目、A11.622 の PzKpfw IVJ の EX を通しで)・t68(2 台 63)・t30・t35・t63・t66〜t76・t45/t47/t52〜t59/t61/t62/t64/t65 ERR 0。作り方 dev/a2_sq_glue.js+a2_build55.py。
+- **【2026-12-25 v590(ダルマ「実施」)で sample-ui55(車両がいる Location の白兵戦 A11.31)を main に。次は sample-ui56 = 撤退と浸透(A11.2・A11.22・A11.41)(作業中)】** 確認 dev/t77.js(26 項目、A11.622 の PzKpfw IVJ の EX を通しで)・t68(2 台 63)・t30・t35・t63・t66〜t76・t45/t47/t52〜t59/t61/t62/t64/t65 ERR 0。作り方 dev/a2_sq_glue.js+a2_build55.py。
   - lkCC で、どちらかに車両がいれば lkSq → CCG.kind='inf' のまま CCG.sq={turn,base,V:{A,D},ps,m 'inf'|'cv'|'va',cv,va}。車両のない側が先、両方にあれば手番の側(MF_PW.phn)。不意打ち(A11.32)・逃げる捕虜(A11.33)はその側が全部先(A11.34 で番号の大きい方)。部隊の印 sa=攻撃済み・sh=歩兵に攻撃済み。sqNext が次の番を決め、だれも攻撃できなければ ccFin。
   - 車両への攻撃(sqCv): CCV と DRM は地図の状態から(OT・CE・MG・走行不能・Motion・護衛 A11.51)。撃破=残骸+CVP、走行不能=st.imm。原 DR2(A11.501)・原 DR12(A11.621)。
   - 車両の攻撃(sqVa): 機銃は 1 回ずつ、相手の CCV は合計(A11.62 の EX「5-16」)。sN(mfSqSn)は攻撃されたあとか不意打ちの側だけ、16FP を士気チェックの画面へ(mfMcFromB の 7 番目 sn0、LLMC・LLTC なし A11.141)、閉じると白兵戦に戻る。
