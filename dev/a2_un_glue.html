@@ -1,0 +1,54 @@
+<script id="mfUnUi">
+/* v586(sample-ui51): ユニット一覧・カウンター一覧を SK3 の nmTvOpen と同じ窓で。中身の値はフル版の UNIT_PAGE・ASLFULL_CNT_PAGE(旧タブと同じ関数)。
+   ユニットは実物のカウンターの絵+値のカードを 2 列に。「このシナリオ」で出てくるものだけ。カウンターの数字は 14 セグをやめてふつうの字。作り方 dev/a2_build51.py */
+(function(){
+var CAT=[['mmc','分隊・HS'],['smc','指揮官'],['sw','支援火器'],['gun','砲・迫撃砲'],['latw','対戦車携行兵器'],['veh','車両']],SC=false,FQ='';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function sid(){return (S.scen&&S.scen.sel)||null;}
+/* 砲・SW・車両のカードに ID を付ける */
+var o1=window.ASLFULL_HN_ATTR;window.ASLFULL_HN_ATTR=function(id){return ' data-u="'+esc(id)+'"'+(o1?o1.apply(this,arguments):'');};
+function rel(keys){var L=[window.ASLFULL_VASL_CTR,window.ASLFULL_VASL_TAB,window.ASLFULL_VASL_CNT].filter(function(d){return d&&d.map;});for(var q=0;q<keys.length;q++)for(var i=0;i<L.length;i++){var m=L[i].map[keys[q]];if(!m)continue;if(Array.isArray(m))m=m[0];for(var j=0;j<L.length;j++)if(L[j].imgs&&L[j].imgs[m])return L[j].imgs[m];}return null;}
+function img(id,e){var n=S.unit.nat,t=S.unit.tab,s=null;if(!id){var x=e.textContent.replace(/\s+/g,''),m;if(t==='smc'){var ci=e.querySelector('img,[title],[alt]');m=/(\d+[-+]\d)/.exec(ci?(ci.getAttribute('title')||'')+' '+(ci.getAttribute('alt')||''):'')||/^(\d+[-+]\d)/.exec(x);if(m)return rel([n+'|'+m[1]+'(装甲指揮官)']);}if(t==='sw'){if(/^FT/.test(x))return rel([n+'|FT24-1','latw|ft241']);if(/^ATR/.test(x))return rel([n+'|ATR']);if(/^DC/.test(x))return rel([n+'|DC30-1']);if(/^馬/.test(x))return rel(['SYS|Horse']);}return null;}
+  if(t==='veh'||t==='gun'||t==='latw')s=rel([{veh:'afv|',gun:'gun|',latw:'latw|'}[t]+id]);if(s)return s;if(t==='veh'&&/Cycle/.test(e.textContent))return rel(['SYS|Cycle']);if(id==='dc')return rel([n+'|DC30-1','GER|DC30-1']);if(/^atr_sw_fin/.test(id)&&(s=rel(['latw|'+id.replace('atr_sw_fin','atr_fin')])))return s;
+  var L=[id,'u:SW|'+id];for(var i=0;i<L.length;i++){try{s=nmVaslSrc(L[i]);}catch(z){}if(s)return s;}return null;}
+function seg(L,cur,f){return '<div class="unSeg">'+L.map(function(q){return '<button class="'+(q[0]===cur?'on':'')+'" onclick="event.stopPropagation();'+f+"('"+q[0]+"')"+'">'+q[1]+'</button>';}).join('')+'</div>';}
+function nats(){var a={};try{a=ASLFULL_UNIT_ALLOWED().nats;}catch(e){}return Object.keys(UNITS).filter(function(n){return a[n];});}
+window.mfUnN=function(n){S.unit.nat=n;Draw();};window.mfUnT=function(t){S.unit.tab=t;Draw();};window.mfUnS=function(v){SC=v==='1';window.MF_UNSC=SC?sid():null;Draw();};
+window.mfUnQ=function(v){FQ=v;filt();};
+window.mfUnC=function(v){S.cntSub=v;var b=document.getElementById('nmTvBody');if(b)b.scrollTop=0;Draw();};
+function filt(){var q=FQ.trim().toLowerCase(),n=0;[].forEach.call(document.querySelectorAll('#nmTvBody .unC'),function(c){var ok=!q||c.textContent.toLowerCase().replace(/\s/g,'').indexOf(q.replace(/\s/g,''))>=0;c.style.display=ok?'':'none';if(ok)n++;});var e=document.getElementById('unCt');if(e)e.textContent=n+' 種';}
+/* ---------- ユニット ---------- */
+function unit(b){window.MF_UNSC=SC?sid():null;var N=nats();if(N.indexOf(S.unit.nat)<0)S.unit.nat=N[0]||'GER';var h='';try{h=UNIT_PAGE();}catch(e){console.log('un',e);}finally{window.MF_UNSC=null;}
+  var t=document.createElement('div');t.innerHTML=h;var c0=t.querySelector('.card');if(c0)c0.remove();
+  var hd='<div class="unHd">'+seg(N.map(function(n){return [n,'<b style="color:'+UNITS[n].col+'">'+(n==='FIN'?'芬蘭軍':esc(nmNatLbl(n)))+'</b>'];}),S.unit.nat,'mfUnN')+seg(CAT,S.unit.tab,'mfUnT')+'<div class="unRw">'+(sid()?seg([['0','全シナリオ'],['1','このシナリオ('+esc(sid())+')']],SC?'1':'0','mfUnS'):'')+'<input id="unQ" type="search" placeholder="名前や数字で探す" value="'+esc(FQ).replace(/"/g,'&quot;')+'" oninput="mfUnQ(this.value)"><span id="unCt"></span></div></div>';
+  var g=document.createElement('div');g.className='unG';var rest=document.createElement('div');
+  [].slice.call(t.childNodes).forEach(function(e){if(e.nodeType!==1)return;var id=e.getAttribute('data-u'),ex=e.classList.contains('aslfull-extra');if(!id&&!ex){if(e.textContent.trim()&&!/^表示/.test(e.textContent.trim()))rest.appendChild(e);return;}
+    var s=img(id,e),k=document.createElement('div');k.className='unC';e.removeAttribute('style');e.className+=' unB';if(s){var i=document.createElement('img');i.src=s;i.className='unI';i.alt='';k.appendChild(i);}
+    if(ex&&S.unit.tab==='smc'){var ci=e.querySelector('img,[title],[alt]'),mm=ci&&/(\d+[-+]\d)/.exec((ci.getAttribute('title')||'')+' '+(ci.getAttribute('alt')||''));if(mm){var tx=document.createElement('b');tx.style.color=UNITS[S.unit.nat].col;tx.textContent=mm[1]+' 装甲指揮官';e.firstElementChild.innerHTML='';e.firstElementChild.appendChild(tx);}}
+    [].forEach.call(e.children,function(c){if(/^S\d+[^。]{0,14}$/.test(c.textContent.trim())&&!c.children.length)c.remove();}); /* SK3 のシナリオ番号だけの注記は出さない */
+    k.appendChild(e);g.appendChild(k);});
+  b.innerHTML=hd;b.appendChild(g);b.appendChild(rest);if(!g.children.length&&!rest.textContent.trim())rest.innerHTML='<div class="unNo">このシナリオには出てきません</div>';flat(b);filt();}
+/* 濃い灰色の字と黒い枠を、SK3 の面と字の色に */
+function flat(b){[].forEach.call(b.querySelectorAll('.unC *,.unG+div *'),function(e){var s=e.style;if(!s)return;if(/#445566|68, 85, 102|#667788|102, 119, 136/.test(s.color))s.color='#9fb2c8';if(/DotGothic/.test(s.fontFamily))s.fontFamily='';if(/#000|rgb\(0, 0, 0\)/.test(s.background||s.backgroundColor||'')){s.background='#0d1016';s.borderColor='#2a3140';s.borderRadius='7px';}});}
+/* ---------- カウンター ---------- */
+var CS=[['cases','ケースの割り振り'],['ger','独軍'],['sov','ソ連軍'],['fin','芬蘭軍'],['sys','システム'],['per','シナリオごと'],['notes','数えていないもの']];
+function cnt(b){var h=document.getElementById('aslfullCntHost');if(!h||!b.contains(h)){b.innerHTML='<div class="unHd" id="unCh"></div><div id="aslfullCntHost"></div>';}document.getElementById('unCh').innerHTML=seg(CS,S.cntSub||'cases','mfUnC')+'<div class="unNo" style="padding:4px 2px 0">全 32 シナリオの必要カウンター数とケースの割り振り。チェックと設定はこの端末に保存</div>';ASLFULL_CNT_ATTACH();}
+/* ---------- 窓 ---------- */
+var o2=nmTvOpen;nmTvOpen=window.nmTvOpen=function(k){if(k!=='unit'&&k!=='cnt')return o2.apply(this,arguments);if(k==='unit')FQ='';o2.call(this,k);var t=document.querySelector('#nmTv .tvHd b');if(t)t.textContent=k==='unit'?'ユニット一覧':'カウンター一覧';fill();};
+function fill(){var b=document.getElementById('nmTvBody');if(!b||(NM_TV!=='unit'&&NM_TV!=='cnt'))return;var k=NM_TV+(NM_TV==='unit'?S.unit.nat+S.unit.tab+SC:''),y=b.scrollTop,f=document.activeElement&&document.activeElement.id==='unQ';if(f)return;if(NM_TV==='unit')unit(b);else cnt(b);b.scrollTop=b.__k===k?y:0;b.__k=k;}
+var oD=window.Draw;window.Draw=function(){var r=oD.apply(this,arguments);try{fill();}catch(e){console.log('unD',e);}return r;};try{Draw=window.Draw;}catch(e){}
+})();
+</script>
+<style id="mfUnCss">
+#nmTv .unHd{position:sticky;top:0;z-index:5;background:#1c1f27;padding:2px 0 8px;display:flex;flex-direction:column;gap:6px}
+#nmTv .unSeg{display:flex;flex-wrap:wrap;gap:5px}#nmTv .unSeg button{min-height:36px;padding:0 13px;border:0;border-radius:8px;background:#14171d;color:#aab6c4;font:700 13px AppFont,AppJP,monospace;box-shadow:#0e0e0c 0 3px 0,#2a2f3a 0 0 0 .5px;cursor:pointer}#nmTv .unSeg button.on{color:#ffd24a;outline:1px solid #ffd24a;outline-offset:-1px}
+#nmTv .unRw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#nmTv #unQ{flex:1;min-width:150px;height:36px;padding:0 12px;border:1px solid #2e3644;border-radius:8px;background:#0a0c10;color:#e8eef4;font:700 14px AppFont,AppJP,monospace}#nmTv #unCt,#nmTv .unNo{color:#9fb2c8;font-size:12px}
+#nmTv .unG{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:8px;align-items:start}
+#nmTv .unC{display:flex;gap:10px;padding:9px 10px;background:#14171d;border:1px solid #2e3644;border-radius:11px;color:#e8eef4;font:700 13px AppFont,AppJP,monospace;min-width:0}
+#nmTv .unC .unB{flex:1;min-width:0}#nmTv .unI{width:66px;height:66px;flex:0 0 66px;object-fit:contain;border-radius:5px;box-shadow:0 2px 6px #000a}
+#nmTv .unB>div>div>div:first-child{white-space:nowrap}#nmTv .unG+div{margin-top:10px}
+#nmTv #aslfullCntRoot,#nmTv #aslfullCntRoot *:not(svg):not(svg *){font-family:AppFont,AppJP,monospace!important}#nmTv #aslfullCntRoot{--bg:#14171d;--surface:#14171d;--fg:#e8eef4;--muted:#9fb2c8;--rule:#2e3644;--accent:#ffd24a;background:none!important}
+#nmTv #aslfullCntRoot section,#nmTv #aslfullCntRoot header,#nmTv #aslfullCntRoot details{background:#14171d!important;background-image:none!important;border:1px solid #2e3644!important;border-radius:11px!important;box-shadow:none!important}#nmTv #aslfullCntRoot .tw,#nmTv #aslfullCntRoot td,#nmTv #aslfullCntRoot th{background-color:#0d1016!important;border-color:#2a3140!important}
+#nmTv #aslfullCntRoot section::before,#nmTv #aslfullCntRoot section::after,#nmTv #aslfullCntRoot header::before,#nmTv #aslfullCntRoot header::after,#nmTv #aslfullCntRoot h2::before{content:none!important}
+@media(max-width:600px){#nmTv .unG{grid-template-columns:1fr}#nmTv .unSeg button{padding:0 10px;font-size:12px}}
+</style>
