@@ -148,7 +148,7 @@ function draw(){var el=document.getElementById('mfPw'),M=U.m;if(!M){if(el)el.rem
   el.innerHTML=h+'</div>';}
 /* ---------- 非武装・捕虜の白兵戦(v588、A20.5・A20.52・A20.54・A20.55・A20.551) ---------- */
 function gone(r){r.s='gone';delete r.es;touch(r);}
-function unaU(x,n){var r=P()[x.rec],sm=x.us===1;return {kind:sm?'smc':'mmc',lbl:sm?(r&&r.l)||x.label.replace(/^非武装 /,''):x.label,nat:n,una:1,us:x.us,rec:x.rec,brk:false,pin:!!x.pinned,wnd:!!x.wounded,cx:!!x.cx,dm:false,bsk:false,hro:false,conc:false,fan:false,dis:false,by:null,log:[]};}
+function unaU(x,n){var r=P()[x.rec],sm=x.us===1;return {kind:sm?'smc':'mmc',lbl:sm?(r&&r.l)||x.label.replace(/^非武装 /,''):x.label,nat:n,una:1,us:x.us,rec:x.rec,mpA:!!(r&&r.mp&&r.mp===tk()),brk:false,pin:!!x.pinned,wnd:!!x.wounded,cx:!!x.cx,dm:false,bsk:false,hro:false,conc:false,fan:false,dis:false,by:null,log:[]};}
 function unaEnd(x,ar){var r=P()[x.rec];if(r&&r.s==='free'){gone(r);if(ar)r.ar=1;}}
 function unaCas(x,u){if(u.us===x.us)return;x.us=u.us;x.vp=1;x.label=u.lbl;var r=P()[x.rec];if(r){r.us=u.us;r.ty='hs';r.vp=1;touch(r);}}
 function mor(x){return x.kind==='smc'?defM({ty:'smc',l:x.lbl}):defM({n:x.nat,ty:x.us===2?'hs':'sq'});}
@@ -164,10 +164,11 @@ function ccAfter(G){if(!G||G.kind!=='inf')return;var ch=0;['A','D'].forEach(func
   G.re.forEach(function(k){var V=S2.filter(function(x){return k.t.indexOf(x.pid)>=0&&x.gone&&!x.una&&!x.ree;}),A=S1.filter(function(x){return k.a.indexOf(x.pid)>=0;});if(!A.length)return;V.sort(function(a,b){return sz(b)-sz(a);}).forEach(function(v){v.ree=1;var u=A.filter(function(x){return x.una&&!x.gone&&!x.needWound&&x.us<=sz(v);}).sort(function(a,b){return b.us-a.us;})[0];if(!u)return;var g=u.kind==='smc'?u.lbl:green(u.nat,u.us===2?'hs':'sq');if(!g)return;u.una=0;u.log.push('再武装: '+g.replace(/\[.*$/,'')+'(A20.551)');u.lbl=g;});});});
   G.A.forEach(function(x){if(!x.esc)return;var r=P()[x.esc];if(!r||r.s!=='pris')return;if(r.es){delete r.es;touch(r);ch=1;}if(x.gone){if(x.rc){if(r.mel){r.mel=0;touch(r);ch=1;}}else{gone(r);ch=1;btToast(nmR(r)+' は逃げる途中で除去: VP は 2 倍になりません(A20.55)');}return;}
     if(!!r.w!==!!x.wnd){r.w=x.wnd?1:0;touch(r);ch=1;}if(x.us<r.us){r.us=x.us;r.ty='hs';r.vp=1;touch(r);ch=1;}});
+  if(G.mph)(G.atk.D||[]).forEach(function(k){if(k.R)G.D.forEach(function(x){var r=k.a.indexOf(x.pid)>=0&&P()[x.rec];if(r&&r.mp!==tk()){r.mp=tk();touch(r);ch=1;}});});
   if(ch)done();}
 function sz(x){return x.kind==='smc'?1:isHs(x.nat,x.lbl0||x.lbl)&&isHs(x.nat,x.lbl)?2:isHs(x.nat,x.lbl)?2:3;}
 /* 白兵戦の終わり: 敵がいなくなれば逃げた。残れば Melee(次は NTC なし) */
-function ccEnd(G){if(G.mph){if(G.end||G.A.concat(G.D).some(function(x){return x.needWound;}))return;G.end=1;if(G.D.some(function(x){return !x.gone;})){btToast('除去・捕獲できなかったので Melee。もう動けません(A20.54)');setTimeout(function(){try{mfMvEnd();}catch(e){}},50);}else btToast('除去・捕獲したので、移動を続けられます(A20.54)');return;}
+function ccEnd(G){if(G.mph){if(G.end||G.A.concat(G.D).some(function(x){return x.needWound;}))return;G.end=1;if(!G.A.some(function(x){return !x.gone;})){btToast('入った部隊が全部いなくなりました。移動は終わりです');mfMvDrop();if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;try{saveState();}catch(e){}Draw();return;}if(G.D.some(function(x){return !x.gone;})){btToast('除去・捕獲できなかったので Melee。もう動けません(A20.54)');setTimeout(function(){try{mfMvEnd();}catch(e){}},50);}else btToast('除去・捕獲したので、移動を続けられます(A20.54)');return;}
   if(!G.pr||G.end||G.A.concat(G.D).some(function(x){return x.needWound;}))return;G.end=1;var E=G.A.filter(function(x){return x.esc&&!x.gone&&(P()[x.esc]||{}).s==='pris';}),D=G.D.filter(function(x){return !x.gone;}),h=G.lk.h,k=hk({bd:h.bd,col:h.col,row:h.row,lv:h.lv||0}),n=0;
   E.forEach(function(x){var r=P()[x.esc];if(!D.length||!x.una){free(r);r.mel=0;r.pl=1;if(!place(r,x.una&&x.kind!=='smc'?null:{kind:x.kind,label:x.lbl}))r.pl=0;touch(r);n++;}});
   var L=E.filter(function(x){return P()[x.esc].s==='pris';});all(function(r){return r.s==='pris'&&r.n===G.aNat&&hk(hO(r.h))===k;}).forEach(function(r){var m=D.length&&(L.length||G.A.some(function(x){return !x.gone&&!x.esc;})||n)?1:0;if((r.mel||0)!==m){r.mel=m;touch(r);}});

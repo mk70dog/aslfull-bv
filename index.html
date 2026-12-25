@@ -51855,7 +51855,7 @@ function ccCalc(s,k){var A=k.a.map(ccU).filter(function(x){return x&&!x.gone&&!x
   return {c:c,od:od,drm:drm,p:p,A:A,D:D};}
 function ccRes(s,k){var Z=ccCalc(s,k);if(!Z||!k.dr)return null;var sp=rySplit(k.dr);Z.c.rd=sp[0];Z.c.wd=sp[1];var hm=S.cc.cc_mode;S.cc.cc_mode='inf';var R=CJUDGE_COMMON(Z.c);S.cc.cc_mode=hm;return R;}
 /* ---- 段階: 1 不意打ち 2 攻撃(不意打ち成功なら 2 先攻 3 後攻) 最後に反映 ---- */
-function ccCan(s,x){var G=CCG;if(x.gone||x.brk)return false;if(G.mph&&s==='D')return false;if(G.pr&&s==='A')return G.done1?!x.esc:!!x.esc;return true;}
+function ccCan(s,x){var G=CCG;if(x.gone||x.brk)return false;if(G.mph&&s==='D'&&x.mpA)return false;if(G.pr&&s==='A')return G.done1?!x.esc:!!x.esc;return true;}
 function ccAnyAtk(){return ['A','D'].some(function(s){return ccSide(s).some(function(x){return ccCan(s,x);})&&ccSide(ccOp(s)).some(function(x){return !x.gone;});});}
 function ccSeqSides(){if(CCG.pr)return CCG.done1?null:['A','D'];var r=CCG.amb.res;return r==='atk'?['A','D']:r==='def'?['D','A']:null;}
 function ccResetAtk(){var G=CCG;G.atk={A:[],D:[]};G.done1=false;G.applied=false;G.log=[];['A','D'].forEach(function(s){var a=ccSide(s).filter(function(x){return ccCan(s,x);}).map(function(x){return x.pid;});if(a.length&&ccSide(ccOp(s)).some(function(x){return !x.gone;}))G.atk[s]=[{a:[],t:[],dr:0,cr:null,o:{}}];});}
@@ -51947,7 +51947,7 @@ function ccAtkCard(s,j,k){var G=CCG,o=ccOp(s),h='',Z=ccCalc(s,k),R=Z&&k.dr?ccRes
   return h+'</div>';}
 function ccSideCard(s){var G=CCG,sq=ccSeqSides(),h='',first=sq&&sq[0]===s;
   h+='<div class="ccSd ccSd'+s+'"><div class="ccSdH"><b>'+ccNm(s)+' の攻撃</b>'+(sq?'<span>← '+(first?'先攻':'後攻')+'</span>':'')+'</div>';
-  if(G.mph&&s==='D')return h+'<div class="rmNote">入った部隊の攻撃だけ(A20.54)</div></div>';
+  if(G.mph&&s==='D'&&!G.applied&&!ccSide(s).some(function(x){return ccCan(s,x);}))return h+'<div class="rmNote">この移動フェイズにもう攻撃したので、反撃できません</div></div>';
   if(G.pr&&G.done1&&s==='A'&&!G.A.some(function(x){return !x.esc;}))return h+'<div class="rmNote">捕虜の攻撃は解決済み</div></div>';
   if(sq&&!first&&!G.done1)return h+'<div class="rmNote">先攻の結果を反映すると、生き残った部隊で攻撃を指定できます</div></div>';
   if(sq&&first&&G.done1)return h+'<div class="rmNote">解決済み</div></div>';
@@ -51967,7 +51967,7 @@ function ccStages(){var G=CCG,sq=ccSeqSides(),any=['A','D'].some(function(s){ret
   st=G.pr?(G.applied?3:G.done1?2:1):sq?(G.applied?4:(G.done1?3:2)):(G.applied?3:(any||G.amb.res||G.amb.mel?2:1));
   return '<div class="ccSt">'+L.map(function(t,i){var n=i+1;return '<div class="'+(n===st?'on':(n<st?'done':''))+'">'+(n<st?'✓ ':'')+t[0]+'<small>'+t[1]+'</small></div>';}).join('')+'</div>';}
 function ccRight(){var G=CCG,h=ccStages();
-  if(!G.applied)h+=G.pr?it('<b class="mgNo">①</b> 捕虜が逃げる(A20.55)','捕虜は自分の白兵戦の攻撃を全部先に解決する(A11.33)。護衛を除去するまで、護衛を目標に入れる',''):G.mph?it('<b class="mgNo">①</b> 移動中の攻撃(A20.54)','入った部隊がすぐに白兵戦で攻撃する。除去か捕獲ができなければ Melee になり、もう動けない',''):ccAmbHTML();
+  if(!G.applied)h+=G.pr?it('<b class="mgNo">①</b> 捕虜が逃げる(A20.55)','捕虜は自分の白兵戦の攻撃を全部先に解決する(A11.33)。護衛を除去するまで、護衛を目標に入れる',''):G.mph?it('<b class="mgNo">①</b> 移動中の攻撃(A20.54)','入ったらすぐに白兵戦。同時に解決し、非武装も FP(1) で反撃する(A11.1)。除去か捕獲ができなければ Melee になり、もう動けない',''):ccAmbHTML();
   if(G.amb.on&&!G.amb.res&&!G.amb.mel)return h+'<div class="rmNote" style="color:#ffcc66">不意打ちの dr を両方入れるか、結果を手で選んでください</div>';
   if(G.applied){h+=okBox(true,'結果を反映しました','');h+='<div class="rmNote">'+G.log.map(esc).join('<br>')+'</div>';
     G.A.concat(G.D).forEach(function(x){if(x.needWound||x.wdr)h+=it(esc(x.lbl)+' の負傷判定','dr 4 以下で負傷・5 以上で除去'+(x.wnd&&!x.wdr?'(負傷中 +1)':''),ryD6(x.wdr||0,"mfCcWound("+x.pid+",",0));});
@@ -51978,7 +51978,7 @@ function ccRight(){var G=CCG,h=ccStages();
   h+='<div class="ccSds">'+ccSideCard('A')+ccSideCard('D')+'</div>';
   h+='<div class="rmBtns" style="justify-content:flex-start;margin:6px 0">'+bt(false,'⟲ かんたん: 全員で 1 つの攻撃にまとめる',"mfCcSimple()")+'</div><div class="rmNote">1 ユニットは 1 回だけ攻撃・攻撃される。指定しないユニットは攻撃しない(A11.12)</div>';
   var sq=ccSeqSides(),sides=sq?(G.done1?[sq[1]]:[sq[0]]):['A','D'],ready=sides.every(function(s){return G.atk[s].every(function(k){return !ccCalc(s,k)||k.dr;});})&&(G.done1||sides.some(function(s){return G.atk[s].some(function(k){return k.dr;});}));
-  var lab=sq?(G.done1?'後攻の結果を反映':G.pr?'捕虜の結果を反映 → 相手の攻撃へ':'先攻の結果を反映 → 後攻の攻撃へ'):G.mph?'結果を反映':'結果を反映(同時)';if(G.done1&&ready&&!sides.some(function(s){return G.atk[s].some(function(k){return k.dr;});}))lab='攻撃しないで終える';
+  var lab=sq?(G.done1?'後攻の結果を反映':G.pr?'捕虜の結果を反映 → 相手の攻撃へ':'先攻の結果を反映 → 後攻の攻撃へ'):'結果を反映(同時)';if(G.done1&&ready&&!sides.some(function(s){return G.atk[s].some(function(k){return k.dr;});}))lab='攻撃しないで終える';
   h+='<div class="rmIt ij2Roll" onclick="event.stopPropagation();'+(ready?'mfCcApply()':'')+'" style="margin:8px 6px'+(ready?'':';opacity:.45')+'"><span class="rmTx" style="align-items:center"><span class="rmT">'+lab+'</span><span class="rmSub">'+(ready?'除去・損耗を部隊に反映します':'指定した攻撃の DR が全部出たら反映できます')+'</span></span></div>';
   return h+ryMiss();}
 window.ccToVeh=function(){var G=CCG,an=G.aNat,dn=G.dNat,pA={};G.A.forEach(function(x){if(!x.gone&&!x.brk){var k=x.kind+'|'+x.lbl;pA[k]=(pA[k]||0)+1;}});ccInit('veh');CCG.aNat=an;CCG.dNat=dn;CCG.pA=pA;ryDraw();};
@@ -56601,7 +56601,7 @@ function draw(){var el=document.getElementById('mfPw'),M=U.m;if(!M){if(el)el.rem
   el.innerHTML=h+'</div>';}
 /* ---------- 非武装・捕虜の白兵戦(v588、A20.5・A20.52・A20.54・A20.55・A20.551) ---------- */
 function gone(r){r.s='gone';delete r.es;touch(r);}
-function unaU(x,n){var r=P()[x.rec],sm=x.us===1;return {kind:sm?'smc':'mmc',lbl:sm?(r&&r.l)||x.label.replace(/^非武装 /,''):x.label,nat:n,una:1,us:x.us,rec:x.rec,brk:false,pin:!!x.pinned,wnd:!!x.wounded,cx:!!x.cx,dm:false,bsk:false,hro:false,conc:false,fan:false,dis:false,by:null,log:[]};}
+function unaU(x,n){var r=P()[x.rec],sm=x.us===1;return {kind:sm?'smc':'mmc',lbl:sm?(r&&r.l)||x.label.replace(/^非武装 /,''):x.label,nat:n,una:1,us:x.us,rec:x.rec,mpA:!!(r&&r.mp&&r.mp===tk()),brk:false,pin:!!x.pinned,wnd:!!x.wounded,cx:!!x.cx,dm:false,bsk:false,hro:false,conc:false,fan:false,dis:false,by:null,log:[]};}
 function unaEnd(x,ar){var r=P()[x.rec];if(r&&r.s==='free'){gone(r);if(ar)r.ar=1;}}
 function unaCas(x,u){if(u.us===x.us)return;x.us=u.us;x.vp=1;x.label=u.lbl;var r=P()[x.rec];if(r){r.us=u.us;r.ty='hs';r.vp=1;touch(r);}}
 function mor(x){return x.kind==='smc'?defM({ty:'smc',l:x.lbl}):defM({n:x.nat,ty:x.us===2?'hs':'sq'});}
@@ -56617,10 +56617,11 @@ function ccAfter(G){if(!G||G.kind!=='inf')return;var ch=0;['A','D'].forEach(func
   G.re.forEach(function(k){var V=S2.filter(function(x){return k.t.indexOf(x.pid)>=0&&x.gone&&!x.una&&!x.ree;}),A=S1.filter(function(x){return k.a.indexOf(x.pid)>=0;});if(!A.length)return;V.sort(function(a,b){return sz(b)-sz(a);}).forEach(function(v){v.ree=1;var u=A.filter(function(x){return x.una&&!x.gone&&!x.needWound&&x.us<=sz(v);}).sort(function(a,b){return b.us-a.us;})[0];if(!u)return;var g=u.kind==='smc'?u.lbl:green(u.nat,u.us===2?'hs':'sq');if(!g)return;u.una=0;u.log.push('再武装: '+g.replace(/\[.*$/,'')+'(A20.551)');u.lbl=g;});});});
   G.A.forEach(function(x){if(!x.esc)return;var r=P()[x.esc];if(!r||r.s!=='pris')return;if(r.es){delete r.es;touch(r);ch=1;}if(x.gone){if(x.rc){if(r.mel){r.mel=0;touch(r);ch=1;}}else{gone(r);ch=1;btToast(nmR(r)+' は逃げる途中で除去: VP は 2 倍になりません(A20.55)');}return;}
     if(!!r.w!==!!x.wnd){r.w=x.wnd?1:0;touch(r);ch=1;}if(x.us<r.us){r.us=x.us;r.ty='hs';r.vp=1;touch(r);ch=1;}});
+  if(G.mph)(G.atk.D||[]).forEach(function(k){if(k.R)G.D.forEach(function(x){var r=k.a.indexOf(x.pid)>=0&&P()[x.rec];if(r&&r.mp!==tk()){r.mp=tk();touch(r);ch=1;}});});
   if(ch)done();}
 function sz(x){return x.kind==='smc'?1:isHs(x.nat,x.lbl0||x.lbl)&&isHs(x.nat,x.lbl)?2:isHs(x.nat,x.lbl)?2:3;}
 /* 白兵戦の終わり: 敵がいなくなれば逃げた。残れば Melee(次は NTC なし) */
-function ccEnd(G){if(G.mph){if(G.end||G.A.concat(G.D).some(function(x){return x.needWound;}))return;G.end=1;if(G.D.some(function(x){return !x.gone;})){btToast('除去・捕獲できなかったので Melee。もう動けません(A20.54)');setTimeout(function(){try{mfMvEnd();}catch(e){}},50);}else btToast('除去・捕獲したので、移動を続けられます(A20.54)');return;}
+function ccEnd(G){if(G.mph){if(G.end||G.A.concat(G.D).some(function(x){return x.needWound;}))return;G.end=1;if(!G.A.some(function(x){return !x.gone;})){btToast('入った部隊が全部いなくなりました。移動は終わりです');mfMvDrop();if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;try{saveState();}catch(e){}Draw();return;}if(G.D.some(function(x){return !x.gone;})){btToast('除去・捕獲できなかったので Melee。もう動けません(A20.54)');setTimeout(function(){try{mfMvEnd();}catch(e){}},50);}else btToast('除去・捕獲したので、移動を続けられます(A20.54)');return;}
   if(!G.pr||G.end||G.A.concat(G.D).some(function(x){return x.needWound;}))return;G.end=1;var E=G.A.filter(function(x){return x.esc&&!x.gone&&(P()[x.esc]||{}).s==='pris';}),D=G.D.filter(function(x){return !x.gone;}),h=G.lk.h,k=hk({bd:h.bd,col:h.col,row:h.row,lv:h.lv||0}),n=0;
   E.forEach(function(x){var r=P()[x.esc];if(!D.length||!x.una){free(r);r.mel=0;r.pl=1;if(!place(r,x.una&&x.kind!=='smc'?null:{kind:x.kind,label:x.lbl}))r.pl=0;touch(r);n++;}});
   var L=E.filter(function(x){return P()[x.esc].s==='pris';});all(function(r){return r.s==='pris'&&r.n===G.aNat&&hk(hO(r.h))===k;}).forEach(function(r){var m=D.length&&(L.length||G.A.some(function(x){return !x.gone&&!x.esc;})||n)?1:0;if((r.mel||0)!==m){r.mel=m;touch(r);}});
