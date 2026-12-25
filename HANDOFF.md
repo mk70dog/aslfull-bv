@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-25 返事待ち: sample-ui50(捕虜・降伏 A20、APP_VERSION 0.585)】** 確認 dev/t72.js(25 項目)・t68(2 台 57 項目)・t67・t69〜t71・t30/t45/t47/t52〜t59/t61〜t66 ERR 0。作り方 dev/a2_pw_glue.html+a2_build50.py(<script id="mfPwUi">、画面 #mfPw、window.MF_PW)。旧タブの A20 はそのまま残っている(新しい画面からは開かない)。
+- **【2026-12-25 v585(ダルマ「実施」)で sample-ui50(捕虜・降伏 A20)を main に。次は sample-ui51 = ユニット一覧・カウンター一覧(作業中)】** 確認 dev/t72.js(25 項目)・t68(2 台 57 項目)・t67・t69〜t71・t30/t45/t47/t52〜t59/t61〜t66 ERR 0。作り方 dev/a2_pw_glue.html+a2_build50.py(<script id="mfPwUi">、画面 #mfPw、window.MF_PW)。旧タブの A20 はそのまま残っている(新しい画面からは開かない)。
   - 記録 S_LOS.vcCtl.p[id](勝利条件の c・v と同じ同期)。s=sur(返事待ち)/pris/free/gone/x(離脱)。護衛は g=編成・gp=ユニット番号で、分割(nmGeMoveUnit)でもついていく。
   - 降伏: 潰走の画面の下に判定(A20.21: 離れられるか・包囲・壊乱・降伏しない種類・No Quarter)。白兵戦の「捕獲を試みる」と A20.221、Heat of Battle の降伏もここへ。オンラインは捕まえる側の iPad が受け入れ・護衛を決める。
   - 護衛: US# の 5 倍まで(A20.51)、渡す・放すは RPh/APh、いなくなると代わりか非武装。非武装は編成の item kind:'una'。再武装は未熟兵(A20.551)、Scrounging(A20.552)。
