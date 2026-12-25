@@ -3,6 +3,13 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-25 返事待ち: sample-ui49(勝利条件: Control と VP、A26、APP_VERSION 0.584)】** 確認 dev/t71.js(30 項目、全シナリオの目標と評価)・t68(2 台 53 項目)・t67・t69・t70・t30/t45/t47/t52〜t59/t61〜t66 ERR 0。作り方 dev/a2_vc_glue.html+a2_build49.py(<script id="mfVcUi">、window.MF_VC、シナリオごとの条件は DEF)。
+  - 記録 S_LOS.vcCtl={sc,c(Control),v(数)}。同期は鍵ごとに新しい方(nmsApply の包み)。隠蔽・HIP の Control は h=未宣言で送らない(A26.15)。隠れた武装部隊がいる所への相手の Control は受けない。
+  - Control: 武装した統制 MMC が、敵の武装した部隊のいない建物・ヘクス(地上階)・Location を占めた時(A26.11〜.14)。移動の途中でも取り、1 ヘクス取り消す・取り消すで戻る。建物のないヘクスは武装車両で一時的(A26.12)。
+  - 目標は盤の地形から計算(BV124 6・BV128 30・BV133 5・BV136 5・ASLD 19 Location・レベル 3 は 7 ヘクス)。最初の持ち主は設置範囲から DEF に書いた(A26.11)。BV136 の盤 5 とASLE は「なし」から。
+  - VP: 士気チェック・K/KIA・白兵戦の除去と損耗、車両の「撃破」で CVP。部隊のメニューの「盤外へ離脱」で離脱 VP。値は A26.211・.212(T-70 6・KV-1 7・T-37 5 で例と一致)。
+  - 時機: 即座・Player Turn の終わり(BV126・BV129)・Game Turn の終わり・ゲーム終了に札 #mfVcW。勝敗は知らせるだけで、ターン表は止めない。
+  - まだ(手で): Mopping Up・火災・瓦礫・Bypass の Control、捕獲(終了時 2 倍)、BV2 の建物の数、BV3 の盤 8 の火力、BV5 の LOS、BV135 の範囲内の数、ASLC(A と B の組)は条件の文だけ。sample-ui20(BV126 の勝利条件)の判定部分はこれで置きかわる。
 - **【2026-12-25 v583(ダルマ「実施」)で sample-ui48(建物の階の記録)を main に。次は sample-ui49 = 勝利条件のヘクス・Control(作業中)】** 確認 dev/t70.js(26 項目)・t68(2 台 49 項目)・t67・t69・t30/t45/t47/t52〜t59/t61〜t66 ERR 0。作り方 dev/a2_fl_glue.html+a2_build48.py(<script id="mfFlUi">、window.MF_FL)。
   - eh.floor(0=1階 Level 0・1=2階・2=3階・+½=屋上)と eh.flK(決めたヘクス。ヘクスが変わると 1 階)。Location=ヘクス+階で、h.lv を grpAt・lkGrps・lkVehs・hexOfPx に渡して同じ階だけを扱う(射撃・MC・回復・白兵戦・合流・隠蔽・オンラインの頼み q.h[3]・mv.f)。残留火力の鍵は '盤:列:行:階'。
   - A・B の階は前からの S_LOS.floorA/floorB。ヘクスを選んだ時に部隊のいる階を自動で入れ(MF_FL.auto)、スポット判定の「階」で変えられる。階段ごし(同じヘクス)は部隊のメニューから、PBF(B23.26・A7.21)。
