@@ -3,7 +3,15 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 v595(ダルマ「実施」)で sample-ui60 を main に。次は sample-ui61 = 乗客への付随攻撃(FT・砲撃・DC・地雷)・上から撃った後の OT の乗員への付随攻撃・OBA の空中炸裂・乗客の LATW(C13.8)(作業中)→ 砲の牽引(C10)】** 内容: 同じヘクスの射撃(A7.21・A7.211・A7.212)・撃ち下ろし(D6.61・D5.311)・Unlikely Kill(A7.309)・乗員への射撃の結果(D5.34・D5.341)。**12-26 ダルマ「実施」で 4 つを追加**: A7.212 で止める・乗員の士気チェック・OT を上から撃つ To Kill・空中炸裂。「実施」なら merge → 次は sample-ui61 = 乗客への付随攻撃(FT・砲撃・DC・地雷)と乗客の LATW(C13.8)。確認 dev/t83.js(22、追加の分)・t82.js(24)・t30・t35・t52・t56・t63〜t68・t72・t74〜t81。作り方 dev/a2_rf3_glue.js(前の rf_glue を置き換え)+a2_sh3_glue.js+a2_sh2_glue.js+a2_build60.py。
+- **【2026-12-26 sample-ui61(v596、返事待ち)】** ブランチ sample-ui61 = 付随攻撃(D.8 の表)を OBA・DC・FT・地雷・上からの砲に、乗客の軽対戦車兵器(D6.1・C13.8・C13.81)。「実施」なら merge → 次は砲の牽引(C10)。確認 dev/t84.js(20)・t30・t32・t34・t35・t52・t55・t56・t63〜t68・t72・t74〜t83。作り方 dev/a2_cv_glue.js+a2_build61.py。
+  - cvHex=その Location 全部への攻撃(General)、cvSpec=狙った車両の付随(Specific、CE の修正だけ)。ボタンの rc に h・sd・one・g・mn・oba を入れて mfCvGo → mfMcFromB。オンラインは mfOnOrdO(t,ci,h,rc)。
+  - OBA: 車両がいるヘクスは同じ DR から両軍の歩兵・★の車両・AFV(C1.55、AF・OT・TEM は自動)・乗客・乗員を出す(cvOb)。直した計算: CH は正の TEM が逆・AFV は TEM なし(C3.71・C3.72)、36 FP 超の分(C.7)、装甲なしの車両にも TEM(C1.52)、K より 1 大きい DR も Shock・走行不能(C1.55)。
+  - DC: 部隊のメニューから開くと隣の敵のヘクス・AFV を選べる(DCG.from・fsd・th・vid)。AFV を狙わない時はその乗員・乗客に当たらない(D.8 の表)。Position 12 以上は他の装甲なしに 15 FP(C7.346)。
+  - FT: 歩兵などを撃つと装甲なしの車両とその乗客にも。AFV は「FT で AFV を狙う」(A22.34・C7.344 正誤表)。固有の FP とは別の攻撃(ftRow)。
+  - 地雷: 部隊・車両のメニューと移動の帯の「地雷の攻撃」(mfMnOpen、RY.mode='mn')。シナリオに地雷があるか、地図に印がある時だけ出る。
+  - 軽対戦車兵器: 編成が持つ PSK・ATR などが「撃つ武器」に出る(cvLat。前は PF だけ)。乗客は PIAT・SCW だけ、トラックは +2、動いた車両は Case C、車両の中の全員に 1 FP(赤い目だけ)。
+  - まだ(手で): 地雷原に入った時の自動の知らせ・Clearance・FFE で地雷が減る(B28.62)、投げる DC の車両から、DC が装甲のない面に当たる時の IFT(C7.346)、乗客の LATW の Case C1・C2・C4、MOL、当たる車両の無作為選択。未確認: 実機・2 台の iPad。
+- **【2026-12-26 v595(ダルマ「実施」)で sample-ui60 を main に。次は sample-ui61】** 内容: 同じヘクスの射撃(A7.21・A7.211・A7.212)・撃ち下ろし(D6.61・D5.311)・Unlikely Kill(A7.309)・乗員への射撃の結果(D5.34・D5.341)。**12-26 ダルマ「実施」で 4 つを追加**: A7.212 で止める・乗員の士気チェック・OT を上から撃つ To Kill・空中炸裂。「実施」なら merge → 次は sample-ui61 = 乗客への付随攻撃(FT・砲撃・DC・地雷)と乗客の LATW(C13.8)。確認 dev/t83.js(22、追加の分)・t82.js(24)・t30・t35・t52・t56・t63〜t68・t72・t74〜t81。作り方 dev/a2_rf3_glue.js(前の rf_glue を置き換え)+a2_sh3_glue.js+a2_sh2_glue.js+a2_build60.py。
   - 同じ Location: 撃つ側は IJ.sA={h,sd}。hexOfPx が ab('A'|'B')を付け、grpAt が shSkip で軍を分ける。⇄ は IJ.sA を入れ替える。部隊のメニューの「同じ Location の敵 撃つ」(mfShHere)。上の階から乗っている部隊へは TPBF(徒歩には PBF、fx().tpb で選ぶ)、下から上へは PBF で BU の乗客も撃ち返せる(A7.212 の EX)。
   - 撃ち下ろし: shAdv=高さの差(S_LOS.result.elevA−elevB、階を含む)と距離。差>距離なら BU の HT の乗客・OT の乗員に当たり CE は 2−(差−距離)、OT の車両は ★ Vehicle の行(D5.311)。rc.bv=1 で BU の乗客も士気チェックへ。
   - CE の修正は「CE の修正」の行で手でも変えられる(IJ.ceV、目標の車両ごと)。H 章の注が届いたら車両のデータに入れる。
