@@ -1,0 +1,5 @@
+/* v589: 砲撃(FFE)の結果を、そのヘクスの部隊へ。階ごと。両軍に当たる(C1.5)、味方は士気 −1(C1.54) */
+window.mfObMcB=function(i,x){var q=ASLFULL_OBA_SLOTS()[i].m.hx[x.k].res,kk=iftKind(q.cell),L=[];if(!kk)return '';['f','e'].forEach(function(s){lkGrps({bd:x.bd,col:x.c,row:x.r},s).forEach(function(e){var v=window.MF_FL?MF_FL.of(e):0;if(L.indexOf(v)<0)L.push(v);});});
+  return L.sort().map(function(v){var d=q.dn&&q.dn[v];return '<button class="rmB'+(d?'':' on')+'" style="width:auto;margin:4px 6px 2px 0" onclick="event.stopPropagation();mfObMc('+i+','+x.k+','+v+')">'+(d?'✓ ':'')+esc(kk.t)+(L.length>1||v?'('+MF_FL.nm(v)+')':'')+' を部隊で判定 →</button>';}).join('');};
+window.mfObMc=function(i,k,v){var s=ASLFULL_OBA_SLOTS()[i],x=ASLFULL_OBA_HEXES(i)[k],q=s&&s.m&&s.m.hx&&s.m.hx[k]&&s.m.hx[k].res,kk=q&&iftKind(q.cell);if(!kk||!x||x.bd==null)return;var h={bd:x.bd,col:x.c,row:x.r,lv:v},fs=nmSuSide(s.nat),foe=lkGrps(h,lkOpp(fs)).length;q.dn=q.dn||{};q.dn[v]=1;try{saveState();}catch(e){}
+  if(foe&&window.MF_ON&&MF_ON.live()){mfOnOrdO(kk.t,q.ci,[h.bd,h.col,h.row,v]);ryDraw();return;}mfRyClose();mfMcFromB(kk.t,q.ci,h,foe?lkOpp(fs):fs,0,fs);};
