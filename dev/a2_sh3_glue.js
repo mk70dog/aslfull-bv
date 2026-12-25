@@ -8,12 +8,12 @@ function shSkip(h,e){return !!(h.ab&&shOn()&&rdSd(e)!==shSd(h.ab));}
 function shSwap(){var p=shOn();if(!p)return false;IJ.sA={h:hk(p.a),sd:lkOpp(shSd('A'))};return true;}
 /* 高い所から: 高さの差と距離 */
 function shAdv(){var p=shPx(),R=S_LOS.result;if(p)return {d:Math.floor((p.a.lv||0)-(p.b.lv||0)),r:0};if(!R||R.elevA==null||R.elevB==null||R.range==null)return {d:0,r:99};var x=(+R.elevA)-(+R.elevB);return {d:x<0?-Math.floor(-x):Math.floor(x),r:+R.range};}
-function shRed(){var q=shAdv();return Math.max(0,q.d-q.r);}
+function shRed(){if(RF_IND)return 0;var q=shAdv();return Math.max(0,q.d-q.r);}
 function shPrc(h,sd){return shRaw(h,sd).some(function(e){return e.rd&&rdCar(e)||e.veh;});}
 /* 同じヘクスの射撃ができるか(mfIjStep2) */
 function shOk(a,b){if(shOn())return true;var la=a.lv||0,lb=b.lv||0;if(la>lb)return ['f','e'].some(function(s){return shRaw(a,s).length&&shPrc(b,lkOpp(s));});if(lb-la===1)return ['f','e'].some(function(s){return shRaw(b,s).length&&shPrc(a,lkOpp(s));});return false;}
 /* BU の装甲 HT の乗客・OT の乗員に当たるか: 同じヘクスの同じ階か上から(A7.211)、または高さの差が距離より大きい(D6.61) */
-function shHit(){return !!(shPx()&&shAdv().d>=0)||shRed()>0;}
+function shHit(){return RF_AIR||!!(shPx()&&shAdv().d>=0)||shRed()>0;}
 function shCeK(){var T=rfB();return T?hk(T.h)+'|'+lkVehs(T.h,T.sd).map(function(V){return V.vid||V.veh;}).join():'';}
 function shCeV(){var q=IJ.ceV;return q&&q.k===shCeK()?q.n:null;}
 window.mfShCe=function(n){IJ.ceV=n==null?null:{k:shCeK(),n:n};draw();};
@@ -27,9 +27,8 @@ function shPb(g){if(shT())g.aslPbf=null;}
 function shRow(){var h='',T=rfB();if(!T)return '';var L=rfList(T),q=shAdv();
   if(shOn())h+='<div class="rmNote" style="color:#ffd24a">同じ Location の射撃: FP 3 倍(TPBF、A7.21・A7.211)。Melee の中の部隊は撃てない</div>';
   if(shUp()){if(shFoot()&&shFootOk())h+=it('上の階から','乗っている部隊には 3 倍、徒歩には 2 倍(A7.211・A7.21)',bt(shT(),'乗っている部隊(TPBF)',"mfIjFx('tpb',true)")+bt(!shT(),'徒歩(PBF)',"mfIjFx('tpb',false)"),'ij2W');else h+='<div class="rmNote" style="color:#ffd24a">上の階から乗っている部隊へ: FP 3 倍(A7.211)</div>';}
-  if(shRed()>0)h+='<div class="rmNote" style="color:#ffd24a">撃ち下ろし: 高さの差 '+q.d+' > 距離 '+q.r+'。BU の装甲 HT の乗客・OT の乗員にも当たり、CE の修正は −'+shRed()+'(D6.61)</div>';
+  if(shRed()>0)h+='<div class="rmNote" style="color:#ffd24a">撃ち下ろし: 高さの差 '+q.d+' > 距離 '+q.r+'。BU の装甲 HT の乗客・OT の乗員にも当たり、CE の修正は −'+shRed()+'(D6.61)。OT の車両は装甲なしとして撃つ(To Kill も、D5.311)</div>';
   if(L.some(function(x){return x.cl==='ce';})||shCrew(T).some(function(c){return !c.un;})){var v=shCeV();h+=it('CE の修正','普通は +2。H 章の車両の注で違う時は変える(D5.31)',bt(v==null,'自動 +'+Math.max(0,2-shRed()),"mfShCe(null)")+[0,1,2,3].map(function(n){return bt(v===n,n?'+'+n:'0',"mfShCe("+n+")");}).join(''),'ij2W');}
-  var a=hexOfPx(S_LOS.pxA);if(a&&!shPx()){var s=rfRole(a)==='A'?rfSel(a):null,me=rfAt(a)[0],sd=me?rdSd(me):null,E=sd?shRaw({bd:a.bd,col:a.col,row:a.row,lv:a.lv||0},lkOpp(sd)).filter(function(e){if(e.grp&&!e.veh&&!e.gun)return rdItems(e.grp).some(function(u){return !u.x.conc&&u.kind!=='una';});if(e.veh){var v2=rdV(e);return !(v2.unarmored&&!vcpArm({v:v2}));}return false;}):[];if(E.length)h+='<div class="rmNote" style="color:#ff8a70">同じ Location に既知の敵がいる間は、ほかの Location を撃てません(A7.212)</div>';}
   return h;}
 /* 目標のヘクスの、当たる乗員: CE の乗員、装甲のない武装車両の乗員、上から・同じヘクスからの OT の乗員 */
 function shCrew(T){var mv=rfMovV(T);return lkVehs(T.h,T.sd).filter(function(V){if(mv&&V!==mv)return false;var v=rdV(V),st=nmStOf(V);if(st.aband||!rdHasCrew(V)||st.stun||st.shock||st.uk)return false;return v.unarmored||V.ce||rdCarr(v)||v.ot&&shHit();}).map(function(V){var v=rdV(V);return {V:V,un:!!v.unarmored,nm:!v.unarmored&&shCe()>=2&&(V.ce||rdCarr(v)||shRed()===0)};});}
