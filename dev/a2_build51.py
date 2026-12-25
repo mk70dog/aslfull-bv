@@ -4,6 +4,8 @@ def rep(a,b,n=1):
     global s
     c=s.count(a); assert c==n,(a[:120],c); s=s.replace(a,b)
 g=open('/home/claude/work/a2/un_glue.html',encoding='utf-8').read()
+# 独 10-2 の壊乱時士気 9→10(ダルマの実物の写真 2026-12-25、裏面 枠付き 10)
+rep('{lbl:"10-2",mor:10,bm:9,cmd:-2,note:"2026-09追加(S27 Cpt Antonov、全シナリオOB照合で発覚)。bmはUSA10-2からの類推暫定値、要確認"}','{lbl:"10-2",mor:10,bm:10,cmd:-2,note:"壊乱時の士気 10(ダルマが実物カウンターで確認、2026-12-25)"}')
 # カードに ID
 rep("""        h+='<div style="background:#0d0d14;border:1px solid #404040;border-left:2px solid '+bc+';border-radius:3px;padding:7px 9px;margin-bottom:4px">';
         // ラベル行""","""        h+='<div data-u="u:'+u.nat+'|'+m.lbl+'" style="background:#0d0d14;border:1px solid #404040;border-left:2px solid '+bc+';border-radius:3px;padding:7px 9px;margin-bottom:4px">';
