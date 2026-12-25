@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 sample-ui61(v596、返事待ち)】** ブランチ sample-ui61 = 付随攻撃(D.8 の表)を OBA・DC・FT・地雷・上からの砲に、乗客の軽対戦車兵器(D6.1・C13.8・C13.81)。「実施」なら merge → 次は砲の牽引(C10)。確認 dev/t84.js(20)・t30・t32・t34・t35・t52・t55・t56・t63〜t68・t72・t74〜t83。作り方 dev/a2_cv_glue.js+a2_build61.py。
+- **【2026-12-26 v596(ダルマ「実施」)で sample-ui61 を main に。次は sample-ui62 = 砲の牽引(C10)(作業中)】** 内容: 付随攻撃(D.8 の表)を OBA・DC・FT・地雷・上からの砲に、乗客の軽対戦車兵器(D6.1・C13.8・C13.81)。「実施」なら merge → 次は砲の牽引(C10)。確認 dev/t84.js(20)・t30・t32・t34・t35・t52・t55・t56・t63〜t68・t72・t74〜t83。作り方 dev/a2_cv_glue.js+a2_build61.py。
   - cvHex=その Location 全部への攻撃(General)、cvSpec=狙った車両の付随(Specific、CE の修正だけ)。ボタンの rc に h・sd・one・g・mn・oba を入れて mfCvGo → mfMcFromB。オンラインは mfOnOrdO(t,ci,h,rc)。
   - OBA: 車両がいるヘクスは同じ DR から両軍の歩兵・★の車両・AFV(C1.55、AF・OT・TEM は自動)・乗客・乗員を出す(cvOb)。直した計算: CH は正の TEM が逆・AFV は TEM なし(C3.71・C3.72)、36 FP 超の分(C.7)、装甲なしの車両にも TEM(C1.52)、K より 1 大きい DR も Shock・走行不能(C1.55)。
   - DC: 部隊のメニューから開くと隣の敵のヘクス・AFV を選べる(DCG.from・fsd・th・vid)。AFV を狙わない時はその乗員・乗客に当たらない(D.8 の表)。Position 12 以上は他の装甲なしに 15 FP(C7.346)。
