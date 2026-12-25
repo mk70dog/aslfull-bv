@@ -1,0 +1,63 @@
+<script id="mfFlUi">
+/* v583(sample-ui48): 建物の階の記録(B23.2〜B23.26・B23.4・B23.42)。地図の部隊 eh.floor(0=1階 Level 0・1=2階・2=3階・最上階+½=屋上)と、どのヘクスで決めたか eh.flK(ヘクスが変わったら 1 階に戻る)。
+   階ごとに別の Location(B23.42): 判定・射撃・白兵戦・合流・隠蔽・残留火力は同じ階だけ。A・B の階は S_LOS.floorA/floorB(前からの LOS の階)をそのまま使う。作り方 dev/a2_build48.py */
+(function(){
+function k3(e){return String(e.boardId)+':'+e.col+':'+e.row;}
+function of(e){if(!e||e.veh||e.gun)return 0;var v=+e.floor||0;return v&&(!e.flK||e.flK===k3(e))?v:0;}
+function put(e,v){v=+v||0;if(v){e.floor=v;e.flK=k3(e);}else{delete e.floor;delete e.flK;}}
+function A(){try{return __v448();}catch(e){return null;}}
+function max(h){var a=A();return a?a.lvMax(h):0;}
+function roof(){try{return !!ASLFULL_ROOF_OK();}catch(e){return false;}}
+function opts(h){var m=max(h),o=[];for(var i=0;i<=m;i++)o.push(i);if(m>=1&&roof())o.push(m+0.5);return o;}
+/* 階段: 二階家は全ヘクス(B23.22)、多層建物は印のヘクス(B23.23)。印のデータのない盤は 'ask' */
+function stair(h){var a=A(),m=max(h);if(!a||m<1)return false;if(m===1)return true;return a.STAIRS&&a.STAIRS[String(h.bd)]?!!a.stairAt(h):'ask';}
+function step(h,d){var o=opts(h),i=o.indexOf(h.lv||0),j=i+d;if(i<0||j<0||j>=o.length)return null;return o[j];}
+/* 上下に動けるか。屋上へは最上階から(B23.8) */
+function vert(h,to){if((h.lv||0)%1||to%1)return true;return stair(h);}
+function nm(v){v=+v||0;return v%1?'屋上':(v+1)+'階';}
+function hOf(e){return {bd:String(e.boardId),col:e.col,row:e.row,lv:of(e)};}
+function hxN(h){return h&&h.lv?'('+nm(h.lv)+')':'';}
+/* LOS(階つき)。同じヘクスは、同じ階か、階段で 1 階違い(B23.25・B23.26) */
+function los(a,b){var p=losColRowToGlobalCanon(a.bd,a.col,a.row),q=losColRowToGlobalCanon(b.bd,b.col,b.row),x=a.lv||0,y=b.lv||0;if(!p||!q)return null;
+  if(a.bd===b.bd&&a.col===b.col&&a.row===b.row)return {range:0,blocked:!(x===y||adj(a,b)),hindranceDrm:0,temB:0,dataReady:true};
+  try{return losCheckLOSGlobal(p.x,p.y,q.x,q.y,S_LOS.orchardSeason,S_LOS.grainSeason,{floorA:x,floorB:y,roofA:x%1!==0,roofB:y%1!==0,soloFl:true});}catch(e){return null;}}
+/* 同じヘクスの別の階が ADJACENT か(B23.25・B23.26) */
+function adj(a,b){var x=a.lv||0,y=b.lv||0;if(x===y)return true;if(x%1||y%1)return Math.abs(x-y)===0.5;return Math.abs(x-y)===1&&!!stair(a);}
+function ents(h,sd){return (sd==='f'?['friendHexes']:sd==='e'?['enemyHexes']:['friendHexes','enemyHexes']).reduce(function(L,k){return L.concat((S_LOS[k]||[]).filter(function(e){return e&&(e.grp||e.veh||e.gun)&&String(e.boardId)===String(h.bd)&&e.col===h.col&&e.row===h.row;}));},[]);}
+function sdOf(e){return (S_LOS.friendHexes||[]).indexOf(e)>=0?'f':'e';}
+/* A・B のヘクスを選んだ時の階: 部隊のいる階(1 階にいれば 1 階。B は A の相手のいる階を先に) */
+function auto(k,h){var H={bd:String(h.boardId),col:h.col,row:h.row},L=ents(H);if(!L.length)return 0;if(k==='B'&&S_LOS.pxA){try{var i=losHexIdentityAtGlobal(Math.round(S_LOS.pxA.x),Math.round(S_LOS.pxA.y)),fa=+S_LOS.floorA||0,a=ents({bd:String(i.boardId),col:i.col,row:i.row}).filter(function(e){return of(e)===fa;})[0];if(a){var s=sdOf(a),M=L.filter(function(e){return sdOf(e)!==s;});if(M.length)L=M;}}catch(e){}}
+  return Math.min.apply(null,L.map(of));}
+function cur(k){try{return ASLFULL_UPPER_FLOOR(k)||0;}catch(e){return 0;}}
+/* 判定を開く時: その階に誰もいなければ、いる階へ */
+function fix(){['A','B'].forEach(function(k){var p=S_LOS['px'+k];if(!p)return;try{var i=losHexIdentityAtGlobal(Math.round(p.x),Math.round(p.y)),L=ents({bd:String(i.boardId),col:i.col,row:i.row});if(!L.length)return;var f=cur(k);if(!L.some(function(e){return of(e)===f;})){S_LOS['floor'+k]=auto(k,i);LosRunPixel();}}catch(e){}});}
+/* 同じヘクスの A・B(階段ごし・残留火力) */
+function same(e,fb){var g=losColRowToGlobalCanon(e.boardId,e.col,e.row),i=losHexIdentityAtGlobal(Math.round(g.x),Math.round(g.y));S_LOS.pxA={x:g.x,y:g.y};S_LOS.pxB={x:g.x,y:g.y};S_LOS.floorAHex=S_LOS.floorBHex=i&&i.id;S_LOS.floorA=of(e);S_LOS.floorB=fb;}
+window.mfFlSt=function(g,fb){var e=(S_LOS.friendHexes||[]).concat(S_LOS.enemyHexes||[]).filter(function(x){return x.grp===g;})[0];if(!e)return;try{mfRmClose();}catch(z){}same(e,fb);try{LosRunPixel();}catch(z){}try{Draw();}catch(z){}mfIjOpen();};
+/* ---------- 移動 ---------- */
+function mv(M,rh){if(M.f0===undefined){M.f0=M.fS||0;if(rh.length===1&&M.f0)rh[0].floor=M.f0;}put(M.eh,rh[rh.length-1].floor||0);}
+function mvBar(M,rh,B){if(!rh||!rh.length||M.atk||M.veh)return '';var L=rh[rh.length-1],h={bd:String(L.boardId),col:L.col,row:L.row,lv:L.floor||0};if(max(h)<1)return '';var u=step(h,1),d=step(h,-1),cu=u!=null&&vert(h,u),cd=d!=null&&vert(h,d);
+  return '<div class="mvH" style="color:#ffd24a">いま '+nm(h.lv)+'(Level '+(h.lv%1?Math.floor(h.lv)+'½':h.lv)+')</div>'+(cu?B('▲ '+nm(u)+'へ昇る',"ASLFULL_ROUTE_STAIR(1)",0,'1MF(B23.4)'):'')+(cd?B('▼ '+nm(d)+'へ降りる',"ASLFULL_ROUTE_STAIR(-1)",0,'1MF(B23.4)'):'')+(!cu&&!cd?'<div class="mvH">このヘクスに階段がありません(B23.23)</div>':stair(h)==='ask'?'<div class="mvH">盤の白い四角(階段)のヘクスだけ</div>':'');}
+/* ---------- 突撃 ---------- */
+function advNb(nb,h){var a=A();if(!h.lv||!a)return nb;return nb.filter(function(n){try{return !ASLFULL_ROUTE_FLOOR_OK({boardId:h.bd,col:h.col,row:h.row},{boardId:n.bd,col:n.col,row:n.row},h.lv);}catch(e){return false;}});}
+function advB(M){var h=M.h,o='';[1,-1].forEach(function(d){var t=step(h,d);if(t!=null&&vert(h,t))o+='<button class="umB" onclick="event.stopPropagation();mfAdvFl('+t+')">'+(d>0?'▲ ':'▼ ')+nm(t)+'へ</button>';});return o?'<div class="rtRow" style="margin-top:6px">'+o+'<span style="font-size:12px;color:#8899aa">いま '+nm(h.lv)+(stair(h)==='ask'?'。階段のあるヘクスだけ':'')+'</span></div>':'';}
+/* ---------- メニュー ---------- */
+function onl(){try{return MF_ON.play()&&!MF_ON.s().fix;}catch(e){return false;}}
+var RL=[];
+window.mfFlSet=function(i,v){var e=RL[i];if(!e)return;try{nmBkSnap('階を変える');}catch(z){}put(e,v);try{mfRmClose();}catch(z){}try{saveState();}catch(z){}try{Draw();}catch(z){}if(window.MF_ON&&MF_ON.live&&MF_ON.live())MF_ON.push();};
+function row(sd,e){var h=hOf(e);if(e.veh||e.gun||max(h)<1&&!h.lv)return '';var i=RL.indexOf(e);if(i<0){if(RL.length>60)RL=[];i=RL.push(e)-1;}var lk=false;try{lk=nmOppLockSd()===sd;}catch(z){}if(/^相手/.test(e.grp||''))lk=true;
+  var b=onl()||lk?'<b style="padding:0 8px">'+nm(h.lv)+'</b>':opts(h).map(function(v){return '<button class="umB'+(v===h.lv?' umOn':'')+'" onclick="event.stopPropagation();mfFlSet('+i+','+v+')">'+nm(v)+'</button>';}).join('');
+  if(!lk)ents(h,sd==='f'?'e':'f').map(of).filter(function(v,j,L){return L.indexOf(v)===j&&v!==h.lv&&adj(h,{lv:v});}).forEach(function(v){b+='<button class="umB" onclick="event.stopPropagation();mfFlSt(\''+e.grp+'\','+v+')">階段ごしに '+nm(v)+'を撃つ</button>';});
+  return '<div class="umRow"><span class="umLb"><span>階(B23)</span></span><span class="umBs">'+b+'</span></div>';}
+/* スポット判定の A・B の階 */
+function chips(k,h){if(!h||max(h)<1)return '';var L=ents(h),c=h.lv||0;return '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 6px"><span style="font-size:12px;color:#9fb2c8">階</span>'+opts(h).map(function(v){var n=L.filter(function(e){return of(e)===v;}).length;return '<button class="ijNat'+(v===c?' on':'')+'" onclick="event.stopPropagation();mfIjFl(\''+k+'\','+v+')">'+nm(v)+(n?' ●':'')+'</button>';}).join('')+'</div>';}
+function ab(){var a=cur('A'),b=cur('B');return a||b?'<br><span style="color:#ffd24a">A '+nm(a)+' → B '+nm(b)+'</span>':'';}
+/* 射撃グループの隣のヘクスの階: 部隊のいる階(いちばん下) */
+function fgL(h){var L=ents(h).filter(function(e){return !e.veh&&!e.gun;});return L.length?Math.min.apply(null,L.map(of)):0;}
+function pbf(g){var a=S_LOS.pxA,b=S_LOS.pxB;if(!g)return;g.aslPbf=null;if(!a||!b||Math.abs(a.x-b.x)+Math.abs(a.y-b.y)>1)return;if(cur('A')!==cur('B')){window.__aslPbfKey='mf';g.aslPbf={b:'mf',stair:true,no:false};}} /* A7.21・B23.26: 階段ごしは TPBF でなく PBF */
+/* 階の札: カウンターの左(全部のカウンターの上に描く) */
+var o1=window.losWreckHexOverlaySVG;window.losWreckHexOverlaySVG=function(dl){var h=o1.apply(this,arguments);try{['f','e'].forEach(function(sd){(sd==='f'?S_LOS.friendHexes||[]:S_LOS.enemyHexes||[]).forEach(function(e){var v=of(e);if(!v)return;var g=losColRowToGlobalCanon(e.boardId,e.col,e.row);if(!g)return;var c=losCanonicalToDisplay(g.x,g.y,dl),two=nmUnitAt(e,sd==='f'?'e':'f')?8:0,x=c.x+(sd==='f'?-two:two)+10*v-37,y=c.y+(sd==='f'?-two:two)-22*v;
+  h+='<g class="flB" pointer-events="none" transform="rotate('+(-S_LOS.viewRot)+' '+(x+37)+' '+y+')"><rect x="'+(x-2)+'" y="'+(y-9)+'" width="32" height="18" rx="4" fill="#14171d" stroke="#7ec8e3" stroke-width="1.5"/><text x="'+(x+14)+'" y="'+(y+5)+'" text-anchor="middle" font-size="12.5" font-weight="900" fill="#7ec8e3">'+nm(v)+'</text></g>';});});}catch(z){}return h;};
+window.MF_FL={of:of,put:put,max:max,opts:opts,stair:stair,nm:nm,hOf:hOf,hxN:hxN,los:los,adj:adj,auto:auto,cur:cur,fix:fix,same:same,mv:mv,bar:mvBar,advNb:advNb,advB:advB,row:row,chips:chips,ab:ab,fgL:fgL,pbf:pbf,ents:ents};
+})();
+</script>
