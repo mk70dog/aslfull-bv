@@ -12,7 +12,7 @@ const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/
  const cc=(hex,n)=>V(([hex,n])=>MF_LKCC(HN(hex),nmSuSide(n)),[hex,n]);const C=f=>V(f),close=()=>V(()=>mfRyClose());
  await ph('ccph');
 
- const mg=f=>V(f),W=()=>V(()=>{MF_PW.all().forEach(r=>{r.s='gone';});['f','e'].forEach(s=>nmSideList(s).splice(0));mfPwX();try{mfMcClose();}catch(e){}Draw();}).then(()=>T(1500));
+ const mg=f=>V(f),W=()=>V(()=>{MF_PW.all().forEach(r=>{r.s='gone';});['f','e'].forEach(s=>nmSideList(s).splice(0));if(S.savedGroups)S.savedGroups[S.scen.sel]={};mfPwX();try{mfMcClose();}catch(e){}Draw();}).then(()=>T(1500));
  // fire(種類, 撃つ側のヘクス, 目標のヘクス)
  const fire=(t,a,h)=>V(([t,a,h])=>{var P=x=>{var g=HN(x),c=losColRowToGlobalCanon('1',g.col,g.row);return {x:c.x,y:c.y};};S_LOS.pxA=P(a);S_LOS.pxB=P(h);mfMcFromB(t,5);},[t,a,h]).then(()=>T());
  const U=()=>V(()=>MF_MG.g().units.map(u=>[u.lbl,u.pris?'捕虜':u.una?'非武装':'',u.gone?'除去':u.needWound?'負傷判定':u.brk?'混乱':u.pin?'PIN':'']));
@@ -43,6 +43,14 @@ const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/
  Q('独の指揮官はソ連に効かない',await V(()=>{var u=MF_MG.g().units;return [0,2].map(i=>{mfMgSel(u[i].pid);return /指揮修正/.test(document.querySelector('#mfMc .ij2Sum').innerText);});}),[true,false]);await shot('sample-ui54-5');await dr(0,4);await dr(2,9);await T();Q('地図に入る',await V(()=>{var h=HN('E5');return nmSideList(nmSuSide('SOV')).filter(e=>e.col===h.col&&e.row===h.row).map(e=>nmGeList(e.grp).items[0].broken);}),[true]);
  // 同じ Location からの射撃は相手だけ
  await fire('NMC','E5','E5');Q('中からの射撃は片方だけ',await V(()=>new Set(MF_MG.g().units.map(u=>u.nat)).size),1);await W();
+ // 6b. 残留火力(A8.2)・移動中は動いた部隊だけ(A8.1)と、その捕虜
+ await ph('mph');const gs=await G('GER',[['smc','9-1'],['mmc','4-6-7[1]']],'E5'),gm=await G('GER',[['mmc','4-6-7[1]']],'E5'),rm=await pris('SOV','sq','x','E5',gm);await V(g=>{var e=E1(g),h=HN('E6');mfMvStart(nmSuSide('GER'),e);if(!S_LOS.routeMode)LosToggleRouteMode();S_LOS.route={hexes:[{boardId:'1',col:h.col,row:h.row,cost:0,moveCum:0,cum:0,terrain:'Open Ground'},{boardId:'1',col:e.col,row:e.row,cost:1,moveCum:1,cum:1,terrain:'Open Ground'}],totalCost:1};S_LOS.resid=S_LOS.resid||{};Draw();},gm);await T();
+ await V(()=>{var g=HN('E5'),c=losColRowToGlobalCanon('1',g.col,g.row);S_LOS.pxA={x:c.x,y:c.y};S_LOS.pxB={x:c.x,y:c.y};mfIjOpen();mfIjStep2();mfIjPh('dff');mfIjFx('mode','RESID');});await T();Q('残留火力の画面',await V(()=>getFireState().fireMode),'RESID');await V(()=>{mfIjClose();mfMcFromB('NMC',5);});await T();Q('残留火力: 動いた分隊と捕虜だけ',(await U()).map(x=>x[0]+x[1]),['4-6-7[1]','非武装 分隊捕虜']);await shot('sample-ui54-6');await V(()=>{getFireState().fireMode=null;mfMcClose();mfMvCancel();});await W();
+ // 6c. 狂乱の分隊の原 DR12 は除去(A10.31)、狂乱の指揮官は負傷 +1
+ await ph('pfph');await G('GER',[['mmc','4-6-7[1]'],['smc','9-1']],'E5',{berserk:true});await G('SOV',[['mmc','4-4-7[1]']],'E8');await fire('NMC','E8','E5');await dr(1,12);await dr(0,12);Q('狂乱 原 DR12: 分隊は除去・指揮官は負傷判定',(await U()).map(x=>x[2]),['除去','負傷判定']);await W();
+ // 6d. 砲撃: 両軍・味方は士気 −1・捕虜も
+ const go1=await G('GER',[['mmc','4-6-7[1]']],'E5'),ro=await pris('SOV','sq','x','E5',go1);await G('SOV',[['mmc','4-4-7[1]']],'E5');await V(()=>{var h=HN('E5'),L=ASLFULL_OBA_SLOTS();L.length=0;L.push({nat:'SOV',cal:'100',b:5,r:3,b0:5,r0:3,m:{st:'FFE1',kind:'HE',pos:{b:'1',c:h.col,r:h.row},hex:'E5',hx:{},act:0},kind:'HE',contact:true,access:true,hist:[],msg:''});mfObOpen();});await T();await V(()=>{mfOb('ACTHEX',0,0);mfOb('HEXRES',0,6,4);});await T();
+ console.log(await V(()=>JSON.stringify(MF_OB.s().m.hx[0].res)));await shot('sample-ui54-7');Q('結果に「部隊で判定」',await V(()=>/を部隊で判定/.test(document.body.innerText)),true);await V(()=>{ASLFULL_OBA_SLOTS()[0].m.hx[0].res.cell='NMC';mfObMc(0,0,0);});await T();Q('両軍と捕虜',(await U()).map(x=>x[0]+x[1]),['4-6-7[1]','4-4-7[1]','非武装 分隊捕虜']);Q('味方の士気 −1(ソ連の分隊 6・捕虜 5)',await V(()=>[...document.querySelectorAll('#mfMc .mgU')].map(e=>+e.innerText.match(/士気 (\d+)/)[1])),[7,6,5]);await shot('sample-ui54-8');await V(()=>mfMcClose());await W();
  // 7. 非武装の捕獲は −1、不意打ちは Lax +1
  await ph('ccph');await una('GER','sq','x','E5');await G('SOV',[['mmc','4-4-7[1]']],'E5');await T(1500);await cc('E5','SOV');await T();await V(()=>mfCcAmb('on',true));
  await V(()=>{mfCcSimple();mfCcO('A',0,'cap20',true);});Q('未熟兵として捕獲',await V(()=>CCG.atk.A[0].o.cap20inexp),true);Q('未熟兵の drm',await V(()=>/未熟兵/.test(document.getElementById('mfRy')?document.getElementById('mfRy').innerText:document.body.innerText)),true);await close();
