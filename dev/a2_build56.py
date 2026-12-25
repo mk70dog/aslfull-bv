@@ -60,6 +60,17 @@ rep("function sqNext(){var G=CCG,Q=G.sq,","function sqNext(){if(CCG.sq.io){ryDra
 rep("return h+ryMiss();}\n  var U=sqUnits(s),fi=","return h+ryMiss();}\n  if(Q.io)return h+it('浸透(A11.22)',(Q.ior===2?'原 DR2 を出した部隊':'原 DR12 で攻撃された部隊')+'は、すぐに白兵戦を離れてもよい',Q.io.map(ccU).filter(function(x){return x&&!x.gone;}).map(function(x){return bt(false,esc(x.lbl)+' が離れる',\"mfSqIo(\"+x.pid+\")\");}).join('')+bt(true,'離れない・続ける',\"mfSqIo(0)\"),'ij2W')+ryMiss();\n  var U=sqUnits(s),fi=")
 rep("low:X.D.unarm?0:1,vh:1,dr:0});}\n  sqNext();};","low:X.D.unarm?0:1,vh:1,dr:0});}\n  sqInfQ(dr===2?2:0,X.A,[]);sqNext();};")
 rep("X.V.use[q[0]]=1;});ccDoEff(E);if(window.MF_PW)MF_PW.ccAfter(G);sqNext();};","X.V.use[q[0]]=1;});ccDoEff(E);if(window.MF_PW)MF_PW.ccAfter(G);sqInfQ(dr===12?12:0,[],X.D);sqNext();};")
+# A33 の例との突き合わせ(12-25): CX は目標ごと(A.5)・隠蔽が 1 つでもいれば FP 半分(A11.19)・車両の相手の CCV は PIN で −1・車両の機銃は原 DR12 で故障・Street Fighting は車両の攻撃に +1
+rep("cc_def_cx:D.every(function(x){return x.cx;}),","cc_def_cx:uni&&!!D[0].cx,")
+rep("cc_defConc:D.every(function(x){return x.conc;}),","cc_defConc:D.some(function(x){return x.conc;}),")
+rep("'・目標が隠蔽で FP 半分(A11.19)'","'・隠蔽した目標がいるので FP 半分(A11.19)'")
+rep("+(D.length&&D.every(function(x){return x.cx;})?-1:0)+(D.length&&uni?ccDel(D[0]):0)+a.adj;","+(D.length&&uni?ccDel(D[0]):0)+(Q.sf?1:0)+a.adj;")
+rep("conc=D.length>0&&D.every(function(x){return x.conc;}),","conc=D.some(function(x){return x.conc;}),")
+rep("-(m&&sqInex(m)?1:0));});","-(m&&sqInex(m)?1:0)-((m||h[0]).pin&&!(m||h[0]).brk?1:0));});")
+rep("'隠蔽の目標で FP 半分・'","'隠蔽した目標がいるので FP 半分(A11.19)・'")
+rep("(sqSt(Y.V).mv==='mot'?'Motion で FP 半分・':'')","(sqSt(Y.V).mv==='mot'?'Motion で FP 半分・':'')+(Y.D.some(function(x){return x.pin&&!x.brk;})?'PIN の目標は CCV −1(A11.5)・':'')+(Q.sf?'Street Fighting +1(A11.8)・':'')")
+rep("  X.V.at=true;X.A.forEach(function(x){x.sa=1;","  if(X.D.sf)Q.sf=true;X.V.at=true;X.A.forEach(function(x){x.sa=1;")
+rep("X.M.forEach(function(q){if(Q.va.mg[q[0]])X.V.use[q[0]]=1;});ccDoEff(E);","X.M.forEach(function(q){if(!Q.va.mg[q[0]])return;X.V.use[q[0]]=1;if(dr===12){G.log.push(X.V.lbl+' の '+q[1]+' が故障(原 DR12)'+(q[0]==='cmg'?'':'。印は手で'));if(q[0]==='cmg'){nmStOf(X.V.e).cmg=1;try{saveState();}catch(e){}}}});ccDoEff(E);")
 # 同期・捕虜
 rep("L.length?'逃げられず Melee。","!L.length&&(G.out||[]).some(function(x){return x.esc;})?'離れた捕虜の行き先を選んでください':L.length?'逃げられず Melee。")
 rep("p:s.p,q:s.q};}","p:s.p,q:s.q,m:s.m};}"); rep("['c','v','p','q'].forEach","['c','v','p','q','m'].forEach")

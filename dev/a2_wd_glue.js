@@ -18,10 +18,10 @@ function wdInit(){var G=CCG;G.A.concat(G.D).forEach(function(x){x.wd=false;x.hit
 window.mfCcWd=function(pid){var x=ccU(pid);if(!x||!wdOpen()||x.gone)return;if(!x.wd){var w=wdWhy(x);if(w){btToast(w);return;}x.wd=true;}else{if(x.brk&&!wdGuard(x)){btToast('混乱した部隊は撤退しなければなりません(A11.16)');return;}x.wd=false;}ccResetAtk();ryDraw();};
 window.mfCcMel=function(v){var G=CCG;G.amb=v?{on:false,mel:true,A:G.amb.A,D:G.amb.D}:{on:false,A:G.amb.A,D:G.amb.D};wdInit();ccResetAtk();ryDraw();};
 function wdStay(x){var s=x.side;return ccSide(s).filter(function(y){return !y.gone&&!y.wd;}).length;}
-/* 目標ごとに違う修正: 混乱 −2(A11.16)・撤退 −2 と 立つ味方 1 つごとに +1(A11.2) */
-function ccDel(x){return (x.brk?-2:0)+(x.wd?-2+wdStay(x):0);}
+/* 目標ごとに違う修正は、その目標だけに付けて 1 つの DR から別々に見る(A.5): CX −1(A4.51)・混乱 −2(A11.16)・撤退 −2 と 立つ味方 1 つごとに +1(A11.2) */
+function ccDel(x){return (x.brk?-2:0)+(x.cx?-1:0)+(x.wd?-2+wdStay(x):0);}
 function ccUni(D){return D.every(function(x){return ccDel(x)===ccDel(D[0]);});}
-function ccDelT(x){return [x.brk?'混乱 −2':'',x.wd?'撤退 −2'+(wdStay(x)?'・残る味方 +'+wdStay(x):''):''].filter(Boolean).join('・');}
+function ccDelT(x){return [x.brk?'混乱 −2':'',x.cx?'CX −1':'',x.wd?'撤退 −2'+(wdStay(x)?'・残る味方 +'+wdStay(x):''):''].filter(Boolean).join('・');}
 function ccMix(Z,R){if(!R||ccUni(Z.D))return null;var C=[];Z.D.forEach(function(x){var d=ccDel(x),c=C.filter(function(q){return q.d===d;})[0];if(!c)C.push(c={d:d,u:[],mod:R.mod+d,t:ccDelT(x)||'修正なし'});c.u.push(x);});C.forEach(function(c){c.st=c.mod<R.elim?'elim':c.mod===R.elim?'cas':'miss';});return C;}
 /* ---- 浸透 ---- */
 function infFirst(){var G=CCG;return !G.lk||!window.MF_PW||!MF_PW.phn||nmSuSide(MF_PW.phn())===G.lk.sd?'A':'D';}
