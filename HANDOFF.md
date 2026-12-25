@@ -3,6 +3,10 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-25 sample-ui51(v586、ユニット一覧・カウンター一覧)を出した。返事待ち。「実施」なら main に入れ、次は包囲(A7.7)の自動判定】** 確認 dev/t73.js(11 項目)・t68(2 台 57 項目)・t67・t70〜t72・t30/t45/t47/t52〜t59/t61〜t66 ERR 0(t69 は今回流していない)。作り方 dev/a2_un_glue.html+a2_build51.py(<script id="mfUnUi">)。
+  - ☰ → ゲーム → ユニット一覧・カウンター一覧。nmTvOpen('unit'/'cnt')。中身は UNIT_PAGE・ASLFULL_CNT_PAGE(旧タブと同じ関数)を組み直す。「このシナリオ」は window.MF_UNSC で collect を絞る。カードの ID は data-u。
+  - カウンターの 14 セグの数字は出さない(旧タブでも。NM_CNTSEG=true で戻る)。
+  - 絵がない: 8-1 装甲指揮官(独)、9-2 装甲指揮官(ソ)、装甲キューポラ。独軍 10-2 の混乱士気 9 は元データから「暫定値・要確認」。
 - **【2026-12-25 v585(ダルマ「実施」)で sample-ui50(捕虜・降伏 A20)を main に。次は sample-ui51 = ユニット一覧・カウンター一覧(作業中)】** 確認 dev/t72.js(25 項目)・t68(2 台 57 項目)・t67・t69〜t71・t30/t45/t47/t52〜t59/t61〜t66 ERR 0。作り方 dev/a2_pw_glue.html+a2_build50.py(<script id="mfPwUi">、画面 #mfPw、window.MF_PW)。旧タブの A20 はそのまま残っている(新しい画面からは開かない)。
   - 記録 S_LOS.vcCtl.p[id](勝利条件の c・v と同じ同期)。s=sur(返事待ち)/pris/free/gone/x(離脱)。護衛は g=編成・gp=ユニット番号で、分割(nmGeMoveUnit)でもついていく。
   - 降伏: 潰走の画面の下に判定(A20.21: 離れられるか・包囲・壊乱・降伏しない種類・No Quarter)。白兵戦の「捕獲を試みる」と A20.221、Heat of Battle の降伏もここへ。オンラインは捕まえる側の iPad が受け入れ・護衛を決める。
