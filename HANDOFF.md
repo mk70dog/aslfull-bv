@@ -3,6 +3,12 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-25 返事待ち: sample-ui50(捕虜・降伏 A20、APP_VERSION 0.585)】** 確認 dev/t72.js(25 項目)・t68(2 台 57 項目)・t67・t69〜t71・t30/t45/t47/t52〜t59/t61〜t66 ERR 0。作り方 dev/a2_pw_glue.html+a2_build50.py(<script id="mfPwUi">、画面 #mfPw、window.MF_PW)。旧タブの A20 はそのまま残っている(新しい画面からは開かない)。
+  - 記録 S_LOS.vcCtl.p[id](勝利条件の c・v と同じ同期)。s=sur(返事待ち)/pris/free/gone/x(離脱)。護衛は g=編成・gp=ユニット番号で、分割(nmGeMoveUnit)でもついていく。
+  - 降伏: 潰走の画面の下に判定(A20.21: 離れられるか・包囲・壊乱・降伏しない種類・No Quarter)。白兵戦の「捕獲を試みる」と A20.221、Heat of Battle の降伏もここへ。オンラインは捕まえる側の iPad が受け入れ・護衛を決める。
+  - 護衛: US# の 5 倍まで(A20.51)、渡す・放すは RPh/APh、いなくなると代わりか非武装。非武装は編成の item kind:'una'。再武装は未熟兵(A20.551)、Scrounging(A20.552)。
+  - VP: 捕まえた時に CVP、終了時は 2 倍(MF_PW.extra、BV130 は SSR で除く)、逃げた・放した分は引く。
+  - まだ(手で): 捕虜のいる Location への射撃(A20.54)、逃げる時・非武装の CC の攻撃そのもの(結果だけ入れる)、車両の捕獲(A21.2)、包囲(A7.7)は自動で見ない、対ソの SS は 6-5-8・3-4-8 の札で見分ける、Commissar、Massacre の ELR +1(知らせだけ)。
 - **【2026-12-25 v584(ダルマ「実施」)で sample-ui49(勝利条件: Control と VP、A26)を main に。次は sample-ui50 = A20 捕虜・降伏(作業中)】** 確認 dev/t71.js(30 項目、全シナリオの目標と評価)・t68(2 台 53 項目)・t67・t69・t70・t30/t45/t47/t52〜t59/t61〜t66 ERR 0。作り方 dev/a2_vc_glue.html+a2_build49.py(<script id="mfVcUi">、window.MF_VC、シナリオごとの条件は DEF)。
   - 記録 S_LOS.vcCtl={sc,c(Control),v(数)}。同期は鍵ごとに新しい方(nmsApply の包み)。隠蔽・HIP の Control は h=未宣言で送らない(A26.15)。隠れた武装部隊がいる所への相手の Control は受けない。
   - Control: 武装した統制 MMC が、敵の武装した部隊のいない建物・ヘクス(地上階)・Location を占めた時(A26.11〜.14)。移動の途中でも取り、1 ヘクス取り消す・取り消すで戻る。建物のないヘクスは武装車両で一時的(A26.12)。
