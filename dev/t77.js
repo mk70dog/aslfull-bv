@@ -1,0 +1,45 @@
+// v590 sample-ui55 車両がいる Location の白兵戦(A11.31): 交互・A11.622 の EX・護衛・撃破・不意打ち・A11.16 の混在
+const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/aslfull-bv/samples/';
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:1180,height:820}})).newPage();const E=[];p.on('pageerror',x=>E.push(String(x&&x.stack||x).slice(0,500)));p.on('console',m=>{const t=m.text();if(/^(pw|enc|lk|cc|grpStack|flBar|vck|ujList|mg|mc|sq)/.test(t))E.push('log '+t.slice(0,300));});let ok=0,ng=0;
+ const Q=(n,v,x)=>{const g=JSON.stringify(v)===JSON.stringify(x);g?ok++:ng++;console.log(g?'ok':'NG',n,g?'':JSON.stringify(v)+' ≠ '+JSON.stringify(x));},V=(f,a)=>p.evaluate(f,a),T=t=>p.waitForTimeout(t||500),shot=n=>p.screenshot({path:OUT+n+'.png'});
+ await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await T(5000);await V(()=>{localStorage.setItem('aslfull_nmMode','judge');localStorage.setItem('aslfull_mmhint','1');SSEL('BV126');});await T(2500);
+ await V(async()=>{document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());NAVTAB('los');await Promise.all(S_LOS.boards.map(b=>losLoadBoard(b.id)));window.HN=n=>{var c=losHexNameToColRow(n);return {bd:'1',col:c.col,row:c.row,lv:0};};window.E1=g=>['f','e'].map(s=>nmSideList(s)).flat().filter(x=>x.grp===g)[0];window.AT=(n,x)=>nmSideList(nmSuSide(n)).filter(e=>{var h=HN(x);return e.grp&&e.col===h.col&&e.row===h.row;}).map(e=>nmGeList(e.grp).items.map(i=>i.kind+':'+i.label).join('+')).join('/');});
+ const ph=x=>V(x=>{S.turn.phase=x;},x);
+ const G=(nat,L,hex,x)=>V(([nat,L,hex,x])=>{var h=HN(hex),s=nmGeFreeSlot();L.forEach(u=>nmGeAddCore(s,nat,u[0],u[1]));nmGeSync(s);nmGeList(s).items.forEach(q=>Object.assign(q,x||{}));nmStSave(s);var e={boardId:S_LOS.boards[0].id,col:h.col,row:h.row,st:{},grp:s};MF_FL.put(e,0);nmSideList(nmSuSide(nat)).push(e);saveState();Draw();return s;},[nat,L,hex,x]);
+ const una=(n,ty,l,hex)=>V(([n,ty,l,hex])=>{var h=HN(hex);var r=MF_PW.rec({n:n,ty:ty,l:l,us:{sq:3,hs:2,smc:1}[ty],vp:ty==='sq'?2:ty==='hs'?1:3,c:n==='GER'?'SOV':'GER',h:[h.bd,h.col,h.row,0],s:'free'});return r.id;},[n,ty,l,hex]);
+ const pris=(n,ty,l,hex,g,i)=>V(([n,ty,l,hex,g,i])=>{var h=HN(hex),x=nmGeList(g).items[i||0];return MF_PW.rec({n:n,ty:ty,l:l,us:{sq:3,hs:2,smc:1}[ty],vp:ty==='sq'?2:ty==='hs'?1:3,c:n==='GER'?'SOV':'GER',h:[h.bd,h.col,h.row,0],s:'pris',g:String(g),gp:x.pid,gl:x.label}).id;},[n,ty,l,hex,g,i]);
+ const R=id=>V(id=>{var r=MF_VC.st().p[id];return r&&[r.s,r.us,r.vp,r.mel||0,r.es?1:0];},id);
+ const cc=(hex,n)=>V(([hex,n])=>MF_LKCC(HN(hex),nmSuSide(n)),[hex,n]);const C=f=>V(f),close=()=>V(()=>mfRyClose());
+ await ph('ccph');
+
+ const W=()=>V(()=>{MF_PW.all().forEach(r=>{r.s='gone';});['f','e'].forEach(s=>nmSideList(s).splice(0));S_LOS.wreckHexes={};if(S.savedGroups)S.savedGroups[S.scen.sel]={};mfPwX();try{mfMcClose();mfRyClose();}catch(e){}Draw();}).then(()=>T(900));
+ const VH=(n,id,hex,x)=>V(([n,id,hex,x])=>{var h=HN(hex);nmSideList(nmSuSide(n)).push(Object.assign({boardId:'1',col:h.col,row:h.row,veh:id,gun:null,tca:null,facing:0,grp:null,ce:false,st:{}},x||{}));Draw();},[n,id,hex,x]);
+ const st=()=>V(()=>({t:CCG.sq.turn,m:CCG.sq.m,ap:!!CCG.applied,n:CCG.log.length})),cv=(ix,d,x2)=>V(([ix,d,x2])=>{mfSqM('cv');var s=CCG.sq.turn,L=s==='A'?CCG.A:CCG.D;ix.forEach(i=>mfSqCv('u',L[i].pid));mfSqCvDr(d,x2);},[ix,d,x2]),log=()=>V(()=>CCG.log.slice(-1)[0]);
+ const sN=await V(()=>AFV_DATA.filter(v=>v.id==='afv_pz4j_ge')[0].smoke);console.log(JSON.stringify(sN));
+ // 1. ルールの例(A11.622 の EX): PzKpfw IVJ 対 4-4-7 ×3 と 8-1
+ await V(()=>{window.smokeUsageNum=smokeUsageNum=function(o){return o.deplete;};});
+ await G('SOV',[['mmc','4-4-7[1]'],['mmc','4-4-7[1]'],['mmc','4-4-7[1]'],['smc','8-1']],'E5');await VH('GER','afv_pz4j_ge','E5');
+ await V(()=>MF_SQ(HN('E5'),nmSuSide('GER')));await T();Q('車両のない側(ソ連)が先',await V(()=>[CCG.sq.turn,nmSuSide(CCG.dNat)===nmSuSide('SOV')]),['D',true]);await shot('sample-ui55-1');
+ await V(()=>{mfSqM('cv');mfSqCv('u',CCG.D[0].pid);mfSqCv('u',CCG.D[3].pid);});await T();const q=await V(()=>document.querySelector('#mfRy .ij2Sum').innerText.replace(/\s+/g,' '));console.log(q);Q('分隊+8-1: CCV 6・DRM −1(指揮)',/CCV 6 DRM -1/.test(q),true);await shot('sample-ui55-2');
+ await V(()=>mfSqCvDr(7));await T();Q('DR7: 走行不能',await V(()=>[CCG.sq.V.A[0].e.st.imm,CCG.sq.turn,CCG.sq.m]),[1,'A','va']);await shot('sample-ui55-3');
+ Q('攻撃されたので sN が使える',await V(()=>/以下で有効/.test(document.getElementById('mfRy').innerText)&&!/攻撃されたあとだけ/.test(document.getElementById('mfRy').innerText)),true);
+ await V(()=>mfSqSn(0,7));await T();Q('16FP DR7 → 2MC、4 ユニット',await V(()=>[MF_MG.g().type,MF_MG.g().units.length,MF_MG.g().nll]),['2MC',4,true]);
+ await V(()=>{var G=MF_MG.g();mfMgDr(G.units[3].pid,7);mfMgDr(G.units[0].pid,6);mfMgDr(G.units[1].pid,3);mfMgDr(G.units[2].pid,6);});Q('LLTC なし(A11.141)',await V(()=>MF_MG.g().ll.length),0);await V(()=>mfMcClose());await T();
+ Q('白兵戦に戻る: 8-1・A・C が混乱、ソ連の番',await V(()=>[CCG.D.map(x=>!!x.brk),CCG.sq.turn,!!document.getElementById('mfRy')]),[[true,false,true,true],'D',true].map((x,i)=>i?x:[true,false,true,true]));await shot('sample-ui55-4');
+ await V(()=>{mfSqM('cv');mfSqCv('u',CCG.D[1].pid);});Q('残りの分隊: CCV 5・走行不能 −1',await V(()=>/CCV 5 DRM -1/.test(document.querySelector('#mfRy .ij2Sum').innerText.replace(/\s+/g,' '))),true);await V(()=>mfSqCvDr(7));await T();
+ await V(()=>{mfCcPair('D',CCG.D[3].pid,CCG.D[0].pid);mfSqM('va');});await V(()=>{mfSqVa('mg','cmg');[0,1,2].forEach(i=>mfSqVa('t',CCG.D[i].pid));});await T();const q2=await V(()=>document.querySelector('#mfRy .ij2Sum').innerText.replace(/\s+/g,' '));console.log(q2);Q('5 対 16 = 1:4、混乱だけ −2',/FP 5 対 CCV 16 → 1:4/.test(q2)&&/−2/.test(q2),true);await shot('sample-ui55-5');
+ await V(()=>mfSqVaDr(5));await T();console.log(await log());Q('DR5: 混乱した 1 ユニットだけ損耗',await V(()=>[/混乱した目標 1 ユニット損耗/.test(CCG.log.join()),CCG.D[1].lbl,CCG.D.filter(x=>x.needWound||/HS/.test(x.lbl)).length]),[true,'4-4-7[1]',1]);
+ const w=await V(()=>CCG.D.filter(x=>x.needWound).map(x=>x.pid));if(w.length){await V(p=>mfCcWound(p,3),w[0]);await T();}Q('撃つものがなくなったら終わり',(await st()).ap,true);await T();await shot('sample-ui55-6');await W();
+ // 2. 混乱と統制が混ざる歩兵どうし(A11.16)は車両なしでも
+ await G('GER',[['mmc','4-6-7[1]'],['mmc','4-6-7[1]']],'E5');await G('SOV',[['mmc','4-4-7[1]']],'E5',{broken:true});await G('SOV',[['mmc','4-4-7[1]']],'E5');await cc('E5','GER');await T();Q('車両なしは今までどおり同時',await V(()=>!!CCG.sq),false);await V(()=>{mfCcSimple();mfCcDr('A',0,6);mfCcDr('D',0,12);mfCcApply();});console.log(await V(()=>CCG.log.join('/')));Q('1:1 DR6: 混乱した分隊だけ除去',await V(()=>CCG.D.map(x=>!!x.gone)),[true,false]);await W();
+ // 3. 護衛・撃破・交互・手番の側が先・歩兵どうし
+ await G('GER',[['mmc','4-6-7[1]'],['mmc','2-4-7[1](HS)']],'E5');await VH('GER','afv_pz4h_ge','E5');await G('SOV',[['mmc','4-4-7[1]'],['mmc','4-4-7[1]']],'E5');await cc('E5','GER');await T();Q('車両がいる: 交互、ソ連から',await V(()=>[!!CCG.sq,CCG.sq.turn]),[true,'D']);
+ Q('護衛 分隊 +2・HS +1',await V(()=>{mfSqM('cv');mfSqCv('u',CCG.D[0].pid);return /護衛の歩兵 \+3/.test(document.querySelector('#mfRy .ij2Sum').innerText);}),true);
+ await V(()=>{mfSqM('inf');var k=CCG.atk.D[0];mfCcTg('D',0,'a',CCG.D[0].pid);mfCcTg('D',0,'t',CCG.A[0].pid);mfCcDr('D',0,2);mfSqInf();});await T();Q('歩兵を先に除去 → 独の番',await V(()=>[CCG.A.map(x=>!!x.gone),CCG.sq.turn]),[[true,false],'A']);
+ await V(()=>{mfSqM('inf');mfCcTg('A',0,'a',CCG.A[1].pid);mfCcTg('A',0,'t',CCG.D[0].pid);mfCcDr('A',0,12);mfSqInf();});Q('HS の後はソ連',(await st()).t,'D');Q('攻撃済みの分隊は選べない',await V(()=>CCG.sq&&[...document.querySelectorAll('#mfRy .ccGs')].length>=0&&(mfSqM('cv'),mfSqCv('u',CCG.D[0].pid),true)&&(document.querySelector('#mfRy .ij2Sum')===null)),true);
+ await V(()=>{CCG.sq.cv.use=[];mfSqCv('u',CCG.D[1].pid);mfSqCvDr(2,5);});await T();console.log(await log());Q('CCV5 DR2+1=3: 撃破・残骸',await V(()=>[CCG.sq.V.A[0].gone,Object.values(S_LOS.wreckHexes)[0],nmSideList(nmSuSide('GER')).filter(e=>e.veh).length]),[true,1,0]);await shot('sample-ui55-7');await W();
+ // 4. 不意打ち(車両 +2・BU +1)と先攻
+ await G('GER',[['mmc','4-6-7[1]']],'E5');await VH('GER','afv_pz4h_ge','E5');await G('SOV',[['mmc','4-4-7[1]'],['mmc','4-4-7[1]']],'E5');await cc('E5','SOV');await T();await V(()=>{mfCcAmb('on',true);});Q('車両の側は +3',await V(()=>/防御側 の drm \+3/.test(document.getElementById('mfRy').innerText)),true);await V(()=>{mfCcAmbDr('A',1);mfCcAmbDr('D',1);});Q('ソ連が不意打ち',await V(()=>[CCG.amb.res,CCG.sq.turn]),['atk','A']);await cv([0],9);Q('成功した側が全部先',(await st()).t,'A');await cv([1],12);Q('原 DR12: 攻撃側が損耗',await V(()=>CCG.A[1].lbl),'2-3-7[1](HS)');Q('次は独',(await st()).t,'D');await V(()=>mfSqPass());Q('パスで終わり',(await st()).ap,true);await W();
+ // 5. メニューから
+ await G('SOV',[['mmc','4-4-7[1]']],'E5');await VH('GER','afv_pz4h_ge','E5',{ce:true});Q('メニュー',await V(()=>{var s=nmSuSide('SOV'),e=nmSideList(s).filter(x=>x.grp)[0];MF_RM.u=[{sd:s,eh:e}];var L=mfUjList(MF_RM.u[0],0).filter(q=>/白兵戦/.test(q.t));mfUj('cc',0);return [L.length,!!(CCG&&CCG.sq),sqCv_t().D.ce];}),[1,true,true]);
+ console.log('ok',ok,'NG',ng,'ERR',E.length,E.slice(0,6));await b.close();})();
