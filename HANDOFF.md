@@ -3,7 +3,14 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 v602(ダルマ「実施」)で sample-ui67 を main に。次は sample-ui68(作業中)】** 内容: ほかの除去(B24.71〜.73・.75・.76)・鉄条網の移動(B26)・煙幕の FFE を地図に(C1.71)。次の sample-ui68 = 鉄条網の上の部隊の修正(B26.31: 攻撃 +1・To Hit +1・CC で攻撃されると −1)を射撃・CC に、TB の臨機射撃 −1(B13.4212)。確認 dev/t90.js(38)・t89(49)・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_cl_glue.js+a2_build67.py(v601 の除去の部分を丸ごと置き換え)。
+- **【2026-12-26 sample-ui68(v603、返事待ち) = 鉄条網の上の +1/−1(B26.31)・TB で入った歩兵への臨機射撃 −1(B13.4212)】** 「実施」なら merge → 次は sample-ui69 = 潰走の途中の地雷(B28.413)と鉄条網(B26.41)。確認 dev/t91.js(15)・t89・t90・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_wx_glue.js+a2_build68.py。
+  - 射撃: F.mfWr・F.mfTb(fireDRM)、S.gun.drm・S.latw.drm の mfWr・mfTb。画面の行は wxRow、手で変えた値は IJ.wxw・IJ.wxt(A・B が変わると自動に戻る)。+1 は残留火力も 1 列下げる(A8.26)。残留火力の攻撃にも TB −1(A8.22 で臨機射撃なので、rs.tb)。
+  - TB の印: 移動中は経路の最後のヘクスの tb、止まった後は st.tbf=ヘクス|番。部分 TB(B24.74)も。
+  - 白兵戦: ユニットの wr(true/false、鉄条網のないヘクスは null でボタンを出さない)。cc_wr・cc_dwr、ccDel(目標ごと)、対車両 2 か所。
+  - 直した: 車両が歩兵を攻撃する CC(vaCtx)に、CX の目標への −1(A4.51)が入っていなかった。目標が混ざる時は手で。オンラインで、相手の部隊の「鉄条網の上」が自分の画面で消えていた(wrTick)。
+  - DC は上の歩兵が使えない(B26.45、部隊のメニューから開く時)。
+  - まだ(手で): 上と下の部隊が同じヘクスで別々に撃つ時は、行のボタンで直す。TB の一方通行(B6.43)。
+- **【2026-12-26 v602(ダルマ「実施」)で sample-ui67 を main に。】** 内容: ほかの除去(B24.71〜.73・.75・.76)・鉄条網の移動(B26)・煙幕の FFE を地図に(C1.71)。次の sample-ui68 = 鉄条網の上の部隊の修正(B26.31: 攻撃 +1・To Hit +1・CC で攻撃されると −1)を射撃・CC に、TB の臨機射撃 −1(B13.4212)。確認 dev/t90.js(38)・t89(49)・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_cl_glue.js+a2_build67.py(v601 の除去の部分を丸ごと置き換え)。
   - WP の FFE は作らない: 32 シナリオの OBA はすべて HE と煙幕で、WP を持つ砲台がない。代わりに煙幕の FFE を 7 ヘクスに置く(obSmHTML・mfObSm)。
   - 除去: st.clr={k,t,i,p}、Labor は st.labs['k|t|i'](v601 の st.labm も読む)。t=mine/wire/setdc/rubble/rb/flame。瓦礫・道路封鎖・炎は Hazardous Movement(st.hz)。炎の DR は宣言した MPh/DFPh のうち(B24.72 に「CCPh の終わり」がなく、B24.721・B25.15 は AFPh の前に済む前提なので)。3〜6 の Hamper は fireStamp(PIN)で表す。
   - 鉄条網: ヘクスメニュー → 鉄条網・道路封鎖・Set DC。歩兵は hex.wire、部隊は st.wire='on'/'under'。車両は MF_WRV(全装軌 2+COT、ほか 4+COT、ボグ +2)、色 dr 1 で取り除く(B26.53)。S_LOS.setDc は NM_MAP_FORT(送らない)。
