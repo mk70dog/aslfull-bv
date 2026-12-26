@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 sample-ui73(v608、返事待ち) = 火災の判定(延焼・Gusts・建物の崩壊、B25.6・B25.151・B25.651・B25.66)、煙と建物の Blind Hex(A24.4・A6.4)】** 「実施」なら merge → 次は sample-ui74 = 攻撃からの着火(B25.12・B25.13・C7.6)と Kindling(B25.11)・MOL。確認 dev/t96.js(58)・t94(確認文を変更)・t93・t95・t30・t34・t35・t52・t55〜t68・t70・t72・t74〜t92。作り方 dev/a2_fr_core.js+a2_fw_glue.js+a2_build73.py。
+- **【2026-12-26 v608(ダルマ「実施」)で sample-ui73 を main に。】 火災の判定(延焼・Gusts・建物の崩壊、B25.6・B25.151・B25.651・B25.66)、煙と建物の Blind Hex(A24.4・A6.4)。** 次は sample-ui74 = 攻撃からの着火(B25.12・B25.13・C7.6)と Kindling(B25.11)・MOL。確認 dev/t96.js(58)・t94(確認文を変更)・t93・t95・t30・t34・t35・t52・t55〜t68・t70・t72・t74〜t92。作り方 dev/a2_fr_core.js+a2_fw_glue.js+a2_build73.py。
   - 状態: 地上 S_LOS.fireHexes(今まで)、上の階 S_LOS.fireUp['k:階']={s,t}、炎上する残骸 S_LOS.fireWk[k]={n,t,bp}。読むのは ASLFULL_FIRE_ST(k,階)、書くのは ASLFULL_FIRE_PUT(k,階,s)、残骸は MF_WKB(k)。計算 ASLFULL_FIRE_SPREAD(gust 角度)・FLAMES・TWO・BLD は火災カード・対戦(fireStep)・新しい画面で共通。
   - 画面 RY.mode 'fire'(mfFrOpen、マルチ判定の「火災の判定(延焼)」・風の画面・ヘクスメニュー)。済んだ判定は S_LOS.wx.fr(プレイヤーターンごと、同期)。崩壊は mfRubOpen(…,{auto:1,burn:1})で、建物全体の崩壊の dr(B24.11、KIA の時)は振らない。
   - 直した: 炎上した車両を地形の Blaze として置いていた(B25.14)。瓦礫が燃える地形に入っていなかった(B24.6)。森の道路は 8。煙の Location へ入る +1 MF/MP がルートになかった(A24.7・B25.141、MF_SMKMF)。煙の高さ: WP・Blaze 4 レベル、両端が煙の上なら妨害なし、見下ろす時は Blind Hex の中だけ、煙の中からは必ず +1(smkHit・smkAmt・smkOwn、A24.4 EX で確認)。2½ レベルの建物の Blind Hex は 2(A6.4。今まで 1)。上の階だけの瓦礫の高さは残った階+½(B24.2)。階 1 の瓦礫で地上の Flame まで消えていた。
