@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-27 sample-ui75(v610、返事待ち) = AFV・残骸の LOS 妨害 +1(D9.4)と同じ Location の歩兵の TEM +1(D9.3)】** 「実施」なら merge → 次は sample-ui76 = Armored Assault(D9.31)。確認 dev/t98.js(30)・t30・t34・t35・t52・t55〜t68・t70・t72・t74〜t97。作り方 dev/a2_ac_glue.js+a2_build75.py。
+- **【2026-12-27 v610(ダルマ「実施」)で sample-ui75 を main に。】 AFV・残骸の LOS 妨害 +1(D9.4)と同じ Location の歩兵の TEM +1(D9.3)。** 次は sample-ui76 = Armored Assault(D9.31)。確認 dev/t98.js(30)・t30・t34・t35・t52・t55〜t68・t70・t72・t74〜t97。作り方 dev/a2_ac_glue.js+a2_build75.py。
   - 妨害: losCheckLOSGlobal の外側で acHin が足す(同じ高さだけ、辺に沿う LOS も、両端からその車両・残骸が見える時だけ、同じ距離のヘクスは大きい方だけ A6.7)。盤 4 V3→W10 の例で確認。TEM は losComputeApplyData で temId 'afv_cover'(射撃・砲・軽対戦車兵器に共通、車両を狙う時は 0)、DC・OBA は cvHex。
   - 数えない物: Motion、この MPh に動いた物(RtPh から数える)、炎上中の残骸(Heavy Winds の妨害だけ数える)、装甲のない車両(残骸は数える)、オートバイ、装甲キューポラ。動いた番に撃破された残骸は S_LOS.wkMv。
   - まだ(手で): Armored Assault(D9.31)、Bypass の車両、Fire Lane の中の炎上する残骸(A9.22)、窪地の中と外、Dug-In の AFV。
