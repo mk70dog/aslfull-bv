@@ -3,7 +3,14 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 v597(ダルマ「実施」)で sample-ui62 を main に。次は sample-ui63 = 人力移動(C10.3・C10.31)と砲の絵の入れ替わり(作業中)】** 内容: 地図の砲(置く・向き・状態・絵)と、Limber・牽引(C10.1〜C10.26)。「実施」なら merge → 次は sample-ui63 = 人力移動(C10.3)で地図の砲を動かす・押してからつなぐ(C10.31)。確認 dev/t85.js(27)・t30・t34・t35・t52・t55・t56・t63〜t68・t72・t74〜t84。作り方 dev/a2_gn_glue.js+a2_build62.py。
+- **【2026-12-26 sample-ui63(v598、返事待ち)】** ブランチ sample-ui63 = 砲の人力移動を地図で(C10.3・C10.31)、歩兵の壁・生垣 +1MF(B9.4)、砲の絵の入れ替わりの直し。「実施」なら merge → 次は sample-ui64 = 車両の壁・生垣(B9.4 と B 章の地形表: 全装軌 1+COT、装甲車は壁 NA・生垣 3+COT とボグ、半装軌は壁 NA・生垣 2+COT とボグ、トラック NA)。いまは車両の MP に壁・生垣が入っていない。確認 dev/t86.js(37)・t30・t34・t35・t52・t55・t56・t63〜t68・t72・t74〜t85。作り方 dev/a2_gp_glue.js+a2_build63.py。
+  - 歩兵の移動の小窓(gpBar)→ M.gp。経路の計算 rtPushHex の MF_GPUSH が、押している時は進まずに判定待ち(M.gp.p)を作る。mfGpDr の判定で入れたら p.push() で進む。判定した後は 1 ヘクス戻せない(MF_GPLOCK)。「取り消す」は砲・部隊とも全部戻る。
+  - 印: 砲と部隊 st.ti(A4.8)、部隊 st.hz(Hazardous Movement −2、どの射撃フェイズでも PIN になるまで、A4.62)、st.pw(つなぐのを待つ、C10.31。MPh の間だけ)、st.mfg=[使った MF, MF](半分を超えた操作班はつなげない、C10.11)、st.lab={g,h,n}(Labor、B24.8)、砲の st.low・st.mvd。
+  - 危険移動 −2 は IFT・砲・LATW・残留火力に自動で入る(MF_HZ)。OBA・DC・地雷の画面にはまだ入らない(手で)。
+  - 直した: 人力移動の画面の砲弾孔の TEM は 0(B2.3)。絵は FlaK30・FlaK38・四連装の 3 つと、芬 20 ItK/38・35 Br の 2 つを数字の合うものに替えた。
+  - 読み方を決めていない点: 林の道路へ道路のヘクス辺から押す時の TEM。規則は「入るヘクスの TEM」なので +1 を入れ、「道路で入るので TEM なし」で外せる。
+  - まだ(手で): 泥の判定(ボタン)、一緒に動く指揮官まで TI の印が付くこと(印が編成ごとのため)、M の下に * の砲(H 章の注)。
+- **【2026-12-26 v597(ダルマ「実施」)で sample-ui62 を main に。次は sample-ui63】** 内容: 地図の砲(置く・向き・状態・絵)と、Limber・牽引(C10.1〜C10.26)。「実施」なら merge → 次は sample-ui63 = 人力移動(C10.3)で地図の砲を動かす・押してからつなぐ(C10.31)。確認 dev/t85.js(27)・t30・t34・t35・t52・t55・t56・t63〜t68・t72・t74〜t84。作り方 dev/a2_gn_glue.js+a2_build62.py。
   - 前は新しい画面に砲を置く所も砲のメニューもなかった。砲は eh{gun,facing,st,gid,tow}。st.lim=牽引状態、tow=つないだ車両の vid、st.ti=TI(A4.8)、st.nof=この Player Turn は撃てない(ti・nof は nmTurnClrCore で消す)。TI・nof の部隊は A・射撃グループから外れる(grpStack)。
   - つなぐ・外す: 車両の移動の帯(gnBar → M.gk → mfGnDo)。MP は 1/2、M# が丸で囲まれた砲は 2/3(GN_CIRC、カウンターの絵から読み取り)。車両の T# は AFV_DATA.tn、砲の M# は GUN_DATA.m。弾薬の PP −4/−8(C10.13)は rdWhy。+1MP・建物・瓦礫は旧 ASLFULL_TOW_MF(S_LOS.mfTowing)、壁・生垣は MF_TOWSIDE。76〜107mm 迫撃砲は例外。
   - 車両の撃破で砲も破壊(gnDead、CVP 2)。砲の CVP は MF_VCV に足した。
