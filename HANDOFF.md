@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 sample-ui66(v601、返事待ち) = 地雷(B28)の自動の知らせ・TB・除去(B24.74)】** 「実施」なら merge → 次は sample-ui67 = ほかの除去(鉄条網・炎・瓦礫・道路封鎖・Set DC、B24.7)と WP の FFE(C1.71)。確認 dev/t89.js(49)・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_mn_glue.js+a2_build66.py。
+- **【2026-12-26 v601(ダルマ「実施」)で sample-ui66 を main に。次は sample-ui67 = ほかの除去(鉄条網・炎・瓦礫・道路封鎖・Set DC、B24.7)と WP の FFE(C1.71)、作業中】** 内容: 地雷(B28)の自動の知らせ・TB・除去(B24.74)。確認 dev/t89.js(49)・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_mn_glue.js+a2_build66.py。
   - データ: mineHexes(前から)、S_LOS.mineInf[k]={at,kn}(NM_MAP_FORT=相手へは送らない)、S_LOS.tbHexes[k]=[[辺,辺|null,車両 id]](NM_MAP_OBJ=送る)。辺 0〜5 は mnDir。盤が 90°回った配置では 30°ずらす(mnB0)。
   - 移動: LosMapClick の後に mnStep。出る攻撃は経路を 1 つ戻して(M.mn.rest に控え)M.atk.mn で止め、「移動を続ける」で入れ直して次は入る攻撃(B28.412)。mnLock より前へは戻せない。建物のヘクス辺(mnBldSide)・塹壕どうし・TB・階の上は攻撃なし。押している砲(M.gp)は知らせだけ。
   - 突撃: 出る攻撃が済むまで動かない、入ったら画面を開く。潰走・降車は知らせだけ。オンラインは持ち主の画面に知らせ(MF_OPMV)。
