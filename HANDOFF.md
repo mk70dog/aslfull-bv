@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 sample-ui68(v603、返事待ち) = 鉄条網の上の +1/−1(B26.31)・TB で入った歩兵への臨機射撃 −1(B13.4212)】** 「実施」なら merge → 次は sample-ui69 = 潰走の途中の地雷(B28.413)と鉄条網(B26.41)。確認 dev/t91.js(15)・t89・t90・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_wx_glue.js+a2_build68.py。
+- **【2026-12-26 v603(ダルマ「実施」)で sample-ui68 を main に。次は sample-ui69(作業中)】** 内容: 鉄条網の上の +1/−1(B26.31)・TB で入った歩兵への臨機射撃 −1(B13.4212)。次の sample-ui69 = 潰走の途中の地雷(B28.413)と鉄条網(B26.41)。確認 dev/t91.js(15)・t89・t90・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_wx_glue.js+a2_build68.py。
   - 射撃: F.mfWr・F.mfTb(fireDRM)、S.gun.drm・S.latw.drm の mfWr・mfTb。画面の行は wxRow、手で変えた値は IJ.wxw・IJ.wxt(A・B が変わると自動に戻る)。+1 は残留火力も 1 列下げる(A8.26)。残留火力の攻撃にも TB −1(A8.22 で臨機射撃なので、rs.tb)。
   - TB の印: 移動中は経路の最後のヘクスの tb、止まった後は st.tbf=ヘクス|番。部分 TB(B24.74)も。
   - 白兵戦: ユニットの wr(true/false、鉄条網のないヘクスは null でボタンを出さない)。cc_wr・cc_dwr、ccDel(目標ごと)、対車両 2 か所。
