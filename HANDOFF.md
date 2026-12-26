@@ -3,7 +3,12 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 v601(ダルマ「実施」)で sample-ui66 を main に。次は sample-ui67 = ほかの除去(鉄条網・炎・瓦礫・道路封鎖・Set DC、B24.7)と WP の FFE(C1.71)、作業中】** 内容: 地雷(B28)の自動の知らせ・TB・除去(B24.74)。確認 dev/t89.js(49)・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_mn_glue.js+a2_build66.py。
+- **【2026-12-26 sample-ui67(v602、返事待ち) = ほかの除去(B24.71〜.73・.75・.76)・鉄条網の移動(B26)・煙幕の FFE を地図に(C1.71)】** 「実施」なら merge → 次は sample-ui68 = 鉄条網の上の部隊の修正(B26.31: 攻撃 +1・To Hit +1・CC で攻撃されると −1)を射撃・CC に、TB の臨機射撃 −1(B13.4212)。確認 dev/t90.js(38)・t89(49)・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_cl_glue.js+a2_build67.py(v601 の除去の部分を丸ごと置き換え)。
+  - WP の FFE は作らない: 32 シナリオの OBA はすべて HE と煙幕で、WP を持つ砲台がない。代わりに煙幕の FFE を 7 ヘクスに置く(obSmHTML・mfObSm)。
+  - 除去: st.clr={k,t,i,p}、Labor は st.labs['k|t|i'](v601 の st.labm も読む)。t=mine/wire/setdc/rubble/rb/flame。瓦礫・道路封鎖・炎は Hazardous Movement(st.hz)。炎の DR は宣言した MPh/DFPh のうち(B24.72 に「CCPh の終わり」がなく、B24.721・B25.15 は AFPh の前に済む前提なので)。3〜6 の Hamper は fireStamp(PIN)で表す。
+  - 鉄条網: ヘクスメニュー → 鉄条網・道路封鎖・Set DC。歩兵は hex.wire、部隊は st.wire='on'/'under'。車両は MF_WRV(全装軌 2+COT、ほか 4+COT、ボグ +2)、色 dr 1 で取り除く(B26.53)。S_LOS.setDc は NM_MAP_FORT(送らない)。
+  - まだ(手で): 上にいる部隊の +1/−1(B26.31)、潰走で下へ入る dr の MF(B26.41)、DC で鉄条網・道路封鎖を壊す(B26.51・B29.5)、砲で道路封鎖を壊す(B29.5)、瓦礫の TB の MF と 6 辺の瓦礫を取り除くこと、煙を取り除く時期(A24.4)、ブルドーザー(どのシナリオにもない)。
+- **【2026-12-26 v601(ダルマ「実施」)で sample-ui66 を main に。】** 内容: 地雷(B28)の自動の知らせ・TB・除去(B24.74)。確認 dev/t89.js(49)・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_mn_glue.js+a2_build66.py。
   - データ: mineHexes(前から)、S_LOS.mineInf[k]={at,kn}(NM_MAP_FORT=相手へは送らない)、S_LOS.tbHexes[k]=[[辺,辺|null,車両 id]](NM_MAP_OBJ=送る)。辺 0〜5 は mnDir。盤が 90°回った配置では 30°ずらす(mnB0)。
   - 移動: LosMapClick の後に mnStep。出る攻撃は経路を 1 つ戻して(M.mn.rest に控え)M.atk.mn で止め、「移動を続ける」で入れ直して次は入る攻撃(B28.412)。mnLock より前へは戻せない。建物のヘクス辺(mnBldSide)・塹壕どうし・TB・階の上は攻撃なし。押している砲(M.gp)は知らせだけ。
   - 突撃: 出る攻撃が済むまで動かない、入ったら画面を開く。潰走・降車は知らせだけ。オンラインは持ち主の画面に知らせ(MF_OPMV)。
