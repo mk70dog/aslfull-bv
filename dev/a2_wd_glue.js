@@ -1,76 +1,102 @@
-/* ---------- v591(sample-ui56): 撤退(A11.2・A11.21)・浸透(A11.22)・不意打ちの撤退(A11.41) ----------
- * x.wd=撤退を宣言(攻撃しない、−2 と 立つ味方ごと +1 がその部隊だけに)。x.hit=この白兵戦で損耗した(撤退できない)。x.inf={o 順番,k 攻撃}=浸透。
- * 離れた部隊は G.A/G.D から G.out へ移し、行き先を地図で選ぶ(MF_WD)。混戦の印は S_LOS.vcCtl.m['盤:列:行:階'](勝利条件の記録と同じ同期)。作り方 dev/a2_build56.py */
-var MF_WD=null;
-function wdKey(h){return h.bd+':'+h.col+':'+h.row+':'+(h.lv||0);}
-function wdM(){try{var a=MF_VC.st();return a.m||(a.m={});}catch(e){return {};}}
-function wdG(h){var o={};['f','e'].forEach(function(s){lkGrps(h,s).forEach(function(e){var n=nmGeList(e.grp).nat;(o[n]=o[n]||[]).push(String(e.grp).replace(/^相手/,''));});});return o;}
-/* 前の白兵戦フェイズから続く混戦か: 印があり、両軍に前からいる部隊が残っている */
-function wdMel(h){var r=wdM()[wdKey(h)];if(!r||!r.on)return false;var g=wdG(h),sd={},any=false;Object.keys(r.g||{}).forEach(function(n){if((g[n]||[]).some(function(x){return r.g[n].indexOf(x)>=0;}))sd[nmSuSide(n)]=1;});any=sd.f&&sd.e||(r.v&&(sd.f||sd.e)&&lkVehs(h,'f').concat(lkVehs(h,'e')).length>0);return !!any&&r.t!==wdT();}
-function wdT(){return S.turn?S.turn.cur+'/'+S.turn.half:'';}
-function wdSet(h,on,v){var m=wdM(),k=wdKey(h);if(!on&&!(m[k]&&m[k].on))return;m[k]={on:on?1:0,g:on?wdG(h):{},v:v?1:0,t:wdT(),at:Date.now()};try{saveState();}catch(e){}}
-function wdGuard(x){return !!x.gd;}
-/* 撤退を宣言できるか(A11.2): 混戦だけ。PIN・狂乱・壊乱は不可。最初の攻撃の前だけ */
-function wdOpen(){var G=CCG;return !!G.amb.mel&&!G.applied&&!G.mph&&!(G.log||[]).length;}
-function wdWhy(x){if(x.pin)return 'PIN は撤退できません(A11.2)';if(x.bsk)return '狂乱は撤退できません(A11.2)';if(x.dis)return '壊乱は撤退できません(A11.2)';return '';}
-/* 混戦の混乱した部隊は撤退しなければならない(護衛・壊乱を除く、A11.16) */
-function wdInit(){var G=CCG;G.A.concat(G.D).forEach(function(x){x.wd=false;x.hit=false;x.inf=null;x.brk0=x.brk;if(G.amb.mel&&x.brk&&!wdGuard(x)&&!wdWhy(x))x.wd=true;});G.mel0=!!G.amb.mel;}
-window.mfCcWd=function(pid){var x=ccU(pid);if(!x||!wdOpen()||x.gone)return;if(!x.wd){var w=wdWhy(x);if(w){btToast(w);return;}x.wd=true;}else{if(x.brk&&!wdGuard(x)){btToast('混乱した部隊は撤退しなければなりません(A11.16)');return;}x.wd=false;}ccResetAtk();ryDraw();};
-window.mfCcMel=function(v){var G=CCG;G.amb=v?{on:false,mel:true,A:G.amb.A,D:G.amb.D}:{on:false,A:G.amb.A,D:G.amb.D};wdInit();ccResetAtk();ryDraw();};
-function wdStay(x){var s=x.side;return ccSide(s).filter(function(y){return !y.gone&&!y.wd;}).length;}
-/* 目標ごとに違う修正は、その目標だけに付けて 1 つの DR から別々に見る(A.5): CX −1(A4.51)・混乱 −2(A11.16)・撤退 −2 と 立つ味方 1 つごとに +1(A11.2) */
-function ccDel(x){return (x.brk?-2:0)+(x.cx?-1:0)+(x.wd?-2+wdStay(x):0);}
-function ccUni(D){return D.every(function(x){return ccDel(x)===ccDel(D[0]);});}
-function ccDelT(x){return [x.brk?'混乱 −2':'',x.cx?'CX −1':'',x.wd?'撤退 −2'+(wdStay(x)?'・残る味方 +'+wdStay(x):''):''].filter(Boolean).join('・');}
-function ccMix(Z,R){if(!R||ccUni(Z.D))return null;var C=[];Z.D.forEach(function(x){var d=ccDel(x),c=C.filter(function(q){return q.d===d;})[0];if(!c)C.push(c={d:d,u:[],mod:R.mod+d,t:ccDelT(x)||'修正なし'});c.u.push(x);});C.forEach(function(c){c.st=c.mod<R.elim?'elim':c.mod===R.elim?'cas':'miss';});return C;}
-/* ---- 浸透 ---- */
-function infFirst(){var G=CCG;return !G.lk||!window.MF_PW||!MF_PW.phn||nmSuSide(MF_PW.phn())===G.lk.sd?'A':'D';}
-function infOrd(s,k){return (s===infFirst()?0:100)+Math.max(0,(CCG.atk[s]||[]).indexOf(k));}
-function infSim(){var G=CCG;return !G.sq&&!ccSeqSides();}
-/* この攻撃より前に離れた部隊は、攻撃もされず攻撃もしない */
-function infPre(s,k,x){return !!x.inf&&infSim()&&x.inf.o<infOrd(s,k);}
-function infOk(x){return !x.gone&&!x.pin&&!x.bsk&&!x.dis&&!x.needWound;}
-function infL(s,k){return (k.dr===2?k.a:k.dr===12?k.t:[]).map(ccU).filter(function(x){return x&&infOk(x);});}
-window.mfCcInf=function(s,j,pid){var k=CCG.atk[s][j],x=ccU(pid);if(!k||!x)return;x.inf=x.inf?null:{o:infOrd(s,k),k:k};ryDraw();};
-function wdInfHTML(s,j,k){if(CCG.mph||k.dr!==2&&k.dr!==12)return '';var L=infL(s,k);if(!L.length)return '';return it('浸透(A11.22)',(k.dr===2?'原 DR2 を出した部隊':'原 DR12 で攻撃された部隊')+'は、すぐに白兵戦を離れてもよい。'+(infSim()?'まだ攻撃していなければ攻撃もできない':''),L.map(function(x){return bt(!!x.inf,(x.inf?'✓ 離れる: ':'')+esc(x.lbl),"mfCcInf('"+s+"',"+j+","+x.pid+")");}).join(''),'ij2W');}
-function infClr(k){CCG.A.concat(CCG.D).forEach(function(x){if(x.inf&&x.inf.k===k)x.inf=null;});}
-/* 離れた部隊を白兵戦から外す */
-function ccOut(f,why){var G=CCG,R=[];G.out=G.out||[];['A','D'].forEach(function(s){var L=ccSide(s),K=[];L.forEach(function(x){if(!x.gone&&f(x)){x.why=why;x.outS=s;G.out.push(x);R.push(x);['a','t'].forEach(function(r){['A','D'].forEach(function(z){(G.atk[z]||[]).forEach(function(k){var i=k[r].indexOf(x.pid);if(i>=0&&!k.R)k[r].splice(i,1);});});});}else K.push(x);});if(s==='A')G.A=K;else G.D=K;});if(R.length)G.log.push(why+': '+R.map(function(x){return x.lbl;}).join('・')+' が離れた');return R;}
-function ccOutInf(){return ccOut(function(x){return !!x.inf;},'浸透(A11.22)');}
-/* 不意打ちに成功した側(A11.41): 解決の前に離れるか、全部終わってから離れる */
-function ambOk(s){var G=CCG;return ccAmbFor(s)==='success'&&!G.amb.mel;}
-window.mfCcAmbWd=function(pid){var x=ccU(pid),G=CCG;if(!x||!ambOk(x.side))return;var w=wdWhy(x);if(w){btToast(w.replace('A11.2','A11.41'));return;}if(!G.applied&&(G.log||[]).length&&!G.sq&&!G.done1)return;ccOut(function(y){return y===x;},'不意打ちの撤退(A11.41)');if(!G.applied){if(!ccSide('A').some(function(y){return !y.gone;})&&!(G.sq&&sqVs('A').length)||!ccSide('D').some(function(y){return !y.gone;})&&!(G.sq&&sqVs('D').length)){G.atk={A:[],D:[]};ccFin(G);return;}ccResetAtk();}else wdEndMel();ryDraw();};
-function ambWdHTML(s){return it('不意打ちの撤退(A11.41)','成功した側は、'+(CCG.applied?'混戦になる前に離れてもよい':'白兵戦の前に離れてもよい(全部の攻撃が終わってからでもよい)'),ccSide(s).filter(function(x){return !x.gone&&!wdWhy(x);}).map(function(x){return bt(false,esc(x.lbl)+' が離れる',"mfCcAmbWd("+x.pid+")");}).join('')||'離れられる部隊がない','ij2W');}
-/* ---- 終わり: 撤退の成功・失敗、混乱の除去(A11.16)、混戦の印 ---- */
-function wdFoe(s){var o=ccOp(s);return ccSide(o).some(function(x){return !x.gone;})||!!(CCG.sq&&sqVs(o).length);}
-function wdFin(){var G=CCG;ccOutInf();G.A.concat(G.D).forEach(function(x){if(x.wd&&!x.gone&&(x.hit||x.needWound)){x.wd=false;x.log.push('損耗したので撤退できない(A11.2)');}});ccOut(function(x){return x.wd;},'撤退(A11.2)');wdFail();}
-function wdFail(){var G=CCG;if(!G.mel0)return;G.A.concat(G.D).forEach(function(x){if(x.gone||x.needWound||!x.brk||!x.brk0||x.dis||wdGuard(x)||!wdFoe(x.side))return;x.gone=true;x.log.push('混戦から離れられず除去(Failure to Rout、A11.16)');G.log.push(x.lbl+': 混乱したまま混戦から離れられず除去(A11.16)');});}
-function wdEndMel(){var G=CCG;if(!G.lk||G.mph)return;var a=G.A.some(function(x){return !x.gone;}),d=G.D.some(function(x){return !x.gone;}),v=!!(G.sq&&(a&&sqVs('D').length||d&&sqVs('A').length));setTimeout(function(){try{wdSet(G.lk.h,a&&d||v,v);}catch(e){console.log('wdMel',e);}},0);}
-/* ---- 行き先 ---- */
-function wdGo(){return (CCG&&CCG.out||[]).filter(function(x){return !x.to&&!x.gone&&(x.lk||x.esc);});}
-function outHTML(){var G=CCG,L=wdGo(),h='';if(!(G.out||[]).length)return '';h+=hd2('離れる部隊','隣の、入れる Location へ。既知の敵がいる所は不可(A11.21)');
-  if(L.length){['A','D'].forEach(function(s){var S1=L.filter(function(x){return x.outS===s;});if(!S1.length)return;h+=it(ccNm(s),G.lk?'行き先を地図で選ぶ':'カウンターは手で動かす',G.lk?S1.map(function(x){return bt(false,esc(x.lbl)+' →',"mfWdGo(["+x.pid+"])");}).join('')+(S1.length>1?bt(true,'まとめて →',"mfWdGo(["+S1.map(function(x){return x.pid;}).join()+"])"):''):S1.map(function(x){return esc(x.lbl);}).join('・'),'ij2W');});}
-  var D=G.out.filter(function(x){return x.to||x.gone;});if(D.length)h+='<div class="rmNote">'+D.map(function(x){return esc(x.lbl)+(x.gone?': 除去':' → '+esc(x.to));}).join('・')+'</div>';return h;}
-window.mfWdGo=function(P){var U=P.map(ccU).filter(function(x){return x&&!x.to&&!x.gone;});if(!U.length)return;var h=CCG.lk.h,nb=window.MF_FL?MF_FL.advNb(advNb(h),h):advNb(h),sd=U[0].outS==='A'?CCG.lk.sd:lkOpp(CCG.lk.sd);nb=nb.filter(function(n){n.lv=n.lv!=null?n.lv:h.lv||0;return wdSt(n,sd).k!=='known';});MF_WD={U:U,h:h,sd:sd,nb:nb,cx:false};RY.open=false;ryDraw();try{if(S.tab!=='los')NAVTAB('los');}catch(e){}rtDraw();wdBar();};
-/* 行き先の敵: known=既知の敵(入れない)・conc=「?」・none */
-function wdSt(n,sd){var od=lkOpp(sd),E=[];try{E=nmAllAt({boardId:n.bd,col:n.col,row:n.row},od).filter(function(e){return !e.hip&&(!window.MF_FL||e.veh||MF_FL.of(e)===(n.lv||0));});}catch(e){}var kn=false,cc=[],hid=false;E.forEach(function(e){if(e.veh||e.gun){if(e.conc)cc.push(e);else kn=true;return;}var L=nmGeList(e.grp).items||[];L.forEach(function(x){if(x.msk){hid=true;cc.push(e);}else if(x.conc||x.dmy)cc.push(e);else kn=true;});});return kn?{k:'known'}:cc.length?{k:'conc',hid:hid,E:cc}:{k:'none'};}
-function wdBar(){var b=document.getElementById('mfAdvB');if(!MF_WD){if(b&&!MF_ADV)b.remove();return;}if(!b){b=document.createElement('div');b.id='mfAdvB';b.onclick=function(e){e.stopPropagation();};document.body.appendChild(b);}var M=MF_WD;
-  b.innerHTML='<div class="rtRow"><b style="flex:1;color:#ffd24a">'+esc(M.U[0].why)+': '+M.U.map(function(x){return esc(x.lbl);}).join('・')+' の行き先をタップ</b><button class="umB'+(M.cx?' umOn':'')+'" onclick="event.stopPropagation();MF_WDcx()">CX になる</button><button class="umB" onclick="event.stopPropagation();mfWdNo()">行ける所がない</button><button class="umB" onclick="event.stopPropagation();mfWdX()">あとで</button></div><div style="font-size:12px;color:#8899aa;line-height:1.5">突撃と同じ条件で入れる隣の Location(A11.21)。入る MF が 4 以上か全部なら CX になる(もう CX なら入れない、A4.72)。持てるのは IPC まで</div>'+(window.MF_FL?wdFl(M):'');}
-function wdFl(M){return MF_FL.advB({h:M.h,U:M.U}).replace(/mfAdvFl\(/g,'mfWdFl(');}
-window.MF_WDcx=function(){MF_WD.cx=!MF_WD.cx;wdBar();};
-function wdBack(){MF_WD=null;var b=document.getElementById('mfAdvB');if(b)b.remove();rtDraw();RY.open=true;RY.mode='cc';ryDraw();}
-window.mfWdX=function(){wdBack();};
-window.mfWdNo=function(){var M=MF_WD;if(!M)return;M.U.forEach(function(x){if(x.brk){x.gone=true;x.log.push('行ける所がなく除去(A11.16)');}else{x.to='残る(混戦のまま)';x.stay=1;var s=x.outS;CCG[s==='A'?'A':'D'].push(x);CCG.out=CCG.out.filter(function(y){return y!==x;});}});wdBack();wdEndMel();};
-window.mfWdFl=function(v){var M=MF_WD;if(M)wdTap({boardId:M.h.bd,col:M.h.col,row:M.h.row,lv:v});};
-function wdTap(H){var M=MF_WD,n={bd:String(H.boardId),col:H.col,row:H.row,lv:H.lv!=null?H.lv:(M.h.lv||0)};if(H.lv==null&&!M.nb.some(function(q){return rtKey(q)===rtKey(n);})){btToast('緑のヘクスをタップしてください。既知の敵がいる所には入れません(A11.21)');return;}
-  var z=wdSt(n,M.sd);if(z.k==='known'){btToast('既知の敵がいる所には入れません(A11.21)');return;}if(M.cx&&M.U.some(function(x){return x.cx;})){btToast('もう CX なので、CX になる所には入れません(A4.72)');return;}
-  try{nmBkSnap('撤退');}catch(e){}var nm=rtNm(n),msg=nm,real=[];
-  if(z.k==='conc'&&!z.hid){z.E.forEach(function(e){if(e.veh||e.gun){real.push({e:e,x:e});return;}(nmGeList(e.grp).items||[]).forEach(function(x){if(!x.dmy&&real.every(function(q){return q.x!==x;}))real.push({e:e,x:x});});});}
-  if(real.length){var q=real[Math.floor(Math.random()*real.length)];q.x.conc=false;if(q.e.grp)nmGeSync(q.e.grp);M.U.forEach(function(x){x.gone=true;x.log.push('隠蔽した敵のいる '+nm+' に入って除去(A11.21)');if(x.esc)MF_PW.escOut(x,null);});btToast(nm+' に隠蔽した敵: 離れた部隊は除去。無作為に選んだ敵の 1 つが「?」を失いました(A11.21)');try{saveState();}catch(e){}wdBack();return;}
-  var opn=false;try{opn=!!ASLFULL_RT_API.open(n);}catch(e){}M.U.forEach(function(x){if(M.cx)x.cx=true;if(x.conc&&opn){x.conc=false;msg+='　開豁地なので「?」を失う(A12.14)';}x.to=nm;x.pin=false;});
-  var L=M.U.filter(function(x){return x.lk;});lkSync(CCG,L);lkMove(L,n,M.sd);M.U.forEach(function(x){if(x.esc)MF_PW.escOut(x,n);});
-  if(z.hid)msg+='　「?」がダミーでなければ、離れた部隊は除去(A11.21)。相手に確かめてください';btToast(M.U[0].why+': '+msg);try{saveState();}catch(e){}wdBack();wdEndMel();}
-(function(){var C0=window.LosMapClick;window.LosMapClick=function(ev){if(MF_WD){var H=null;try{H=losHexAtClient(ev.clientX,ev.clientY);}catch(e){}if(H)wdTap(H);return;}return C0.apply(this,arguments);};
-  var W0=window.losWreckHexOverlaySVG;window.losWreckHexOverlaySVG=function(dl){var h=W0.apply(this,arguments);if(MF_WD)try{MF_WD.nb.forEach(function(n){h+=rtPoly(n,dl,'fill="rgba(80,210,110,0.30)" stroke="#5fe08a" stroke-width="4"');});}catch(e){}return h;};})();
-window.MF_WDT={tap:function(n){wdTap({boardId:n.bd,col:n.col,row:n.row,lv:n.lv});},g:function(){return MF_WD;},mel:wdMel,m:wdM};
-window.ccG_t=ccGroups;window.mfCcFin_t=function(){ccFin(CCG);};
+/* ---------- v606(sample-ui71): 風(B25.63〜.651)と漂う煙(A24.61・A24.62)を対戦以外の地図でも。Set DC を仕掛ける・起爆する(A23.7・A23.71) ----------
+   風の強さ・向きは今までどおり S.aslFire(火災の計算と共通)。S_LOS.wx はその写し(2 台で同期する)と、漂う煙をどこまで置いたか:
+   f・d=強さと風下の角度、gu=Gusts のプレイヤーターン、wc=Wind Change DR を振ったプレイヤーターン、af=漂う煙を置いた最後の AFPh(1=ゲームの最初の RPh)、sg=その時の風 */
+var WDN={none:'無風',mild:'Mild Breeze',heavy:'Heavy Winds'},WDL=null,WDG={};
+function wdX(){return S_LOS.wx||(S_LOS.wx={});}
+function wdE(){try{return ASLFULL_FIRE_ENV();}catch(e){return {force:'none',ang:null,st:{}};}}
+function wdSig(){var e=wdE();return e.force+'/'+(e.ang==null?'':(+e.ang).toFixed(1));}
+/* 風の写しを合わせる: 相手の iPad から来た風は S.aslFire へ、こちらで変えた風は S_LOS.wx へ */
+function wdSync(){var x=wdX(),a=wdE().st||(S.aslFire=S.aslFire||{});var sc=S.scen&&S.scen.sel;if(x.at&&x.sc!==sc)return; /* シナリオを替えている途中 */if(a.sc&&a.sc!==sc){a.wind=x.f||null;a.dir=x.d==null?null:x.d;a.ec=null;a.wlast='';WDL=null;} /* 前のシナリオの風・EC を持ち越さない */
+  a.sc=sc;var s=(a.wind||'')+'|'+(a.dir==null?'':a.dir),r=(x.f||'')+'|'+(x.d==null?'':x.d);if(s===r){WDL=s;x.at=1;x.sc=sc;return;}
+  if(x.at&&(WDL===null||s===WDL)){a.wind=x.f||null;a.dir=x.d==null?null:x.d;WDL=r;}else{x.f=a.wind||'';x.d=a.dir==null?null:a.dir;x.at=1;x.sc=sc;WDL=s;}}
+function wdAll(){try{return window.__v433();}catch(e){return null;}}
+function wdGust(){S_LOS.smk2=(S_LOS.smk2||[]).filter(function(c){if(c.typ==='gren')return true;if(c.disp)return false;c.disp=true;c.level=Math.max(1,c.level-1);return true;});} /* A24.62。Blaze の煙は影響なし(B25.651) */
+var WDB=0;
+function wdTick(){if(WDB)return;WDB=1;try{wdTick2();}finally{WDB=0;}}
+function wdTick2(){if(!S.turn||!curScen()||!curScen().atk||!window.ASLFULL_SMK_API)return;if(window.ASLFULL_BATTLE&&ASLFULL_BATTLE())return;var Z=wdAll();if(!Z)return;wdSync();
+  var x=wdX(),o=smOrd(),i=SMP.indexOf(rdPh()),e=wdE(),b=JSON.stringify(S_LOS.smk2||[]),msg=[],L=[];if(i<0)return;
+  var dr=function(){return (S_LOS.smk2||[]).filter(function(c){return c.drift;});},sg=wdSig();
+  if(e.force==='heavy'&&(S_LOS.smk2||[]).length){S_LOS.smk2=[];msg.push('Heavy Winds: 煙を全部取り除いた(A24.6)');}
+  if(x.sg!==sg){if(dr().length){S_LOS.smk2=S_LOS.smk2.filter(function(c){return !c.drift;});if(!msg.length)msg.push('風が変わったので漂う煙を取り除いた(A24.61)');}x.sg=sg;}
+  Z.driftSync({}); /* 元の煙がなくなった・Dispersed になった分を減らす */
+  var t=i>=4?o:o-1; /* 済んだはずの最後の AFPh の始め */
+  if(o===2&&i===0){if(e.force==='mild'){var had=dr().length;Z.driftPlace({},L);if(dr().length!==had)msg.push('漂う煙 '+dr().length+' 個を風下へ(A24.61)');}x.af=1;}
+  else if(x.af==null||x.af>o)x.af=t; /* 途中から始めた・ターンを戻した */
+  else if(x.af<t){if(x.gu===t){wdGust();msg.push('Gusts: AFPh の始めにもう一度、煙を薄くした(A24.62)');Z.driftSync({});}x.af=t;if(e.force==='mild'){Z.driftPlace({},L);if(dr().length)msg.push('漂う煙 '+dr().length+' 個を風下へ(A24.61)');}}
+  var c=S_LOS.setDcM||{};Object.keys(c).forEach(function(k){var n=(S_LOS.setDc||{})[k]||0;if(!n)delete c[k];else if(c[k].length>n)c[k]=c[k].slice(0,n);});
+  if(JSON.stringify(S_LOS.smk2||[])!==b){Z.smkRebuild();rdSave();if(S_LOS.pxA&&S_LOS.pxB)setTimeout(function(){try{LosRunPixel();}catch(z){}},0);}
+  if(i===0&&x.wc!==o&&WDG.rm!==o){WDG.rm=o;if(e.force!=='none'||ASLFULL_SMK_API.list().length||Object.keys(S_LOS.fireHexes||{}).length)msg.push('回復フェイズの始め: Wind Change DR を振る(マルチ判定の「風と漂う煙」、B25.65)');}
+  if(msg.length)setTimeout(function(){btToast(msg.join('。'));},800);}
+window.mfWndOpen=function(){WDG.dr=0;WDG.wd=0;WDG.t='';RY.open=true;RY.mode='wx';RY.miss=null;ryDraw();};
+function wdPut(k,v){ASLFULL_FIRE_SET(k,v);wdSync();rdSave();wdTick();ryDraw();}
+window.mfWndF=function(f){if(!f)f=(function(d){return d<=3?'none':d<=5?'mild':'heavy';})(1+Math.floor(Math.random()*6));wdPut('wind',f);};
+window.mfWndD=function(n){n=n||1+Math.floor(Math.random()*6);var a=wdAll().dirFromDr(n);if(a==null){btToast('盤の向きが分かりません');return;}wdPut('dir',a);};
+window.mfWndC=function(n){var x=wdX(),o=smOrd();n=n||2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6);try{nmBkSnap('Wind Change DR');}catch(e){}WDG.dr=n;WDG.wd=0;x.wc=o;WDG.t='';
+  if(n===12){x.gu=o;wdGust();wdAll().driftSync({});wdAll().smkRebuild();WDG.t='Gusts(突風): このプレイヤーターンだけ。Dispersed の煙を取り除き、残りを Dispersed に裏返した。AFPh の始めにもう一度行う(A24.62)';}
+  try{logResult(function(){return {tabLbl:'Wind Change',text:'DR '+n+(n===2?' → 風が変わる':n===12?' → Gusts':' → 変化なし'),color:'#8899aa',detail:null};});}catch(e){}rdSave();ryDraw();};
+window.mfWndK=function(n){n=n||1+Math.floor(Math.random()*6);WDG.wd=n;ASLFULL_FIRE_SET('wchg',n);WDG.t=String((wdE().st||{}).wlast||'');wdSync();rdSave();wdTick();ryDraw();};
+function wdArr(a){return '<span style="display:inline-block;transform:rotate('+(a+90).toFixed(0)+'deg);font-weight:800">↑</span>';}
+function wdHTML(){var e=wdE(),st=e.st||{},x=wdX(),o=smOrd(),ph=rdPh(),L='',R='',ss=e.ssr||{},blow=e.force==='mild'||e.force==='heavy',D=(S_LOS.smk2||[]).filter(function(c){return c.drift;}).length;
+  L+=ryHead('風と漂う煙(B25.6・A24.6)','マルチ判定に戻る');
+  L+=it('<b class="mgNo">①</b> 風の強さ','シナリオで決まっていなければ、配置のあとに dr: 1〜3 無風・4〜5 Mild Breeze・6 Heavy Winds(B25.63)'+(ss.wind?'。シナリオの指定: '+WDN[ss.wind]:''),['none','mild','heavy'].map(function(k){return bt(e.force===k,WDN[k],"mfWndF('"+k+"')");}).join('')+bt(false,'🎲',"mfWndF('')"),'ij2W');
+  if(blow){var Z=wdAll(),an=[1,2,3,4,5,6].map(function(n){return Z.dirFromDr(n);}),on=function(a){return a!=null&&e.ang!=null&&Math.abs(((a-e.ang)%360+540)%360-180)<20;};
+    L+=it('<b class="mgNo">②</b> 風下の向き','dr 1 はヘクスの座標が書いてある辺、2 から時計回り(B.8・B25.64)。矢印は地図の上での風下',an.map(function(a,i){return bt(on(a),(i+1)+' '+(a==null?'':wdArr(a)),'mfWndD('+(i+1)+')','min-width:46px');}).join('')+bt(false,'🎲','mfWndD(0)'),'ij2W'+(e.ang==null?' mcNeed':''));}
+  R+=hd2('回復フェイズの始め','Wind Change DR(B25.65)。両軍の回復フェイズごとに 1 回');
+  if(ph!=='rph')R+='<div class="rmNote">今は回復フェイズではありません。</div>';else if(x.wc===o&&!WDG.dr)R+=okBox(true,'この回復フェイズの DR は済んでいます','');
+  if(!WDG.dr)R+=it('DR','2 = 風が変わる、12 = Gusts(突風)',drRow(0,'mfWndC('),'ij2W');
+  else{R+=okBox(WDG.dr!==2&&WDG.dr!==12,WDG.dr===2?'風が変わる':WDG.dr===12?'Gusts(突風)':'変化なし','DR '+WDG.dr);
+    if(WDG.dr===2&&!WDG.wd)R+=it('変化の dr','1・2 時計回りに 1・2 ヘクス、3・4 反時計回りに 1・2 ヘクス、5 強くなる、6 弱くなる',ryD6(0,'mfWndK',null,null),'ij2W mcNeed');
+    if(WDG.t)R+='<div class="rmNote" style="color:#ffcc66">'+esc(WDG.t)+'</div>';if(WDG.dr===12)R+='<div class="rmNote">Blaze があれば、風下への自動の延焼と 2 ヘクスの延焼(無風なら向きの dr、B25.651)、Blaze の建物の崩壊(B25.66)は手で。</div>';if(blow&&e.ang==null)R+=okBox(false,'風下の向きを決めてください','②の dr(B25.64)');
+    R+=it('','',bt(false,'続けて振る','WDG_R()'));}
+  R+=hd2('漂う煙','Mild Breeze の時だけ(A24.61)');
+  R+='<div class="rmNote">'+(e.force!=='mild'?WDN[e.force]+'なので煙は漂わない。'+(e.force==='heavy'?'煙は置けず、あれば取り除く(A24.6)。':''):'今 '+D+' 個。毎 AFPh の始め(ゲームの最初だけ RPh の始めも)に、手榴弾以外の煙と Blaze から、その煙の修正と同じ数を風下へ自動で並べる。元の煙がなくなる・風が変わると取り除き、元の煙が Dispersed になると一番遠い 1 個を減らす。')+'</div>';
+  return '<div class="ij2Cols"><div>'+L+'</div><div>'+R+'</div></div>';}
+window.WDG_R=function(){WDG.dr=0;WDG.wd=0;WDG.t='';ryDraw();};
+window.MF_WND={html:wdHTML,tick:wdTick,lab:function(){var e=wdE();return WDN[e.force]+(e.force!=='none'&&e.ang!=null?' '+wdArr(e.ang):'');}};
+/* ---------- Set DC(A23.7) ---------- */
+function sdUs(l){return /^\d-\d-\d/.test(l)?(/HS\)|乗員|操作班/.test(l)?2:3):1;}
+function sdLd(){var D=DCG,u=D.ldr&&D.ldr!==D.u?mgUnitData(D.nat,'smc',D.ldr):null;return u&&u.cmd!=null?u.cmd:0;}
+function sdLdr(t){var D=DCG;return it('一緒にいる指揮官',t,bt(!D.ldr,'なし',"mfDcSet('ldr',null)")+scenarioSmcListForNat(D.nat).filter(function(x){return x.lbl!=='1-4-9';}).map(function(x){return bt(D.ldr===x.lbl,esc(x.lbl),"mfDcSet('ldr','"+x.lbl.replace(/'/g,"\\'")+"')");}).join(''));}
+function sdMine(){return smPhs(smOrd())&&nmSuSide(smPhs(smOrd()))===nmSuSide(DCG.nat);} /* その国が手番の側か */
+window.mfSdS=function(v){var D=DCG;D.sdr=ryRoll(v);if(D.eh){try{nmBkSnap('Set DC');}catch(e){}var s=nmStOf(D.eh);s.hz=1;s.mv=1;rdSave();}var ok=D.sdr+sdLd()<=sdUs(D.u);try{logResult(function(){return {tabLbl:'Set DC',text:D.u+' dr'+D.sdr+' US#'+sdUs(D.u)+' : '+(ok?'成功':'失敗'),color:ok?'#00aa55':'#cc3333',detail:null};});}catch(e){}ryDraw();};
+window.mfSdP=function(){var D=DCG,f=D.from;if(!f||D.sdD)return;var k=dcHk(f),M=S_LOS.setDcM||(S_LOS.setDcM={}),N=S_LOS.setDc||(S_LOS.setDc={}),n=N[k]||0;while((M[k]||(M[k]=[])).length<n)M[k].push(null);M[k].push({n:D.nat,l:D.u,lv:f.lv||0,o:smOrd()});N[k]=n+1;
+  if(D.eh){var L=nmSuDcList(D.eh.grp);if(L.length)nmSuDcDel(D.eh.grp,0);}D.sdD=mnNm(k)+' に仕掛けた。後のプレイヤーターンの味方の射撃フェイズに起爆できる';rdSave();ryDraw();btToast('Set DC を '+mnNm(k)+' に置いた');};
+function sdSetH(){var D=DCG,us=sdUs(D.u),ld=sdLd(),h=hd2('仕掛ける(Set)','歩兵が自分の Location に。全 MF を使い Hazardous Movement(撃たれると −2)。A23.7');
+  if(rdPh()!=='mph'||!sdMine())h+=okBox(false,'仕掛けられるのは自分の移動フェイズだけ','A23.7');
+  h+=sdLdr('手伝う指揮官の指揮修正を dr に');
+  if(!D.sdr)return h+it('dr','US# '+us+' 以下で成功'+(ld?'(指揮 '+sg(ld)+')':''),ryD6(0,'mfSdS',us-ld,null),'ij2W');var m=D.sdr+ld,ok=m<=us;
+  h+=okBox(ok,ok?'dr は成功':'失敗: 仕掛けられない','dr '+D.sdr+(ld?sg(ld)+'='+m:'')+' 対 US# '+us+(ok?'':'。DC は部隊が持ったまま。MF は使い切った'));
+  if(ok){h+=it('この移動フェイズの間に','PIN・混乱すると仕掛けられない',bt(D.surv==='ok','PIN・混乱しなかった',"mfDcSurv('ok')")+bt(D.surv==='ng','PIN・混乱した',"mfDcSurv('ng')"),D.surv?'':'mcNeed');
+    if(D.surv==='ng')h+=okBox(false,'仕掛けられない','DC は部隊が持ったまま');if(D.surv==='ok')h+=D.sdD?okBox(true,'仕掛けた',esc(D.sdD)):D.from?it('地図に','DC を部隊から外して、ヘクスに Set DC の印を付ける',obBtn('mfSdP()','仕掛ける')):okBox(true,'仕掛けた','地図の部隊から開くと、印も付けられる');}
+  return h;}
+window.mfDcSurv=function(v){DCG.surv=v;ryDraw();};
+/* 起爆できる Set DC。m=仕掛けた記録(シナリオの最初からある物・ヘクスメニューで置いた物は null) */
+function sdList(){var N=S_LOS.setDc||{},M=S_LOS.setDcM||{},o=[];Object.keys(N).forEach(function(k){for(var i=0;i<N[k];i++){var m=(M[k]||[])[i]||null;if(m&&nmSuSide(m.n)!==nmSuSide(DCG.nat))continue;o.push({k:k,i:i,m:m});}});return o;}
+function sdLos(f,k,lv){try{var p=k.split(':'),a=hexC(f.bd,f.col,f.row),b=hexC(p[0],+p[1],+p[2]),fa=f.lv||0,r=losCheckLOSGlobal(a.x,a.y,b.x,b.y,S_LOS.orchardSeason,S_LOS.grainSeason,fa||lv?{floorA:fa,floorB:lv||0,roofA:fa%1!==0,roofB:(lv||0)%1!==0,soloFl:true}:undefined);return r&&!r.error?!r.blocked&&(r.hindranceDrm||0)<6:null;}catch(e){return null;}}
+function sdWhy(q){var D=DCG,f=D.from,m=q.m,w=[];if(m&&m.o>=smOrd())w.push('仕掛けたプレイヤーターンには起爆できない');
+  if(m&&m.l!==D.u&&!(sdUs(D.u)===2&&sdUs(m.l)===3&&!/乗員|操作班/.test(D.u)))w.push('仕掛けた部隊('+m.l+')か、その HS だけ');
+  if(f){var p=q.k.split(':'),r=fgDist({boardId:f.bd,col:f.col,row:f.row},{boardId:p[0],col:+p[1],row:+p[2]});if(r!=null&&(r<2||r>6))w.push('2〜6 ヘクスの所だけ(今 '+r+')');if(!w.length&&sdLos(f,q.k,m&&m.lv)===false)w.push('LOS がない');}return w;}
+window.mfSdQ=function(i){var D=DCG;D.sq=sdList()[i]||null;D.ntc=0;D.sfr=0;D.obD='';D.uk=null;ryDraw();};
+window.mfSdN=function(v){DCG.ntc=v||2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6);ryDraw();};
+window.mfSdF=function(v){var D=DCG;D.sfr=v||2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6);D.uk=null;var q=D.sq,h=sdH(q);D.sen=lkUnits(h,lkOpp(nmSuSide(D.nat))).length;ryDraw();};
+function sdH(q){var p=q.k.split(':');return {bd:p[0],col:+p[1],row:+p[2],lv:q.m&&q.m.lv||0};}
+function sdDetH(){var D=DCG,h=hd2('起爆する(Set DC)','36 FP の列・DRM −3・TEM なし(A23.71)'),ph=rdPh(),me=sdMine(),L=sdList();
+  if(!(me&&/^(pfph|afph)$/.test(ph)||!me&&ph==='dfph'))h+=okBox(false,'起爆できるのは味方の射撃フェイズだけ','A23.7');
+  if(D.sq&&D.sqD)return h+okBox(true,'済み',esc(D.sqD));
+  if(!L.length)return h+'<div class="rmNote">地図に Set DC がありません。シナリオの最初からある物は、ヘクスメニューの「鉄条網・道路封鎖・Set DC」で置きます。</div>';
+  h+=it('どの Set DC','',L.map(function(q,i){return bt(!!D.sq&&D.sq.k===q.k&&D.sq.i===q.i,esc(mnNm(q.k))+(q.m&&q.m.lv?'(階 '+q.m.lv+')':''),'mfSdQ('+i+')');}).join(''),D.sq?'':'mcNeed');var q=D.sq;if(!q)return h;
+  var w=sdWhy(q);if(w.length)return h+okBox(false,'起爆できない',esc(w.join('・'))+'(A23.7)');if(!q.m)h+='<div class="rmNote">だれが仕掛けたかの記録がありません。仕掛けた部隊(シナリオの指定の部隊)か確かめてください。</div>';
+  var u=mgUnitData(D.nat,sdUs(D.u)===1?'smc':'mmc',D.u)||{},ld=sdLd(),mr=u.mor;h+='<div class="rmNote">起爆する部隊は Good Order であること。先に NTC に合格する(A23.7)。</div>';
+  h+=sdLdr('NTC の指揮修正');if(!D.ntc)return h+it('NTC の DR','士気 '+mr+' 以下で合格'+(ld?'(指揮 '+sg(ld)+')':''),drRow(0,'mfSdN(',mr-ld),'ij2W');var nm=D.ntc+ld,ok=nm<=mr;
+  h+=okBox(ok,ok?'NTC 合格':'NTC 失敗: 起爆できない','DR '+D.ntc+(ld?sg(ld)+'='+nm:'')+' 対 士気 '+mr+(ok?'':'。DC は残る'));if(!ok)return h;
+  var H=sdH(q),fo=lkOpp(nmSuSide(D.nat)),en=D.sfr?D.sen:lkUnits(H,fo).length;
+  if(!D.sfr)return h+it('起爆の DR','原 DR'+(en?' + 敵の歩兵 '+en+' 個':'')+' が 12 以上なら不発',drRow(0,'mfSdF(',null,12-en),'ij2W');
+  if(D.sfr+en>=12)return h+okBox(false,'不発','原 DR '+D.sfr+(en?' + 敵の歩兵 '+en+'='+(D.sfr+en):'')+'。Set DC は取り除く(A23.7・A23.72)')+it('','',obBtn("mfSdX('不発。Set DC を取り除いた')",'Set DC を取り除く'));
+  var f=D.sfr-3,c36=iftR(36,7).ci,r=cvLook(f,c36),r16=cvLook(f,iftR(16,7).ci),kia=/KIA/.test(r||''),o='';h+=okBox(true,'爆発: '+esc(r||'効果なし'),'DR '+D.sfr+' − 3 = '+f+'(36 FP の列)。隠蔽の部隊は 18 FP(16 の列): '+esc(r16||'効果なし'));
+  [fo,lkOpp(fo)].forEach(function(sd){var a=cvHex(H,sd,{raw:D.sfr,ci:c36,tem:0,nt:0,drm:-3,foot:1,key:D,uf:function(u){return !u.conc;}}),b=cvHex(H,sd,{raw:D.sfr,ci:iftR(16,7).ci,tem:0,nt:0,drm:-3,foot:1,key:D,noV:1,uf:function(u){return !!u.conc;}});if(a||b)o+='<div class="ij2Hd"><b>'+(sd===fo?'敵':'味方にも当たる')+'</b><small>同じ DR</small></div>'+a+(b?'<div class="rmNote">隠蔽の部隊(16 の列)</div>'+b:'');});
+  h+=o||'<div class="rmNote">'+esc(mnNm(q.k))+' に部隊はいない。</div>';
+  if(kia){if(wrAt(q.k))h+=it('鉄条網','Final KIA(B26.51)',obBtn("mfSdO('w')",'取り除く'));rbSides().forEach(function(x){if(x.a===q.k)h+=it('道路封鎖','Final KIA(B29.5)',obBtn("mfSdO('"+x.id+"')",'取り除く'));});
+    if(/Building|Rowhouse|Multiple|Factory/i.test(clTer(q.k)))h+=okBox(false,'この建物の階は瓦礫になる','Final KIA(A23.71・B24.11)。上の階も。瓦礫は手で');if(/Bridge/i.test(clTer(q.k)))h+=okBox(false,'橋は壊れる','Final KIA(A23.71)。手で');}
+  return h+it('','部隊の結果を入れ終わったら',obBtn("mfSdX('爆発した。Set DC を取り除いた')",'Set DC を取り除く'));}
+window.mfSdO=function(w){obDel(w==='w'?'w':'r',w==='w'?DCG.sq.k:w);btToast((w==='w'?'鉄条網':'道路封鎖')+'を取り除いた');ryDraw();};
+window.mfSdX=function(t){var D=DCG,q=D.sq,N=S_LOS.setDc||{},M=S_LOS.setDcM||{};if(!q||D.sqD)return;if((N[q.k]||0)>1)N[q.k]--;else delete N[q.k];if(M[q.k]){M[q.k].splice(q.i,1);if(!N[q.k])delete M[q.k];}D.sqD=mnNm(q.k)+': '+t;rdSave();ryDraw();};
