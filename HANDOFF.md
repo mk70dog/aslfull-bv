@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 sample-ui62(v597、返事待ち)】** ブランチ sample-ui62 = 地図の砲(置く・向き・状態・絵)と、Limber・牽引(C10.1〜C10.26)。「実施」なら merge → 次は sample-ui63 = 人力移動(C10.3)で地図の砲を動かす・押してからつなぐ(C10.31)。確認 dev/t85.js(27)・t30・t34・t35・t52・t55・t56・t63〜t68・t72・t74〜t84。作り方 dev/a2_gn_glue.js+a2_build62.py。
+- **【2026-12-26 v597(ダルマ「実施」)で sample-ui62 を main に。次は sample-ui63 = 人力移動(C10.3・C10.31)と砲の絵の入れ替わり(作業中)】** 内容: 地図の砲(置く・向き・状態・絵)と、Limber・牽引(C10.1〜C10.26)。「実施」なら merge → 次は sample-ui63 = 人力移動(C10.3)で地図の砲を動かす・押してからつなぐ(C10.31)。確認 dev/t85.js(27)・t30・t34・t35・t52・t55・t56・t63〜t68・t72・t74〜t84。作り方 dev/a2_gn_glue.js+a2_build62.py。
   - 前は新しい画面に砲を置く所も砲のメニューもなかった。砲は eh{gun,facing,st,gid,tow}。st.lim=牽引状態、tow=つないだ車両の vid、st.ti=TI(A4.8)、st.nof=この Player Turn は撃てない(ti・nof は nmTurnClrCore で消す)。TI・nof の部隊は A・射撃グループから外れる(grpStack)。
   - つなぐ・外す: 車両の移動の帯(gnBar → M.gk → mfGnDo)。MP は 1/2、M# が丸で囲まれた砲は 2/3(GN_CIRC、カウンターの絵から読み取り)。車両の T# は AFV_DATA.tn、砲の M# は GUN_DATA.m。弾薬の PP −4/−8(C10.13)は rdWhy。+1MP・建物・瓦礫は旧 ASLFULL_TOW_MF(S_LOS.mfTowing)、壁・生垣は MF_TOWSIDE。76〜107mm 迫撃砲は例外。
   - 車両の撃破で砲も破壊(gnDead、CVP 2)。砲の CVP は MF_VCV に足した。
