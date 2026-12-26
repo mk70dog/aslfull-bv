@@ -63,7 +63,7 @@ const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/
  await V(()=>mfWndD(2));await T(200);Q('風向きが変わると取り除く',(await dr()).length,0);await turn(3,0,'afph');z=await dr();Q('新しい向きへ',z.length===2&&z[0]!=='2@'+H1,true);
  await turn(4,0,'pfph');Q('元がなくなれば全部なし',[(await wh()).length,(await dr()).length],[0,0]);
  // Gusts
- await turn(4,0,'pfph');await sput('ord3',H2);await sput('ord2',H3);await turn(4,1,'rph');await T(900);z=await toast();Q('RPh の知らせ',/Wind Change DR/.test(z)||z,true);await V(()=>{mfWndOpen();mfWndC(12);});Q('Gusts: Dispersed なし・裏返し(A24.62)',await wh(),['ord3d2']);z=await ry();Q('画面',/Gusts\(突風\)/.test(z)&&/崩壊/.test(z),true);await shot('01');
+ await turn(4,0,'pfph');await sput('ord3',H2);await sput('ord2',H3);await turn(4,1,'rph');await T(900);z=await toast();Q('RPh の知らせ',/Wind Change DR/.test(z)||z,true);await V(()=>{mfWndOpen();mfWndC(12);});Q('Gusts: Dispersed なし・裏返し(A24.62)',await wh(),['ord3d2']);z=await ry();Q('画面(火がないので崩壊は出ない)',/Gusts\(突風\)/.test(z)&&!/崩壊/.test(z),true);await shot('01');
  await turn(4,1,'pfph');await turn(4,1,'afph');Q('AFPh にもう一度',[await wh(),await dr()],[[],[]]);
  // Wind Change 2
  await turn(5,0,'rph');await sput('ord2',H2);await V(()=>{mfWndOpen();mfWndD(1);mfWndC(2);});z=await V(()=>ASLFULL_FIRE_ENV().ang);await V(()=>mfWndK(1));const z2=await V(()=>ASLFULL_FIRE_ENV().ang);Q('時計回り 1 = 60 度',Math.round(((z2-z)%360+360)%360),60);z=await ry();console.log(z.slice(0,700));await shot('02');
