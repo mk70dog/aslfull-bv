@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 sample-ui65(v600、返事待ち)】** ブランチ sample-ui65 = 危険移動 −2(A4.62)を OBA・DC・地雷に、FFE に入った部隊への攻撃(C1.51)、LF の砲(C10.24)。「実施」なら merge → 次は sample-ui66 = 地雷に入った・出た時の自動の知らせと除去(B28.4・B24.74)。確認 dev/t88.js(21)・t30・t34・t35・t52・t55〜t68・t72・t74〜t87。作り方 dev/a2_hz_glue.js+a2_build65.py。
+- **【2026-12-26 v600(ダルマ「実施」)で sample-ui65 を main に。次は sample-ui66 = 地雷に入った・出た時の知らせと除去(B28.4・B24.7、作業中)】** 内容: 危険移動 −2(A4.62)を OBA・DC・地雷に、FFE に入った部隊への攻撃(C1.51)、LF の砲(C10.24)。「実施」なら merge → 次は sample-ui66 = 地雷に入った・出た時の自動の知らせと除去(B28.4・B24.74)。確認 dev/t88.js(21)・t30・t34・t35・t52・t55〜t68・t72・t74〜t87。作り方 dev/a2_hz_glue.js+a2_build65.py。
   - cvHex の徒歩の行を、押した部隊(st.hz、PIN でない)と、ほかの部隊に分ける(hzFoot。rc.g=その編成だけ、rc.xg=その編成を除く)。オンラインで送る時は編成名の「相手」を取る。
   - FFE に入る(C1.51): 移動の小窓に feBar のボタン → 画面 RY.mode='fe'(FEG)。動いているものだけ(cvHex の O.only)。FFMO・FFNAM は MPh だけ、Assault Movement なら FFNAM なし。RtPh・APh・CCPh に入った時、壕から出た時などは出ない(手で)。WP は手で。
   - LF: 地図の砲が牽引状態なら S.gun.lfOn を自動で入れる(lfPrep、裏面の値は前からの g.lf)。芬 40 ItK/35-39・76 ItK/28 を足した。芬蘭軍の 20mm 4 種は裏面の口径がデータにないので手で。t85 の「Limbered は撃てない」は LF なので直した。
