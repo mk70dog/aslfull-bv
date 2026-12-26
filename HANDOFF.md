@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 sample-ui67(v602、返事待ち) = ほかの除去(B24.71〜.73・.75・.76)・鉄条網の移動(B26)・煙幕の FFE を地図に(C1.71)】** 「実施」なら merge → 次は sample-ui68 = 鉄条網の上の部隊の修正(B26.31: 攻撃 +1・To Hit +1・CC で攻撃されると −1)を射撃・CC に、TB の臨機射撃 −1(B13.4212)。確認 dev/t90.js(38)・t89(49)・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_cl_glue.js+a2_build67.py(v601 の除去の部分を丸ごと置き換え)。
+- **【2026-12-26 v602(ダルマ「実施」)で sample-ui67 を main に。次は sample-ui68(作業中)】** 内容: ほかの除去(B24.71〜.73・.75・.76)・鉄条網の移動(B26)・煙幕の FFE を地図に(C1.71)。次の sample-ui68 = 鉄条網の上の部隊の修正(B26.31: 攻撃 +1・To Hit +1・CC で攻撃されると −1)を射撃・CC に、TB の臨機射撃 −1(B13.4212)。確認 dev/t90.js(38)・t89(49)・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_cl_glue.js+a2_build67.py(v601 の除去の部分を丸ごと置き換え)。
   - WP の FFE は作らない: 32 シナリオの OBA はすべて HE と煙幕で、WP を持つ砲台がない。代わりに煙幕の FFE を 7 ヘクスに置く(obSmHTML・mfObSm)。
   - 除去: st.clr={k,t,i,p}、Labor は st.labs['k|t|i'](v601 の st.labm も読む)。t=mine/wire/setdc/rubble/rb/flame。瓦礫・道路封鎖・炎は Hazardous Movement(st.hz)。炎の DR は宣言した MPh/DFPh のうち(B24.72 に「CCPh の終わり」がなく、B24.721・B25.15 は AFPh の前に済む前提なので)。3〜6 の Hamper は fireStamp(PIN)で表す。
   - 鉄条網: ヘクスメニュー → 鉄条網・道路封鎖・Set DC。歩兵は hex.wire、部隊は st.wire='on'/'under'。車両は MF_WRV(全装軌 2+COT、ほか 4+COT、ボグ +2)、色 dr 1 で取り除く(B26.53)。S_LOS.setDc は NM_MAP_FORT(送らない)。
