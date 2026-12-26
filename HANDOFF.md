@@ -3,6 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-27 sample-ui76(v611、返事待ち) = Armored Assault(D9.31)】** 「実施」なら merge → 次は sample-ui77 = 車両の Bypass(VBM、D2.3)。中身: `dev/a2_aa_glue.js`・`dev/a2_build76.py`、テスト `dev/t99.js`(43)。車両の「移動」の小窓で、同じヘクスの歩兵を「と一緒に進む」。歩兵の MF を歩兵の表で 1 ヘクスごとに数え(経路のヘクスの aa)、離れた後もその MF を超えて車両は進めない。FFNAM −1・AFV +1・FFMO なし(Assault Move を宣言すると FFNAM なし)、止まった AFV は DFPh も一緒に動いた部隊だけ +1(st.aa)。急速歩・煙幕などの MF・地雷・残留火力・FFE・鉄条網の dr・A4.14 も。v610 の直し: 残骸・AFV と同じヘクスの残留火力にも +1(D9.3)。未対応: Platoon/Human Wave との組み合わせ(D14.33)、A25.212(SSR で指定された時だけのソ連の禁止)は自動で止めない。
 - **【2026-12-27 v610(ダルマ「実施」)で sample-ui75 を main に。】 AFV・残骸の LOS 妨害 +1(D9.4)と同じ Location の歩兵の TEM +1(D9.3)。** 次は sample-ui76 = Armored Assault(D9.31)。確認 dev/t98.js(30)・t30・t34・t35・t52・t55〜t68・t70・t72・t74〜t97。作り方 dev/a2_ac_glue.js+a2_build75.py。
   - 妨害: losCheckLOSGlobal の外側で acHin が足す(同じ高さだけ、辺に沿う LOS も、両端からその車両・残骸が見える時だけ、同じ距離のヘクスは大きい方だけ A6.7)。盤 4 V3→W10 の例で確認。TEM は losComputeApplyData で temId 'afv_cover'(射撃・砲・軽対戦車兵器に共通、車両を狙う時は 0)、DC・OBA は cvHex。
   - 数えない物: Motion、この MPh に動いた物(RtPh から数える)、炎上中の残骸(Heavy Winds の妨害だけ数える)、装甲のない車両(残骸は数える)、オートバイ、装甲キューポラ。動いた番に撃破された残骸は S_LOS.wkMv。
