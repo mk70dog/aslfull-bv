@@ -3,6 +3,12 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-26 sample-ui74(v609、返事待ち) = 攻撃からの着火(B25.12・B25.13)・Kindling(B25.11)・MOL(A22.6)】** 「実施」なら merge → 次は sample-ui75 = AFV・残骸の LOS 妨害 +1 と TEM +1(D9.3・D9.4)。確認 dev/t97.js(46)・t30・t34・t35・t52・t55〜t68・t70・t72・t74〜t96。作り方 dev/a2_kin_glue.js+a2_build74.py。
+  - 画面 RY.mode 'kin'(KIN)。m:'a'=攻撃から(mfKinAt、入口は砲・軽対戦車兵器・DC・Set DC・OBA の原 KIA と FT の原 K・KIA)、m:'k'=Kindling(mfKinOpen、部隊のメニュー、自分の PFPh だけ)。着火の数は kiN(建物・瓦礫は延焼の数 −1、ほかは KNO)。
+  - Kindling: MMC は指揮官が必ず要る(指揮官の NTC、指揮修正は逆向き)、SMC だけは −2 で自分の NTC、HS・操作班 −1、MOL +2。使った部隊は items の ufired、編成の全員なら st.fired='準備'。SSR の「Kindling は NA」は kiSsr(文に軍の名前があればその軍だけ)。
+  - MOL: 状態は IJ.fx.mol(ターン・フェイズ・撃つ部隊が変わると新しくなる)。+4 は今までの ASLFULL_MOL。色付き 6 は mfMolSix(混乱にして残りの部隊で同じ DR)、色付き 1・6 の Flame は mlFl(A22.6111)。AFV は mlAfv(TK# 6、C7.344)で、その車両の乗員・乗客は +4 の付随攻撃だけ(mlVid)。
+  - 直した: 射程から自動で PBF と決まる時に MOL の +4 が入っていなかった(pbfOnly)。MOL Check の CX は投げる部隊だけを見る。
+  - まだ(手で): WP の着火(A24.32)、MOL 発射器(C13.5)、着火した側が Control を失う処理(A26.16)、First Fire で Check した部隊を Final Fire で止めること、狂乱の部隊が色付き 6 を出した時。
 - **【2026-12-26 v608(ダルマ「実施」)で sample-ui73 を main に。】 火災の判定(延焼・Gusts・建物の崩壊、B25.6・B25.151・B25.651・B25.66)、煙と建物の Blind Hex(A24.4・A6.4)。** 次は sample-ui74 = 攻撃からの着火(B25.12・B25.13・C7.6)と Kindling(B25.11)・MOL。確認 dev/t96.js(58)・t94(確認文を変更)・t93・t95・t30・t34・t35・t52・t55〜t68・t70・t72・t74〜t92。作り方 dev/a2_fr_core.js+a2_fw_glue.js+a2_build73.py。
   - 状態: 地上 S_LOS.fireHexes(今まで)、上の階 S_LOS.fireUp['k:階']={s,t}、炎上する残骸 S_LOS.fireWk[k]={n,t,bp}。読むのは ASLFULL_FIRE_ST(k,階)、書くのは ASLFULL_FIRE_PUT(k,階,s)、残骸は MF_WKB(k)。計算 ASLFULL_FIRE_SPREAD(gust 角度)・FLAMES・TWO・BLD は火災カード・対戦(fireStep)・新しい画面で共通。
   - 画面 RY.mode 'fire'(mfFrOpen、マルチ判定の「火災の判定(延焼)」・風の画面・ヘクスメニュー)。済んだ判定は S_LOS.wx.fr(プレイヤーターンごと、同期)。崩壊は mfRubOpen(…,{auto:1,burn:1})で、建物全体の崩壊の dr(B24.11、KIA の時)は振らない。
