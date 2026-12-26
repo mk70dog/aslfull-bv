@@ -8425,7 +8425,7 @@ var APP_VERSION_HIST_v11243="ASLSK3M-v11.243";
 var APP_VERSION_HIST_v11244="ASLSK3M-v11.244";
 var APP_VERSION_HIST_v11245="ASLSK3M-v11.245";
 var APP_VERSION_HIST_v11246="ASLSK3M-v11.246";
-var APP_VERSION="ASLFULL-v0.606"; // v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊から(sample-ui22)。 v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* を移植)と地図の自軍・敵軍のカウンター(sample-ui21)。v555 は sample-ui20 で使用(未取り込み)
+var APP_VERSION="ASLFULL-v0.607"; // v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊から(sample-ui22)。 v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* を移植)と地図の自軍・敵軍のカウンター(sample-ui21)。v555 は sample-ui20 で使用(未取り込み)
  // v554: (ダルマ指摘「パネルのデザインが SK3 とあっていない」→ SK3 を実測して作り直し: 射撃は指示カードの上の 1 行(攻撃 ▶ 合計→列/DRM ▶ 目標 ▶ 結果の見込み ▶ 🎲射撃/取消)、確認の画面なし、結果は SK3 の結果カード(ダイス・国籍の絵・ユニットごと)、分割はカードの中、ボタンは SK3 の btBtn、LOS の結果カードは出さない) 対戦 ② 射撃パネル(地図の上で判定 → 目標に反映、両軍とも)・指示カードに状態・中身を直す・DC・Set DC・Low Crawl・Opportunity Fire・分割・白兵戦。対戦の処理のポップアップを SK3 の見た目に。対戦中はスポット判定を自動で開かない。 v553: ⑥ 対戦モードの土台(SK3 の準備のポップアップ・下のバー・指示カード・対戦メニュー。進行と判定はフル版の対戦 S.solo)。BV126 を対戦に足す(OB の範囲に置く・「?」)。 v552: マルチ判定 OBA(C1。接触・維持・札・AR→SR→FFE・誤差・FFE の解決。判定は旧 OBA と同じ S.oba を使い、目印は地図をタップ)を新しい画面で。ボグ・煙幕の 🎲 が効かなかった不具合を直す。 v551: マルチ判定 ボグ判定・ボグ解消(D8.21・D8.3・B23.41)・人力移動(C10.3)・煙幕を置く(歩兵の煙幕手榴弾 A24.1・車両の煙幕装置 D13・車両の煙幕手榴弾 D13.35)を新しい画面で。 v550: マルチ判定 爆薬(置く・投げる A23.6・爆発・AFV への Position DR)を新しい画面で。インラインのボタンからマルチ判定の状態が見えなかった不具合(v546〜v549)を直す(ダルマ「実施」)。 v549: マルチ判定 白兵戦(SK3 と同じ部隊分け: 組み分け・複数の攻撃・不意打ち→攻撃→反映。歩兵が車両を・車両が歩兵を)・PAATC・車両が相手の AFV のヘクスへ(D2.6)を新しい画面で。潰走に敵ユニット選択・砲/車両の向き(CA)・LOS 妨害マーカー・手で引く経路(SK3 と再照合。ダルマ「実施」)。 v548: マルチ判定 潰走・阻止を新しい画面で(SK3 と同じ地図の流れ: 潰走ヘクス→敵を置く→行き先の番号・匍匐・阻止の赤→経路→阻止の NMC。経路は対戦の潰走と同じ計算 ASLFULL_RT_API、A10.5〜A10.533。ダルマ「実施」)。 v547: マルチ判定 回復・修理・回収を新しい画面で(回復は SK3 と同じ部隊でまとめて判定。指揮官回復・自己回復を自動で選ぶ(A10.6・A10.63・A18.11)・原DR12 の損耗・指揮官誕生。修理は SW・砲・車両の主砲/機銃・Shock/UK、回収は CX・夜。ダルマ「実施」)。 v546: マルチ判定 MC・PTC を新しい画面で(SK3 と同じ部隊でまとめて判定。指揮官が先・指揮修正は自動・LLMC/LLTC・ELR はシナリオから。1 ユニットずつ・クラス低下・損耗も。スポット判定の結果から B のユニットで開く。ダルマ「実施」)。 v545: マルチ判定のボード(SK3 v1351 の nmHq と同じ形・実測値。フル版のタイル: OBA・煙幕を置く・回収・カウンターを足し、車両が目標の AFV へは外した。射撃の 4 つはスポット判定、ほかは作り直すまで旧タブ。ダルマ「実施」)。 v544: スポット判定の軽対戦車兵器を作り込み(旧軽対戦車兵器タブの設定を全部・画面は新規。目標の種類 歩兵/砲/車両・PF チェック・撃つ側・目標・付随攻撃/NTC)。地図の高さが軽対戦車兵器の計算に入っていなかったのを直した(ダルマ「実施」)。 v543: スポット判定の砲・車両の主砲・車載機銃を作り込み(旧砲撃/装甲戦闘車両タブの設定を全部・画面は新規。使える項目は旧タブの画面から判定。特別な判定=始動・煙幕の展張・Motion Status Attempt、結果のあとの Possible Shock の NTC・CE 乗員への付随攻撃。ダルマ「わかりやすく 使いやすく 実施」)。 v542: スポット判定の目標の地形・LOS の妨害をタイルでまとめて操作(合計を見出しに・自動に戻す)・「その他の修正」は右の列のボタンで開き全幅に・撃つ側と目標を左右 2 列(ダルマ「実施」)。 v541: スポット判定の歩兵・SW の射撃を作り込み(旧射撃タブでできた設定を全部、画面は新規。旧タブへのリンクは外した。ROF の続き・残留 FP 攻撃も。ROF の続きの隣接 PBF・同ヘクス TPBF を A7.21 どおりに。ダルマ「実施」)。 v540: スポット判定 ③-2(車両の主砲・機銃・砲・軽対戦車兵器。砲撃/装甲戦闘車両/軽対戦車兵器タブの計算をそのまま使う。向きは車体・砲塔、命中の場所は C3.9。ダルマ「実施」)。 v539: スポット判定(③-1 歩兵・SW の射撃。フル版の射撃タブの計算をそのまま使う)・カウンター配置(ダルマ「実施」、DRM は B)。 v538: ヘクスメニュー(長押し/右クリック。LOS・移動・残骸・煙幕は種類から(A24)・火災・マーク・情報。ダルマ「実施」)。 v537: メインマップ中心の画面(SK3 v1351 のツールバー・ステータスバー・メインメニューを移植。旧タブは右の「旧タブ」から。ダルマ「実施」)。 v536: 白兵戦の攻撃を分ける(A11.12: ATTACKER が先に宣言、ユニットは 1 回だけ)・SMC の単独攻撃(A11.14)・Infiltration は攻撃ごと(A11.22)。 v535: Set DC(A23.7: 全 MF・Hazardous Movement −2・dr ≤ US#。後のプレイヤーターンの射撃フェイズに 6 ヘクス以内・LOS・2 ヘクス以上・NTC で起爆、36 FP −3・TEM なし)。 v534: アプリが Opportunity Fire を指定する(A7.25: PFPh の最後に、撃たず・動かない部隊)。アプリの見込みで Opportunity Firer は AFPh の半減・Assault Fire なし(A7.24・A7.36)。 v533: 潰走のときに姿を見せる隠蔽の部隊をユニットごとに選ぶ(A10.533・A12.11、残りは ? のまま)。アプリも必要なユニットだけ見せる。 v532: DC を上下の階の Location にも置く(階段で上・下の階は 1 MF、上の階からは同じ建物の隣のヘクスの同じ階。置く階が 2 つ以上ならあなたが選ぶ)。 v531: アプリが DC を置くために敵の隣まで動く(A23.3、置く MF は隣に着いた残りの MF で払う・急速歩移動も使う・目標は ? の中身を見ずに選ぶ)。 v530: 潰走などは Known の敵だけ(A10.533)・隠蔽の敵の Location への潰走は押し戻し(A12.15)・隠蔽の部隊は潰走の時に姿を見せられる・アプリは ? の中身を見ずに目標を選ぶ(A12.11、OB でいちばん多い分隊 1 個とみなす)。 v525〜v529: ダルマ提供の版。 v524: iPad 横のカウンター 45px・編成ボタン 45×45・選択中の状態ボタンを正方形・軽対戦車兵器 45px・UPDATE のポップアップ・MAP の選択枠・編成の登録でポップアップなし。 v523: 英雄の −1 は Normal Range のときだけ(A15.24)。 v522: 射撃相手の移動と ASL 射撃方法を 1 列 4 ボタンに。 v521: アプリのアイコンを Squad Leader の箱絵に。 v520: SS の部隊のカウンターを実物と同じ独軍の色(SS の印つき)に。 v519: 国名「フィンランド軍」を「芬蘭軍」に、ASLAKEX の呼び名を ASL_SK3_EX に。 v518: iPad の画面の余白・タブ・ターン表(高さ 80)を ASL_SK3_EX v260 に合わせる。 v517: 最上部の画像を差し替え(EN・JA・LOG・UPDATE・FULL、OUTPUT に14セグ表示)、電子パネルの縦幅・文字14px・余白6px、同じ3連ボタンの電子パネルを統合、3連ボタンの行を固定、JUDGE の右を ROLL DICE、最下部のボタンを非表示、iPad 横の判定を修正。 v516: iPad 横でも MAP タブのツールバーを常時表示。 v515: 空の枠を隠す、余白を 6px にそろえる。 v514: ターン表の右の画像でシナリオの日本語訳カードへ。 v513: en/ja に緑のランプ、ターン表のフォルダー画像でシナリオカードを開く。 v512: 最上部の画像を差し替え、log・en・ja・MEMORY スイッチ(最新版に更新)を押せるように。 v511: iPad 横でもメインタブとフェイズのボタンを固定、固定の top を env() で直接。 v510: ステータスバーの分だけ下げる(帯で塞ぐ)・シナリオカードの閉じる・タブを移ったら最上部へ。 v509: 臨機射撃以外の目標車両の移動は「Motion +2」、最下部に「最新版に更新」。 v508: iPad 横で Elite と未熟な乗員のカードを横 1 列に。 v507: フォルダー画像をターン表の左端に、捕捉を目標・砲・車両の変更でリセット。 v506: ヘッダーの LOG・EN・AUTO・HELP を非表示。 v505: 車両煙幕展張判定・自車の車両ステータスを折りたたみ式に、車両・砲のカウンターのボタンをカウンターの幅に、名前の色と選択表示。 v504: ターン表の右端のフォルダー画像を枠の縦幅いっぱいに。 v503: ターン表の右端に選んでいるシナリオのフォルダーの画像。 v502: iPad 縦のターン表のマスを 24×24 に。 v501: iPad 縦の 7 セグ表示の縦を 28 に(カウンタータブの国ごとの合計もパネルごと 28)。 v500: iPad 縦の 7 セグ表示の縦を 32 に。 v499: 砲撃タブの射撃ユニットの位置(林/建物)を見やすく。 v498: デジタルパネルの横幅を均等に。 v497: 折りたたみの見出しで用語の文字が離れる不具合(Terrain & DRM など)。 v496: 保存の見出しの字の大きさ・積み重ねの超過のデザイン・デジタルパネルを自動縮小で 1 列。 v495: iPad 縦のテンキー 6×2(32×32)・デジタルパネルの自動折り返しと高さそろえ。 v494: 射撃タブの左右を同じ幅・車両と砲のチップを VASL のカウンターに。 v493: カウンタータブの決め方を隠す・選択中の説明を折りたたみ・設定は初めオフ。 v492: 全タブの縦幅 40 のボタンを 32 に。 v491: メインタブのボタンの縦幅を 32 に。 v490: 射撃タブ(iPad 縦)の選択中のユニットのボタンをカウンターの幅に。 v489: 射撃タブ(iPad 縦)の選択中の状態ボタンを 32×32 で固定。 v488: 全タブのユニット・SW のチップを VASL のカウンター画像に(SVG から 4 倍で描き直し)。 v487: 射撃タブ(iPad 縦)のレンジのテンキー 3×4・選択中を 1 列・FP とレンジの表示を 2 桁。 v486: Field Promotion の士気(Morale Level、Fanatic +1)と Fanatic の指揮官(A10.8・A18.2)。 v485: Opportunity Fire(A7.25)・Field Promotion(A18.11)。 v484: 英雄の FP・DRM(A15.24)、アプリの DC 設置(A23.3)。 v483: ダミー(A12.11)。 v482: 隠蔽(A12)の取得・喪失・発見。 v481: Heat of Battle(A15)の自動化と狂乱(A15.4)。 v480: DC(A23)の設置・起爆・投げる。 v479: 射撃タブの過積載・負傷した SMC(A17)・射撃タブの選択中の表示。 v478: 先攻をダイスで決める(シナリオ B)。 v477: FT のある射撃の自動判定(エリート・目標の FT 数)。 v476: LLMC/LLTC(A10.2)を自動で。 v475: 対戦モードの条文チェック(範囲外・A4.14・A10.4・A8.1・士気値・Control・Fanatic・工場)。 v474: 狙撃兵の画面の説明・マップを見る・盤の外の目標(A14.21)・射撃パネル中のお知らせを後回し。 v473: あなたの射撃をマップだけで完結(射撃パネル)。 v472: 過積載の反映もれ(アプリの移動計画・潰走・射撃タブ)。 v471: 過積載の攻撃 +1・防御 −1 DRM(A5.12・A5.131)。 v470: 過積載の Location に入る +MF(A5.11)。 v469: あなたの突撃・白兵戦の条文チェック。 v468: あなたの部隊の潰走に A10.4〜A10.53 を掛けた。 v467: 撃つを押したとき、撃てる敵へ LOS OK の線を出す。 v466: 対戦中の MAP タブでツールバーと帯を常時表示(iPad 縦)。 v465: アプリの部隊をあなたが撃たせられた不具合を修正。 v464: 対戦中の MAP タブではメインタブを固定しない(iPad 縦)。 v463: 合流ボタンを LOS の右に(下のまとめるは外す)。 v462: 対戦中のポップアップを日本語の文に・CLR で選択を全解除・分割をポップアップに。 v461: 狙撃兵の置けるヘクスを地図に表示するボタン。 v460: iPad 縦でポップアップがメインタブ・固定ボタンの下に隠れないように。 v459: 日本語のメッセージに OK ボタン(押すと消える)。 v458: 狙撃兵を置くときの案内をひとつに。 v457: プレイ前に狙撃兵を置くまで回復フェイズを始めない・進めない(A14.2)。 v456: フェイズの 4 ボタンの固定を射撃・砲撃・車両・軽対戦車兵器タブで。 v455: 射撃フェイズの 4 ボタンの固定は射撃タブだけ(タブを変えたら必ず消す)。 v454: iPad 縦の射撃フェイズの 4 ボタンを全タブで常時表示。 v453: アプリの潰走を階ごとに(A10.51)、階段越しの射撃(B23.26)。 v452: iPad 縦の射撃フェイズのボタンを射撃タブだけ、メインタブの直下に固定(ラベルは含めない)。 v451: 狙撃兵を地図で置くときに確認のポップアップ。 v450: App 自動の速さを一段遅く(遅い 2.8 秒・普通 1.6 秒・速い 0.9 秒)。 v449: 英訳のない日本語のトーストを日本語の文で表示。 v448: 部隊の階(地上・レベル 1・レベル 2、B23.2・B23.4・B23.42)。 v447: 狙撃兵の有効な攻撃を見送って置き直す(A14.2)。 v446: シナリオのボタンに APP(アプリと対戦のポップアップ)、対戦開始で MAP へ移って自動スクロール。 v445: ↕ の x1.5・x2.0 は表示枠だけを広げる(拡大率は変えない)。 v444: 「次へ(App)」をポップアップの中に。 v443: Heat of Battle の画面の色を落ち着いた色に。 v442: ↕ ボタンに倍率を足して表示。 v441: マップの ↕ で表示枠の高さ x1.5・x2.0、NORMAL/LARGE を廃止。 v440: iPad 縦のキット 2 列・帯の折り返し、狙撃兵の置き場所の条件(A14.2)と置き直し。 v439: iPad 縦向き(メインタブ 5・5・6、マップ下の段の並び、射撃のフェイズを上に固定)。 v438: iPad 縦向き(ASL_SK3_EX v181 と同じやり方)・MAP とシナリオの縦向きの並び。 v437: iPad 縦向きの判定(幅の上限なし)・メインタブの固定を fixed で。 v436: iPad 縦向き(メインタブ 6 列・上に固定・LOG/EN/AUTO/HELP を隠す)。 v435: 用語のポップアップ(ルールガイドの用語集・タップで表示)。 v434: 一時停止中はカウンターを隠す・Gusts の延焼は現れたターンの Blaze を除く。 v433: 煙のカウンター(種類・置いた側・漂う煙)、風と Gusts、Blaze からの脱出の選択、白兵戦の撤退の選択。 v432: 煙と火災をアプリと対戦の判断・進行に(煙 +1 MF・FFMO なし・消える時期、Blaze に入れない/出る、AFPh の延焼)。 v431: 白兵戦の Infiltration をその場で・Partial Kill の Random Selection・捕獲は守る側が選ぶ・Ambush の撤退を選べる。 v430: 白兵戦の Ambush・SW の破壊・Infiltration・捕獲、狙撃兵の振った側ボタン。 v429: 狙撃兵を地図で選ぶ間はポップアップを出さず案内の帯。 v428: DM を残す(A10.62)・潰走前の SW 放棄(A10.4)・指揮官の同行潰走(A10.711)。 v427: 回復フェイズの注記の直し。 v426: 回復フェイズにあなたの回収・回復・修理の一覧・狙撃兵の配置の案内・手動にするを外す。 v425: 長押しの詳細からあなたの回復・フェイズが変わったら A/B を消す。 v424: App の自動操作に ▶️1手ずつ(▶️ 次へ)・App の狙撃兵が自動で始まらない不具合・狙撃兵の地図で選ぶ。 v423: 帯の App の右にアプリの国籍。 v422: Melee のヘクスへの射撃は両軍に効く(A11.15)・Melee の部隊は妨害しない・隠蔽した部隊は Melee に縛られない・混乱した護衛/Disrupted の撤退(A11.16)。 v421: 潰走の降伏(A20.21)・捕虜と護衛(A20.5)・No Quarter(A20.3)。 v420: シナリオタブの やり直す/やめる を削除し MAP の帯へ一本化・やり直し後は MAP の先頭へ。 v419: 監査修正(古いポップアップ・リスタート時の掃除)+帯に 対戦開始/対戦終了。 v418: 最上部タイトル画像を差し替え。 v417: アプリの白兵戦フェイズ(A11: CCT・指揮官は一人でないとき・CX/混乱/撤退の DRM・SMC FP1・混乱は撤退か除去・生き残れば Melee)。 v416: アプリの突撃フェイズ(A4.7: 混乱/Pin/Melee は前進不可・困難地形は CX(A4.72)・敵ヘクスへ入ると白兵戦)。 v415: アプリの潰走(A10.5〜A10.53: 6MF・最寄りの森/建物・敵に近づかない/隣に入らない・Interdiction・Low Crawl・潰走できなければ除去)を段階表示。
 // v414: アプリの前進射撃フェイズ(AFPh)を段階表示。AFPh の FP ½(A7.24)、MPh に動いた MMG/HMG は撃てない(A4.41)。
 // v413: アプリの防御射撃フェイズ(DFPh)を 1 射撃ずつ段階表示(準備射撃と同じ型)。
@@ -9761,7 +9761,7 @@ function saveState(){
       // 同じくページ再読込を跨いでは保持し、マップ変更時にはクリアされる仕様にする。
       enemyHexes:S_LOS.enemyHexes,friendHexes:S_LOS.friendHexes, /* A-1: 自軍のカウンター(SK3 と同じ) */
       wreckHexes:S_LOS.wreckHexes,
-      buildingMarks:S_LOS.buildingMarks,residFP:S_LOS.residFP,dropSw:S_LOS.dropSw,driftHexes:S_LOS.driftHexes,rbHexes:S_LOS.rbHexes,entHexes:S_LOS.entHexes,mineHexes:S_LOS.mineHexes,mineInf:S_LOS.mineInf,tbHexes:S_LOS.tbHexes,setDc:S_LOS.setDc,setDcM:S_LOS.setDcM,wx:S_LOS.wx,pillHexes:S_LOS.pillHexes,wireHexes:S_LOS.wireHexes,
+      buildingMarks:S_LOS.buildingMarks,residFP:S_LOS.residFP,dropSw:S_LOS.dropSw,driftHexes:S_LOS.driftHexes,rbHexes:S_LOS.rbHexes,entHexes:S_LOS.entHexes,mineHexes:S_LOS.mineHexes,mineInf:S_LOS.mineInf,tbHexes:S_LOS.tbHexes,setDc:S_LOS.setDc,setDcM:S_LOS.setDcM,wx:S_LOS.wx,rubHex:S_LOS.rubHex,pillHexes:S_LOS.pillHexes,wireHexes:S_LOS.wireHexes,
       fireHexes:S_LOS.fireHexes,fireStamp:S_LOS.fireStamp,smk2:S_LOS.smk2 /* v433: 火災と煙のカウンターも保存 */
     }});
     var js0=JSON.stringify(toSave);if(typeof nmStateSaveLS==='function')nmStateSaveLS(js0);else localStorage.setItem('aslfull_state_v1',js0);
@@ -27996,6 +27996,7 @@ function losHexTerrainInfoGlobal(hexId){
   if(!d)return null;
   // 手動補正テーブルに該当すれば、ピクセル判定より優先してそちらを返す。
   var fixKey=hexId.boardId+':'+hexId.col+':'+hexId.row;
+  var _rb=(S_LOS.rubHex||{})[fixKey];if(_rb&&!_rb.lv){var _rc=losTerrainCodeByName(_rb.m==='w'?'Wooden Rubble':'Stone Rubble');if(_rc!==null&&LOS_TERRAIN_TABLE[_rc])return LOS_TERRAIN_TABLE[_rc];}
   if(LOS_HEX_TERRAIN_FIX[fixKey]){
     var fixCode=losTerrainCodeByName(LOS_HEX_TERRAIN_FIX[fixKey]);
     if(fixCode!==null&&LOS_TERRAIN_TABLE[fixCode])return LOS_TERRAIN_TABLE[fixCode];
@@ -38859,7 +38860,7 @@ document.addEventListener('DOMContentLoaded',function(){loadState();checkIdleCle
   if(typeof losCheckLOSGlobal!=='function'||typeof S_LOS==='undefined')return;
   var FL={41:1,51:1,42:2,52:2}, cache={};
   function maxFloor(h){
-    if(!h)return 0; if(cache[h.id]!=null)return cache[h.id];
+    if(!h)return 0; var _rk=h.boardId+':'+h.col+':'+h.row,_rq=(S_LOS.rubHex||{})[_rk]; if(_rq)return _rq.lv||0; try{ if(window.ASLFULL_RUB_HEXES&&ASLFULL_RUB_HEXES().some(function(x){ return x.bd===String(h.boardId)&&x.col===h.col&&x.row===h.row; }))return 0; }catch(e){} /* 瓦礫の上に建物の階はない(B24.3) */ if(cache[h.id]!=null)return cache[h.id];
     var d=LOS_BOARD_DATA[h.boardId]; if(!d)return 0;
     var c=losHexCenterPx(h.col,h.row), cnt={}, tot=0;
     var x0=Math.max(0,Math.floor(c.x-LOS_GEO_HEX_W*2/3)),x1=Math.min(d.gridW-1,Math.ceil(c.x+LOS_GEO_HEX_W*2/3));
@@ -38883,9 +38884,9 @@ document.addEventListener('DOMContentLoaded',function(){loadState();checkIdleCle
   window.ASLFULL_UPPER_MAXFLOOR=maxFloor;
   /* v060(ダルマ「任せる」、docs/ASLFULL_Spec_CrestBuilding_draft1.md): 同じ建物のヘクスの集まり(B23.25)。
      建物の画素が10%以上のヘクスを、共有する辺の中ほど(25・50・75%)の両側3画素に建物の画素が2点以上あるときにつなぐ(30ヘクスまで)。 */
-  var BLD={40:1,41:1,42:1,50:1,51:1,52:1,203:1,206:1}, fcache={}, scache={};
+  var BLD={40:1,41:1,42:1,50:1,51:1,52:1,203:1,206:1}, fcache={}, scache={}, rvL='';
   function bfrac(bd,col,row){
-    var k=bd+':'+col+':'+row; if(fcache[k]!=null)return fcache[k];
+    var k=bd+':'+col+':'+row, _rq=(S_LOS.rubHex||{})[k]; if(_rq&&!_rq.lv)return 0; if(fcache[k]!=null)return fcache[k];
     var d=LOS_BOARD_DATA[bd]; if(!d)return 0; var c=losHexCenterPx(col,row), n=0, t=0;
     for(var x=Math.max(0,Math.floor(c.x-LOS_GEO_HEX_W*2/3));x<=Math.min(d.gridW-1,Math.ceil(c.x+LOS_GEO_HEX_W*2/3));x+=2)
       for(var y=Math.max(0,Math.floor(c.y-LOS_GEO_HEX_H/2));y<=Math.min(d.gridH-1,Math.ceil(c.y+LOS_GEO_HEX_H/2));y+=2){ var cr=losPixelToHexColRow(x,y); if(cr.col!==col||cr.row!==row)continue; t++; if(BLD[losTerrainCodeAt(bd,x,y)])n++; }
@@ -38897,7 +38898,7 @@ document.addEventListener('DOMContentLoaded',function(){loadState();checkIdleCle
     return ok>=2;
   }
   window.ASLFULL_BLDG_SET=function(h){
-    if(!h)return null; var k0=h.boardId+':'+h.col+':'+h.row; if(scache[k0]!==undefined)return scache[k0];
+    if(!h)return null; if(rvL!==(window.RUBV||'')){ rvL=window.RUBV||''; scache={}; } var k0=h.boardId+':'+h.col+':'+h.row; if(scache[k0]!==undefined)return scache[k0];
     var bd=h.boardId; if(!LOS_BOARD_DATA[bd]||bfrac(bd,h.col,h.row)<0.1)return (scache[k0]=null);
     var keys={}, q=[[h.col,h.row]]; keys[k0]=1; var n=1;
     while(q.length&&n<30){ var cur=q.shift(), c0=losHexCenterPx(cur[0],cur[1]);
@@ -41910,8 +41911,9 @@ window.ASLFULL_MFBADGE = function (x0, yBottom, txt) {
   function isBldg(nm){ return !!nm&&/Building|Multiple|Fortified/.test(nm); }
   function terrAt(bd,c,r){ try{ var p=losHexCenterPx(c,r); var t=losTerrainInfoAt(bd,Math.round(p.x),Math.round(p.y)); return t?t.name:null; }catch(e){ return null; } }
   var bcache={};
+  var _bcv='';
   function building(bd,hex){
-    var ck=bd+':'+hex; if(bcache[ck])return bcache[ck];
+    if(_bcv!==(window.RUBV||'')){ _bcv=window.RUBV||''; Object.keys(bcache).forEach(function(q){ delete bcache[q]; }); } var ck=bd+':'+hex; if(bcache[ck])return bcache[ck];
     var cr; try{ cr=losHexNameToColRow(hex); }catch(e){ return []; }
     if(!isBldg(terrAt(bd,cr.col,cr.row)))return [];
     var seen={}, q=[[cr.col,cr.row]], out=[]; seen[cr.col+','+cr.row]=1;
@@ -50635,7 +50637,7 @@ function mainHTML(H){var tr=terr(H),w=(S_LOS.wreckHexes||{})[kW(H)]||0,fs=fireSt
   h+=it('fire','火災(B25)','ここ: '+FIRE[fs]+'　タップで '+FIRE[(fs+1)%4],"mfRmFire()");
   if(window.NM_PLRES!==false){var rv=resGet(H.bd,H.col,H.row);h+='<div class="rmIt rmRow" onclick="event.stopPropagation()"><span class="rmIc">'+IC.fire+'</span><span class="rmTx"><span class="rmT">残留火力(A8.2)</span><span class="rmSub">ここ: '+(rv?rv+'FP':'なし')+'　入った部隊を攻撃(FFMO・FFNAM)</span></span></div><div class="umBs" style="padding:0 10px 8px;justify-content:flex-start">'+RES_V.map(function(v){return umBtn(v+'',"mfResSet("+(rv===v?0:v)+")",rv===v);}).join('')+(rv?umBtn('消す','mfResSet(0)',false,1):'')+'</div>';}
   if(window.MF_MN&&MF_MN.mrow)h+=it('mark','地雷原・TB(B28)','ここ: '+esc(MF_MN.mrow(H)),"mfRmSub('mine')");
-  if(window.MF_WR)h+=it('mark','鉄条網・道路封鎖・Set DC','ここ: '+esc(MF_WR.row(H)),"mfRmSub('wire')");
+  if(window.MF_WR)h+=it('mark','鉄条網・道路封鎖・Set DC・瓦礫','ここ: '+esc(MF_WR.row(H)),"mfRmSub('wire')");
   h+=it('mark',mk?'このヘクスのマークを外す':'このヘクスをマークする','青い枠で印を付ける(勝利条件ヘクスの確認など)',"mfRmMark()");
   if(mk&&window.mfRmCtl){var ns=[];try{ns=nmSuNats();}catch(e){}h+='<div class="umRow"><span class="umLb">'+IC.mark+'<span>支配(勝利条件)</span></span><span class="umBs">'+ns.map(function(k){return umBtn(nmNatLbl(k),"mfRmCtl('"+kM(H)+"','"+k+"');mfRmRe()",S_LOS.buildingMarks[kM(H)].ctl===k);}).join('')+'</span></div>';}
   if(window.nmDmOpen)h+=it('back','マップを元に戻す','消す前・シナリオ切替・受信の前の地図と編成(最大15件)',"mfRmClose();nmDmOpen('bk')");
@@ -50672,7 +50674,7 @@ function infoHTML(H){var tr=terr(H),lv=null;try{lv=losHexElevAt(H.bd,H.col,H.row
   h+='<div class="rmNote">TEM などの地形のルールは早見表(ツールバーの本)で。</div>';
   return h;}
 function draw(){var H=RM.h;if(!H)return;var R=document.getElementById('mfRm');if(!R){R=document.createElement('div');R.id='mfRm';R.onclick=function(e){e.stopPropagation();};document.body.appendChild(R);}
-  R.innerHTML=RM.sub==='vdir'?vDirHTML(H):RM.sub==='veh'?vehHTML(H):RM.sub==='gun'&&window.MF_GUN?head()+it('back','戻る',null,"mfRmSub(null)")+MF_GUN.put():RM.sub==='wire'&&window.MF_WR?head()+it('back','戻る',null,"mfRmSub(null)")+sec('鉄条網・道路封鎖・Set DC')+MF_WR.menu(H):RM.sub==='mine'&&window.MF_MN?head()+it('back','戻る',null,"mfRmSub(null)")+sec('地雷原・TB(B28)')+MF_MN.menu(H):RM.sub==='sm'?smHTML(H):RM.sub==='los'?losHTML(H):RM.sub==='smoke'?smokeHTML(H):RM.sub==='info'?infoHTML(H):mainHTML(H);
+  R.innerHTML=RM.sub==='vdir'?vDirHTML(H):RM.sub==='veh'?vehHTML(H):RM.sub==='gun'&&window.MF_GUN?head()+it('back','戻る',null,"mfRmSub(null)")+MF_GUN.put():RM.sub==='wire'&&window.MF_WR?head()+it('back','戻る',null,"mfRmSub(null)")+sec('鉄条網・道路封鎖・Set DC・瓦礫')+MF_WR.menu(H):RM.sub==='mine'&&window.MF_MN?head()+it('back','戻る',null,"mfRmSub(null)")+sec('地雷原・TB(B28)')+MF_MN.menu(H):RM.sub==='sm'?smHTML(H):RM.sub==='los'?losHTML(H):RM.sub==='smoke'?smokeHTML(H):RM.sub==='info'?infoHTML(H):mainHTML(H);
   R.style.maxHeight=(window.innerHeight-64)+'px';R.style.width=((!RM.sub||RM.sub==='sm')&&((RM.u&&RM.u.length)||(RM.v&&RM.v.length))&&window.NM_UMENU!==0)?Math.min(560,window.innerWidth-90)+'px':'';}
 window.mfRmOpen=function(x,y){var H=probe(x,y);if(!H)return false;RM.h=H;RM.sub=null;RM.u=null;RM.v=null;RM.vf=null;draw();
   try{losLoadBoard(H.bd).then(function(){if(RM.h===H)draw();});}catch(e){}return true;};
@@ -51755,6 +51757,7 @@ function ryDraw(){var P=document.getElementById('mfRy');if(!RY.open||!document.d
   else if(RY.mode==='mh')P.innerHTML=X+mhHTML();
   else if(RY.mode==='smk')P.innerHTML=X+skHTML();
   else if(RY.mode==='wx')P.innerHTML=X+MF_WND.html();
+  else if(RY.mode==='rub')P.innerHTML=X+MF_RUB.html();
   else if(RY.mode==='oba')P.innerHTML=X+obHTML();
   else if(RY.mode==='mn')P.innerHTML=X+mnHTML();
   else if(RY.mode==='clr')P.innerHTML=X+clrHTML();
@@ -53122,7 +53125,7 @@ function mnSvg(dl){var o='',rot=-(S_LOS.viewRot||0),pt=function(g){return losCan
   Object.keys(S_LOS.tbHexes||{}).forEach(function(k){mnTbs(k).forEach(function(t){o+=ln(k,t[0],t[1]==null);if(t[1]!=null)o+=ln(k,t[1]);});});
   rdAll().forEach(function(e){var t=e&&e.grp&&e.st&&e.st.tbp;if(t&&t.k===mnK(e))o+=ln(t.k,t.d,1);});
   Object.keys(S_LOS.mineInf||{}).forEach(function(k){var q=mnI(k),n=mnAp(k)===null;if(q.at)o+=lab(k,n?51:66,'A-T '+q.at,'#ffb040');});
-  Object.keys(S_LOS.tbHexes||{}).forEach(function(k){if(mnTbs(k).length)o+=lab(k,-32,'TB','#e8c070');});return o;}
+  Object.keys(S_LOS.tbHexes||{}).forEach(function(k){if(mnTbs(k).length)o+=lab(k,-32,'TB','#e8c070');});if(window.MF_RUB)o+=MF_RUB.svg(lab);return o;}
 /* ---- 突撃(APh) ---- */
 var MNA=null;
 function mnAdvStop(M,n){var a=mnK({bd:M.h.bd,col:M.h.col,row:M.h.row}),b=mnK(n);var q=mnStepQ(a,b,{at:0,st:M.eh.st,fa:M.h.lv||0,fb:n.lv||0});if(!q.length||q[0].w!=='out')return false;var key=[M.eh.grp,a,rdTk()].join('|');
@@ -53194,7 +53197,7 @@ function clrEnd(){var G=CLG,C=clrCalc(),raw=G.r+G.w,f=raw+C.d,ok=f<=2,mi=G.ty===
     else if(G.ty==='flame'){delete S_LOS.fireHexes[G.k];if(S_LOS.fireStamp)delete S_LOS.fireStamp[G.k];msg='炎を消した。地形は元のまま(B24.72)';}}
   else if(G.ty==='flame'&&f<=6){if(!S_LOS.fireStamp)S_LOS.fireStamp={};S_LOS.fireStamp[G.k]={s:1,t:S.turn.cur+'.'+S.turn.half};msg='Hamper: この Player Turn は Blaze にならない(B24.721)';}
   G.msg=msg;try{logResult(function(){return {tabLbl:T('除去(B24.7)'),text:clNm(c)+' DR'+raw+'→'+f+' : '+(ok?'成功':'失敗')+(cr?'・損耗':'')+(msg?'・'+msg:''),color:ok?'#3ca878':'#8899aa',detail:null};});}catch(e){}rdSave();}
-window.mfClrSide=function(){var G=CLG;if(!G||G.done!=='side'||G.s.length!==2)return;var r=mnTbAdd(G.k,G.s[0],G.s[1]);rdAll().forEach(function(e){var t=e&&e.st&&e.st.tbp;if(t&&t.k===G.k)delete e.st.tbp;});G.done=r?'all':'tb';G.all6=[0,1,2,3,4,5].every(function(d){return mnTbAt(G.k,d);});rdSave();ryDraw();btToast(r?'6 つの辺すべてに TB: 地雷を取り除いた(B24.74)':'TB を置いた: '+mnSd(G.k,G.s[0])+' ― '+mnSd(G.k,G.s[1]));};
+window.mfClrSide=function(){var G=CLG;if(!G||G.done!=='side'||G.s.length!==2)return;var r=mnTbAdd(G.k,G.s[0],G.s[1]);rdAll().forEach(function(e){var t=e&&e.st&&e.st.tbp;if(t&&t.k===G.k)delete e.st.tbp;});G.done=r?'all':'tb';G.all6=[0,1,2,3,4,5].every(function(d){return mnTbAt(G.k,d);});if(G.ty==='rubble'&&G.all6&&(S_LOS.rubHex||{})[G.k]){delete S_LOS.rubHex[G.k];delete (S_LOS.tbHexes||{})[G.k];}rdSave();ryDraw();btToast(r?'6 つの辺すべてに TB: 地雷を取り除いた(B24.74)':'TB を置いた: '+mnSd(G.k,G.s[0])+' ― '+mnSd(G.k,G.s[1]));};
 /* 損耗: 除去に加わった全員(SMC は負傷の dr) */
 window.mfClrCr=function(){var G=CLG;if(!G||!G.res||!G.res.cr)return;var p=G.k.split(':'),e=rdAll().filter(function(x){return x&&G.cu.some(function(c){return c[0]===x.grp;});})[0];if(!e)return;var h={bd:p[0],col:+p[1],row:+p[2],lv:0};if(!lkMc(h,rdSd(e),null,0,{ins:1}))return;MCG.units=MCG.units.filter(function(u){return u.lk&&G.cu.some(function(c){return c[0]===u.lk.g&&c[1]===u.lk.pid;});});MCG.units.forEach(function(x){x.morPre=mgMor(x);x.log=[];kRes(x,'k1');kCas(x);});MCG.type='NMC';MCG.sel=null;G.crd=1;mcDraw();};
 function clrHTML(){var G=CLG;if(!G)return ryHead('⛏ 除去(B24.7)','マルチ判定に戻る');var N=CLT[G.ty],mi=G.ty==='mine',fl=G.ty==='flame',L=ryHead('⛏ '+N.n+'の除去('+N.r+')','マルチ判定に戻る'),R='',C=clrCalc(),k=G.k,res=G.res;
@@ -53214,7 +53217,7 @@ function clrHTML(){var G=CLG;if(!G)return ryHead('⛏ 除去(B24.7)','マルチ�
     if(G.msg)R+='<div class="rmNote">'+esc(G.msg)+'</div>';
     if(res.cr)R+=it('損耗(B24.74)',G.crd?'部隊の判定を開いた':'除去に加わった全員。指揮官・英雄は負傷の dr',bt(!G.crd,'部隊に反映 →','mfClrCr()'));
     if(G.done==='side'){R+='<div class="ij2Hd"><b>TB を置く 2 つの辺</b><small>'+(mi?'攻撃側':'除去した側')+'が選ぶ'+(G.pt.length?'。入った時の部分 TB の辺を含める(Errata)':'')+'</small></div>'+it('','',[4,5,0,1,2,3].map(function(q){var on=G.s.indexOf(q)>=0;return bt(on,mnSd(k,q)+(mnTbAt(k,q)?' (TB)':''),G.pt.indexOf(q)>=0?"btToast('入った時の部分 TB の辺')":"mfClr('s',"+q+")",'min-width:92px');}).join(''),'ij2W')+it('','',bt(G.s.length===2,'TB を置く','mfClrSide()'));}
-    else if(G.done==='tb')R+='<div class="rmNote">'+(mi?'TB を置いた。そこを通って出る時は攻撃されない。入る時は 2 倍の MF・MP で攻撃されない(B28.61)。':'TB を置いた。その辺から入る時の MF・MP は瓦礫の前の地形の値(手で直す)。LOS と TEM は変わらない(B24.71)。'+(G.all6?'6 つの辺すべてに TB: 瓦礫と TB を取り除く(盤の瓦礫は手で、B24.71)。':''))+'</div>';else if(G.done==='all')R+='<div class="rmNote">6 つの辺すべてに TB: 地雷と TB を取り除いた。</div>';}
+    else if(G.done==='tb')R+='<div class="rmNote">'+(mi?'TB を置いた。そこを通って出る時は攻撃されない。入る時は 2 倍の MF・MP で攻撃されない(B28.61)。':'TB を置いた。その辺から入る時の MF・MP は瓦礫の前の地形の値(手で直す)。LOS と TEM は変わらない(B24.71)。'+(G.all6?'6 つの辺すべてに TB: 瓦礫と TB を取り除く(盤に印刷された瓦礫は除去できない、B24.55・B24.71)。':''))+'</div>';else if(G.done==='all')R+='<div class="rmNote">6 つの辺すべてに TB: 地雷と TB を取り除いた。</div>';}
   return '<div class="ij2Cols"><div>'+L+'</div><div>'+R+'</div></div>';}
 /* ---------- 鉄条網(B26)・道路封鎖(B29)・Set DC(A23.7)の印 ---------- */
 window.mfWrSt=function(g,v){var e=rdAll().filter(function(x){return x&&x.grp===g&&!x.veh;})[0];if(!e)return;nmStOf(e).wire=v;rdSave();try{mfRmRe();}catch(z){}};
@@ -53224,7 +53227,7 @@ function wrMenu(H){var k=mnK(H),tr=clTer(k),sc=S.scen&&S.scen.sel,mx=WRMX[sc],nw
   h+=rdRow('鉄条網',B2(!wrAt(k),'なし','wire',0)+B2(wrAt(k),'ある','wire',1));if(/Building|Multiple|Rowhouse|Rubble|Marsh|Water/.test(tr))h+='<div class="rmNote" style="color:#ff9a3d">この地形には鉄条網を置けない(B26.1)</div>';
   h+=rdRow('道路封鎖',B2(rb===undefined,'なし','rb',-1)+losMoveNeighborsColRow(+p[1],+p[2]).map(function(n,d){return n?B2(rb===d,esc(mnNm(p[0]+':'+n.col+':'+n.row))+' 側','rb',d):'';}).join(''));
   h+=rdRow('Set DC',[0,1,2,3].map(function(n){return B2(dc===n,n||'なし','dc',n);}).join(''));
-  h+='<div class="rmNote">数: 鉄条網 <b style="color:'+(mx&&nw>mx[0]?'#ff7070':'#e8eef4')+'">'+cnt(nw,mx&&mx[0])+'</b>・道路封鎖 <b style="color:'+(mx&&nr>mx[1]?'#ff7070':'#e8eef4')+'">'+cnt(nr,mx&&mx[1])+'</b>。<br>鉄条網は建物・瓦礫・下水道・沼・水には置けない(B26.1)。道路封鎖は道路・滑走路のヘクスだけで、道路か滑走路の辺へ向ける(B29.1)。上に乗っている部隊の攻撃 +1、CC で攻撃されると −1(B26.31)は自動で入る。除去は部隊のメニューから(B24.7)。</div>';return h;}
+  var _ru=(S_LOS.rubHex||{})[k];h+=rdRow('瓦礫',[['','なし'],['w','木造'],['s','石造']].map(function(z){return '<button class="umB'+((_ru?_ru.m:'')===z[0]?' umOn':'')+'" onclick="event.stopPropagation();mfRubSet(\''+k+'\',\''+z[0]+'\')">'+z[1]+(_ru&&_ru.lv&&_ru.m===z[0]?'(階 '+_ru.lv+')':'')+'</button>';}).join(''));h+='<div class="rmNote">数: 鉄条網 <b style="color:'+(mx&&nw>mx[0]?'#ff7070':'#e8eef4')+'">'+cnt(nw,mx&&mx[0])+'</b>・道路封鎖 <b style="color:'+(mx&&nr>mx[1]?'#ff7070':'#e8eef4')+'">'+cnt(nr,mx&&mx[1])+'</b>。<br>鉄条網は建物・瓦礫・下水道・沼・水には置けない(B26.1)。道路封鎖は道路・滑走路のヘクスだけで、道路か滑走路の辺へ向ける(B29.1)。上に乗っている部隊の攻撃 +1、CC で攻撃されると −1(B26.31)は自動で入る。除去は部隊のメニューから(B24.7)。</div>';return h;}
 window.mfWrSet=function(k,x,v){if(x==='wire'){if(!S_LOS.wireHexes)S_LOS.wireHexes={};if(v)S_LOS.wireHexes[k]=1;else delete S_LOS.wireHexes[k];}else if(x==='rb'){if(!S_LOS.rbHexes)S_LOS.rbHexes={};if(v<0)delete S_LOS.rbHexes[k];else S_LOS.rbHexes[k]=v;}else{if(!S_LOS.setDc)S_LOS.setDc={};if(v)S_LOS.setDc[k]=v;else delete S_LOS.setDc[k];}rdSave();try{mfRmRe();}catch(e){}};
 /* 歩兵の移動: 上に乗る → 下へ入る dr(B26.4)。部隊の st.wire に残す */
 function wrTick(){var ol=null;try{ol=window.nmOppLockSd&&nmOppLockSd();}catch(x){}rdAll().forEach(function(e){if(e&&e.st&&e.st.wire&&!wrAt(mnK(e))&&!(ol&&rdSd(e)===ol))delete e.st.wire;});var M=null;try{M=MF_MVA();}catch(x){}var R=S_LOS.route;if(!M||M.veh||!R||!R.hexes||!R.hexes.length)return;var a=R.hexes[0],L=R.hexes[R.hexes.length-1],st=nmStOf(M.eh);if(!a.wchk){a.wchk=1;if(wrAt(mnK(a))&&!a.floor&&!a.wire)a.wire=(M.orig&&M.orig.st&&M.orig.st.wire)==='on'?'on':'under';}if(R.offEntry&&R.hexes.length===1&&a.wire&&!a.woff){a.woff=1;a.wire='on';}if(L.wire)st.wire=L.wire;else delete st.wire;if(L.tb)st.tbf=mnK(L)+'|'+rdTk();else delete st.tbf;}
@@ -53238,7 +53241,7 @@ function wrLand(e){if(wrAt(mnK(e))&&!(window.MF_FL&&MF_FL.of(e))){nmStOf(e).wire
 /* 車両: 全装軌 2+COT、装甲車・半装軌・トラック 4+COT、ボグ判定(B26.43)。オートバイは入れない(B26.42) */
 window.MF_WRV=function(V,bd,c,r,id){if(!wrAt(bd+':'+c+':'+r))return V;var t=MF_VTYP(id);if(t==='mc')return {err:'オートバイは鉄条網のヘクスに入れません(B26.42)'};V=V||{add:0,side:'',out:''};V.add=(V.add||0)+(t==='ft'?2:4);V.wr=1;return V;};
 window.MF_WRB=function(M,R,B,v){if(R.bog||!B||B.cr!==1||MF_VTYP(M.eh.veh)!=='ft')return;var L=S_LOS.route&&S_LOS.route.hexes[S_LOS.route.hexes.length-1],k=L&&mnK(L);if(!L||!L.vwire||!wrAt(k))return;delete S_LOS.wireHexes[k];rdAll().forEach(function(e){if(e&&e.st&&e.st.wire&&mnK(e)===k)delete e.st.wire;});setTimeout(function(){btToast(mnNm(k)+': ボグ判定の色 dr 1 なので鉄条網を取り除いた(B26.53)');},900);};
-(function(){var od=window.Draw;window.Draw=function(){try{wrTick();}catch(e){console.log('rf wrTick',e);}try{smTick();}catch(e){console.log('rf smTick',e);}try{wdTick();}catch(e){console.log('rf wdTick',e);}return od.apply(this,arguments);};try{Draw=window.Draw;}catch(e){}
+(function(){var od=window.Draw;window.Draw=function(){try{wrTick();}catch(e){console.log('rf wrTick',e);}try{smTick();}catch(e){console.log('rf smTick',e);}try{wdTick();}catch(e){console.log('rf wdTick',e);}try{rubSig();}catch(e){}return od.apply(this,arguments);};try{Draw=window.Draw;}catch(e){}
   var on=function(L,m){L.forEach(function(g){var e=rdAll().filter(function(x){return x&&x.grp===g&&!x.rd;})[0];if(e&&wrAt(mnK(e))){nmStOf(e).wire='on';try{saveState();}catch(z){}setTimeout(function(){btToast(m);},2000);}});};
   var ul=window.mfRdUl;window.mfRdUl=function(id,g){var V=rdAll().filter(function(x){return x&&x.veh&&x.vid===id;})[0],L=V?rdOf(V).filter(function(e){return !g||e.grp===g;}).map(function(e){return e.grp;}):[],r=ul.apply(this,arguments);on(L,'鉄条網のヘクスで降りた: 鉄条網の上に乗る(B26.4)');return r;};
 })();
@@ -53251,6 +53254,7 @@ window.mfObSm=function(i,ty){var s=obSl()[i],m=s&&s.m,A=window.ASLFULL_SMK_API;i
   if(ev.force==='heavy'){btToast('Heavy Winds: 煙は置けません(C1.71)');return;}if(sn==='deep'||ev.ec==='mud'){btToast('深い雪・泥には OBA の煙を置けません(C1.71)');return;}
   try{nmBkSnap('煙幕の FFE');}catch(e){}ASLFULL_OBA_HEXES(i).forEach(function(x,j){if(x.off||x.bd==null)return;var k=x.bd+':'+x.c+':'+x.r,tr=clTer(k);if(/Marsh|Water|Canal|River/.test(tr)&&!/Bridge/.test(tr)){no.push(x.hex);return;}n++;A.list().push({id:'o'+Date.now().toString(36)+j,k:t.k,bd:x.bd,col:x.c,row:x.r,hid:A.hid(x.bd,x.c,x.r),level:t.lv,typ:t.typ,wp:false,disp:!!t.disp,own:null,t:'',ph:rdPh(),inBld:false});});
   A.rebuild();m.smkD={k:m.st+rdTk()+rdPh(),n:n,t:ty==='ord3'?'+3':'Dispersed +2'};rdSave();ryDraw();btToast('煙を '+n+' ヘクスに置いた'+(no.length?'。置けない: '+no.join('・'):'')+'');};
+function rubOb(i,x){var k=x.bd!=null?mnK({bd:x.bd,col:x.c,row:x.r}):'',s=obSl()[i],m=s&&s.m,hs=m&&m.hx&&m.hx[x.k],q=hs&&hs.res;if(!k||!q||m.harass||!window.MF_RUB||!rubBld(k))return '';var t=/(\d+)KIA/.exec(cvLook(q.orig,q.ci)||'');return t?'<button class="rmB on" style="width:auto;margin:4px 6px 2px 0" onclick="event.stopPropagation();mfRubOpen(\''+k+'\',0,'+t[1]+',{n:\'OBA\',rs:1})">建物が瓦礫になるか(先に dr、B24.11)</button>':'';}
 function wrObB(i,x){var k=x.bd!=null?mnK({bd:x.bd,col:x.c,row:x.r}):'',s=obSl()[i],m=s&&s.m,hs=m&&m.hx&&m.hx[x.k],q=hs&&hs.res;if(!k||!q)return '';var o='';if(hs.wrD)o+='<span class="rmSub" style="color:#ffb040">'+esc(hs.wrD)+'</span>';var bn=function(f,t){return '<button class="rmB on" style="width:auto;margin:4px 6px 2px 0" onclick="event.stopPropagation();'+f+'">'+t+'</button>';};
   if(wrAt(k)&&!m.harass&&/KIA/.test(cvLook(q.orig,q.ci)))o+=bn('mfWrOb('+i+','+x.k+",'w','')",'鉄条網: 原 DR '+q.orig+' = KIA → なくなる(B26.52)');
   if(/KIA/.test(cvLook(q.orig+2,q.ci)))rbSides().forEach(function(r){if(r.a===k||r.b===k)o+=bn('mfWrOb('+i+','+x.k+",'r','"+r.id+"')",'道路封鎖: DR '+q.orig+'+2 = KIA → なくなる(B29.5)');});return o;}
@@ -53484,10 +53488,83 @@ function sdDetH(){var D=DCG,h=hd2('起爆する(Set DC)','36 FP の列・DRM −
   [fo,lkOpp(fo)].forEach(function(sd){var a=cvHex(H,sd,{raw:D.sfr,ci:c36,tem:0,nt:0,drm:-3,foot:1,key:D,uf:function(u){return !u.conc;}}),b=cvHex(H,sd,{raw:D.sfr,ci:iftR(16,7).ci,tem:0,nt:0,drm:-3,foot:1,key:D,noV:1,uf:function(u){return !!u.conc;}});if(a||b)o+='<div class="ij2Hd"><b>'+(sd===fo?'敵':'味方にも当たる')+'</b><small>同じ DR</small></div>'+a+(b?'<div class="rmNote">隠蔽の部隊(16 の列)</div>'+b:'');});
   h+=o||'<div class="rmNote">'+esc(mnNm(q.k))+' に部隊はいない。</div>';
   if(kia){if(wrAt(q.k))h+=it('鉄条網','Final KIA(B26.51)',obBtn("mfSdO('w')",'取り除く'));rbSides().forEach(function(x){if(x.a===q.k)h+=it('道路封鎖','Final KIA(B29.5)',obBtn("mfSdO('"+x.id+"')",'取り除く'));});
-    if(/Building|Rowhouse|Multiple|Factory/i.test(clTer(q.k)))h+=okBox(false,'この建物の階は瓦礫になる','Final KIA(A23.71・B24.11)。上の階も。瓦礫は手で');if(/Bridge/i.test(clTer(q.k)))h+=okBox(false,'橋は壊れる','Final KIA(A23.71)。手で');}
+    if(rubBld(q.k))h+=it('この建物の階は瓦礫になる','Final KIA(A23.71・B24.11)。上の階も',obBtn("mfRubOpen('"+q.k+"',"+(H.lv||0)+",0,{n:'Set DC',auto:1})",'瓦礫にする →'));if(/Bridge/i.test(clTer(q.k)))h+=okBox(false,'橋は壊れる','Final KIA(A23.71)。手で');}
   return h+it('','部隊の結果を入れ終わったら',obBtn("mfSdX('爆発した。Set DC を取り除いた')",'Set DC を取り除く'));}
 window.mfSdO=function(w){obDel(w==='w'?'w':'r',w==='w'?DCG.sq.k:w);btToast((w==='w'?'鉄条網':'道路封鎖')+'を取り除いた');ryDraw();};
 window.mfSdX=function(t){var D=DCG,q=D.sq,N=S_LOS.setDc||{},M=S_LOS.setDcM||{};if(!q||D.sqD)return;if((N[q.k]||0)>1)N[q.k]--;else delete N[q.k];if(M[q.k]){M[q.k].splice(q.i,1);if(!N[q.k])delete M[q.k];}D.sqD=mnNm(q.k)+': '+t;rdSave();ryDraw();};
+/* ---------- v607(sample-ui72): 瓦礫(B24.1〜B24.121・B24.6)。DC・砲・軽対戦車兵器・OBA の KIA から判定し、地図の地形も瓦礫にする。軽対戦車兵器で道路封鎖を撃つ(B29.5) ----------
+   S_LOS.rubHex[k]={m:'w'|'s',lv}。lv=瓦礫がある階(0=地上、ヘクス全体)。lv 0 は losHexOverrideAt で地形そのものを瓦礫にするので、LOS(半レベル)・TEM・移動が全部つながる。
+   lv 1 以上は、その階より上に入れなくする(LOS の高さは手で)。 */
+var RBG=null;
+function rubAt(k){return (S_LOS.rubHex||{})[k]||null;}
+function rubBld(k){return /Building|Rowhouse/i.test(clTer(k))&&!(rubAt(k)&&!rubAt(k).lv);}
+function rubMax(k){var p=k.split(':');try{return +ASLFULL_UPPER_MAXFLOOR({id:'rub'+k,boardId:p[0],col:+p[1],row:+p[2]})||0;}catch(e){return 0;}}
+function rubTn(t){try{return LOS_TERRAIN_NAME_JP[t]||t;}catch(e){return t;}}
+function rubMat(k){return /Wood/i.test(clTer(k))?'w':'s';}
+function rubSig(){var s=JSON.stringify(S_LOS.rubHex||{});if(window.RUBV!==s)window.RUBV=s;}
+function rubLos(){rubSig();rdSave();Draw();if(S_LOS.pxA&&S_LOS.pxB)setTimeout(function(){try{LosRunPixel();}catch(e){}},0);}
+function rubPut(k,lv,m){if(!S_LOS.rubHex)S_LOS.rubHex={};var o=rubAt(k);S_LOS.rubHex[k]={m:m,lv:o?Math.min(o.lv,lv):lv};if((S_LOS.fireHexes||{})[k]===1){delete S_LOS.fireHexes[k];if(S_LOS.fireStamp)delete S_LOS.fireStamp[k];}} /* Flame は瓦礫で消える(B24.6) */
+window.mfRubSet=function(k,m){if(!S_LOS.rubHex)S_LOS.rubHex={};if(m)S_LOS.rubHex[k]={m:m,lv:0};else delete S_LOS.rubHex[k];rubLos();try{mfRmRe();}catch(e){}};
+(function(){var o=window.losHexOverrideAt;window.losHexOverrideAt=function(b,c,r){var R=S_LOS.rubHex;if(R){var q=R[b+':'+c+':'+r];if(q&&!q.lv)return q.m==='w'?'Wooden Rubble':'Stone Rubble';}return o.apply(this,arguments);};try{losHexOverrideAt=window.losHexOverrideAt;}catch(e){}})();
+function rubSvg(lab){return Object.keys(S_LOS.rubHex||{}).map(function(k){var q=S_LOS.rubHex[k];return lab(k,-18,(q.m==='w'?'木造':'石造')+'瓦礫'+(q.lv?' '+q.lv+'階':''),q.m==='w'?'#d9a066':'#c9ced6');}).join('');}
+/* k のヘクスの、階 lv 以上にいる物。装甲のある車両(AFV)は除去しない(B24.121)。fall=落ちてきた瓦礫(OT の AFV も除去) */
+function rubVic(k,lv,fall){var o=[];rdAll().forEach(function(e){if(!e||mnK(e)!==k||e.rd&&!e.veh)return;var sd=rdSd(e);if(!sd)return;if(e.veh){if(lv>0)return;var v=rdV(e),die=v.unarmored||fall&&v.ot;o.push({e:e,sd:sd,t:v.lbl||e.veh,die:die,v:1,ce:!!e.ce&&!v.ot});return;}
+  var f=window.MF_FL&&!e.gun?MF_FL.of(e):0;if(f<lv)return;if(e.gun){if(!e.tow)o.push({e:e,sd:sd,t:gnNm(e),die:true,g:1});return;}var U=lkUnits({bd:String(e.boardId),col:e.col,row:e.row,lv:f},sd,0,1).filter(function(u){return u.lk.g===e.grp;});if(U.length)o.push({e:e,sd:sd,t:U.map(function(u){return u.lbl;}).join('・'),die:true,u:1,f:f});});return o;}
+function rubOp(sd){try{return cvOpp(sd);}catch(e){return false;}}
+window.mfRubEl=function(i){var L=rubList(i),n=0;try{nmBkSnap('瓦礫で除去');}catch(e){}L.forEach(function(x){if(!x.die||rubOp(x.sd))return;n++;if(x.v){mfRfV(rdId(x.e),'ELIM');return;}if(x.g){if(window.MF_VCV)MF_VCV(x.sd,x.e);gnRm(x.e);return;}
+    var e=x.e,U=lkUnits({bd:String(e.boardId),col:e.col,row:e.row,lv:x.f},x.sd,0,1).filter(function(u){return u.lk.g===e.grp;});U.forEach(function(u){rdOwn(e.grp,u.lk.pid).reverse().forEach(function(c){rdDrop(e.grp,c.c);});u.gone=true;});lkSync({lk:1,_bk:1},U);});rdSave();RY.open=true;RY.mode='rub';ryDraw();btToast('瓦礫で '+n+' 個を除去した(B24.11・B24.121)');};
+function rubList(i){var G=RBG;return i<0?rubVic(G.k,G.lv2!=null?G.lv2:G.lv,0):rubVic(G.falls[i].to,0,1);}
+function rubVicH(i){var L=rubList(i),D=L.filter(function(x){return x.die;}),A=L.filter(function(x){return !x.die;}),op=D.filter(function(x){return rubOp(x.sd);}),h='';if(!L.length)return '<div class="rmNote">除去する部隊・砲・車両はいない。</div>';
+  if(D.length>op.length)h+=it('除去する物',D.filter(function(x){return !rubOp(x.sd);}).map(function(x){return esc(x.t);}).join('、')+'(SW も)',obBtn('mfRubEl('+i+')','除去する'));if(op.length)h+='<div class="rmNote">相手の iPad で除去してもらう: '+op.map(function(x){return esc(x.t);}).join('、')+'</div>';
+  if(A.length)h+='<div class="rmNote" style="color:#ffcc66">'+A.map(function(x){return esc(x.t)+(x.ce?'(CE: スタンも、D5.34)':'');}).join('、')+': 残る。すぐにボグ判定をする(B24.121)</div>';return h;}
+/* src={n:説明, rs:複数の階に当たる攻撃(階は Random Selection), auto:Set DC の Final KIA} */
+window.mfRubOpen=function(k,lv,kia,src){var mx=rubMax(k);RBG={k:k,lv:Math.min(lv||0,mx),max:mx,m:rubMat(k),kia:kia,src:src||{},d1:0,d2:0,falls:[],st:src&&src.auto?1:0};try{nmBkSnap('瓦礫の判定');}catch(e){}if(src&&src.auto)rubDone();RY.open=true;RY.mode='rub';RY.miss=null;try{mfIjClose();}catch(e){}ryDraw();};
+function rubDone(){var G=RBG;G.st=1;rubPut(G.k,G.lv,G.m);if(!G.lv||G.lv>=0&&G.max===0)G.lv2=0;if(!G.lv)rubFall0(G.k,G.max);rubLos();try{logResult(function(){return {tabLbl:'瓦礫',text:mnNm(G.k)+(G.lv?' 階 '+G.lv+' から上':'')+' : 瓦礫になった',color:'#cc8844',detail:null};});}catch(e){}}
+/* 上の階も瓦礫になったら、落ちるかを見る(B24.12)。n=瓦礫になった地上より上の階の数(屋上は除く) */
+function rubFall0(k,n){if(n>0&&!RBG.falls.some(function(f){return f.k===k;}))RBG.falls.push({k:k,n:n,cd:0,wd:0});}
+window.mfRubS=function(a,v){var G=RBG;if(a==='lv')G.lv=v<0?Math.floor(Math.random()*(G.max+1)):v;else if(a==='m')G.m=v;ryDraw();};
+window.mfRub1=function(v){var G=RBG;G.d1=ryRoll(v);if(G.d1+(G.m==='s'?1:0)<=G.kia)rubDone();else G.st=-1;ryDraw();};
+window.mfRub2=function(v){var G=RBG;G.d2=ryRoll(v);var all=G.d2+(G.max-G.lv)>=6;if(all){rubPut(G.k,0,G.m);G.lv2=0;}rubFall0(G.k,all?G.max:G.max-G.lv+1);rubLos();ryDraw();};
+function rubNb(k,d){var p=k.split(':'),a=wdAll().dirFromDr(d);if(a==null)return null;var c=hexC(p[0],+p[1],+p[2]),b=null,m=31,L=[];try{L=ASLFULL_FIRE_NB(p[0],+p[1],+p[2])||[];}catch(e){}L.forEach(function(n){var q=hexC(n.bd,n.col,n.row),g=Math.atan2(q.y-c.y,q.x-c.x)*180/Math.PI,x=Math.abs(((g-a)%360+540)%360-180);if(x<m){m=x;b=n;}});return b?String(b.bd)+':'+b.col+':'+b.row:null;}
+window.mfRubF=function(i,w,v){var G=RBG,f=G.falls[i];f[w]=ryRoll(v);if(!f.cd||!f.wd||f.done){ryDraw();return;}f.done=1;f.fall=f.cd+f.n>=7;if(f.fall){f.to=rubNb(f.k,f.wd);if(f.to){var t=clTer(f.to),n=f.to;f.ter=t;if(/Water|River|Canal|Lake|Pond/i.test(t))f.wat=1;else{f.had=/Rubble/.test(t);var b=rubBld(n),mx=b?rubMax(n):0,sm=b?rubMat(n):G.m;
+    if((S_LOS.fireHexes||{})[f.k]>=2||(S_LOS.fireHexes||{})[n]>=2)f.fire=1;if(!f.had)rubPut(n,0,sm);if(f.fire){if(!S_LOS.fireHexes)S_LOS.fireHexes={};S_LOS.fireHexes[n]=Math.max(2,S_LOS.fireHexes[n]||0);}
+    var g=[];if(wrAt(n)){obDel('w',n);g.push('鉄条網');}['setDc','setDcM','pillHexes','entHexes'].forEach(function(x){if((S_LOS[x]||{})[n]){delete S_LOS[x][n];g.push({setDc:'Set DC',pillHexes:'トーチカ',entHexes:'壕'}[x]);}});if(mnHas(n)||mnTbs(n).length){mnDel(n);g.push('地雷・TB');}rbSides().forEach(function(r){if(r.a===n){delete S_LOS.rbHexes[r.id];g.push('道路封鎖');}});if((S_LOS.wreckHexes||{})[n])f.wk=1;f.g=g.filter(Boolean);
+    if(b)rubFall0(n,mx);}}rubLos();}ryDraw();};
+function rubHTML(){var G=RBG;if(!G)return '';var L=ryHead('瓦礫(B24.1)','マルチ判定に戻る'),R='',fl=function(v){return v?'階 '+v:'地上';},mj={w:'木造',s:'石造'}[G.m];
+  L+='<div class="rmIt ij2Sum"><span class="rmTx"><span class="rmT">'+esc(mnNm(G.k))+'　'+esc(rubTn(clTer(G.k)))+'</span><span class="rmSub">'+esc(G.src.n||'')+(G.src.auto?'':'・原 DR が '+G.kia+'KIA')+'</span></span></div>';
+  if(!G.st&&!G.d1){L+=it('建物','石造は dr に +1',bt(G.m==='w','木造',"mfRubS('m','w')")+bt(G.m==='s','石造 +1',"mfRubS('m','s')"));if(G.max)L+=it('当たった階',G.src.rs?'地域射撃・OBA は当たった階から Random Selection(B24.11)':'攻撃した Location の階',Array.apply(null,{length:G.max+1}).map(function(x,i){return bt(G.lv===i,fl(i),"mfRubS('lv',"+i+")");}).join('')+(G.src.rs?bt(false,'🎲',"mfRubS('lv',-1)"):''));}
+  if(!G.src.auto){if(!G.d1)L+=it('<b class="mgNo">①</b> 瓦礫の dr','dr'+(G.m==='s'?' + 1(石造)':'')+' ≤ '+G.kia+' で瓦礫',ryD6(0,'mfRub1',G.kia-(G.m==='s'?1:0),null),'ij2W');
+    else L+=okBox(G.st!==1,G.st===1?'瓦礫になった: '+(G.lv?'階 '+G.lv+' から上':'ヘクス全体'):'瓦礫にならない','dr '+G.d1+(G.m==='s'?'+1='+(G.d1+1):'')+(G.st===1?' ≤ ':' > ')+G.kia+(G.st===1?'':'。同じ原 DR で、ふつうに攻撃の結果を出す(B24.11)'));}
+  else L+=okBox(false,'瓦礫になった: '+(G.lv?'階 '+G.lv+' から上':'ヘクス全体'),'Set DC の Final KIA(A23.71)');
+  if(G.st===1){if(G.lv){var d=G.max-G.lv;if(!G.d2)L+=it('<b class="mgNo">②</b> 建物全体の崩壊の dr','dr'+(d?' + '+d+'(上の階の数)':'')+' ≥ 6 でヘクス全体が瓦礫',ryD6(0,'mfRub2',null,6-d),'ij2W mcNeed');else L+=okBox(G.lv2!==0,G.lv2===0?'ヘクス全体が瓦礫になった':'下の階は残る','dr '+G.d2+(d?'+'+d+'='+(G.d2+d):''));}
+    if(!G.lv||G.d2){L+=hd2(esc(mnNm(G.k))+' にいた部隊','瓦礫になった階の、装甲のない物は全部除去(B24.11)')+rubVicH(-1);
+      if(!G.falls.length)R+='<div class="rmNote">瓦礫になった上の階がないので、隣へは落ちない(B24.12)。</div>';}}
+  G.falls.forEach(function(f,i){R+=hd2('落ちる瓦礫: '+esc(mnNm(f.k)),'色付き dr + '+f.n+'(瓦礫になった上の階の数)が 7 以上で落ちる。白 dr が方向(B24.12)');
+    if(!f.done){R+=it('<span style="color:#ff6a5a">色付き dr</span>','',ryD6(f.cd,'mfRubF('+i+",'cd',",null,7-f.n),'ij2W')+it('白 dr','1 はヘクスの座標の辺、2 から時計回り(B.8)',ryD6(f.wd,'mfRubF('+i+",'wd',",null,null),'ij2W');return;}
+    if(!f.fall){R+=okBox(true,'落ちない','色付き '+f.cd+'+'+f.n+'='+(f.cd+f.n));return;}if(!f.to){R+=okBox(false,'盤の外へ落ちた','方向 '+f.wd);return;}
+    R+=okBox(false,esc(mnNm(f.to))+' へ落ちた','色付き '+f.cd+'+'+f.n+'='+(f.cd+f.n)+'・方向 '+f.wd+'。'+(f.wat?'水の障害なので瓦礫は置かない(B24.121)':f.had?'もう瓦礫があるので地形は同じ(B24.2)':esc(rubTn(f.ter))+' → 瓦礫(B24.121)')+(f.g&&f.g.length?'。なくなった物: '+esc(f.g.join('・')):'')+(f.fire?'。Blaze になる(B24.6)':''));
+    R+=rubVicH(i);if(f.wk)R+='<div class="rmNote">残骸: AFV 以外の残骸は取り除く(手で、B24.121)。</div>';if(/Bridge/i.test(f.ter||''))R+='<div class="rmNote">橋は壊れず、上に瓦礫が乗る(B24.121)。</div>';});
+  if(G.st===1&&G.lv2!==0&&G.lv)R+='<div class="rmNote">上の階だけの瓦礫は、LOS の高さ(残った階 + 半レベル、B24.2)を手で見てください。</div>';
+  return '<div class="ij2Cols"><div>'+L+'</div><div>'+R+'</div></div>';}
+window.MF_RUB={html:rubHTML,svg:rubSvg,at:rubAt,sig:rubSig};
+/* 攻撃の結果に出す行。t=原 DR で出た IFT の結果 */
+function rubRow(k,lv,t,src){var m=/(\d+)KIA/.exec(t||'');if(!m||!rubBld(k))return '';return it('建物が瓦礫になるか','原 DR が '+m[0]+'。部隊の結果より先に dr(B24.11)',obBtn("mfRubOpen('"+k+"',"+(lv||0)+','+m[1]+','+JSON.stringify(src).replace(/"/g,'&quot;')+')','瓦礫の dr →'));}
+function rubGun(){var g=S.gun,gd=gunData(),ir=g.ift_result,th=g.th_result,B=hexOfPx(S_LOS.pxB);if(!gd||!ir||ir.type||ir.ci==null||!th||!th.hit||g.ife_mode||!B)return '';var a=g.ammoType;if(!(a==='HEAT'||a==='HE'&&parseFloat(gd.cal)>=70))return '';var at=(g.tgtType||gd.thType)==='area';return rubRow(dcHk(B),at?0:B.lv,cvLook(ir.dr,ir.ci),{n:(gd.lbl||'砲')+' '+a,rs:at?1:0});}
+/* ---- 軽対戦車兵器(SCW): 瓦礫(HEAT、B24.11)と道路封鎖(B29.5) ---- */
+function lwDrm(ch){var L=S.latw,d0=L.drm,w=latwData();L.drm=Object.assign({},d0,ch||{});try{return (L.drm.tem||0)+(latwHeightAdvActive(L)?1:0)+latwHindTotal()+((L.inBuilding&&w.backblast&&L.drm.backblast&&!L.drm.pinned)?2:0)+(w.id==='piat'&&L.piatLoneSMC?0:(L.drm.leader||0))+latwStatusDRM()+latwVehTgtDrm(w,L)+latwTgtSizeDrm(L);}finally{L.drm=d0;}}
+function lwHeat(){var w=latwData(),a=w&&(latwAmmo(w)||{});return !!(w&&w.scw&&(a.type||'HEAT')==='HEAT');}
+function rubLw(){var L=S.latw,w=latwData(),ir=L.ift_result,B=hexOfPx(S_LOS.pxB);if(!w||!lwHeat()||!ir||ir.type!=='IFT'||!B)return '';return rubRow(dcHk(B),B.lv,cvLook(ir.dr,iftR(ir.fp,7).ci),{n:w.lbl});}
+function lwRb(){var L=S.latw,w=latwData(),th=L.th_result,A=hexOfPx(S_LOS.pxA),B=hexOfPx(S_LOS.pxB);if(!w||!lwHeat()||!A||!B||L.tgtType!=='infantry')return '';var k=dcHk(B);if(IJ.rbD&&IJ.rbD.th===th&&IJ.rbD.t)return okBox(true,IJ.rbD.t);
+  var aim=IJ.rbAim===k&&(IJ.gx||{}).tem&&IJ.gx.tem.id==='wall'?'<div class="rmNote" style="color:#ffcc66">道路封鎖だけを狙っている(TEM +2)。上の歩兵への結果は使わない(C8.31)</div>':'';
+  return aim+rbSides().map(function(r){if(r.a!==k)return r.b===k?'<div class="rmNote">道路封鎖を撃つには、カウンターのある '+esc(mnNm(r.a))+' を狙う(B29.5)</div>':'';var nm='道路封鎖('+esc(mnNm(r.a))+(r.b?'–'+esc(mnNm(r.b)):'')+')';if(!rbCross(r,A))return it(nm,'LOS がこのヘクス辺を通らない(B29.5)','壊せない');
+    if(!th){return aslHeatTem(L.drm.temId)?'':it(nm,'歩兵が建物・壁などの TEM を受けていないので、道路封鎖だけを狙う(TEM +2、C8.31・B29.5)',bt(false,'道路封鎖を狙う',"mfRbAim()"));}
+    if(th.pfSelfHit)return '';var x=lwDrm({tem:2,temId:'wall',ffmo:false,ffnam:false,hazardous:false,tgtConc:false,tgtHIP:false,mfTb:0,ftTargetCarrier:0,elev:'same'})-lwDrm(),f=th.dr+(th.drm||0)+x,tx='TEM +2: '+th.dr+(th.drm+x?sg(th.drm+x):'')+'='+f+' 対 TH# '+th.thNum;if(!(th.thNum>0&&f<=th.thNum))return it(nm,tx,'外れ');
+    var ir=L.ift_result&&L.ift_result.type==='IFT'?L.ift_result:null,dud=L.ift_result&&L.ift_result.type==='DUD';if(dud)return it(nm,'不発','残る');var dr=ir?ir.dr:IJ.rbD&&IJ.rbD.th===th?IJ.rbD.dr:0,ch=!!th.isCH,ci=iftR((w.infantryBuilding||0)*(ch?2:1),7).ci;
+    if(!dr)return it(nm,'命中('+tx+')。IFT の DR(歩兵にも命中なら、先に ② を振って同じ DR を使う)',drRow(0,'mfRbDrL('),'ij2W');if(w.oneShot&&dr===12)return it(nm,'原 DR 12: 不発','残る');
+    var m=dr+(ch?-2:0),q=cvLook(m,ci);return it(nm,'命中('+tx+')。IFT DR '+m+(ch?'(CH −2)':'')+' → '+esc(q||'効果なし'),/KIA/.test(q)?obBtn("mfRbShL('"+r.id+"')",'取り除く'):'残る');}).join('');}
+window.mfRbDrL=function(v){IJ.rbD={th:S.latw.th_result,dr:v||2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6)};draw();};
+window.mfRbShL=function(id){obDel('r',id);IJ.rbD={th:S.latw.th_result,t:'道路封鎖を取り除いた(B29.5)'};btToast('道路封鎖を取り除いた');draw();};
+window.mfRbAim=function(){IJ.rbAim=dcHk(hexOfPx(S_LOS.pxB));mfIjGx('tem',{id:'wall',v:2});};
 function ccDraw(){var G=CCG;if(G.step===1)return ccSelHTML();if(G.kind==='inf')return '<div class="ij2Cols"><div>'+ccLeft()+'</div><div>'+ccRight()+'</div></div>';if(G.kind==='veh')return '<div class="ij2Cols"><div>'+cvLeft()+'</div><div>'+cvRight()+'</div></div>';return '<div class="ij2Cols"><div>'+vaLeft()+'</div><div>'+vaRight()+'</div></div>';}
 window.ccOddsT=function(c){var o=ccOdds(c);return o&&o.r+'/'+o.k;};window.ccDrm=ccDrm;window.vaCtx_t=vaCtx;
 window.MF_CC={afvs:function(n){return afvsOf(n);},g:function(){return CCG;},calc:function(s,k){return ccCalc(s,k);},res:function(s,k){return ccRes(s,k);},cv:function(){return ccvCtx();},pa:function(){return PAG;}};
@@ -53596,7 +53673,7 @@ function dcRight(){var D=DCG,h=dcStages();
       if(R.crew){h+=okBox(!R.crew.kia,'砲の操作班: '+esc(R.crew.rm.t||R.crew.r),'DR '+D.dr+' → '+R.crew.mod+(R.crew.sh?'(防盾 +2)':''));if(R.crew.kia){h+=it('砲の破壊 dr(30 FP の列、C11.6)','操作班が KIA で除去されたときだけ',ryD6(D.gdr||0,"mfDcDr('gdr',",null,null));var gr=dcGunDestroyRes(D.gdr);if(gr)h+=okBox(gr.type==='none',{destroy:'砲を破壊',malf:'砲は故障',none:'砲は影響なし'}[gr.type],'dr '+D.gdr+' → '+gr.r);}}
       if(D.way==='throw'){if(!D.dr2)h+=it('投げた兵士の Location への DR','+3'+(D.afph&&!D.opp?'・AFPh +1':'')+(D.cx?'・CX +1':'')+'・TEM '+sg(D.stem)+'(別の DR、A23.6)',[2,3,4,5,6,7,8,9,10,11,12].map(function(v){return bt(false,String(v),"mfDcDr('dr2',"+v+")",'min-width:30px');}).join('')+bt(false,'🎲',"mfDcDr('dr2',0)"),'ij2W');
         else if(R.self){h+=okBox(false,'投げた側: '+esc(R.self.rm.t||R.self.r),'DR '+D.dr2+' → '+R.self.mod);}}
-      h+=dcObst(R)+cvDcInf(R)+cvDcSelf(R);h+='<div class="rmNote">建物を瓦礫にする(B24.11)・Flame を起こす(B25.13)ことがある(A23.41)。DC を使った分隊は、DC が爆発するフェイズなら自分の FP でも撃てる(A23.2)。</div>';}
+      h+=(D.th&&D.dr&&!R.dud?rubRow(dcHk(D.th),D.th.lv,cvLook(D.dr,iftR(R.fp,7).ci),{n:'DC'}):'')+dcObst(R)+cvDcInf(R)+cvDcSelf(R);h+='<div class="rmNote">Flame を起こす(B25.13)ことがある(A23.41)。瓦礫になったら Flame は起きない(B24.6)。DC を使った分隊は、DC が爆発するフェイズなら自分の FP でも撃てる(A23.2)。</div>';}
     if(D.dr)h+=it('','',bt(false,'やり直し',"DCG.dr=0;DCG.dr2=0;DCG.gdr=0;ryDraw()"));
   }else{
     var vl=afvsOf(dcFoeNat());h+=hd2('<b class="mgNo">②</b> 目標の AFV','置いた・投げた面は、そのときの面のまま(A23.5)')+cvDcPick();
@@ -53915,7 +53992,7 @@ function obFfe(s,i){var m=s.m,h='';
   if(tg==='UNARM')h+='<div class="rmNote">IFT の車両の行(A7.308)。TEM は地図から。</div>';
   var hx=ASLFULL_OBA_HEXES(i);if(m.act==null||!hx[m.act])m.act=0;
   h+=hx.map(function(x){var hs=(m.hx&&m.hx[x.k])||{},tem=hs.tem!=null?hs.tem:x.tem,on=m.act===x.k,q=hs.res;
-    return '<div class="rmIt rmRow" style="'+(on?'border:1px solid #ffd24a;':'')+'cursor:pointer;min-height:0;padding-top:4px;padding-bottom:4px" onclick="event.stopPropagation();mfOb(\'ACTHEX\','+i+','+x.k+')"><span class="rmTx"><span class="rmT">'+(q?'✓ ':'')+esc(x.label)+(x.hex?' '+esc(x.hex):'')+' <small style="color:#9aa3ad">'+esc(x.terr||'地形不明')+'</small>'+(q?'　<span style="color:#ffd24a">'+(q.ch?'CH ':'')+q.orig+(q.tem?sg(q.tem):'')+(q.drm?sg(q.drm):'')+'='+q.fin+' → <b>'+esc(q.cell)+'</b></span>':'')+'</span>'+(q&&q.afv?'<span class="rmSub" style="color:#ff9966">'+esc(q.afv.t)+'</span>':'')+(q&&!q.afv&&x.bd!=null&&window.mfObMcB?mfObMcB(i,x):'')+(q?mnObB(i,x)+wrObB(i,x):'')+'</span><span class="rmBtns">TEM <b style="min-width:26px;text-align:center">'+(tem==null?'?':sg(tem))+(hs.tem!=null?'*':'')+'</b>'+bt(false,'−',"mfOb('TEMADJ',"+i+","+x.k+",-1)",'min-width:30px')+bt(false,'＋',"mfOb('TEMADJ',"+i+","+x.k+",1)",'min-width:30px')+bt(!!hs.f,'味方',"mfOb('FRIEND',"+i+","+x.k+")")+'</span></div>'+cvOb(i,x,q,s);}).join('');
+    return '<div class="rmIt rmRow" style="'+(on?'border:1px solid #ffd24a;':'')+'cursor:pointer;min-height:0;padding-top:4px;padding-bottom:4px" onclick="event.stopPropagation();mfOb(\'ACTHEX\','+i+','+x.k+')"><span class="rmTx"><span class="rmT">'+(q?'✓ ':'')+esc(x.label)+(x.hex?' '+esc(x.hex):'')+' <small style="color:#9aa3ad">'+esc(x.terr||'地形不明')+'</small>'+(q?'　<span style="color:#ffd24a">'+(q.ch?'CH ':'')+q.orig+(q.tem?sg(q.tem):'')+(q.drm?sg(q.drm):'')+'='+q.fin+' → <b>'+esc(q.cell)+'</b></span>':'')+'</span>'+(q&&q.afv?'<span class="rmSub" style="color:#ff9966">'+esc(q.afv.t)+'</span>':'')+(q&&!q.afv&&x.bd!=null&&window.mfObMcB?mfObMcB(i,x):'')+(q?mnObB(i,x)+wrObB(i,x)+rubOb(i,x):'')+'</span><span class="rmBtns">TEM <b style="min-width:26px;text-align:center">'+(tem==null?'?':sg(tem))+(hs.tem!=null?'*':'')+'</b>'+bt(false,'−',"mfOb('TEMADJ',"+i+","+x.k+",-1)",'min-width:30px')+bt(false,'＋',"mfOb('TEMADJ',"+i+","+x.k+",1)",'min-width:30px')+bt(!!hs.f,'味方',"mfOb('FRIEND',"+i+","+x.k+")")+'</span></div>'+cvOb(i,x,q,s);}).join('');
   var ah=hx[m.act];
   h+=it('赤 dr','選んだヘクス('+esc(ah?ah.label+(ah.hex?' '+ah.hex:''):'')+')を解決して次へ',ryD6(OBG.ir,"mfObIft('ir',"));h+=it('白 dr','',ryD6(OBG.iw,"mfObIft('iw',"));
   h+=it('','',bt(false,'結果を消す',"mfOb('HEXCLR',"+i+")"));
@@ -54786,7 +54863,7 @@ function ordHTML(sh,sa,sb,L){var a=hexOfPx(S_LOS.pxA),b=hexOfPx(S_LOS.pxB),isL=s
     R+=diceRows('ift');}
   else if(th&&th.hit&&smk)R+='<div class="rmNote">煙を置く: ヘクスメニューの「煙幕の配置」で種類を選んでください。</div>';
   R+=rollBtn(th&&th.hit&&!smk?'ift':'th','🎲 ダイスを振って判定',th&&th.hit&&!smk?'② を振る':'① 命中を振る');
-  R+=gAfterTK()+(isL?cvBack():'')+rfOrd(isL,false)+(isL?'':rbShot());if(!isL)R+=gAfter();
+  R+=gAfterTK()+(isL?cvBack():'')+(isL?rubLw():rubGun())+rfOrd(isL,false)+(isL?lwRb():rbShot());if(!isL)R+=gAfter();
   var M=isL?latwMoreHTML2():gunMoreHTML(sh);return [L,R+IJ.moreSum,M];}
 function diceRows(w){var isL=IJ.sh&&IJ.sh.k==='latw',G=isL?S.latw:S.gun,rk=w==='th'?'rd':'ift_rd',wk=w==='th'?'wd':'ift_wd';
   return it('<span style="color:#ff6a5a">赤</span>','',[1,2,3,4,5,6].map(function(v){return bt(G[rk]===v,String(v),"mfIjDie2('"+w+"','r',"+v+")",'min-width:38px');}).join(''))+it('白','',[1,2,3,4,5,6].map(function(v){return bt(G[wk]===v,String(v),"mfIjDie2('"+w+"','w',"+v+")",'min-width:38px');}).join(''));}
@@ -56290,7 +56367,7 @@ function GIST_SYNC(silent){if(nmNoGist()&&!nmFbOn()&&!GIST_CONFIGURED()){if(!sil
 }
 /* ---- フル版とのつなぎ(SK3 と状態の持ち方が違う所) ---- */
 /* 地図で同期するもの(両軍に見えるもの)。地雷・鉄条網・壕・トーチカは相手に見えない場合がある(A12.33・B28)ので相手へは送らず、引き継ぎ・バックアップだけに入れる */
-var NM_MAP_OBJ=['wreckHexes','smoke','buildingMarks','fireHexes','fireStamp','driftHexes','rbHexes','residFP','dropSw','vcCtl','tbHexes','wx'],NM_MAP_ARR=['smk2'],NM_MAP_FORT=['entHexes','mineHexes','mineInf','pillHexes','wireHexes','setDc','setDcM'];
+var NM_MAP_OBJ=['wreckHexes','smoke','buildingMarks','fireHexes','fireStamp','driftHexes','rbHexes','residFP','dropSw','vcCtl','tbHexes','wx','rubHex'],NM_MAP_ARR=['smk2'],NM_MAP_FORT=['entHexes','mineHexes','mineInf','pillHexes','wireHexes','setDc','setDcM'];
 function nmMapCp(v){return v==null?null:JSON.parse(JSON.stringify(v));}
 function nmMapGet(o){NM_MAP_OBJ.forEach(function(k){o[k]=S_LOS[k]||{};});NM_MAP_ARR.forEach(function(k){o[k]=S_LOS[k]||[];});return o;}
 function nmMapPut(m){NM_MAP_OBJ.forEach(function(k){S_LOS[k]=m[k]||{};});NM_MAP_ARR.forEach(function(k){S_LOS[k]=m[k]||[];});}
