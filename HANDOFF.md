@@ -3,7 +3,14 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-26 v600(ダルマ「実施」)で sample-ui65 を main に。次は sample-ui66 = 地雷に入った・出た時の知らせと除去(B28.4・B24.7、作業中)】** 内容: 危険移動 −2(A4.62)を OBA・DC・地雷に、FFE に入った部隊への攻撃(C1.51)、LF の砲(C10.24)。「実施」なら merge → 次は sample-ui66 = 地雷に入った・出た時の自動の知らせと除去(B28.4・B24.74)。確認 dev/t88.js(21)・t30・t34・t35・t52・t55〜t68・t72・t74〜t87。作り方 dev/a2_hz_glue.js+a2_build65.py。
+- **【2026-12-26 sample-ui66(v601、返事待ち) = 地雷(B28)の自動の知らせ・TB・除去(B24.74)】** 「実施」なら merge → 次は sample-ui67 = ほかの除去(鉄条網・炎・瓦礫・道路封鎖・Set DC、B24.7)と WP の FFE(C1.71)。確認 dev/t89.js(49)・t30・t34・t35・t52・t55〜t68・t72・t74〜t88。作り方 dev/a2_mn_glue.js+a2_build66.py。
+  - データ: mineHexes(前から)、S_LOS.mineInf[k]={at,kn}(NM_MAP_FORT=相手へは送らない)、S_LOS.tbHexes[k]=[[辺,辺|null,車両 id]](NM_MAP_OBJ=送る)。辺 0〜5 は mnDir。盤が 90°回った配置では 30°ずらす(mnB0)。
+  - 移動: LosMapClick の後に mnStep。出る攻撃は経路を 1 つ戻して(M.mn.rest に控え)M.atk.mn で止め、「移動を続ける」で入れ直して次は入る攻撃(B28.412)。mnLock より前へは戻せない。建物のヘクス辺(mnBldSide)・塹壕どうし・TB・階の上は攻撃なし。押している砲(M.gp)は知らせだけ。
+  - 突撃: 出る攻撃が済むまで動かない、入ったら画面を開く。潰走・降車は知らせだけ。オンラインは持ち主の画面に知らせ(MF_OPMV)。
+  - 除去: st.clr・st.tbp(部分 TB)・st.labm(Labor)。画面 RY.mode='clr'。CCPh から進める時に、DR がまだなら 1 回止める。
+  - OBA の画面に B28.62 のボタン(原 DR の KIA/K、Harassing を除く)。
+  - まだ(手で): 潰走の途中・CC からの離脱・Bypass(VBM)の地雷の攻撃、TB の臨機射撃 −1(B13.4212)、突撃で TB を 2 倍の MF で入る時、TB の一方通行(B6.43)、A-T を取り除く +1MF(B28.53)、ダミー(B28.47)、捜索での発見、Daisy Chain、Booby Trap、航空爆弾(B28.62)。
+- **【2026-12-26 v600(ダルマ「実施」)で sample-ui65 を main に。】** 内容: 危険移動 −2(A4.62)を OBA・DC・地雷に、FFE に入った部隊への攻撃(C1.51)、LF の砲(C10.24)。「実施」なら merge → 次は sample-ui66 = 地雷に入った・出た時の自動の知らせと除去(B28.4・B24.74)。確認 dev/t88.js(21)・t30・t34・t35・t52・t55〜t68・t72・t74〜t87。作り方 dev/a2_hz_glue.js+a2_build65.py。
   - cvHex の徒歩の行を、押した部隊(st.hz、PIN でない)と、ほかの部隊に分ける(hzFoot。rc.g=その編成だけ、rc.xg=その編成を除く)。オンラインで送る時は編成名の「相手」を取る。
   - FFE に入る(C1.51): 移動の小窓に feBar のボタン → 画面 RY.mode='fe'(FEG)。動いているものだけ(cvHex の O.only)。FFMO・FFNAM は MPh だけ、Assault Movement なら FFNAM なし。RtPh・APh・CCPh に入った時、壕から出た時などは出ない(手で)。WP は手で。
   - LF: 地図の砲が牽引状態なら S.gun.lfOn を自動で入れる(lfPrep、裏面の値は前からの g.lf)。芬 40 ItK/35-39・76 ItK/28 を足した。芬蘭軍の 20mm 4 種は裏面の口径がデータにないので手で。t85 の「Limbered は撃てない」は LF なので直した。
