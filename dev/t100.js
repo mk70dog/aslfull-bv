@@ -103,7 +103,7 @@ const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/
  // 地雷
  await AP('K2',8);await vs(3);await bg(0,1);await T(400);Q('地雷',await V(()=>{var M=MF_MVA();return M.atk&&M.atk.mn&&M.atk.mn.w;}),'in');await V(()=>{mfVAtk('go');mfVAtk('go');});await CM();await bg(0,1);Q('同じヘクスの次の辺では攻撃なし',await V(()=>!!MF_MVA().atk),false);
  // Armored Assault の限度
- g=null;await sv('K1',3);g=await G('GER',[['mmc',G4]],'K1');await vs(3);await V(g=>mfAaAdd(g),g);await V(()=>mfBpGo(0));Q('歩兵を先に離す',/離れる/.test(await toast()),true);await V(()=>mfVCancel());
+ g=null;await sv('K1',3);g=await G('GER',[['mmc',G4]],'K1');await vs(3);await V(g=>mfAaAdd(g),g);await V(()=>mfBpGo(0));Q('歩兵も一緒に Bypass(v617)',await V(()=>!!(MF_MVA().vbq&&MF_MVA().vbq.aib)),true);await V(()=>mfBpUn());await V(()=>mfVCancel());
  // 普通に出る
  await sv('K1',3);await vs(3);await bg(0,1);await V(()=>{S_LOS.mfVehicleCE=false;});await tap('J2');console.log(await bs(),await re(),await V(()=>MF_MVA().chk));
  console.log('結果 OK',ok,'NG',ng,'ERR',E.length,E.slice(0,6));await b.close();})();
