@@ -97,7 +97,7 @@ const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/
  // だめな所
  await sv('K1',3);await V(k=>{S_LOS.rubHex={[k]:{m:'w',lv:1}};},await K('K2'));await vs(3);await V(()=>mfBpGo(0));Q('瓦礫',/瓦礫/.test(await toast()),true);await V(()=>{S_LOS.rubHex={};});
  await V(k=>{S_LOS.fireHexes={[k]:2};},await K('K2'));await V(()=>mfBpGo(0));Q('火災',/火災/.test(await toast()),true);await V(()=>{S_LOS.fireHexes={};});await V(()=>mfVCancel());
- await VH('SOV','afv_t34_sv','K2',{vid:'vy',facing:3,st:{bp:{e:5,v:4}}});await vs(3);await V(()=>mfBpGo(0));z=await toast();Q('ほかの車両',/ほかの車両/.test(z)||z,true);await V(()=>mfVCancel());
+ await VH('SOV','afv_t34_sv','K2',{vid:'vy',facing:3,st:{bp:{e:5,v:4}}});await vs(3);await V(()=>mfBpGo(0));z=await toast();Q('ほかの車両',/Bypass 中の車両か残骸/.test(z)||z,true);await V(()=>mfVCancel());
  // 煙
  await sv('K1',3);await V(()=>{window.MF_SMKMF0=window.MF_SMKMF;window.MF_SMKMF=()=>1;});await vs(3);await V(()=>mfBpGo(0));Q('煙も 2 倍',await V(()=>MF_MVA().vbq.C.c),4);await V(()=>{window.MF_SMKMF=MF_SMKMF0;mfBpUn();mfVCancel();});
  // 地雷
