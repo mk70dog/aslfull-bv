@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-28 sample-ui81(v616、返事待ち) = A→B 以外の LOS と Bypass(D2.37・A4.34)】** 「実施」なら merge → 次は歩兵を連れた Bypass(Armored Assault、D9.31)。
+- **【2026-12-29 v616(ダルマ「実施」)で sample-ui81 を main に。】 A→B 以外の LOS と Bypass(D2.37・A4.34)。** 次は sample-ui82 = 歩兵を連れた Bypass(Armored Assault、D9.31)。
   - `MF_BL.los(a,b,ea,eb)`: ea・eb が Bypass 中なら CAFP・通った辺の頂点(歩兵は中心も)で測り、一番よく見える点の結果を返す。どちらも Bypass でなければ null(今までの計算)。
   - 使う所: 射撃班のほかのヘクス、隠蔽の得失(MF_CON の eyes・lose・cand)、Heat of Battle、見える範囲(起点に Bypass の車両を選べる)、行軍中の敵の LOS の線(車両・目印だけ。歩兵の部隊には今までも出ない)。
   - 隠蔽: Bypass 中の部隊・車両は隠蔽地形の外・開豁地の部分にいるものとして扱う(D2.38・A4.34)。
