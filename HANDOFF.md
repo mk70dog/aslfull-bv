@@ -3,7 +3,15 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-29 v619(ダルマ「実施」)で sample-ui84 を main に。】 WP(白リン)の NMC(A24.31)と火つけ(A24.32)、砲の煙を画面から置く(C8.5〜C8.6)。** 次は sample-ui85 = Dug-In AFV と、残骸への攻撃(D10.1)など「手で」の残り。
+- **【2026-12-29 sample-ui85(v620、返事待ち) = 壁・生垣の TEM と Wall Advantage(B9.3)、Hull Down(D4.2・D4.21・B9.36)】** 「実施」なら merge → 次は sample-ui86 = HD Maneuver(D4.22)と Dug-In AFV(D9.54)。その次は残骸への攻撃(D10.1)。
+  - 直した間違い: 今まで、ふつうの目標(Bypass 以外)の壁・生垣の TEM は自動で入っていなかった(v616 の記録の「自動の TEM は A から見た分」は誤り)。HD はまったく入っていなかった。壁のある盤 = 2・3・4・20・21・23。
+  - `wl_glue.js`。部隊・車両に `st.wa={k:ヘクス,m:1 自分で主張/0 必須}`。wlSync(Draw の前)が、必須の主張(B9.323)と条件をなくした時の取り消しをする。先に持った側が優先(B9.321)、同時なら手番でない側から。判定モードだけ。
+  - wlTm: 越えた辺・頂点・背骨、B9.33(高い所)、道路の切れ目(移動中だけ付かない)、撃つ側が WA なら付かない(射撃班は 1 人でも持たなければ付く)。losComputeApplyData の外側で tem・temId を入れる。
+  - HD: 砲(VTT)と LATW。HDQ → th_result.hdq。車体命中(赤 ≥ 白)は外れ、CH は砲塔(MF_HDL)。TEM +1 に減った壁は赤 −1。林などの中なら HD か TEM を選ぶ(mfHdSet)。ITT・ATT の同じヘクスの装甲のない車両も(wlHv)。撃つ車両が HD なら BMG 不可(D4.223)。
+  - 迫撃砲・OBA(B9.34): 石壁 +1、越えなくても付く。
+  - 手で: ATT で撃った装甲車両の HD(車体命中は外れ)、高さの違う 2 ヘクスの間の壁の Hillside Wall(B9.6)、Roadblock の TEM(B29.3)、ありえない命中(C3.6)、残留火力を壁の TEM で減らすこと(B9.31)、WA を主張できる時期(B9.322)の確認、StuPz IV の BMG。
+  - 検査 t108(31)、回帰 t30〜t107。
+- **【2026-12-29 v619(ダルマ「実施」)で sample-ui84 を main に。】 WP(白リン)の NMC(A24.31)と火つけ(A24.32)、砲の煙を画面から置く(C8.5〜C8.6)。** 次は sample-ui85 = 壁・生垣と Hull Down(Dug-In AFV の土台なので先に)。
   - `wp_glue.js`(WPG、RY.mode 'wp')。WP を置くと画面が開く。後からはヘクスメニューの煙の行「NMC・火」(mfWpId)。煙のカウンターに src(gren・gun・mtr・oba)、lv0、wf(火の DR の結果)を持つ。
   - NMC: TEM・CE は DR に負、CH と間接射撃の空中炸裂は TEM だけ正。手榴弾は MC の色付きの目 6 で CH(x.r6)。士気に引く形で計算し(mgCheck の wpOf)、表示・LLMC の士気は元に戻す(m.wpA)。CE でない CT の AFV は受けない、First Fire は動いている部隊だけ。
   - 「?」は距離に関係なく、敵の LOS なら失う(MF_CNW、lose の act.wp)。オンラインは rc.wp で相手に送る(乗員は相手側の画面で)。
