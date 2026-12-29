@@ -1,0 +1,36 @@
+import re
+p='/home/claude/aslfull-bv/index.html'; s=open(p,encoding='utf-8').read()
+def rep(a,b,n=1):
+    global s
+    c=s.count(a); assert c==n,(a[:130],c); s=s.replace(a,b)
+R=lambda f:open('/home/claude/work/a2/'+f,encoding='utf-8').read()
+rep("function ccDraw(){var G=CCG;",R('wp_glue.js')+"function ccDraw(){var G=CCG;")
+rep("else if(RY.mode==='kin')P.innerHTML=X+MF_KIN.html();","else if(RY.mode==='kin')P.innerHTML=X+MF_KIN.html();\n  else if(RY.mode==='wp')P.innerHTML=X+MF_WP.html();")
+# MC の計算: WP の修正は DR に足す(士気に引く形で計算し、表示は DR の修正に戻す)
+rep("mor=mgMor(x)-(window.MF_ENC?MF_ENC.mc(x):0),ld=","mor=mgMor(x)-(window.MF_ENC?MF_ENC.mc(x):0)-wpOf(x),ld=")
+rep("utype:x.kind==='crew'?'crew':x.kind};\n  return {m:m,ld:ld};}","utype:x.kind==='crew'?'crew':x.kind};if(MCG.wp)m.wpA=wpOf(x);\n  return {m:m,ld:ld};}")
+rep("{x.morPre=m.mor;var nat=x.nat","{x.morPre=m.mor+(m.wpA||0);var nat=x.nat")
+rep("function mgNeed(m,x){var r=mgNeed0(m,x);","function mgNeed(m,x){var r=mgNeed0(m,x);if(MCG&&MCG.wp){r.d+=m.wpA||0;r.t+='　WP の修正 '+(m.wpA?sg(m.wpA):'±0')+'(A24.31)';}")
+rep("' 士気 <b>'+(C.m.mor!=null?C.m.mor:'?')","' 士気 <b>'+(C.m.mor!=null?C.m.mor+(C.m.wpA||0):'?')")
+rep("window.mfMgDr=function(pid,dr){","window.mfMgDr=function(pid,dr,rd){")
+rep("  var C=mgCheck(x),sp=mgSplit(dr);C.m.rd=sp[0];C.m.wd=sp[1];","  if(MCG.wp)x.r6=rd===6?1:0;var C=mgCheck(x),sp=rd?[rd,dr-rd]:mgSplit(dr);C.m.rd=sp[0];C.m.wd=sp[1];")
+rep("x.res={dr:dr,mod:R.mod,st:R.st,ef:R.ef,ld:C.ld.cmd","var wA=C.m.wpA||0;x.res={dr:dr,mod:R.mod+wA,st:R.st,ef:R.ef,ld:C.ld.cmd")
+rep("mor:C.m.mor,lbl0:x.lbl}","mor:C.m.mor+wA,lbl0:x.lbl}")
+rep("' DR'+dr+'→'+R.mod+' 士気'+C.m.mor+' : '","' DR'+dr+'→'+(R.mod+wA)+' 士気'+(C.m.mor+wA)+' : '")
+rep("window.mfMgRoll=function(pid){mfMgDr(pid,mfDie()+mfDie());};","window.mfMgRoll=function(pid){var r=mfDie(),w=mfDie();mfMgDr(pid,r+w,r);};")
+rep("\"mfMgDr(\"+x.pid+\",\"+v+\")\",'min-width:34px');}).join(''),'ij2W');","\"mfMgDr(\"+x.pid+\",\"+v+\")\",'min-width:34px');}).join(''),'ij2W');if(G.wp&&G.wp.gr&&G.wp.n!==G.wp.c)h+=it('色付きの目が 6(CH)','WP 手榴弾: 修正は '+sg(G.wp.c)+'(A24.31)',[7,8,9,10,11,12].map(function(v){return bt(false,String(v),\"mfMgDr(\"+x.pid+\",\"+v+\",6)\",'min-width:34px');}).join(''),'ij2W');")
+# lkMc: rc.wp
+rep("function lkMc(h,sd,type,fire,fo){var mv=","function lkMc(h,sd,type,fire,fo){var _wp=fo&&fo.rc&&fo.rc.wp;if(_wp){fire=false;fo.mv=null;wpCnRc(h,sd,fo.rc);}var mv=")
+rep("if(type)mfMgSet('type',type);else mcDraw();return true;}\nwindow.mfMcFromB","if(_wp){MCG.wp=_wp;MCG.nt=MCG.nt.concat(wpNt(_wp));}if(type)mfMgSet('type',type);else mcDraw();return true;}\nwindow.mfMcFromB")
+# ? を失う(距離なし)
+rep("if(!w)return null;if(act.fire)return 'B: 撃った。'","if(act.wp)return 'WP の NMC。'+A[0].n+' から見える(A24.31)';if(!w)return null;if(act.fire)return 'B: 撃った。'")
+rep("if(u){if(!t)return 'H: 隠蔽地形の外で '","if(u){if(act.wp)return 'WP の NMC。'+A[0].n+' から見える(A24.31)';if(!t)return 'H: 隠蔽地形の外で '")
+rep("window.mfConC=function(id,a){","window.MF_CNW=function(e,h,sd){if(!ok()||sides().indexOf(sd)<0)return false;return hit(e,h,sd,{wp:1});};\nwindow.mfConC=function(id,a){")
+rep("function off(e,only){var sd=sideOf(e);if(!sd)return;","function off(e,only){var sd=sideOf(e);if(!sd)return;try{var _g=MF_MG.g();if(_g)_g.units.forEach(function(u){if(u.lk&&u.lk.g===e.grp&&(!only||only[String(u.lk.pid)]))u.conc=false;});}catch(z){}")
+# 煙を置く所
+rep("A.rebuild();RM.sub=null;if(S_LOS.pxA&&S_LOS.pxB){try{LosRunPixel();}catch(e){}}after();};\nwindow.mfRmSmkDel","var _w=t.wp?A.list()[A.list().length-1]:null;if(_w)_w.lv0=H.lv||0;A.rebuild();RM.sub=null;if(S_LOS.pxA&&S_LOS.pxB){try{LosRunPixel();}catch(e){}}after();if(_w)mfWpId(_w.id);};\nwindow.mfRmSmkDel")
+rep("T2('WP を置いたら、その Location のユニットは NMC(A24.31)、Dry/Very Dry なら火災の DR(A24.32)— アプリは扱わないので手で。')","T2('WP の NMC(A24.31)と火つけ(A24.32)は、ヘクスメニューの「煙幕の配置」の煙の行「NMC・火」。')")
+rep("WP を置いたら、その Location のユニットは NMC(A24.31)、Dry/Very Dry なら火災の DR(A24.32)— アプリは扱わないので手で。","WP を置くと、NMC(A24.31)と火つけ(A24.32)の画面が開く。後からは煙の行の「NMC・火」。")
+rep("else if(th&&th.hit&&smk)R+='<div class=\"rmNote\">煙を置く: ヘクスメニューの「煙幕の配置」で種類を選んでください。</div>';","else if(th&&th.hit&&smk)R+=wpGun();")
+s,n=re.subn(r'var APP_VERSION="ASLFULL-v0\.618"','var APP_VERSION="ASLFULL-v0.619"',s);assert n==1
+open(p,'w',encoding='utf-8').write(s)

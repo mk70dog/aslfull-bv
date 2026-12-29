@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const E=[];p.on('pageerror',x=>E.push('PAGE '+String(x).slice(0,300)));
 await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await p.waitForTimeout(6000);
 await p.evaluate(()=>{localStorage.setItem('aslfull_nmMode','judge');SSEL('BV131');});await p.waitForTimeout(2500);
-await p.evaluate(()=>{document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());});await p.waitForTimeout(1500);
+await p.evaluate(()=>{{S_LOS.scrollLeft=S_LOS.scrollTop=0;Draw();document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());};});await p.waitForTimeout(1500);
 const T=(t)=>p.waitForTimeout(t||700);const eh=()=>"(S_LOS.friendHexes||[]).concat(S_LOS.enemyHexes||[]).filter(x=>x.veh)[0]";
 const st=()=>p.evaluate(`(()=>{var e=${eh()};var bar=document.getElementById('mfMvBar'),sp=document.getElementById('mfStallPop');return JSON.stringify({at:e?[e.col,e.row,e.facing,e.tca]:null,st:e?e.st:null,ry:!!document.getElementById('mfRy'),bar:bar?bar.innerText.replace(/\\s+/g,' ').slice(0,160):null,pop:sp?sp.innerText.replace(/\\s+/g,' ').slice(0,160):null,toast:((document.getElementById('btToast')||{}).innerText||'').slice(0,100)});})()`);
 await p.evaluate(()=>mfRmOpen(566,292));await T(1200);await p.evaluate(()=>mfRmSub('veh'));await T(800);

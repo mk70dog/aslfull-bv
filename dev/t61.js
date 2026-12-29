@@ -1,7 +1,7 @@
 // v574 sample-ui39 ツールバー(偵察・移動)・表示タブ・下の帯
 const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/aslfull-bv/samples/';
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const E=[];p.on('pageerror',x=>E.push(String(x&&x.stack||x).slice(0,400)));p.on('console',m=>{if(/^(no|vw)/.test(m.text()))console.log('C',m.text());});const T=t=>p.waitForTimeout(t||800);
-const sc=async(id)=>{await p.evaluate((i)=>SSEL(i),id);await T(2500);await p.evaluate(()=>document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove()));};const toast=()=>p.evaluate(()=>(document.getElementById('btToast')||{}).textContent);
+const sc=async(id)=>{await p.evaluate((i)=>SSEL(i),id);await T(2500);await p.evaluate(()=>{S_LOS.scrollLeft=S_LOS.scrollTop=0;Draw();document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());});};const toast=()=>p.evaluate(()=>(document.getElementById('btToast')||{}).textContent);
 await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await T(5000);await p.evaluate(()=>localStorage.setItem('aslfull_nmMode','judge'));await sc('BV126');
 await p.evaluate(()=>{var mk=(n,l,c,r)=>{var s=nmGeFreeSlot();nmGeAddCore(s,n,'mmc',l);nmGeSync(s);nmSideList(nmSuSide(n)).push({boardId:'1',col:c,row:r,st:{},grp:s});};mk('GER','4-6-7[1]',28,5);mk('SOV','4-4-7[1]',30,6);mk('SOV','4-4-7[1]',27,8);S_LOS.friendHexes.push({boardId:'1',col:31,row:5,veh:'afv_pz4f1_ge',facing:1,ce:true,st:{}});saveState();Draw();});await T();
 await p.screenshot({path:OUT+'sample-ui39-1.png'});
