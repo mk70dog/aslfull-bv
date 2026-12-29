@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-30 sample-ui86(v621、返事待ち) = HD Maneuver(D4.22・D4.221)と Dug-In AFV(D9.54)】** 「実施」なら merge → 次は sample-ui87 = 残骸への攻撃(D10.1)と、ATT で撃った装甲車両の HD。
+- **【2026-12-30 v621(ダルマ「実施」)で sample-ui86 を main に。】 HD Maneuver(D4.22・D4.221)と Dug-In AFV(D9.54)。** 次は sample-ui87 = 残骸への攻撃(D10.1)と、ATT で撃った装甲車両の HD。
   - `hd_glue.js`。`st.hd={k:ヘクス,f:VCA,es:[HD の辺]}`。ヘクス・VCA が変わる、始動、Motion で消える(Draw の前)。`M.hdq`=dr 待ち、`M.hdE`=結果の後(停止して終えるだけ)。
   - 辺: ヘクス辺の全体が車両のヘクスより低い所だけ(hdSides)。崖・2 段の差は除く(D4.222)。Bypass 中はまたいだ辺と両隣。続いた辺を選ぶ(hdOpts)。
   - dr: ソ連の CT AFV +2、BU +1、装甲指揮官、配置中 −1。最終 1 以下 3 辺、2 は 2 辺、3 は 1 辺。
