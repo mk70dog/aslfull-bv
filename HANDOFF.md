@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-29 sample-ui84(v619、返事待ち) = WP(白リン)の NMC(A24.31)と火つけ(A24.32)、砲の煙を画面から置く(C8.5〜C8.6)】** 「実施」なら merge → 次は sample-ui85 = Dug-In AFV と、残骸への攻撃(D10.1)など「手で」の残り。
+- **【2026-12-29 v619(ダルマ「実施」)で sample-ui84 を main に。】 WP(白リン)の NMC(A24.31)と火つけ(A24.32)、砲の煙を画面から置く(C8.5〜C8.6)。** 次は sample-ui85 = Dug-In AFV と、残骸への攻撃(D10.1)など「手で」の残り。
   - `wp_glue.js`(WPG、RY.mode 'wp')。WP を置くと画面が開く。後からはヘクスメニューの煙の行「NMC・火」(mfWpId)。煙のカウンターに src(gren・gun・mtr・oba)、lv0、wf(火の DR の結果)を持つ。
   - NMC: TEM・CE は DR に負、CH と間接射撃の空中炸裂は TEM だけ正。手榴弾は MC の色付きの目 6 で CH(x.r6)。士気に引く形で計算し(mgCheck の wpOf)、表示・LLMC の士気は元に戻す(m.wpA)。CE でない CT の AFV は受けない、First Fire は動いている部隊だけ。
   - 「?」は距離に関係なく、敵の LOS なら失う(MF_CNW、lose の act.wp)。オンラインは rc.wp で相手に送る(乗員は相手側の画面で)。
