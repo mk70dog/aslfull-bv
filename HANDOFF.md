@@ -3,6 +3,13 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-29 sample-ui84(v619、返事待ち) = WP(白リン)の NMC(A24.31)と火つけ(A24.32)、砲の煙を画面から置く(C8.5〜C8.6)】** 「実施」なら merge → 次は sample-ui85 = Dug-In AFV と、残骸への攻撃(D10.1)など「手で」の残り。
+  - `wp_glue.js`(WPG、RY.mode 'wp')。WP を置くと画面が開く。後からはヘクスメニューの煙の行「NMC・火」(mfWpId)。煙のカウンターに src(gren・gun・mtr・oba)、lv0、wf(火の DR の結果)を持つ。
+  - NMC: TEM・CE は DR に負、CH と間接射撃の空中炸裂は TEM だけ正。手榴弾は MC の色付きの目 6 で CH(x.r6)。士気に引く形で計算し(mgCheck の wpOf)、表示・LLMC の士気は元に戻す(m.wpA)。CE でない CT の AFV は受けない、First Fire は動いている部隊だけ。
+  - 「?」は距離に関係なく、敵の LOS なら失う(MF_CNW、lose の act.wp)。オンラインは rc.wp で相手に送る(乗員は相手側の画面で)。
+  - 火: EC が Dry・Very Dry、置いた側の MPh に 1 回。建物 −2、Dry −1、要塞化 −1。OBA は特別な DR(C3.76)を使う。
+  - 手で: トーチカの中への CH(B30.34)、壁・塹壕の TEM は自動の値を直す、WP の OBA(独・ソのデータに弾種がない)、LATW の WP。
+  - 検査 t107(36)・t107b(5)、回帰 t30〜t106。t57・t61 の始めの位置の直しを dev に入れた。
 - **【2026-12-29 v618(ダルマ「実施」)で sample-ui83 を main に。】 1 回の IFT 攻撃を、同じヘクスの歩兵と Bypass 中の車両に(A7.308・A7.4・D2.37・D2.38・D.8B)。** 次は sample-ui84 =  WP(A24.31 の NMC・A24.32 の火つけ)。
   - ふつうの車両と歩兵の同時の結果は v594・v596 で済み。今回は Bypass で LOS の点と TEM が違う時。`xbAt(T,k,z)` が目標ごとに LOS・妨害・TEM を計算し、rfRes の行(車両・徒歩・乗客・乗員)に入れる。LOS が通らない目標は「当たらない」。
   - 小火器・車載機銃・IFE・砲の ITT と ATT。OBA・DC の表(cvHex)と FFE に入った部隊(feHTML)も、Bypass 中なら有利な TEM なし(空中炸裂の −1 は残る)。
