@@ -1,0 +1,34 @@
+// v591 sample-ui56 撤退・浸透・不意打ちの撤退(A11.2・A11.21・A11.22・A11.41・A11.16)、A33 の K4 の例
+const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/aslfull-bv/samples/';
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:1180,height:820}})).newPage();const E=[];p.on('pageerror',x=>E.push(String(x&&x.stack||x).slice(0,500)));p.on('console',m=>{const t=m.text();if(/^(pw|enc|lk|cc|grpStack|flBar|vck|ujList|mg|mc|sq)/.test(t))E.push('log '+t.slice(0,300));});let ok=0,ng=0;
+ const Q=(n,v,x)=>{const g=JSON.stringify(v)===JSON.stringify(x);g?ok++:ng++;console.log(g?'ok':'NG',n,g?'':JSON.stringify(v)+' ≠ '+JSON.stringify(x));},V=(f,a)=>p.evaluate(f,a),T=t=>p.waitForTimeout(t||500),shot=n=>p.screenshot({path:OUT+n+'.png'});
+ await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await T(5000);await V(()=>{localStorage.setItem('aslfull_nmMode','judge');localStorage.setItem('aslfull_mmhint','1');SSEL('BV126');});await T(2500);
+ await V(async()=>{document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());NAVTAB('los');await Promise.all(S_LOS.boards.map(b=>losLoadBoard(b.id)));window.HN=n=>{var c=losHexNameToColRow(n);return {bd:'1',col:c.col,row:c.row,lv:0};};window.E1=g=>['f','e'].map(s=>nmSideList(s)).flat().filter(x=>x.grp===g)[0];window.AT=(n,x)=>nmSideList(nmSuSide(n)).filter(e=>{var h=HN(x);return e.grp&&e.col===h.col&&e.row===h.row;}).map(e=>nmGeList(e.grp).items.map(i=>i.kind+':'+i.label).join('+')).join('/');});
+ const ph=x=>V(x=>{S.turn.phase=x;},x);
+ const G=(nat,L,hex,x)=>V(([nat,L,hex,x])=>{var h=HN(hex),s=nmGeFreeSlot();L.forEach(u=>nmGeAddCore(s,nat,u[0],u[1]));nmGeSync(s);nmGeList(s).items.forEach(q=>Object.assign(q,x||{}));nmStSave(s);var e={boardId:S_LOS.boards[0].id,col:h.col,row:h.row,st:{},grp:s};MF_FL.put(e,0);nmSideList(nmSuSide(nat)).push(e);saveState();Draw();return s;},[nat,L,hex,x]);
+ const una=(n,ty,l,hex)=>V(([n,ty,l,hex])=>{var h=HN(hex);var r=MF_PW.rec({n:n,ty:ty,l:l,us:{sq:3,hs:2,smc:1}[ty],vp:ty==='sq'?2:ty==='hs'?1:3,c:n==='GER'?'SOV':'GER',h:[h.bd,h.col,h.row,0],s:'free'});return r.id;},[n,ty,l,hex]);
+ const pris=(n,ty,l,hex,g,i)=>V(([n,ty,l,hex,g,i])=>{var h=HN(hex),x=nmGeList(g).items[i||0];return MF_PW.rec({n:n,ty:ty,l:l,us:{sq:3,hs:2,smc:1}[ty],vp:ty==='sq'?2:ty==='hs'?1:3,c:n==='GER'?'SOV':'GER',h:[h.bd,h.col,h.row,0],s:'pris',g:String(g),gp:x.pid,gl:x.label}).id;},[n,ty,l,hex,g,i]);
+ const R=id=>V(id=>{var r=MF_VC.st().p[id];return r&&[r.s,r.us,r.vp,r.mel||0,r.es?1:0];},id);
+ const cc=(hex,n)=>V(([hex,n])=>MF_LKCC(HN(hex),nmSuSide(n)),[hex,n]);const C=f=>V(f),close=()=>V(()=>mfRyClose());
+ await ph('ccph');
+
+ const W=()=>V(()=>{MF_PW.all().forEach(r=>{r.s='gone';});['f','e'].forEach(s=>nmSideList(s).splice(0));S_LOS.wreckHexes={};if(S.savedGroups)S.savedGroups[S.scen.sel]={};mfPwX();try{mfMcClose();mfRyClose();}catch(e){}Draw();}).then(()=>T(900));
+ const VH=(n,id,hex,x)=>V(([n,id,hex,x])=>{var h=HN(hex);nmSideList(nmSuSide(n)).push(Object.assign({boardId:'1',col:h.col,row:h.row,veh:id,gun:null,tca:null,facing:0,grp:null,ce:false,st:{}},x||{}));Draw();},[n,id,hex,x]);
+ const st=()=>V(()=>({t:CCG.sq.turn,m:CCG.sq.m,ap:!!CCG.applied,n:CCG.log.length})),cv=(ix,d,x2)=>V(([ix,d,x2])=>{mfSqM('cv');var s=CCG.sq.turn,L=s==='A'?CCG.A:CCG.D;ix.forEach(i=>mfSqCv('u',L[i].pid));mfSqCvDr(d,x2);},[ix,d,x2]),log=()=>V(()=>CCG.log.slice(-1)[0]);
+
+ const mel=v=>V(v=>mfCcMel(v),v===undefined?1:v),tx=()=>V(()=>document.getElementById('mfRy').innerText.replace(/\s+/g,' ')),nb=()=>V(()=>MF_WDT.g().nb.map(n=>losHexNameFromColRow(n.col,n.row))),tap=x=>V(x=>MF_WDT.tap(HN(x)),x);
+ // 1. ルールブックの例(A33 の K4): 混戦、独 4-6-7+8-1(撤退)、ソ連 4-4-7・5-2-7
+ const R2=await V(()=>UNITS.SOV.mmc.filter(u=>/^5-2-7/.test(u.lbl)).map(u=>u.lbl)[0]);console.log(R2);
+ await G('GER',[['mmc','4-6-7[1]'],['smc','8-1']],'E5');const s1=await G('SOV',[['mmc','4-4-7[1]'],['mmc',R2]],'E5');await cc('E5','GER');await T();Q('最初の白兵戦では撤退の札がない',/撤退 /.test((await tx()).split('防御側')[0]),false);await mel();await T();
+ await V(()=>{mfCcPair('A',CCG.A[1].pid,CCG.A[0].pid);mfCcWd(CCG.A[1].pid);});Q('撤退する指揮官は別の組',await V(()=>ccG_t('A').length),2);await shot('sample-ui56-1');
+ await V(()=>{var g=CCG;g.atk.A=[{a:[g.A[0].pid],t:[g.D[0].pid],dr:0,cr:null,o:{}}];g.atk.D=[{a:g.D.map(x=>x.pid),t:g.A.map(x=>x.pid),dr:0,cr:null,o:{}}];ryDraw();});await T();const a1=await tx();console.log((a1.match(/FP \d+ 対 \d+ → \S+/g)||[]).join('|'),(a1.match(/目標ごとに.{60}/)||[''])[0]);
+ Q('独 4 対 4・ソ連 9 対 5 = 3:2(ルールの例)',a1.match(/FP \d+ 対 \d+ → \S+/g),['FP 4 対 4 → 1:1','FP 9 対 5 → 3:2']);Q('指揮官だけ −1',/8-1 -1\(撤退 −2・残る味方 \+1\)/.test(a1),true);
+ await V(()=>{S.turn.half=nmSuSide(curScen().atk)===nmSuSide('GER')?0:1;mfCcDr('A',0,12);});await T();Q('原 DR12: 攻撃された 4-4-7 は浸透できる',/浸透\(A11.22\).*4-4-7/.test(await tx()),true);await shot('sample-ui56-2');
+ await V(()=>{mfCcInf('A',0,CCG.D[0].pid);});await T();const a2=await tx();console.log((a2.match(/FP \d+ 対 \d+ → \S+/g)||[]).join('|'));Q('離れた分は攻撃できない: 5 対 5 = 1:1',(a2.match(/FP \d+ 対 \d+ → \S+/g)||[])[1],'FP 5 対 5 → 1:1');
+ await V(()=>{mfCcDr('D',0,6);mfCcApply();});await T();Q('DR6: 指揮官だけ損耗(ルールの例)',await V(()=>[CCG.A[0].log.length,!!CCG.A[1].needWound,CCG.A[1].wd]),[0,true,false]);await V(()=>mfCcWound(CCG.A[1].pid,5));await T();Q('負傷 dr5 で除去',await V(()=>!!CCG.A[1].gone),true);Q('4-4-7 が離れる',await V(()=>CCG.out.map(x=>x.lbl)),['4-4-7[1]']);await shot('sample-ui56-3');
+ // 行き先: 既知の敵のヘクスは不可・「?」なら除去・地図で動く
+ await G('GER',[['mmc','4-6-7[1]']],'E4');const cq=await G('GER',[['mmc','4-6-7[1]']],'E6',{conc:true});await V(()=>mfWdGo([CCG.out[0].pid]));await T();const L=await nb();console.log(L.join());Q('既知の敵のいる E4 は出ない・「?」の E6 は出る',[L.includes('E4'),L.includes('E6')],[false,true]);await shot('sample-ui56-4');const to=L.filter(x=>x!=='E6')[0];
+ await V(()=>MF_AV.m().sd);await V(()=>mfWdX());await G('SOV',Array.from({length:6},()=>['mmc','4-4-7[1]']),to);const q=()=>V(to=>{var M=MF_AV.m(),h=HN(to),r=M.av[h.bd+':'+h.col+':'+h.row];return [r.c,r.k];},to);
+ await V(()=>{CCG.out[0].cx=true;mfWdGo([CCG.out[0].pid]);});await T();const n1=await q();console.log(to,n1);Q('離れる: CX なら入れない(A11.21・A4.72)',n1[1],'no');await tap(to);await T();Q('動かない',await V(()=>!!CCG.out[0].to),false);await V(()=>mfWdX());
+ await V(()=>{CCG.out[0].cx=false;mfWdGo([CCG.out[0].pid]);});await T();Q('CX になる',(await q())[1],'cx');await shot('04');await tap(to);await T();Q('離れて CX が付く',await V(to=>{var h=HN(to);return [!!CCG.out[0].to,!!CCG.out[0].cx,nmSideList(nmSuSide('SOV')).filter(e=>e.col===h.col&&e.row===h.row).map(e=>nmGeList(e.grp).items.filter(x=>x.cx).length).reduce((a,b)=>a+b,0)];},to),[true,true,1]);
+ console.log('結果 OK',ok,'NG',ng,'ERR',E.length,E.slice(0,4));await b.close();})();
