@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-30 sample-ui92(v627、返事待ち) = 命中まわりの残り】** 「実施」なら merge → 次は sample-ui93 = CH の残り(同じ Location の目標から無作為に 1 つ C3.74、ATT の CH の Location)と、砲・AFV のスタック超過の修正(A5.12・A5.131)の確認。
+- **【2026-12-30 v627(ダルマ「実施」)で sample-ui92 を main に。】 命中まわりの残り。** 次は sample-ui93 = CH の残り(同じ Location の目標から無作為に 1 つ C3.74、ATT の CH の Location)と、砲・AFV のスタック超過の修正(A5.12・A5.131)の確認。
   - `dev/a2_hi_glue.js`・`dev/a2_build92.py`。TH の後 `MF_HISUB` が `th.subP`(imp・only・itt)を立て、`mfHiSub(dr)` で決める。場所は `th.locOv`(`MF_HDL` が見る)、面と AF は `MF_HILOC`。複数命中 `IJ.mh`・`mfHiMh`、過積載 `IJ.ov`・`mfHiOv`、★T は `HI_PART`・`MF_PART`(マーダー II・III H、PzJg I、sIG IB、PzA II)。
   - 見つけて直した前からの間違い: 原 DR 2 で命中すれば VTT・ATT はいつも CH(正しくは、一番低い目だけで命中する時は次の dr 1 だけ、C3.7)、歩兵目標で原 DR 2 の追加の dr がなかった、ありえない命中・複数命中・A5.132 がなかった。
   - 手: CH で同じ Location に目標が 2 つ以上いる時の選び方(C3.74)、★T の車両への小火器・機関銃の IFT。旧タブは前のまま(判定パネルだけ)。
