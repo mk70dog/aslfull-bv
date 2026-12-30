@@ -8425,7 +8425,7 @@ var APP_VERSION_HIST_v11243="ASLSK3M-v11.243";
 var APP_VERSION_HIST_v11244="ASLSK3M-v11.244";
 var APP_VERSION_HIST_v11245="ASLSK3M-v11.245";
 var APP_VERSION_HIST_v11246="ASLSK3M-v11.246";
-var APP_VERSION="ASLFULL-v0.622"; // v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊から(sample-ui22)。 v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* を移植)と地図の自軍・敵軍のカウンター(sample-ui21)。v555 は sample-ui20 で使用(未取り込み)
+var APP_VERSION="ASLFULL-v0.623"; // v557(2026-12-13 ダルマ「実施」): スポット判定の撃つ側・目標を部隊から(sample-ui22)。 v556(2026-12-13 ダルマ「実施」): A-1 部隊の準備(SK3 の nmSu* を移植)と地図の自軍・敵軍のカウンター(sample-ui21)。v555 は sample-ui20 で使用(未取り込み)
  // v554: (ダルマ指摘「パネルのデザインが SK3 とあっていない」→ SK3 を実測して作り直し: 射撃は指示カードの上の 1 行(攻撃 ▶ 合計→列/DRM ▶ 目標 ▶ 結果の見込み ▶ 🎲射撃/取消)、確認の画面なし、結果は SK3 の結果カード(ダイス・国籍の絵・ユニットごと)、分割はカードの中、ボタンは SK3 の btBtn、LOS の結果カードは出さない) 対戦 ② 射撃パネル(地図の上で判定 → 目標に反映、両軍とも)・指示カードに状態・中身を直す・DC・Set DC・Low Crawl・Opportunity Fire・分割・白兵戦。対戦の処理のポップアップを SK3 の見た目に。対戦中はスポット判定を自動で開かない。 v553: ⑥ 対戦モードの土台(SK3 の準備のポップアップ・下のバー・指示カード・対戦メニュー。進行と判定はフル版の対戦 S.solo)。BV126 を対戦に足す(OB の範囲に置く・「?」)。 v552: マルチ判定 OBA(C1。接触・維持・札・AR→SR→FFE・誤差・FFE の解決。判定は旧 OBA と同じ S.oba を使い、目印は地図をタップ)を新しい画面で。ボグ・煙幕の 🎲 が効かなかった不具合を直す。 v551: マルチ判定 ボグ判定・ボグ解消(D8.21・D8.3・B23.41)・人力移動(C10.3)・煙幕を置く(歩兵の煙幕手榴弾 A24.1・車両の煙幕装置 D13・車両の煙幕手榴弾 D13.35)を新しい画面で。 v550: マルチ判定 爆薬(置く・投げる A23.6・爆発・AFV への Position DR)を新しい画面で。インラインのボタンからマルチ判定の状態が見えなかった不具合(v546〜v549)を直す(ダルマ「実施」)。 v549: マルチ判定 白兵戦(SK3 と同じ部隊分け: 組み分け・複数の攻撃・不意打ち→攻撃→反映。歩兵が車両を・車両が歩兵を)・PAATC・車両が相手の AFV のヘクスへ(D2.6)を新しい画面で。潰走に敵ユニット選択・砲/車両の向き(CA)・LOS 妨害マーカー・手で引く経路(SK3 と再照合。ダルマ「実施」)。 v548: マルチ判定 潰走・阻止を新しい画面で(SK3 と同じ地図の流れ: 潰走ヘクス→敵を置く→行き先の番号・匍匐・阻止の赤→経路→阻止の NMC。経路は対戦の潰走と同じ計算 ASLFULL_RT_API、A10.5〜A10.533。ダルマ「実施」)。 v547: マルチ判定 回復・修理・回収を新しい画面で(回復は SK3 と同じ部隊でまとめて判定。指揮官回復・自己回復を自動で選ぶ(A10.6・A10.63・A18.11)・原DR12 の損耗・指揮官誕生。修理は SW・砲・車両の主砲/機銃・Shock/UK、回収は CX・夜。ダルマ「実施」)。 v546: マルチ判定 MC・PTC を新しい画面で(SK3 と同じ部隊でまとめて判定。指揮官が先・指揮修正は自動・LLMC/LLTC・ELR はシナリオから。1 ユニットずつ・クラス低下・損耗も。スポット判定の結果から B のユニットで開く。ダルマ「実施」)。 v545: マルチ判定のボード(SK3 v1351 の nmHq と同じ形・実測値。フル版のタイル: OBA・煙幕を置く・回収・カウンターを足し、車両が目標の AFV へは外した。射撃の 4 つはスポット判定、ほかは作り直すまで旧タブ。ダルマ「実施」)。 v544: スポット判定の軽対戦車兵器を作り込み(旧軽対戦車兵器タブの設定を全部・画面は新規。目標の種類 歩兵/砲/車両・PF チェック・撃つ側・目標・付随攻撃/NTC)。地図の高さが軽対戦車兵器の計算に入っていなかったのを直した(ダルマ「実施」)。 v543: スポット判定の砲・車両の主砲・車載機銃を作り込み(旧砲撃/装甲戦闘車両タブの設定を全部・画面は新規。使える項目は旧タブの画面から判定。特別な判定=始動・煙幕の展張・Motion Status Attempt、結果のあとの Possible Shock の NTC・CE 乗員への付随攻撃。ダルマ「わかりやすく 使いやすく 実施」)。 v542: スポット判定の目標の地形・LOS の妨害をタイルでまとめて操作(合計を見出しに・自動に戻す)・「その他の修正」は右の列のボタンで開き全幅に・撃つ側と目標を左右 2 列(ダルマ「実施」)。 v541: スポット判定の歩兵・SW の射撃を作り込み(旧射撃タブでできた設定を全部、画面は新規。旧タブへのリンクは外した。ROF の続き・残留 FP 攻撃も。ROF の続きの隣接 PBF・同ヘクス TPBF を A7.21 どおりに。ダルマ「実施」)。 v540: スポット判定 ③-2(車両の主砲・機銃・砲・軽対戦車兵器。砲撃/装甲戦闘車両/軽対戦車兵器タブの計算をそのまま使う。向きは車体・砲塔、命中の場所は C3.9。ダルマ「実施」)。 v539: スポット判定(③-1 歩兵・SW の射撃。フル版の射撃タブの計算をそのまま使う)・カウンター配置(ダルマ「実施」、DRM は B)。 v538: ヘクスメニュー(長押し/右クリック。LOS・移動・残骸・煙幕は種類から(A24)・火災・マーク・情報。ダルマ「実施」)。 v537: メインマップ中心の画面(SK3 v1351 のツールバー・ステータスバー・メインメニューを移植。旧タブは右の「旧タブ」から。ダルマ「実施」)。 v536: 白兵戦の攻撃を分ける(A11.12: ATTACKER が先に宣言、ユニットは 1 回だけ)・SMC の単独攻撃(A11.14)・Infiltration は攻撃ごと(A11.22)。 v535: Set DC(A23.7: 全 MF・Hazardous Movement −2・dr ≤ US#。後のプレイヤーターンの射撃フェイズに 6 ヘクス以内・LOS・2 ヘクス以上・NTC で起爆、36 FP −3・TEM なし)。 v534: アプリが Opportunity Fire を指定する(A7.25: PFPh の最後に、撃たず・動かない部隊)。アプリの見込みで Opportunity Firer は AFPh の半減・Assault Fire なし(A7.24・A7.36)。 v533: 潰走のときに姿を見せる隠蔽の部隊をユニットごとに選ぶ(A10.533・A12.11、残りは ? のまま)。アプリも必要なユニットだけ見せる。 v532: DC を上下の階の Location にも置く(階段で上・下の階は 1 MF、上の階からは同じ建物の隣のヘクスの同じ階。置く階が 2 つ以上ならあなたが選ぶ)。 v531: アプリが DC を置くために敵の隣まで動く(A23.3、置く MF は隣に着いた残りの MF で払う・急速歩移動も使う・目標は ? の中身を見ずに選ぶ)。 v530: 潰走などは Known の敵だけ(A10.533)・隠蔽の敵の Location への潰走は押し戻し(A12.15)・隠蔽の部隊は潰走の時に姿を見せられる・アプリは ? の中身を見ずに目標を選ぶ(A12.11、OB でいちばん多い分隊 1 個とみなす)。 v525〜v529: ダルマ提供の版。 v524: iPad 横のカウンター 45px・編成ボタン 45×45・選択中の状態ボタンを正方形・軽対戦車兵器 45px・UPDATE のポップアップ・MAP の選択枠・編成の登録でポップアップなし。 v523: 英雄の −1 は Normal Range のときだけ(A15.24)。 v522: 射撃相手の移動と ASL 射撃方法を 1 列 4 ボタンに。 v521: アプリのアイコンを Squad Leader の箱絵に。 v520: SS の部隊のカウンターを実物と同じ独軍の色(SS の印つき)に。 v519: 国名「フィンランド軍」を「芬蘭軍」に、ASLAKEX の呼び名を ASL_SK3_EX に。 v518: iPad の画面の余白・タブ・ターン表(高さ 80)を ASL_SK3_EX v260 に合わせる。 v517: 最上部の画像を差し替え(EN・JA・LOG・UPDATE・FULL、OUTPUT に14セグ表示)、電子パネルの縦幅・文字14px・余白6px、同じ3連ボタンの電子パネルを統合、3連ボタンの行を固定、JUDGE の右を ROLL DICE、最下部のボタンを非表示、iPad 横の判定を修正。 v516: iPad 横でも MAP タブのツールバーを常時表示。 v515: 空の枠を隠す、余白を 6px にそろえる。 v514: ターン表の右の画像でシナリオの日本語訳カードへ。 v513: en/ja に緑のランプ、ターン表のフォルダー画像でシナリオカードを開く。 v512: 最上部の画像を差し替え、log・en・ja・MEMORY スイッチ(最新版に更新)を押せるように。 v511: iPad 横でもメインタブとフェイズのボタンを固定、固定の top を env() で直接。 v510: ステータスバーの分だけ下げる(帯で塞ぐ)・シナリオカードの閉じる・タブを移ったら最上部へ。 v509: 臨機射撃以外の目標車両の移動は「Motion +2」、最下部に「最新版に更新」。 v508: iPad 横で Elite と未熟な乗員のカードを横 1 列に。 v507: フォルダー画像をターン表の左端に、捕捉を目標・砲・車両の変更でリセット。 v506: ヘッダーの LOG・EN・AUTO・HELP を非表示。 v505: 車両煙幕展張判定・自車の車両ステータスを折りたたみ式に、車両・砲のカウンターのボタンをカウンターの幅に、名前の色と選択表示。 v504: ターン表の右端のフォルダー画像を枠の縦幅いっぱいに。 v503: ターン表の右端に選んでいるシナリオのフォルダーの画像。 v502: iPad 縦のターン表のマスを 24×24 に。 v501: iPad 縦の 7 セグ表示の縦を 28 に(カウンタータブの国ごとの合計もパネルごと 28)。 v500: iPad 縦の 7 セグ表示の縦を 32 に。 v499: 砲撃タブの射撃ユニットの位置(林/建物)を見やすく。 v498: デジタルパネルの横幅を均等に。 v497: 折りたたみの見出しで用語の文字が離れる不具合(Terrain & DRM など)。 v496: 保存の見出しの字の大きさ・積み重ねの超過のデザイン・デジタルパネルを自動縮小で 1 列。 v495: iPad 縦のテンキー 6×2(32×32)・デジタルパネルの自動折り返しと高さそろえ。 v494: 射撃タブの左右を同じ幅・車両と砲のチップを VASL のカウンターに。 v493: カウンタータブの決め方を隠す・選択中の説明を折りたたみ・設定は初めオフ。 v492: 全タブの縦幅 40 のボタンを 32 に。 v491: メインタブのボタンの縦幅を 32 に。 v490: 射撃タブ(iPad 縦)の選択中のユニットのボタンをカウンターの幅に。 v489: 射撃タブ(iPad 縦)の選択中の状態ボタンを 32×32 で固定。 v488: 全タブのユニット・SW のチップを VASL のカウンター画像に(SVG から 4 倍で描き直し)。 v487: 射撃タブ(iPad 縦)のレンジのテンキー 3×4・選択中を 1 列・FP とレンジの表示を 2 桁。 v486: Field Promotion の士気(Morale Level、Fanatic +1)と Fanatic の指揮官(A10.8・A18.2)。 v485: Opportunity Fire(A7.25)・Field Promotion(A18.11)。 v484: 英雄の FP・DRM(A15.24)、アプリの DC 設置(A23.3)。 v483: ダミー(A12.11)。 v482: 隠蔽(A12)の取得・喪失・発見。 v481: Heat of Battle(A15)の自動化と狂乱(A15.4)。 v480: DC(A23)の設置・起爆・投げる。 v479: 射撃タブの過積載・負傷した SMC(A17)・射撃タブの選択中の表示。 v478: 先攻をダイスで決める(シナリオ B)。 v477: FT のある射撃の自動判定(エリート・目標の FT 数)。 v476: LLMC/LLTC(A10.2)を自動で。 v475: 対戦モードの条文チェック(範囲外・A4.14・A10.4・A8.1・士気値・Control・Fanatic・工場)。 v474: 狙撃兵の画面の説明・マップを見る・盤の外の目標(A14.21)・射撃パネル中のお知らせを後回し。 v473: あなたの射撃をマップだけで完結(射撃パネル)。 v472: 過積載の反映もれ(アプリの移動計画・潰走・射撃タブ)。 v471: 過積載の攻撃 +1・防御 −1 DRM(A5.12・A5.131)。 v470: 過積載の Location に入る +MF(A5.11)。 v469: あなたの突撃・白兵戦の条文チェック。 v468: あなたの部隊の潰走に A10.4〜A10.53 を掛けた。 v467: 撃つを押したとき、撃てる敵へ LOS OK の線を出す。 v466: 対戦中の MAP タブでツールバーと帯を常時表示(iPad 縦)。 v465: アプリの部隊をあなたが撃たせられた不具合を修正。 v464: 対戦中の MAP タブではメインタブを固定しない(iPad 縦)。 v463: 合流ボタンを LOS の右に(下のまとめるは外す)。 v462: 対戦中のポップアップを日本語の文に・CLR で選択を全解除・分割をポップアップに。 v461: 狙撃兵の置けるヘクスを地図に表示するボタン。 v460: iPad 縦でポップアップがメインタブ・固定ボタンの下に隠れないように。 v459: 日本語のメッセージに OK ボタン(押すと消える)。 v458: 狙撃兵を置くときの案内をひとつに。 v457: プレイ前に狙撃兵を置くまで回復フェイズを始めない・進めない(A14.2)。 v456: フェイズの 4 ボタンの固定を射撃・砲撃・車両・軽対戦車兵器タブで。 v455: 射撃フェイズの 4 ボタンの固定は射撃タブだけ(タブを変えたら必ず消す)。 v454: iPad 縦の射撃フェイズの 4 ボタンを全タブで常時表示。 v453: アプリの潰走を階ごとに(A10.51)、階段越しの射撃(B23.26)。 v452: iPad 縦の射撃フェイズのボタンを射撃タブだけ、メインタブの直下に固定(ラベルは含めない)。 v451: 狙撃兵を地図で置くときに確認のポップアップ。 v450: App 自動の速さを一段遅く(遅い 2.8 秒・普通 1.6 秒・速い 0.9 秒)。 v449: 英訳のない日本語のトーストを日本語の文で表示。 v448: 部隊の階(地上・レベル 1・レベル 2、B23.2・B23.4・B23.42)。 v447: 狙撃兵の有効な攻撃を見送って置き直す(A14.2)。 v446: シナリオのボタンに APP(アプリと対戦のポップアップ)、対戦開始で MAP へ移って自動スクロール。 v445: ↕ の x1.5・x2.0 は表示枠だけを広げる(拡大率は変えない)。 v444: 「次へ(App)」をポップアップの中に。 v443: Heat of Battle の画面の色を落ち着いた色に。 v442: ↕ ボタンに倍率を足して表示。 v441: マップの ↕ で表示枠の高さ x1.5・x2.0、NORMAL/LARGE を廃止。 v440: iPad 縦のキット 2 列・帯の折り返し、狙撃兵の置き場所の条件(A14.2)と置き直し。 v439: iPad 縦向き(メインタブ 5・5・6、マップ下の段の並び、射撃のフェイズを上に固定)。 v438: iPad 縦向き(ASL_SK3_EX v181 と同じやり方)・MAP とシナリオの縦向きの並び。 v437: iPad 縦向きの判定(幅の上限なし)・メインタブの固定を fixed で。 v436: iPad 縦向き(メインタブ 6 列・上に固定・LOG/EN/AUTO/HELP を隠す)。 v435: 用語のポップアップ(ルールガイドの用語集・タップで表示)。 v434: 一時停止中はカウンターを隠す・Gusts の延焼は現れたターンの Blaze を除く。 v433: 煙のカウンター(種類・置いた側・漂う煙)、風と Gusts、Blaze からの脱出の選択、白兵戦の撤退の選択。 v432: 煙と火災をアプリと対戦の判断・進行に(煙 +1 MF・FFMO なし・消える時期、Blaze に入れない/出る、AFPh の延焼)。 v431: 白兵戦の Infiltration をその場で・Partial Kill の Random Selection・捕獲は守る側が選ぶ・Ambush の撤退を選べる。 v430: 白兵戦の Ambush・SW の破壊・Infiltration・捕獲、狙撃兵の振った側ボタン。 v429: 狙撃兵を地図で選ぶ間はポップアップを出さず案内の帯。 v428: DM を残す(A10.62)・潰走前の SW 放棄(A10.4)・指揮官の同行潰走(A10.711)。 v427: 回復フェイズの注記の直し。 v426: 回復フェイズにあなたの回収・回復・修理の一覧・狙撃兵の配置の案内・手動にするを外す。 v425: 長押しの詳細からあなたの回復・フェイズが変わったら A/B を消す。 v424: App の自動操作に ▶️1手ずつ(▶️ 次へ)・App の狙撃兵が自動で始まらない不具合・狙撃兵の地図で選ぶ。 v423: 帯の App の右にアプリの国籍。 v422: Melee のヘクスへの射撃は両軍に効く(A11.15)・Melee の部隊は妨害しない・隠蔽した部隊は Melee に縛られない・混乱した護衛/Disrupted の撤退(A11.16)。 v421: 潰走の降伏(A20.21)・捕虜と護衛(A20.5)・No Quarter(A20.3)。 v420: シナリオタブの やり直す/やめる を削除し MAP の帯へ一本化・やり直し後は MAP の先頭へ。 v419: 監査修正(古いポップアップ・リスタート時の掃除)+帯に 対戦開始/対戦終了。 v418: 最上部タイトル画像を差し替え。 v417: アプリの白兵戦フェイズ(A11: CCT・指揮官は一人でないとき・CX/混乱/撤退の DRM・SMC FP1・混乱は撤退か除去・生き残れば Melee)。 v416: アプリの突撃フェイズ(A4.7: 混乱/Pin/Melee は前進不可・困難地形は CX(A4.72)・敵ヘクスへ入ると白兵戦)。 v415: アプリの潰走(A10.5〜A10.53: 6MF・最寄りの森/建物・敵に近づかない/隣に入らない・Interdiction・Low Crawl・潰走できなければ除去)を段階表示。
 // v414: アプリの前進射撃フェイズ(AFPh)を段階表示。AFPh の FP ½(A7.24)、MPh に動いた MMG/HMG は撃てない(A4.41)。
 // v413: アプリの防御射撃フェイズ(DFPh)を 1 射撃ずつ段階表示(準備射撃と同じ型)。
@@ -28031,7 +28031,12 @@ function losHexTerrainInfoGlobal(hexId){
   // 主要地形がなければ中心地形(盤端の半ヘクスでは中心が盤外になるため座標を丸め込む)
   var cx=Math.max(0,Math.min(d.gridW-1,Math.round(c.x)));
   var cy=Math.max(0,Math.min(d.gridH-1,Math.round(c.y)));
-  return losTerrainInfoAt(hexId.boardId,cx,cy);
+  var ctI=losTerrainInfoAt(hexId.boardId,cx,cy);
+  if(ctI&&tot&&/^(Open Ground|Path)$/.test(ctI.name)){ /* v623 B15.1(例 3Z4)・B18.1 */
+    if((counts.Graveyard||0)/tot>=0.1)return LOS_TERRAIN_TABLE[28];
+    if(ctI.name==='Open Ground'&&(counts.Grain||0)/tot>=0.3)return LOS_TERRAIN_TABLE[24];
+  }
+  return ctI;
 }
 // LOS判定コア(グローバル連結座標系ベース、los_engine.py check_los()のJS移植)
 function losCheckLOSGlobal(ax,ay,bx,by,orchardInSeason,grainInSeason,opt){
@@ -38874,15 +38879,16 @@ document.addEventListener('DOMContentLoaded',function(){loadState();checkIdleCle
    - A・B が建物の中どうしで、間がすべて建物のヘクスなら「同じ建物の中の LOS(B23.25)は判定しない」と注記する。 */
 (function(){
   if(typeof losCheckLOSGlobal!=='function'||typeof S_LOS==='undefined')return;
-  var FL={41:1,51:1,42:2,52:2}, cache={};
+  var FL={41:1,51:1,42:2,52:2,43:3}, cache={}, sstv='';
   function maxFloor(h){
+    if(sstv!==(window.SSTV||'')){ sstv=window.SSTV||''; cache={}; } /* v623 SSR の地形 */
     if(!h)return 0; var _rk=h.boardId+':'+h.col+':'+h.row,_rq=(S_LOS.rubHex||{})[_rk]; if(_rq)return _rq.lv||0; try{ if(window.ASLFULL_RUB_HEXES&&ASLFULL_RUB_HEXES().some(function(x){ return x.bd===String(h.boardId)&&x.col===h.col&&x.row===h.row; }))return 0; }catch(e){} /* 瓦礫の上に建物の階はない(B24.3) */ if(cache[h.id]!=null)return cache[h.id];
     var d=LOS_BOARD_DATA[h.boardId]; if(!d)return 0;
     var c=losHexCenterPx(h.col,h.row), cnt={}, tot=0;
     var x0=Math.max(0,Math.floor(c.x-LOS_GEO_HEX_W*2/3)),x1=Math.min(d.gridW-1,Math.ceil(c.x+LOS_GEO_HEX_W*2/3));
     var y0=Math.max(0,Math.floor(c.y-LOS_GEO_HEX_H/2)),y1=Math.min(d.gridH-1,Math.ceil(c.y+LOS_GEO_HEX_H/2));
     for(var x=x0;x<=x1;x++)for(var y=y0;y<=y1;y++){ var cr=losPixelToHexColRow(x,y); if(cr.col!==h.col||cr.row!==h.row)continue; tot++; var cd=losTerrainCodeAt(h.boardId,x,y); if(FL[cd])cnt[FL[cd]]=(cnt[FL[cd]]||0)+1; }
-    var m=0; [1,2].forEach(function(f){ if(tot&&(cnt[f]||0)/tot>=0.05)m=f; });
+    var m=0; [1,2,3].forEach(function(f){ if(tot&&(cnt[f]||0)/tot>=0.05)m=f; });
     return (cache[h.id]=m);
   }
   function hexAt(p){ return p?losHexIdentityAtGlobal(Math.round(p.x),Math.round(p.y)):null; }
@@ -38900,8 +38906,9 @@ document.addEventListener('DOMContentLoaded',function(){loadState();checkIdleCle
   window.ASLFULL_UPPER_MAXFLOOR=maxFloor;
   /* v060(ダルマ「任せる」、docs/ASLFULL_Spec_CrestBuilding_draft1.md): 同じ建物のヘクスの集まり(B23.25)。
      建物の画素が10%以上のヘクスを、共有する辺の中ほど(25・50・75%)の両側3画素に建物の画素が2点以上あるときにつなぐ(30ヘクスまで)。 */
-  var BLD={40:1,41:1,42:1,50:1,51:1,52:1,203:1,206:1}, fcache={}, scache={}, rvL='';
+  var BLD={40:1,41:1,42:1,43:1,50:1,51:1,52:1,203:1,206:1}, fcache={}, scache={}, rvL='', sstv2='';
   function bfrac(bd,col,row){
+    if(sstv2!==(window.SSTV||'')){ sstv2=window.SSTV||''; fcache={}; }
     var k=bd+':'+col+':'+row, _rq=(S_LOS.rubHex||{})[k]; if(_rq&&!_rq.lv)return 0; if(fcache[k]!=null)return fcache[k];
     var d=LOS_BOARD_DATA[bd]; if(!d)return 0; var c=losHexCenterPx(col,row), n=0, t=0;
     for(var x=Math.max(0,Math.floor(c.x-LOS_GEO_HEX_W*2/3));x<=Math.min(d.gridW-1,Math.ceil(c.x+LOS_GEO_HEX_W*2/3));x+=2)
@@ -38914,7 +38921,7 @@ document.addEventListener('DOMContentLoaded',function(){loadState();checkIdleCle
     return ok>=2;
   }
   window.ASLFULL_BLDG_SET=function(h){
-    if(!h)return null; if(rvL!==(window.RUBV||'')){ rvL=window.RUBV||''; scache={}; } var k0=h.boardId+':'+h.col+':'+h.row; if(scache[k0]!==undefined)return scache[k0];
+    if(!h)return null; if(rvL!==(window.RUBV||'')+(window.SSTV||'')){ rvL=(window.RUBV||'')+(window.SSTV||''); scache={}; } var k0=h.boardId+':'+h.col+':'+h.row; if(scache[k0]!==undefined)return scache[k0];
     var bd=h.boardId; if(!LOS_BOARD_DATA[bd]||bfrac(bd,h.col,h.row)<0.1)return (scache[k0]=null);
     var keys={}, q=[[h.col,h.row]]; keys[k0]=1; var n=1;
     while(q.length&&n<30){ var cur=q.shift(), c0=losHexCenterPx(cur[0],cur[1]);
@@ -41957,7 +41964,7 @@ window.ASLFULL_MFBADGE = function (x0, yBottom, txt) {
   var bcache={};
   var _bcv='';
   function building(bd,hex){
-    if(_bcv!==(window.RUBV||'')){ _bcv=window.RUBV||''; Object.keys(bcache).forEach(function(q){ delete bcache[q]; }); } var ck=bd+':'+hex; if(bcache[ck])return bcache[ck];
+    if(_bcv!==(window.RUBV||'')+(window.SSTV||'')){ _bcv=(window.RUBV||'')+(window.SSTV||''); Object.keys(bcache).forEach(function(q){ delete bcache[q]; }); } var ck=bd+':'+hex; if(bcache[ck])return bcache[ck];
     var cr; try{ cr=losHexNameToColRow(hex); }catch(e){ return []; }
     if(!isBldg(terrAt(bd,cr.col,cr.row)))return [];
     var seen={}, q=[[cr.col,cr.row]], out=[]; seen[cr.col+','+cr.row]=1;
@@ -50178,7 +50185,7 @@ function botHTML(){
 window.mfTurn=function(d){try{TurnAdj(d);}catch(e){}mfSync();};
 window.mfTxtPop=function(k){var sc=curScen();if(!sc)return;var old=document.getElementById('mfTxP');if(old){old.remove();if(old.dataset.k===k)return;}
   var p=document.createElement('div');p.id='mfTxP';p.dataset.k=k;p.className='mfPanel';
-  var body=k==='vic'?'<div style="font-size:14px;line-height:1.6;color:#e8eef4">'+esc(sc.vic||'')+'</div>':(sc.ssr||[]).map(function(t,i){return '<div style="display:flex;gap:6px;align-items:flex-start;margin:0 0 6px;font-size:13px;line-height:1.5;color:#e8eef4"><span style="'+NUM+';margin-top:2px">'+(i+1)+'</span><span>'+esc(t)+'</span></div>';}).join('');
+  var body=k==='vic'?'<div style="font-size:14px;line-height:1.6;color:#e8eef4">'+esc(sc.vic||'')+'</div>':(sc.ssr||[]).map(function(t,i){return '<div style="display:flex;gap:6px;align-items:flex-start;margin:0 0 6px;font-size:13px;line-height:1.5;color:#e8eef4"><span style="'+NUM+';margin-top:2px">'+(i+1)+'</span><span>'+esc(t)+(window.MF_SSRT&&MF_SSRT.done(i+1)?' <b style="color:#7fe08a;white-space:nowrap">✓ 地形は地図に反映</b>':'')+'</span></div>';}).join('');
   p.innerHTML='<div class="mfXW"><button class="mfX" title="閉じる" onclick="event.stopPropagation();document.getElementById(\'mfTxP\').remove()"><span>✕</span></button></div><div style="padding:0 2px 6px"><span style="font-size:12px;color:#8899aa;font-weight:700">'+(k==='vic'?'勝利条件':'SSR')+' '+esc(sc.id)+' '+esc(sc.jp||'')+'</span></div><div style="padding:2px 4px 4px">'+body+'</div>';
   p.style.cssText+='left:6px;bottom:56px;width:560px;max-height:60vh';document.body.appendChild(p);};
 function sc_(t){return '<div style="display:flex;align-items:center;gap:8px;margin:8px 2px 3px;font-size:12px;font-weight:700;color:#e0b850"><span>'+t+'</span><span style="flex:1;height:1px;background:#39414f"></span></div>';}
@@ -54517,6 +54524,95 @@ window.mfTkPut=function(id,k){var G=isLw()?S.latw:S.gun;if(G.ift_result)G.ift_re
 /* 目標の面(D3.2): 地図のカウンターの VCA・TCA から。角度は atan2 の度(右 0・時計回り) */
 function fcEnt(b,tv){var L=rdAll().filter(function(e){return e&&e.veh===tv&&!e.off&&e.facing!=null&&rdHere(e,{boardId:String(b.bd),col:b.col,row:b.row})&&!bpOf(e);});if(!L.length)return null;var e=L.filter(function(x){return x.st&&x.st.wk;})[0]||L.filter(wlMov)[0]||L[0],r=(losBoardRotById(e.boardId)||0)-60;return {e:e,v:e.facing*60+r,t:(e.tca!=null?e.tca:e.facing)*60+r};}
 window.MF_AK={end:function(){if(akGh().length){akClr();Draw();}},list:akList,gh:akGh,btns:akBtns,att:atAfv};
+/* ---------- v623 sample-ui88: SSR の地形・建物の読み替え ----------
+   盤のデータ(LOS_BOARD_DATA の terrain・elevation)を、シナリオを選んだ時に SSR どおりに書き換える(元の値は P に取っておき、シナリオを変えると戻す)。
+   LOS・TEM・移動・階・勝利条件の建物は全部このデータを読むので、つながる。瓦礫のヘクスは ASLFULL_RUB_HEXES・losHexOverrideAt に足す。
+   コード: 40/41/42 石造(1・1½・2½)、50/51/52 木造、60 林、72 石壁、73 生垣、75 断崖、82 石橋、90 石造の瓦礫、95 木造の瓦礫、8 水、30 ガリー、43=3½ レベル(B23.24、ここで足す)。
+   作り方 dev/a2_build88.py */
+(function(){
+if(typeof LOS_BOARD_DATA==='undefined')return;
+var P={},cur='',MK=[],RB={},RL=[];
+var HT=64.5,WT=56.25;
+if(!LOS_TERRAIN_TABLE[43])LOS_TERRAIN_TABLE[43]={name:LOS_TERRAIN_TABLE[41].name,obs:true,hin:false,inh:false,spl:0,h:3,lvl:3};
+/* 反映した SSR の番号(SSR の小窓の印) */
+var DONE={BV3:[5],BV4:[2],BV9:[1,3],BV10:[2],BV124:[2],BV126:[2],BV127:[2],BV128:[4],BV129:[2],BV130:[1],BV134:[2],BV135:[2,3],BV136:[2]};
+var ST={50:40,51:41,52:42,203:41},WD={40:50,41:51,42:52,206:51,43:52};
+function D(b){return LOS_BOARD_DATA[b];}
+function cr(n){return losHexNameToColRow(n);}
+function each(b,f){var d=D(b),t=d.terrain,e=d.elevation;for(var i=0,n=t.length;i<n;i++)f(t[i],e[i],i,t,e);}
+function map(b,m){each(b,function(c,z,i,t){if(m[c]!=null)t[i]=m[c];});}
+/* ヘクスの画素 */
+function hex(b,c,r,f){var d=D(b),p=losHexCenterPx(c,r),x,y;for(x=Math.max(0,Math.floor(p.x-WT*2/3));x<=Math.min(d.gridW-1,Math.ceil(p.x+WT*2/3));x++)for(y=Math.max(0,Math.floor(p.y-HT/2));y<=Math.min(d.gridH-1,Math.ceil(p.y+HT/2));y++){var q=losPixelToHexColRow(x,y);if(q.col===c&&q.row===r)f(x*d.gridH+y,d,x,y);}}
+function hexes(b,f){for(var c=0;c<33;c++)for(var r=0;r<11;r++){var p=losHexCenterPx(c,r);if(p.y<=D(b).gridH)f(c,r);}}
+function H(b,c,r){return {boardId:b,col:c,row:r,id:b+':'+c+':'+r};}
+function ti(b,c,r){var t=null;try{t=losHexTerrainInfoGlobal(H(b,c,r));}catch(e){}return t?t.name:'';}
+/* 建物の集まり(元の盤で) */
+function blds(b){var seen={},o=[];hexes(b,function(c,r){var k=b+':'+c+':'+r;if(seen[k])return;var s=null;try{s=ASLFULL_BLDG_SET(H(b,c,r));}catch(e){}if(!s)return;var ks=Array.isArray(s)?s:s.keys?(Array.isArray(s.keys)?s.keys:Object.keys(s.keys)):Object.keys(s);ks.forEach(function(q){seen[q]=1;});o.push(ks);});return row(b,o);}
+/* 長屋(B23.71): 黒い仕切り(77)でつながるヘクスは 1 つの建物 */
+function row(b,o){var d=D(b),t=d.terrain,G=d.gridH,of={};o.forEach(function(k,i){k.forEach(function(q){of[q]=i;});});var up=o.map(function(_,i){return i;}),F=function(i){while(up[i]!==i)i=up[i];return i;};
+  for(var i=0;i<t.length;i++){if(t[i]!==77)continue;var x=Math.floor(i/G),y=i%G,g=null;for(var a=0;a<8;a++){var u=Math.round(x+Math.cos(a*Math.PI/4)*9),v=Math.round(y+Math.sin(a*Math.PI/4)*9);if(u<0||v<0||u>=d.gridW||v>=G)continue;var c=t[u*G+v];if(!(c>=40&&c<=43||c>=50&&c<=52||c===203||c===206))continue;var h=losPixelToHexColRow(u,v),q=of[b+':'+h.col+':'+h.row];if(q==null)continue;if(g==null)g=F(q);else if(F(q)!==g){up[F(q)]=g;}}}
+  var R={};o.forEach(function(k,i){var f=F(i);R[f]=(R[f]||[]).concat(k);});return Object.keys(R).map(function(f){return R[f];});}
+function bnm(ks){var w=0,s=0;ks.forEach(function(k){var p=k.split(':');hex(p[0],+p[1],+p[2],function(i,d){var c=d.terrain[i];if(c===50||c===51||c===52||c===203)w++;else if(c>=40&&c<=43||c===206)s++;});});return w>s?'w':'s';}
+function inHex(ks,f){ks.forEach(function(k){var p=k.split(':');hex(p[0],+p[1],+p[2],f);});}
+function mk(b,c,r,t,x){MK.push({b:b,c:c,r:r,t:t,x:x});}
+function rub(b,c,r,m){var k=b+':'+c+':'+r;if(RB[k])return;RB[k]=m==='w'?'Wooden Rubble':'Stone Rubble';RL.push({bd:b,hex:(LOS_COL_LIST[c]||'')+(r+(c%2===0?1:0)),col:c,row:r,to:RB[k]});mk(b,c,r,m==='w'?'rw':'rs',m==='w'?'木造瓦礫':'石造瓦礫');}
+function rubB(ks){inHex(ks,function(i,d){var c=d.terrain[i];if(c>=50&&c<=52||c===203)d.terrain[i]=95;else if(c>=40&&c<=43||c===206)d.terrain[i]=90;});ks.forEach(function(k){var p=k.split(':');rub(p[0],+p[1],+p[2],'w');});}
+/* 二階家にする(1½ レベル、B23.22) */
+function two(ks){inHex(ks,function(i,d){var c=d.terrain[i];if(c===40||c===42)d.terrain[i]=41;else if(c===50||c===52||c===203)d.terrain[i]=51;});}
+/* 丘 1 つ(ヘクスから続く標高 1 以上)の画素 */
+function hill(b,n){var d=D(b),p=n?losHexCenterPx(cr(n).col,cr(n).row):null,G=d.gridH,e=d.elevation;if(!p){var a=[];for(var i=0;i<e.length;i++)if(e[i]>=1)a.push(i);return a;}
+  var s=Math.round(p.x)*G+Math.round(p.y),S={},q=[s],o=[];S[s]=1;while(q.length){var z=q.pop();if(e[z]<1)continue;o.push(z);var y=z%G;[z-G,z+G,y?z-1:-1,y<G-1?z+1:-1].forEach(function(w){if(w>=0&&w<e.length&&!S[w]&&e[w]>=1){S[w]=1;q.push(w);}});}return o;}
+/* 丘 → レベル 0。wood=輪郭どおりの林(ほかの地形はそのまま) */
+function flat(b,n,wood){var d=D(b),t=d.terrain;hill(b,n).forEach(function(i){d.elevation[i]=0;if(t[i]===75)t[i]=0;if(wood&&(t[i]===0||t[i]===15))t[i]=60;});var x0=n&&!wood?hillHex(b,n):null;if(x0)x0.forEach(function(h){mk(b,h[0],h[1],'l0','Lv0');});}
+function hillHex(b,n){var o=[],d=D(b),e=P[b].e,G=d.gridH,S={};var Q=d.elevation;d.elevation=e;var L=hill(b,n);d.elevation=Q;L.forEach(function(i){S[i]=1;});hexes(b,function(c,r){var p=losHexCenterPx(c,r);if(S[Math.round(p.x)*G+Math.min(G-1,Math.round(p.y))])o.push([c,r]);});return o;}
+function wasHill(b){var o={};hexes(b,function(c,r){o[c+':'+r]=ti(b,c,r);});return o;}
+function woodMk(b,w0,hh){var hs={};(hh||[]).forEach(function(h){hs[h[0]+':'+h[1]]=1;});hexes(b,function(c,r){if((w0[c+':'+r]!=='Woods'||hs[c+':'+r])&&ti(b,c,r)==='Woods')mk(b,c,r,'wd','林');});}
+/* 橋をなくす: 橋と道路の画素のうち、水(ガリー)の帯の中に入る所を元の水に */
+function noBridge(b,n,w){var d=D(b),p=n.x!=null?n:losHexCenterPx(cr(n).col,cr(n).row),R=60,HX={},A=[],B=[],x,y,G=d.gridH;for(x=Math.max(0,Math.floor(p.x-R));x<=Math.min(d.gridW-1,p.x+R);x++)for(y=Math.max(0,Math.floor(p.y-R));y<=Math.min(G-1,p.y+R);y++){var c=d.terrain[x*G+y];if(c===w)A.push([x,y]);else if(c===82||c===66||c===65){B.push([x,y,c]);if(c===82){var q0=losPixelToHexColRow(x,y),k0=q0.col+':'+q0.row;HX[k0]=(HX[k0]||0)+1;}}}
+  var L=[],near=function(q){return Math.hypot(q[0]-p.x,q[1]-p.y);};
+  /* 近い水の画素が、反対向きの 2 方向にある画素は帯の中 */
+  var W={};A.forEach(function(a){W[a[0]+','+a[1]]=1;});
+  function ray(q,dx,dy){for(var s=1;s<=46;s++){if(W[Math.round(q[0]+dx*s)+','+Math.round(q[1]+dy*s)])return s;}return 0;}
+  B.forEach(function(q){var i=q[0]*G+q[1],in0=false;for(var a=0;a<12&&!in0;a++){var u=Math.cos(a*Math.PI/12),v=Math.sin(a*Math.PI/12),m=ray(q,u,v);if(!m)continue;var o=ray(q,-u,-v);if(o&&m+o<=52)in0=true;}if(in0)L.push([i,1]);else if(q[2]===82)L.push([i,0]);});
+  L.forEach(function(z){d.terrain[z[0]]=z[1]?w:0;d.elevation[z[0]]=z[1]?-1:0;});Object.keys(HX).forEach(function(k){if(HX[k]>=100)mk(b,+k.split(':')[0],+k.split(':')[1],'nb','橋なし');});}
+/* 橋を足す: a から b のヘクスの列(縦) */
+function addBridge(b,ns,hw,y0,y1){var d=D(b),x=Math.round(losHexCenterPx(cr(ns[0]).col,cr(ns[0]).row).x);for(var i=x-hw;i<=x+hw;i++)for(var y=y0;y<=y1;y++){var k=i*d.gridH+y;d.terrain[k]=(i<x-hw+4||i>x+hw-4)?82:d.terrain[k]===65?65:65;d.elevation[k]=0;}ns.forEach(function(n){hex(b,cr(n).col,cr(n).row,function(i,d,px){if(Math.abs(px-x)<=1)d.terrain[i]=82;});mk(b,cr(n).col,cr(n).row,'br','石橋(2 車線)');});}
+function clr(b,n,from,x){var h=cr(n);hex(b,h.col,h.row,function(i,d){if(from[d.terrain[i]])d.terrain[i]=0;});if(x)mk(b,h.col,h.row,'og','開豁地');}
+/* 運河より北か(盤 23)。その列の水の高さと、集まりの真ん中を比べる */
+function north(ks){var s=0,n=0,d=D('23');ks.forEach(function(k){var p=k.split(':'),q=losHexCenterPx(+p[1],+p[2]);s+=q.y;n++;});var x=Math.round(losHexCenterPx(+ks[0].split(':')[1],0).x),y=s/n,a=0,m=0;for(var j=0;j<d.gridH;j++){var c=d.terrain[Math.min(d.gridW-1,x)*d.gridH+j];if(c===8||c===82){a+=j;m++;}}return m?y<a/m:null;}
+var R={
+ BV3:function(){map('8',ST);['20','23'].forEach(function(b){blds(b).forEach(function(k){if(k.length===2&&bnm(k)==='w')rubB(k);});});},
+ BV4:function(){['1','20'].forEach(function(b){blds(b).forEach(function(k){if(k.length===1&&bnm(k)==='w')rubB(k);});});},
+ BV9:function(){var h=cr('H3');hex('20',h.col,h.row,function(i,d){var c=d.terrain[i];if(c>=40&&c<=42)d.terrain[i]=43;});mk('20',h.col,h.row,'l3','Level 3 あり');addBridge('8',['Y2','Y3','Y4'],15,36,266);},
+ BV10:function(){var h=cr('H3'),k0='20:'+h.col+':'+h.row;['20','23'].forEach(function(b){blds(b).forEach(function(k){if(k.indexOf(k0)<0&&(k.length>1||k.some(function(q){var a=q.split(':');return ASLFULL_UPPER_MAXFLOOR(H(a[0],+a[1],+a[2]))>1;})))two(k);});});['H4','P7','X3'].forEach(function(n){noBridge('23',n,8);});BR20.forEach(function(n){noBridge('20',n,30);});},
+ BV124:function(){['3','4'].forEach(function(b){hexes(b,function(c,r){if(/Shellhole/.test(ti(b,c,r))&&!(losHexElevAt(b,c,r)>=1))mk(b,c,r,'og','砲弾孔なし');});});var w=wasHill('3');flat('3',null,true);woodMk('3',w,hillHex('3',null));['3','4'].forEach(function(b){map(b,{15:0});});},
+ BV126:function(){blds('1').forEach(function(k){if(k.length>1)two(k);});},
+ BV127:function(){['2','3','4'].forEach(function(b){map(b,WD);});var d=D('2'),G=d.gridH,e=d.elevation,t=d.terrain,L=[];for(var i=0;i<t.length;i++)if(t[i]===75){var hi=0,lo=9;for(var a=-9;a<=9;a+=3)for(var c=-9;c<=9;c+=3){var j=i+a*G+c;if(j<0||j>=e.length||t[j]===75)continue;hi=Math.max(hi,e[j]);lo=Math.min(lo,e[j]);}if(hi===3&&lo===2)L.push(i);}hexes('2',function(c,r){if(losHexElevAt('2',c,r)===3)mk('2',c,r,'l0','Lv2');});L.forEach(function(i){t[i]=0;});for(i=0;i<e.length;i++)if(e[i]===3)e[i]=2;},
+ BV129:function(){['4','5'].forEach(function(b){hexes(b,function(c,r){var n=0,g=0;hex(b,c,r,function(i,d){n++;if(d.terrain[i]===24)g++;});if(g/n>.3)mk(b,c,r,'og','開豁地');});map(b,{24:0});});},
+ BV130:function(){['3','4','5'].forEach(function(b){map(b,{40:50,41:50,42:50,51:50,52:50,203:50,206:50});});},
+ BV134:function(){['W9','X8','Z8'].forEach(function(n){clr('5',n,{60:1},1);});var k=null;blds('4').forEach(function(q){if(q.indexOf('4:'+cr('P6').col+':'+cr('P6').row)>=0)k=q;});if(k){inHex(k,function(i,d){if(ST[d.terrain[i]])d.terrain[i]=ST[d.terrain[i]];});k.forEach(function(q){var p=q.split(':');mk('4',+p[1],+p[2],'st','石造');});}},
+ BV135:function(){['20','21','23'].forEach(function(b){blds(b).forEach(function(k){if(k.length>1&&(b!=='23'||north(k)))two(k);});var W=[];hexes(b,function(c,r){if(ti(b,c,r)==='Woods')W.push([c,r]);});W.forEach(function(h){rub(b,h[0],h[1],'s');});map(b,{60:90,73:72});});},
+ BV136:function(){var w=wasHill('3');flat('3','E4',true);flat('3','I7',false);woodMk('3',w,hillHex('3','E4'));}
+};
+var NB={BV3:['8','20','23'],BV4:['1','20'],BV9:['8','20'],BV10:['20','23'],BV124:['3','4'],BV126:['1'],BV127:['2','3','4'],BV129:['4','5'],BV130:['3','4','5'],BV134:['4','5'],BV135:['20','21','23'],BV136:['3']};
+var BR20=[{x:898,y:350},{x:1100,y:531}]; /* 盤 20 のガリーの橋 */
+function apply(){var id='';try{id=S.scen&&S.scen.sel||'';}catch(e){}var need=!MF_SSRT.off&&NB[id]||[],ok=need.length&&need.every(function(b){return !!D(b);}),sig=ok?id:'';if(sig===cur)return;
+  Object.keys(P).forEach(function(b){if(D(b)){D(b).terrain.set(P[b].t);D(b).elevation.set(P[b].e);}});MK=[];RB={};RL=[];cur='';window.SSTV='base';
+  if(ok){need.forEach(function(b){if(!P[b])P[b]={t:D(b).terrain.slice(),e:D(b).elevation.slice()};});try{R[id]();}catch(e){MF_SSRT.err=String(e&&e.stack||e);try{nmDbg('SSR の地形でエラー: '+(e.message||e));}catch(x){}}}
+  cur=sig;window.SSTV=sig||'base';try{BTG=null;}catch(e){}try{LOS_SIG_TERRAIN_CACHE={};}catch(e){}}
+window.MF_SSRT={apply:apply,blds:blds,done:function(i){var id='';try{id=S.scen.sel;}catch(e){}return cur===id&&(DONE[id]||[]).indexOf(i)>=0||id==='BV128'&&i===4;},mk:function(){return MK;},rub:function(){return RL;},fix:{},err:'',cur:function(){return cur;}};
+/* 橋のヘクスで、中心の点だけ水・ガリーの画素になっている所(23BB5 など)は橋にする。どのシナリオでも、盤を読んだ時に 1 回 */
+var FX={};function fixBr(b){if(FX[b]||!D(b))return;FX[b]=1;var o=[];hexes(b,function(c,r){var p=losHexCenterPx(c,r),d=D(b),x=Math.min(d.gridW-1,Math.round(p.x)),y=Math.min(d.gridH-1,Math.round(p.y)),i=x*d.gridH+y;if([8,30,32].indexOf(d.terrain[i])<0)return;var n=0,rd=0;hex(b,c,r,function(j,q,u,v){var z=q.terrain[j];if(z===82&&Math.hypot(u-x,v-y)<26)n++;if((z===65||z===66)&&Math.hypot(u-x,v-y)<9)rd++;});if(n<100||rd<40)return;for(var u=-3;u<=3;u++)for(var v=-3;v<=3;v++){var j=(x+u)*d.gridH+y+v;if(d.terrain[j]===d.terrain[i]&&(u||v)||!u&&!v){d.elevation[j]=0;}}d.terrain[i]=82;o.push(LOS_COL_LIST[c]+(r+(c%2?0:1)));});MF_SSRT.fix[b]=o;}
+var oL=window.losLoadBoard;window.losLoadBoard=function(b){return oL.apply(this,arguments).then(function(d){try{fixBr(String(b));}catch(e){}apply();return d;});};
+var oD=window.Draw;window.Draw=function(){try{apply();}catch(e){}return oD.apply(this,arguments);};
+var oR=window.ASLFULL_RUB_HEXES;window.ASLFULL_RUB_HEXES=function(){var a=oR?oR():[];return RL.length?a.concat(RL):a;};
+var oO=window.losHexOverrideAt;window.losHexOverrideAt=function(b,c,r){return oO.apply(this,arguments)||RB[b+':'+c+':'+r]||null;};try{losHexOverrideAt=window.losHexOverrideAt;}catch(e){}
+/* 地図の印: 盤の絵とちがう所 */
+var CL={rw:['#8a5a2a',.55,'#ffd9a8'],rs:['#6d7480',.6,'#f0f3f7'],wd:['#1f4d1c',.55,'#c9f5b8'],og:['#a9b75f',.8,'#26300a'],l0:['#a9b75f',.55,'#26300a'],l3:['#000000',0,'#ffe08a'],st:['#000000',0,'#dfe6ee'],br:['#8d8f94',.0,'#ffffff'],nb:['#5aa7d6',.55,'#062a40']};
+(function(){var o=window.mfResSVG;window.mfResSVG=function(dl){var h='',rot=-(S_LOS.viewRot||0);try{MK.forEach(function(m){if(!S_LOS.boards.some(function(b){return String(b.id)===m.b;}))return;var g=losColRowToGlobalCanon(m.b,m.c,m.r),a=CL[m.t];if(!g)return;var d=losCanonicalToDisplay(g.x,g.y,dl),br=losBoardRotById(m.b);
+  h+='<g class="mfSsrT" pointer-events="none">'+(m.t==='br'?brSvg(m,dl):'')+(a[1]?'<polygon points="'+losHexPolygonPoints(d.x,d.y,(br+(S_LOS.viewRot||0))%360)+'" fill="'+a[0]+'" fill-opacity="'+a[1]+'"/>':'')+'<text transform="rotate('+rot+' '+d.x+' '+d.y+')" x="'+d.x+'" y="'+(d.y+24)+'" text-anchor="middle" font-size="'+(m.x.length>5?9:11)+'" font-weight="900" fill="'+a[2]+'" stroke="#000" stroke-opacity="'+(a[2].charAt(1)<'5'?0:.7)+'" stroke-width="2.4" paint-order="stroke">'+m.x+'</text></g>';});}catch(e){MF_SSRT.err=String(e&&e.stack||e);}return h+(o?o(dl):'');};})();
+function brSvg(m,dl){var q=losHexCenterPx(m.c,m.r),o=losHexCenterPx(m.c,m.r+1),g=losColRowToGlobalCanon(m.b,m.c,m.r),n=losColRowToGlobalCanon(m.b,m.c,m.r+1),A=losCanonicalToDisplay(g.x,g.y,dl),B=losCanonicalToDisplay(n.x,n.y,dl),ux=(B.x-A.x)/2,uy=(B.y-A.y)/2,L=Math.hypot(ux,uy)||1,x1=A.x-ux*1.02,y1=A.y-uy*1.02,x2=A.x+ux*1.02,y2=A.y+uy*1.02,s=L/(HT/2);return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#55585e" stroke-width="'+30*s+'"/><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#cdb98a" stroke-width="'+22*s+'"/>';}
+})();
 function ccDraw(){var G=CCG;if(G.step===1)return ccSelHTML();if(G.kind==='inf')return '<div class="ij2Cols"><div>'+ccLeft()+'</div><div>'+ccRight()+'</div></div>';if(G.kind==='veh')return '<div class="ij2Cols"><div>'+cvLeft()+'</div><div>'+cvRight()+'</div></div>';return '<div class="ij2Cols"><div>'+vaLeft()+'</div><div>'+vaRight()+'</div></div>';}
 window.ccOddsT=function(c){var o=ccOdds(c);return o&&o.r+'/'+o.k;};window.ccDrm=ccDrm;window.vaCtx_t=vaCtx;
 window.MF_CC={afvs:function(n){return afvsOf(n);},g:function(){return CCG;},calc:function(s,k){return ccCalc(s,k);},res:function(s,k){return ccRes(s,k);},cv:function(){return ccvCtx();},pa:function(){return PAG;}};
@@ -58603,7 +58699,7 @@ function max(h){var a=A();return a?a.lvMax(h):0;}
 function roof(){try{return !!ASLFULL_ROOF_OK();}catch(e){return false;}}
 function opts(h){var m=max(h),o=[];for(var i=0;i<=m;i++)o.push(i);if(m>=1&&roof())o.push(m+0.5);return o;}
 /* 階段: 二階家は全ヘクス(B23.22)、多層建物は印のヘクス(B23.23)。印のデータのない盤は 'ask' */
-function stair(h){var a=A(),m=max(h);if(!a||m<1)return false;if(m===1)return true;return a.STAIRS&&a.STAIRS[String(h.bd)]?!!a.stairAt(h):'ask';}
+function stair(h){var a=A(),m=max(h);if(!a||m<1)return false;if(m===1||m===3)return true;return a.STAIRS&&a.STAIRS[String(h.bd)]?!!a.stairAt(h):'ask';}
 function step(h,d){var o=opts(h),i=o.indexOf(h.lv||0),j=i+d;if(i<0||j<0||j>=o.length)return null;return o[j];}
 /* 上下に動けるか。屋上へは最上階から(B23.8) */
 function vert(h,to){if((h.lv||0)%1||to%1)return true;return stair(h);}
