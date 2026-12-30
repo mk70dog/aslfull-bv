@@ -1,0 +1,28 @@
+import re
+p='/home/claude/aslfull-bv/index.html'; s=open(p,encoding='utf-8').read()
+def rep(a,b,n=1):
+    global s
+    c=s.count(a); assert c==n,(a[:130],c); s=s.replace(a,b)
+R=lambda f:open('/home/claude/work/a2/'+f,encoding='utf-8').read()
+rep("function ccDraw(){var G=CCG;",R('av_glue.js')+"function ccDraw(){var G=CCG;")
+rep("function osMvU(M){return M&&M.eh","function osMvU(M){return M&&M.avU?M.avU:M&&M.eh")
+rep("nb:window.MF_FL?MF_FL.advNb(advNb(h),h):advNb(h)};rtDraw();advBar();}","nb:window.MF_FL?MF_FL.advNb(advNb(h),h):advNb(h)};avSet(MF_ADV);rtDraw();advBar();}")
+rep("入るのに MF を全部使う地形は CX になる(CX なら入れない、A4.72)。階の上り下りも前進(A4.7)'","階の上り下りも前進(A4.7)'")
+rep("+'</div>'+(window.MF_FL?MF_FL.advB(MF_ADV):'');}","+'</div>'+avBar(MF_ADV)+(window.MF_FL?MF_FL.advB(MF_ADV):'');}")
+rep("if(MF_ADV)try{MF_ADV.nb.forEach(function(n){h+=rtPoly(n,dl,'fill=\"rgba(80,210,110,0.30)\" stroke=\"#5fe08a\" stroke-width=\"4\"');});}catch(e){}","if(MF_ADV)try{h+=avSvg(MF_ADV,dl);}catch(e){}")
+rep("  if(wrAdvNo(M))return;\n  if(mnAdvStop(M,n))return;\n  try{nmBkSnap('突撃');}catch(e){}","  if(wrAdvNo(M))return;\n  if(avNo(M,n))return;\n  if(mnAdvStop(M,n))return;\n  try{nmBkSnap('突撃');}catch(e){}var _av=avDo(M);")
+rep("wrLand(M.eh);if(mnAdvIn(M.eh,M.h,n))return;","wrLand(M.eh);if(mnAdvIn(M.eh,M.h,n)){if(_av)setTimeout(function(){btToast(_av);},1800);return;}")
+rep("btToast('敵のヘクスに入りました: 白兵戦'+","btToast('敵のヘクスに入りました: 白兵戦'+(_av?'　'+_av+'　':'')+")
+rep("btToast('突撃: '+rtNm(n)+(cc&&opn","btToast('突撃: '+rtNm(n)+(_av?'　'+_av:'')+(cc&&opn")
+rep("MF_WD={U:U,h:h,sd:sd,nb:nb,cx:false};","MF_WD={U:U,h:h,sd:sd,nb:nb};avSet(MF_WD,1);")
+rep("if(MF_WD)try{MF_WD.nb.forEach(function(n){h+=rtPoly(n,dl,'fill=\"rgba(80,210,110,0.30)\" stroke=\"#5fe08a\" stroke-width=\"4\"');});}catch(e){}","if(MF_WD)try{h+=avSvg(MF_WD,dl);}catch(e){}")
+rep("<button class=\"umB'+(M.cx?' umOn':'')+'\" onclick=\"event.stopPropagation();MF_WDcx()\">CX になる</button>","")
+rep("入る MF が 4 以上か全部なら CX になる(もう CX なら入れない、A4.72)。持てるのは IPC まで</div>'","持てるのは IPC まで</div>'+avBar(M)")
+rep("window.MF_WDcx=function(){MF_WD.cx=!MF_WD.cx;wdBar();};","window.MF_WDcx=function(){mfAvMode(MF_WD.mode==='cx'?'':'cx');};")
+rep("if(M.cx&&M.U.some(function(x){return x.cx;})){btToast('もう CX なので、CX になる所には入れません(A4.72)');return;}","if(avNo(M,n))return;")
+rep("var nm=rtNm(n),msg=nm,real=[];","var nm=rtNm(n),msg=nm,real=[];var _av=avDo(M);if(_av)msg+='　'+_av;")
+rep("M.U.forEach(function(x){if(M.cx)x.cx=true;if(x.conc&&opn)","M.U.forEach(function(x){if(x.conc&&opn)")
+rep("+avBar(MF_ADV)+(window.MF_FL?MF_FL.advB(MF_ADV):'');}","+avBar(MF_ADV)+(window.MF_FL?MF_FL.advB(MF_ADV):'');avPos(MF_ADV,b);}")
+rep("持てるのは IPC まで</div>'+avBar(M)+(window.MF_FL?wdFl(M):'');}","持てるのは IPC まで</div>'+avBar(M)+(window.MF_FL?wdFl(M):'');avPos(M,b);}")
+s,n=re.subn(r'APP_VERSION="ASLFULL-v0\.628"','APP_VERSION="ASLFULL-v0.629"',s); assert n==1,n
+open(p,'w',encoding='utf-8').write(s)
