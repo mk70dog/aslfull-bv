@@ -3,6 +3,12 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-30 sample-ui90(v625、返事待ち) = 機関銃で AFV を撃つ To Kill と、残骸への白兵戦】** 「実施」なら merge → 次は sample-ui91 = 壁・道路封鎖まわりの残り(残留火力を壁の TEM で減らす B9.31、Roadblock の TEM B29.3、斜面の壁 B9.6)。
+  - `dev/a2_vm_glue.js`・`dev/a2_build90.py`。車両は主武装(MA)が機銃の車両だけ(D3.54、`VMA` = VASL カウンターの左下の MA・ROF・B#)。歩兵の SW は `MF_MGO('mgo_'+SWのid)` で軽対戦車兵器の計算に載せる。撃てない理由は `vmWhy`(A9.61: 通常射程・FP 半減なし)。残骸の白兵戦は `MF_WKCC`・`MF_WKGO`(ui87 の `st.wk` の仮の車両を使う)。
+  - 見つけて直した前からの間違い: 主砲のない車両(SPW 251/1・T-40 など)の機銃が判定パネルで FP 0、SW として持つ ATR が AFV 目標の「撃つ武器」に出ない、独軍 ATR の TK# がソ連の 6(正しくは 5)、装甲のない車両への白兵戦で走行不能 −1(A11.61 は AFV だけ)、12.7mm の TK# が 4(正しくは 5)。
+  - 判断: 隠蔽した目標は Area Fire で FP 半分なので MG の To Kill は不可。T-40 の CMG 8* は TK# 4(12.7mm かどうかは H 章がなく未確認)。
+  - 手: 一部だけ装甲の車両の装甲なしの面(A9.61 の IFT)、相手側が残骸を攻撃する白兵戦の同時処理、赤い CS# の炎上 −1(D5.7)は未確認。
+  - テスト `dev/t113.js`(28 OK)、回帰 t30〜t112 OK。
 - **【2026-12-30 v624(ダルマ「実施」)で sample-ui89 を main に。】 SSR の残り。** 次は sample-ui90 = 車両の機銃で AFV を撃つ時の To Kill(今は旧タブ)と残骸への CC(D10.1)。
   - `dev/a2_ss_glue.js`・`dev/a2_build89.py`。OBA(ASLD・ASLE・ASLF の独軍、BV123 の開始前 Harassing Fire 4 つ)、道路(BV8・BV125 = `MF_SSRD`)、部隊ごとの性質 `MF_SSQ`(Fanatic・Stealthy・Lax・Assault Engineers・ELR)、ATMM(C13.7、`mfSsAt`)、BV134 のソ連軍 PF(`MF_SSPF*`・`S.pfSov`)、BV3 の SAN(`MF_SSSAN`・`S.ssr20`)。
   - 見つけて直した前からの間違い: 長屋の黒い仕切り越えが 2 MF(正しくは 3)・上の階で通れた(B23.71)、BV3 の国内軍がいつも Fanatic(正しくはバランス調整の時だけ)、新しい白兵戦の画面に ATMM がなかった。
