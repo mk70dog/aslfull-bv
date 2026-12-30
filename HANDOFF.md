@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-30 sample-ui88(v623、返事待ち) = SSR の地形・建物の読み替えを地図に入れる】** 「実施」なら merge → 次は sample-ui89 = SSR の残り(ASLD・E・F の OBA、道路 BV8・BV125、Fanatic・ELR・Stealthy/Lax・Assault Engineers の自動、BV2 長屋の移動・BV123 ATMM と開始前の砲撃・BV134 ソ連軍の PF)。
+- **【2026-12-30 v623(ダルマ「実施」)で sample-ui88 を main に。】 SSR の地形・建物の読み替えを地図に入れる。** 次は sample-ui89 = SSR の残り(ASLD・E・F の OBA、道路 BV8・BV125、Fanatic・ELR・Stealthy/Lax・Assault Engineers の自動、BV2 長屋の移動・BV123 ATMM と開始前の砲撃・BV134 ソ連軍の PF)。
   - `dev/a2_sr_glue.js`: シナリオを選んだ時に `LOS_BOARD_DATA` の terrain・elevation を書き換え、変えると元に戻す(`MF_SSRT`)。瓦礫は `ASLFULL_RUB_HEXES`・`losHexOverrideAt`。覚えている階・建物は `window.SSTV` が変わったら捨てる。地図の印は `MF_SSRT.mk()`。`MF_SSRT.off=1` で止まる(3 階建てを使う t70・t74・t96〜t98)。
   - 対象: BV3・4・9・10・124・126・127・129・130・134・135・136。コード 43 = 3½ レベル(BV9 の 20H3、B23.24)。
   - 見つけて直した前からの間違い(全シナリオ): 麦畑 16 ヘクス(3Z4 など、B15.1)と墓地 7 ヘクスが開豁地・小道扱い、橋 23H4・23X3・23BB5・5Z9・20T8・20U9 が中心の点のせいで水・ガリー扱い。
