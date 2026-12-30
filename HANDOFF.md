@@ -3,7 +3,7 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
-- **【2026-12-30 sample-ui89(v624、返事待ち) = SSR の残り】** 「実施」なら merge → 次は sample-ui90 = 車両の機銃で AFV を撃つ時の To Kill(今は旧タブ)と残骸への CC(D10.1)。
+- **【2026-12-30 v624(ダルマ「実施」)で sample-ui89 を main に。】 SSR の残り。** 次は sample-ui90 = 車両の機銃で AFV を撃つ時の To Kill(今は旧タブ)と残骸への CC(D10.1)。
   - `dev/a2_ss_glue.js`・`dev/a2_build89.py`。OBA(ASLD・ASLE・ASLF の独軍、BV123 の開始前 Harassing Fire 4 つ)、道路(BV8・BV125 = `MF_SSRD`)、部隊ごとの性質 `MF_SSQ`(Fanatic・Stealthy・Lax・Assault Engineers・ELR)、ATMM(C13.7、`mfSsAt`)、BV134 のソ連軍 PF(`MF_SSPF*`・`S.pfSov`)、BV3 の SAN(`MF_SSSAN`・`S.ssr20`)。
   - 見つけて直した前からの間違い: 長屋の黒い仕切り越えが 2 MF(正しくは 3)・上の階で通れた(B23.71)、BV3 の国内軍がいつも Fanatic(正しくはバランス調整の時だけ)、新しい白兵戦の画面に ATMM がなかった。
   - `SSR_AUDIT.md` は枝で更新済み: ちがう 0・手で選ぶ 5・守る 35。
