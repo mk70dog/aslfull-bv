@@ -3,6 +3,12 @@
 作業の区切りごと・版ごとに更新して push する。最初に SK3_UI_MIGRATION.md(指示書)を読む。
 
 ## 0. いまの作業
+- **【2026-12-30 sample-ui89(v624、返事待ち) = SSR の残り】** 「実施」なら merge → 次は sample-ui90 = 車両の機銃で AFV を撃つ時の To Kill(今は旧タブ)と残骸への CC(D10.1)。
+  - `dev/a2_ss_glue.js`・`dev/a2_build89.py`。OBA(ASLD・ASLE・ASLF の独軍、BV123 の開始前 Harassing Fire 4 つ)、道路(BV8・BV125 = `MF_SSRD`)、部隊ごとの性質 `MF_SSQ`(Fanatic・Stealthy・Lax・Assault Engineers・ELR)、ATMM(C13.7、`mfSsAt`)、BV134 のソ連軍 PF(`MF_SSPF*`・`S.pfSov`)、BV3 の SAN(`MF_SSSAN`・`S.ssr20`)。
+  - 見つけて直した前からの間違い: 長屋の黒い仕切り越えが 2 MF(正しくは 3)・上の階で通れた(B23.71)、BV3 の国内軍がいつも Fanatic(正しくはバランス調整の時だけ)、新しい白兵戦の画面に ATMM がなかった。
+  - `SSR_AUDIT.md` は枝で更新済み: ちがう 0・手で選ぶ 5・守る 35。
+  - 手: Assault Engineers の煙幕(H1.22 = H 章がない)、BV2 Labor、ASLH の夜、長屋の仕切りの角からの射撃と前進・離脱、23.711 Breach。
+  - テスト `dev/t112.js`(40 OK)、回帰 t30〜t111 OK(t87 は BV8 の道路 SSR を切って調べる形に変更)。
 - **【2026-12-30 v623(ダルマ「実施」)で sample-ui88 を main に。】 SSR の地形・建物の読み替えを地図に入れる。** 次は sample-ui89 = SSR の残り(ASLD・E・F の OBA、道路 BV8・BV125、Fanatic・ELR・Stealthy/Lax・Assault Engineers の自動、BV2 長屋の移動・BV123 ATMM と開始前の砲撃・BV134 ソ連軍の PF)。
   - `dev/a2_sr_glue.js`: シナリオを選んだ時に `LOS_BOARD_DATA` の terrain・elevation を書き換え、変えると元に戻す(`MF_SSRT`)。瓦礫は `ASLFULL_RUB_HEXES`・`losHexOverrideAt`。覚えている階・建物は `window.SSTV` が変わったら捨てる。地図の印は `MF_SSRT.mk()`。`MF_SSRT.off=1` で止まる(3 階建てを使う t70・t74・t96〜t98)。
   - 対象: BV3・4・9・10・124・126・127・129・130・134・135・136。コード 43 = 3½ レベル(BV9 の 20H3、B23.24)。
