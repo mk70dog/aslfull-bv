@@ -27,7 +27,7 @@ const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/
  await sel('BV134');Q('BV134 SSR2: 4P6 は石造・林をなくす',[(await N('4P6'))[0],await V(()=>['5W9','5X8','5Z8'].map(n=>!/Woods/.test(TN(n))))],['Stone Building, 1 Level',[true,true,true]]);
  await sel('BV135');Q('BV135 SSR2: 林は石造の瓦礫',await N('20V5','20AA9','23S3'),['Stone Rubble','Stone Rubble','Stone Rubble']);Q('BV135: 生垣は石壁',await V(()=>['20','21','23'].map(b=>{var d=LOS_BOARD_DATA[b].terrain,h=0,w=0;d.forEach(c=>{if(c===73)h++;if(c===72)w++;});return h===0&&w>0;})),[true,true,true]);Q('BV135 SSR3: 運河の北の複数ヘクスは 1½、南はそのまま',await M('20H3','23Y7','20Z7'),[1,2,2]);await p.screenshot({path:OUT+'3.png'});
  await sel('BV136');Q('BV136 SSR2: 547 は林・534 はレベル 0・ほかの丘はそのまま',[await N('3E3','3I7'),await L('3E3','3I7','3W6','3DD2')],[['Woods','Open Ground'],[0,0,2,2]]);await p.screenshot({path:OUT+'4.png'});
- console.log('橋の直し',JSON.stringify(await V(()=>MF_SSRT.fix)));Q('盤 23 の橋の中心は橋',[await V(async()=>{await losLoadBoard('23');return MF_SSRT.fix['23'];})],[['H4','X3','BB5']]);
+ console.log('橋の直し',JSON.stringify(await V(()=>MF_SSRT.fix)));Q('盤 23 の橋の中心は橋',[await V(async()=>{await losLoadBoard('23');return MF_SSRT.fix['23'];})],[['H4','X3','BB5','P7']]);
  // 麦畑(B15.1 の例 3Z4)・墓地(B18.1 の例 21L5)
  await sel('BV127');Q('B15.1: 3Z4 は麦畑',await N('3Z4','3BB4','4I8'),['Grain','Grain','Grain']);await sel('BV9');Q('B18.1: 21L5 は墓地',await N('21L5','21K6'),['Graveyard','Graveyard']);
  // 盤 3・4 の勝利条件(前の版と同じ数)
