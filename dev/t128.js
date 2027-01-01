@@ -57,5 +57,17 @@ const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/
  await V(A,()=>Draw());await T(A,600);
  // 試合中に掘った壕はすぐ見える
  await V(A,k=>{mfEnSet(k,'f1');},K(W.p1));Q('試合中の壕は届く',await wait(async()=>(await nm(B))[0]===3),true);
+ // 道路封鎖(A12.33): 隠れている間は届かない。相手の受信で消えない
+ const rb=await V(A,([e,e2])=>{var o=null;BTG.nodes.forEach(N=>{if(o||String(N.b)!==e.bd||!/Road/.test(N.terr))return;var h={bd:e.bd,col:N.c,row:N.r,lv:0};losMoveNeighborsColRow(N.c,N.r).forEach((n,d)=>{if(o||!n||!losRoadHexsideType({boardId:e.bd,col:N.c,row:N.r},{boardId:e.bd,col:n.col,row:n.row}))return;var k={bd:e.bd,col:n.col,row:n.row,lv:0};if(MF_FL.los(e2,h).blocked&&MF_FL.los(e2,k).blocked)o={k:e.bd+':'+N.c+':'+N.r,d:d,h:h,n:k};});});if(!o)return null;S_LOS.rbHexes={[o.k]:o.d};S_LOS.fSt['rb:'+o.k]=1;saveState();Draw();return o;},[W.e,W.e2]);console.log(JSON.stringify(rb));
+ await T(A,5000);const nr=X=>V(X,()=>Object.keys(S_LOS.rbHexes||{}).length);Q('隠れた道路封鎖は届かない',[await nr(A),await nr(B),db().includes(rb.k+'":'+rb.d)],[1,0,false]);
+ await V(B,([g,h])=>{S_LOS.smoke=S_LOS.smoke||{};var e=nmSideList(nmSuSide('SOV')).filter(x=>x.grp===g)[0];e.st.x=1;nmStSave(g);saveState();Draw();},[gs,W.e]);await T(A,5000);Q('相手から受け取っても消えない',await nr(A),1);
+ Q('歩兵は隠れた道路封鎖を 0 MF で越える',await V(A,o=>MF_FRT.rbh({boardId:o.h.bd,col:o.h.col,row:o.h.row},o.n.bd,o.n.col,o.n.row),rb),true);
+ await V(A,k=>mfFrKn('rb:'+k,1),rb.k);Q('見せたら届く',await wait(async()=>(await nr(B))===1),true);await T(A,3000);Q('相手の物になっている',await V(B,k=>!!S_LOS.fOp['rb:'+k],rb.k),true);
+ await V(B,k=>{delete S_LOS.rbHexes[k];saveState();Draw();},rb.k);Q('相手が取り除いたら消える',await wait(async()=>(await nr(A))===0),true);
+ // 隠れた鉄条網: 上に乗らない
+ await V(A,k=>{S_LOS.wireHexes={[k]:1};S_LOS.fSt['wire:'+k]=1;delete (S_LOS.fKn||{})['wire:'+k];saveState();Draw();},K(W.c2));
+ // HIP の砲の向き(A12.32)
+ await V(A,h=>{nmSideList(nmSuSide('GER')).push({boardId:h.bd,col:h.col,row:h.row,veh:null,gun:'g_75pak40_ge',tca:null,facing:2,grp:null,ce:false,st:{conc:1},hip:1,hipAt:h.bd+':'+h.col+':'+h.row+'@2'});saveState();Draw();},W.c2);await T(A,2500);const gh=()=>V(A,()=>nmSideList(nmSuSide('GER')).filter(e=>e.gun).map(e=>[e.hip?1:0,e.st.conc?1:0])[0]);Q('向きが同じなら HIP',await gh(),[1,1]);
+ await V(A,()=>{nmSideList(nmSuSide('GER')).filter(e=>e.gun)[0].facing=3;Draw();});await T(A,2500);Q('向きを変えたら「?」',await gh(),[0,1]);
  // 中の部隊が見つかった時
  console.log('結果 OK',ok,'NG',ng,'ERR',A.E.length+B.E.length,A.E.concat(B.E).slice(0,4));await b.close();})().catch(e=>{console.log("STK",String(e.stack).slice(0,900));process.exit(1);});
