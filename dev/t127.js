@@ -41,7 +41,7 @@ const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/
  await sel('BV6','mph');g=await G('GER',S1,'22A5');Q('進入の範囲',(await ent(g)).ok,1);
  await sel('BV6','mph');g=await G('GER',S1,'22A3');r=await ent(g);console.log(JSON.stringify(r));Q('T1: 塞がれていないので外',/1 ターン遅れて 4 ヘクス以内/.test(r.bad)&&/0 \/ 2 ヘクス/.test(r.bad),true);
  await G('SOV',E1,'22A5');await G('SOV',E1,'22A6');r=await ent(g);Q('T1: 全部塞がれた',/進入のヘクスは全部塞がれています/.test(r.bad),true);
- await turn(2,0,'mph');r=await ent(g);console.log(JSON.stringify(r));Q('T2: 4 ヘクス以内',[r.dl,/ここは 2 ヘクス/.test(r.bad),/2 \/ 2/.test(r.bad)],[1,true,true]);
+ await turn(2,0,'mph');await V(()=>{S_LOS.fZb={};});r=await ent(g);console.log(JSON.stringify(r));Q('T2: 4 ヘクス以内',[r.dl,/ここは 2 ヘクス/.test(r.bad),/2 \/ 2/.test(r.bad)],[1,true,true]);
  await go('GER',g);await tap('22A3');await V(()=>mfMvOff());await T(500);Q('小窓に出る',(await txt('遅れた進入\\(A2.5\\)[^。]*')).length>10,true);await shot('01');await V(()=>mfMvDrop());
  g2=await G('GER',S1,'22M1');r=await ent(g2);console.log(JSON.stringify(r));Q('T2: 遠い盤端は不可',!r.dl&&/4 ヘクス以内の盤端だけ/.test(r.bad),true);await turn(5,0,'mph');r=await ent(g2);console.log(JSON.stringify(r));
  // --- 突撃での進入(A2.5・A4.7)

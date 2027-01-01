@@ -1,0 +1,60 @@
+// v640 sample-ui105 車両と橋の下・残留火力・進入の記録
+const {chromium}=require('playwright');const OUT=process.env.OUT||'/home/claude/aslfull-bv/samples/';
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const E=[];p.on('pageerror',x=>E.push(String(x&&x.stack||x).slice(0,400)));let ok=0,ng=0;
+ const Q=(n,v,x)=>{const g=JSON.stringify(v)===JSON.stringify(x);g?ok++:ng++;console.log(g?'ok':'NG',n,g?'':JSON.stringify(v)+' ≠ '+JSON.stringify(x));},V=(f,a)=>p.evaluate(f,a),T=t=>p.waitForTimeout(t||500),shot=async n=>{await T(3000);await V(()=>document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove()));await p.screenshot({path:OUT+n+'.png'});};
+ await p.goto('file:///home/claude/aslfull-bv/index.html',{timeout:240000});await T(5000);await V(()=>{localStorage.setItem('aslfull_nmMode','judge');localStorage.setItem('aslfull_mmhint','1');
+  window.HX=n=>{var m=/^(\d+)([A-Z]+\d+)$/.exec(n),c=losHexNameToColRow(m[2]);return {bd:m[1],col:c.col,row:c.row,lv:0};};});
+ const sel=async(s,ph)=>{await V(async([s,ph])=>{try{mfRyClose();mfMcClose();mfIjClose();}catch(e){}SSEL(s);await new Promise(r=>setTimeout(r,1300));document.querySelectorAll('.modal-popup,#scnModal').forEach(e=>e.remove());NAVTAB('los');await Promise.all(S_LOS.boards.map(b=>losLoadBoard(b.id)));['f','e'].forEach(s=>nmSideList(s).splice(0));if(S.savedGroups)S.savedGroups[S.scen.sel]={};S.turn={cur:1,half:0,phase:ph||'mph',ended:false};S.oba=null;Draw();},[s,ph]);await T(300);};
+ const G=(nat,L,hex,x)=>V(([nat,L,hex,x])=>{var h=HX(hex),s=nmGeFreeSlot();L.forEach(u=>nmGeAddCore(s,nat,u[0],u[1]));nmGeSync(s);nmGeList(s).items.forEach(q=>Object.assign(q,x||{}));nmStSave(s);var e={boardId:h.bd,col:h.col,row:h.row,st:{},grp:s};if(h.lv)MF_FL.put(e,h.lv);nmSideList(nmSuSide(nat)).push(e);saveState();Draw();return s;},[nat,L,hex,x]);
+ const VH=(n,id,hex,x)=>V(([n,id,hex,x])=>{var h=HX(hex);nmSideList(nmSuSide(n)).push(Object.assign({boardId:h.bd,col:h.col,row:h.row,veh:id,gun:null,tca:null,facing:0,grp:null,ce:false,st:{}},x||{}));Draw();},[n,id,hex,x]);
+ const tap=hex=>V(hex=>{var h=HX(hex),g=losColRowToGlobalCanon(h.bd,h.col,h.row),L=losComputeDisplayLayout(),d=losCanonicalToDisplay(g.x,g.y,L);var el=document.querySelector('[onclick*="LosMapClick"]'),r=el.getBoundingClientRect();S_LOS._routeLastTapKey=null;LosMapClick({currentTarget:el,clientX:r.left+d.x/L.totalW*r.width,clientY:r.top+d.y/L.totalH*r.height,preventDefault(){},stopPropagation(){}});},hex).then(()=>T(300));
+ const rt=()=>V(()=>S_LOS.route&&S_LOS.route.hexes.map(h=>h.cost)),err=()=>V(()=>S_LOS.routeError||'');
+ const GS=(nat,L,sw,hex,x)=>V(([nat,L,sw,hex,x])=>{var h=HX(hex),s=nmGeFreeSlot();L.forEach(u=>nmGeAddCore(s,nat,u[0],u[1]));nmGeSync(s);var g=nmGeActive(s)||nmGeSaved(s);g.sw=sw.map(u=>u+'_1');g.swOwner={};g.sw.forEach(u=>g.swOwner[u]=g.pickerItems[0].pid);nmGeSync(s);nmGeList(s).items.forEach(q=>Object.assign(q,x||{}));nmStSave(s);var e={boardId:h.bd,col:h.col,row:h.row,st:{},grp:s};nmSideList(nmSuSide(nat)).push(e);saveState();Draw();return s;},[nat,L,sw,hex,x]);
+ const AB=(a,c)=>V(async([a,c])=>{var f=x=>{var h=HX(x);return losColRowToGlobalCanon(h.bd,h.col,h.row);},A=f(a),B=f(c);try{mfIjClose()}catch(e){}S_LOS.pxA={x:A.x,y:A.y};S_LOS.pxB={x:B.x,y:B.y};LosRunPixel();await new Promise(r=>setTimeout(r,600));mfIjOpen();mfIjStep2();await new Promise(r=>setTimeout(r,500));},[a,c]);
+ const SH=()=>V(()=>[...document.querySelectorAll('[onclick*=mfIjSh]')].map(b=>(b.getAttribute('onclick').match(/mfIjSh\((.*?)\)/)||[])[1].replace(/'/g,''))),sh=(k,id)=>V(([k,id])=>mfIjSh(k,id),[k,id]).then(()=>T(400)),die=(w,r,x)=>V(([w,r,x])=>{mfIjDie2(w,'r',r);mfIjDie2(w,'w',x);},[w,r,x]).then(()=>T(300)),txt=re=>V(re=>(document.body.innerText.replace(/\n/g,' ').match(new RegExp(re))||[''])[0],re);
+ const tk=L=>V(L=>{var r=(L?S.latw:S.gun).ift_result;return r&&[r.tkNum,r.afv&&r.afv.result];},L),th=L=>V(L=>{var t=(L?S.latw:S.gun).th_result;return t&&[t.thNum,!!t.hit,!!t.isCH];},L),toast=()=>V(()=>{var t=document.getElementById('toast')||document.querySelector('.toast');return window.__t||'';});
+ await V(()=>{var o=btToast;window.btToast=btToast=function(x){window.__t=x;return o.apply(this,arguments);};});
+ await V(()=>{window.__X=0;var o=gunTotalDRM;window.gunTotalDRM=function(){return o.apply(this,arguments)+window.__X;};});
+ const fix=(fv)=>V(v=>{window.__X=0;var b=gunTotalDRM(),t=gunTH(gunData(),S.gun.range,false,S.gun.tgtType==='area',S.gun.tgtType);window.__X=v+t-2-b;return [t,b];},fv);
+ const st=L=>V(L=>{var G=L?S.latw:S.gun,t=G.th_result;return t&&[t.subP||'',!!t.hit,!!t.isCH,t.hit?(MF_HDL(G)?'T':'H'):''];},L),sub=v=>V(v=>mfHiSub(v),v).then(()=>T(300));
+ const TK=async(x)=>{await sel('BV134','pfph');await VH('SOV','afv_t34m43_sov','5T5',{facing:3});await VH('GER','afv_pz4h_ge','5T7',Object.assign({facing:0},x||{}));await AB('5T5','5T7');await sh('ma','afv_t34m43_sov');};
+ const S4=[['mmc','4-6-7[1]'],['mmc','4-6-7[1]'],['mmc','4-6-7[1]'],['mmc','4-6-7[1]']],R4=S4.map(()=>['mmc','4-5-8[E]']);
+ const F0=()=>V(()=>[S.fire.ovrAtkAdd+fireOvrAuto(S.fire),S.fire.ovrTgt]);
+ const go=(nat,g)=>V(([nat,g])=>{var sd=nmSuSide(nat),e=nmSideList(sd).filter(x=>x.grp===g)[0];MF_RM.h={bd:String(e.boardId),bi:0,col:e.col,row:e.row,x:1,y:1};mfRmClose();mfMvStart(sd,e);if(!S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;Draw();},[nat,g]);
+ const S1=[['mmc','4-6-7[1]']],E1=[['mmc','4-5-8[E]']],entx=(hex,v)=>V(([hex,v])=>{var h=HX(hex);mfEnSet(h.bd+':'+h.col+':'+h.row,v);},[hex,v]),ab=g=>V(g=>{var e=nmSideList('f').concat(nmSideList('e')).filter(x=>x.grp===g)[0];return [losHexNameFromColRow(e.col,e.row),e.st.abvEnt?'上':'中'];},g),up=(g,v)=>V(([g,v])=>mfEnSt(g,v),[g,v]),clr=()=>V(()=>{S_LOS.entHexes={};S_LOS.entCap={};});
+ const tem=()=>V(()=>[S.fire.tem||0,S.fire.temId]);
+
+ const rout=async(g)=>{await V(a=>{nmGeList(a).items.forEach(x=>{x.broken=true;x.dm=true;});nmStSave(a);var e=nmSideList(nmSuSide('GER')).filter(x=>x.grp===a)[0];MF_RM.u=[{sd:nmSuSide('GER'),eh:e}];MF_RM.h={bd:String(e.boardId),col:e.col,row:e.row};mfUj('rout',0);},g);await T(1200);},R=()=>V(()=>{var R=MF_RT.s().R,N=ASLFULL_RT_API.name;return R&&{must:R.must,expo:R.expo,d:R.dests.map(d=>[d.path.map(h=>N(h)+(h.en?'*':'')).join('>'),d.mf,d.inter.length]),c:R.crawl.map(d=>N(d.to))};});
+
+
+ const mu=(g,a)=>V(([g,a])=>{var L=nmSideList('f').concat(nmSideList('e')),e=L.filter(x=>x.grp===g)[0],sd=nmSideList('f').includes(e)?'f':'e';MF_RM.u=[{sd:sd,eh:e}];MF_RM.h={bd:String(e.boardId),bi:0,col:e.col,row:e.row,x:1,y:1};if(a)mfUj(a,0);},[g,a]),cr=(g,k)=>V(([g,k])=>mfCrSt(g,k),[g,k]),cs=g=>V(g=>{var e=nmSideList('f').concat(nmSideList('e')).filter(x=>x.grp===g)[0];return [losHexNameFromColRow(e.col,e.row),MF_CR.of(e)];},g);
+ const H='22L2',SC='BV6';p.on('console',m=>{const t=m.text();if(/^zn|^sx|^ub|^rcs|^mixv|Error/.test(t))console.log('C>',t.slice(0,300));});
+
+
+
+ const los=(a,b,fa,fb)=>V(([a,b,fa,fb])=>{var x=HX(a),y=HX(b),p=losColRowToGlobalCanon(x.bd,x.col,x.row),q=losColRowToGlobalCanon(y.bd,y.col,y.row),r=losCheckLOSGlobal(p.x,p.y,q.x,q.y,S_LOS.orchardSeason,S_LOS.grainSeason,fa||fb?{floorA:fa,floorB:fb,soloFl:true}:undefined);return r.blocked?'X':r.hindranceDrm||0;},[a,b,fa||0,fb||0]);
+ const lvl=g=>V(g=>MF_FL.of(nmSideList('f').concat(nmSideList('e')).filter(e=>e.grp===g)[0]),g),px=()=>V(()=>{var n=0;['5','23','8','20','22'].forEach(b=>{var d=LOS_BOARD_DATA[b];if(d)for(var i=0;i<d.terrain.length;i+=1)n=(n*31+d.terrain[i]+d.elevation[i]*7)%1000003;});return n;});
+
+ let g,g2,r;
+ const L0=()=>V(()=>{try{mfMvDrop();}catch(e){}nmSideList('f').splice(0);nmSideList('e').splice(0);Draw();});
+ const veh=async(nat,id,hex,face,L,ce,un)=>{await V(async([nat,id,hex,face,ce,un])=>{try{mfMvDrop();if(S_LOS.routeMode)LosToggleRouteMode();}catch(e){}var h=HX(hex),e={boardId:h.bd,col:h.col,row:h.row,veh:id,gun:null,tca:null,facing:face,vid:'vr',grp:null,ce:!!ce,st:{mv:'mot'}};nmSideList(nmSuSide(nat)).push(e);if(un)MF_FL.put(e,-1);window.__e=e;MF_RM.h={bd:h.bd,bi:0,col:h.col,row:h.row,x:300,y:300};mfVMvStart(nmSuSide(nat),e);var M=MF_MVA();M.chk=null;if(!S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;S_LOS.mfVehicleCE=!!ce;Draw();},[nat,id,hex,face,ce,un]);await T(300);await tap(hex);await V(f=>{var h=S_LOS.route&&S_LOS.route.hexes[0];if(h)h.vca=f;},face);await V(()=>{window.__t='';});for(const x of L){await tap(x);}return [await rt(),await V(()=>window.__e?MF_FL.of(window.__e):null),await err(),await V(()=>window.__t)];};
+ const PZ='afv_pz4h_ge';
+ // --- 車両が橋の下へ
+ for(const f of [0,1,2,3,4,5]){await sel('ASLG','mph');r=await veh('GER',PZ,'5FF2',f,['5EE2']);console.log('FF2→EE2',f,JSON.stringify(r));if(r[1]===-1)break;}
+ Q('道路でない辺から: 橋の下',r[1],-1);console.log(await V(()=>JSON.stringify(S_LOS.route.hexes.map(h=>[h.terrain,h.elev,h.brU||0,h.moveCum]))));await shot('01');
+ Q('取り消すと元の階',await V(()=>{mfVCancel();return [MF_FL.of(window.__e),losHexNameFromColRow(window.__e.col,window.__e.row)];}),[0,'FF2']);
+ const ne=await V(()=>{var h=HX('5EE2'),o=[];losMoveNeighborsColRow(h.col,h.row).forEach(n=>{if(n){var q={boardId:'5',col:n.col,row:n.row};o.push(losHexNameFromColRow(n.col,n.row)+(losRoadHexsideType({boardId:'5',col:h.col,row:h.row},q)?'道':''));}});return o;});console.log(ne.join());const rd=ne.filter(x=>/道/.test(x)).map(x=>'5'+x.replace('道',''));
+ for(const f of [0,1,2,3,4,5]){await sel('ASLG','mph');r=await veh('GER',PZ,rd[0],f,['5EE2']);if(r[0]&&r[0].length===2)break;}Q('道路から: 橋の上',r[1],0);
+ {let c=null;for(const f of [0,1,2,3,4,5]){await sel('ASLG','mph');const q=await veh('GER',PZ,'5FF2',f,['5EE2']);if(q[0]&&q[0].length===2&&(c===null||q[0][1]<c))c=q[0][1];}Q('橋の下の MP はガリーと同じ',c,await V(()=>losVehicleMoveCostForInfo({name:'Gully'},false,false).cost));console.log(c);}
+ // 下の車両は上の部隊と別の Location
+ await sel('ASLG','pfph');await veh('GER',PZ,'5EE2',0,[],0,1);await L0();await V(id=>{var h=HX('5EE2'),e={boardId:h.bd,col:h.col,row:h.row,veh:id,gun:null,tca:null,facing:0,vid:'vq',grp:null,ce:false,st:{}};nmSideList(nmSuSide('GER')).push(e);MF_FL.put(e,-1);Draw();},PZ);g=await G('SOV',E1,'5EE2');
+ Q('下の車両・上の歩兵: 混在しない',await V(()=>{var h=HX('5EE2');return [0,-1].map(l=>MF_FL.los({bd:'5',col:h.col,row:h.row,lv:0},{bd:'5',col:h.col,row:h.row,lv:l}).blocked);}),[false,true]);Q('メニュー',await V(()=>{var h=HX('5EE2');return /は橋の/.test(MF_LD(h));}),true);
+ await G('SOV',E1,'5DD2');await AB('5DD2','5EE2');await shot('02');console.log(await txt('目標[^。]{0,60}'),await V(()=>MF_FL.cur('B')));
+ // --- 残留火力(A8.21)
+ await sel('ASLG','mph');await V(()=>{var h=HX('5Y8');mfResPut('5',h.col,h.row,4,-1);});Q('橋の下に置ける',await V(()=>{var h=HX('5Y8');return [MF_RESGET('5',h.col,h.row,-1),MF_RESGET('5',h.col,h.row,0)];}),[4,0]);
+ g=await G('GER',S1,'5X8');await go('GER',g);await tap('5X8');await tap('5Y8');await T(300);Q('下に入ると攻撃を受ける',(await txt('残留火力 4FP の攻撃')).length>0,true);await shot('03');await V(()=>mfMvDrop());await V(()=>{nmSideList('f').splice(0);nmSideList('e').splice(0);});g=await G('GER',S1,'5Y9');await go('GER',g);await tap('5Y9');await tap('5Y8');await T(300);Q('上では受けない',await txt('残留火力 4FP の攻撃'),'');await V(()=>mfMvDrop());
+ // --- 進入の記録(A2.5)
+ const ent=async g=>V(async g=>{await btEnsureGraph();var e=nmSideList('f').concat(nmSideList('e')).filter(x=>x.grp===g)[0];return MF_ZNT.entry(e);},g),turn=(n,half,ph)=>V(([n,half,ph])=>{S.turn={cur:n,half:half,phase:ph,ended:false};Draw();},[n,half,ph]);
+ const hf=await V(()=>{SSEL('BV6');return 0;});
+ for(const [n,full] of [['塞がれていた',1],['空いていた',0]]){await sel('BV6','mph');await V(()=>{S_LOS.fZb={};});let h=0;for(;h<2;h++){await turn(1,h,'mph');await V(()=>btEnsureGraph().then(()=>1));await G('SOV',E1,'22A5');if(full)await G('SOV',E1,'22A6');await T(2600);if(await V(()=>Object.keys(S_LOS.fZb||{}).some(k=>/GER/.test(k))))break;}console.log(h,await V(()=>JSON.stringify(S_LOS.fZb)));await turn(2,h,'mph');g=await G('GER',S1,'22A3');r=await ent(g);console.log(JSON.stringify(r));Q('T1 に'+n,[!!r.ok,!!r.dl],[!!full,!!full]);}
+ console.log('結果 OK',ok,'NG',ng,'ERR',E.length,E.slice(0,4));await b.close();})().catch(e=>{console.log("STK",String(e.stack).slice(0,900));process.exit(1);});
