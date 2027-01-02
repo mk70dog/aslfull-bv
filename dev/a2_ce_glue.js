@@ -1,0 +1,30 @@
+/* ---------- v647(sample-ui112): 窪地の縁(Crest)の残り(B20.93・B20.94)、長屋の仕切りの角(B23.71)、上の階の Flame の消火(B24.72) ----------
+   作り方 dev/a2_build112.py */
+var CRV=null,RWT=null;
+/* ---- 縁の守りを離れて、まだ隣へ入っていない(B20.93 例): 経路のヘクス crX=1、st.cr.x=1 ---- */
+function crXt(e){var c=e&&e.st&&e.st.cr;return !!(c&&c.x);}
+/* 守りを離れた部隊が目標: FFNAM・FFMO(ガリーは開豁地、B19.3)。壕・TEM は crTem が 0 にする */
+window.MF_CRX2=function(){try{if(rdPh()!=='mph')return null;var b=crAt('B');if(!b||CRB!==1||!b.c.length||!b.c.every(crXt))return null;var R=S_LOS.result||{},M=MF_MVA();return {am:!!(M&&M.on&&M.on.asl),og:!(R.hindranceDrm>0)&&!crMix(b.h)};}catch(e){return null;}};
+/* ---- 守られる辺から入って来たばかりの敵か(B20.94)。突撃した時の st.advF={f:元のヘクス,h:入ったヘクス,t} を見る ---- */
+function crVia(a,c){try{var e=enE(a.lk.g),q=e&&e.st&&e.st.advF,T=enE(c.lk.g);if(!q||q.t!==rdTk()||!T||q.h!==mnK(T)||mnK(e)!==q.h)return false;var s=crOf(T);return s!=null&&crFr(T,s).some(function(k){var n=ibG(crT(T),k);return n&&mnK(n)===q.f;});}catch(x){return false;}}
+function crOn(x){try{return !!(x&&x.lk&&crOf(enE(x.lk.g))!=null);}catch(e){return false;}}
+/* この部隊に ±2 が付くか。G.crx: 1=なし・0=付ける・ほか=自動(相手の全員が守られる辺から入って来たばかりなら付かない) */
+function crCc(x){var G=CCG;if(!G||!crOn(x)||G.crx===1)return false;if(G.crx===0)return true;var V=CRV&&CRV.G===G?CRV:null,inn=function(L){return (L||[]).some(function(y){return y.pid===x.pid;});},O=V&&inn(V.D)?V.A:V&&inn(V.A)?V.D:inn(G.A)?G.D:G.A;O=(O||[]).filter(function(y){return !y.gone&&y.lk;});return !(O.length&&O.every(function(y){return crVia(y,x);}));}
+function crCcNote(){var G=CCG;if(!G||!G.lk||!crDep(G.lk.h))return '';var L=(G.A||[]).concat(G.D||[]),C=L.filter(function(y){return !y.gone&&crOn(y);});if(!C.length)return '';var v=G.crx;CRV=null;var V=L.filter(function(y){return !y.gone&&C.some(function(c){return G.A.indexOf(c)>=0!==G.A.indexOf(y)>=0&&crVia(y,c);});});
+  return it('窪地の縁(Crest)','縁の部隊への攻撃 −2、縁の部隊の攻撃 +2(B20.94)。'+(V.length?'<b style="color:#ffd24a">'+V.map(function(y){return esc(y.lbl);}).join('・')+' は守られる辺から入って来たばかり</b>: その攻撃だけなら修正なし。':'守られる辺から入って来たばかりの敵はいない。')+'Melee が続くなら縁を離れる',bt(v!==0&&v!==1,'自動','mfCrCc(null)')+bt(v===0,'−2 / +2',"mfCrCc(0)")+bt(v===1,'修正なし',"mfCrCc(1)"),'ij2W');}
+window.MF_CRVF=function(M,n){try{var e=M.eh;e.st=e.st||{};if(M.off||!M.h)delete e.st.advF;else e.st.advF={f:String(M.h.bd)+':'+M.h.col+':'+M.h.row,h:String(n.bd)+':'+n.col+':'+n.row,t:rdTk()};}catch(x){}};
+/* ---- 長屋の仕切り(B23.71): 地上では、建物のどちら側の角を通るかを決めてから入る。角では Bypass 中と同じに撃たれる。経路は ib={es:[],v,f,rw:向こうのヘクス} ---- */
+function rwKs(L){var T={boardId:String(L.boardId),col:L.col,row:L.row},o=[];for(var k=0;k<6;k++){var n=ibG(T,k);if(!n)continue;n={boardId:String(n.boardId),col:n.col,row:n.row};if(MF_SSBAR(T,n)&&!(window.MF_BR&&MF_BR.brc(T,n,0)))o.push({k:k,n:n});}return o;}
+window.MF_RWQ=function(L,bd,c,r){var M=null;try{M=MF_MVA();}catch(e){}if(!M||M.veh||M.gp||!L||L.ib||+L.floor||L.off||ssZob())return '';var x=rwKs(L).filter(function(q){return q.n.boardId===String(bd)&&q.n.col===c&&q.n.row===r;})[0];if(!x)return '';RWT=mnK(L)+'>'+mnK(x.n);return '長屋の仕切り: 先に、建物のどちらの角を通るかを選んでください(B23.71)';};
+/* 角が建物の中(3 ヘクスとも同じ建物の絵)なら、建物の外側ではないので通れない */
+function rwVs(T,k){var V=[k-1,k].map(bpM6),o=V.filter(function(v){var P=ibV(T,v),n=0;for(var a=0;a<12;a++){var t=(losTerrainInfoAtGlobal(Math.round(P.x+Math.cos(a*Math.PI/6)*5),Math.round(P.y+Math.sin(a*Math.PI/6)*5))||{}).name||'';if(/Building|Rowhouse|House/i.test(t))n++;}return n<8;});return o.length?o:V;}
+window.MF_RWVS=function(T,k){return rwVs(crT(T),k);};window.MF_RWN=function(T,k){return ibG(crT(T),k);};
+function rwBarH(M,rh,B){var L=rh&&rh[rh.length-1];if(!L||M.veh||M.atk||M.ld||M.gp||+L.floor||ssZob())return '';if(L.ib&&L.ib.rw)return '<div class="mvH" style="color:#ffd24a">長屋の仕切りの角 '+esc(ibVn(crT(L),L.ib.v))+'(B23.71)。ここで撃たれることがある(FFMO・FFNAM、建物の TEM なし)。'+esc(bpNm(ibExits(L)[0]))+' に入る: +2 MF。混乱・PIN なら元の Location に戻る</div>';if(L.ib)return '';
+  var K=rwKs(L);if(!K.length)return '';var T=crT(L),on=K.filter(function(x){return RWT===mnK(L)+'>'+mnK(x.n);});return '<div class="mvH"'+(on.length?' style="color:#ffd24a"':'')+'>長屋の仕切りの向こうへ: 通る角 +1 MF、入る +2 MF(B23.71)</div>'+(on.length?on:K).map(function(x){return rwVs(T,x.k).map(function(v){return B('⟂ '+esc(bpNm(x.n))+'へ: 角 '+esc(ibVn(T,v)),'mfRwC('+x.k+','+v+')',0,'+1 MF');}).join('');}).join('');}
+window.mfRwC=function(k,v){var M=MF_MVA(),R=S_LOS.route,L=R&&R.hexes[R.hexes.length-1];if(!M||!L||M.atk||L.ib)return;var x=rwKs(L).filter(function(q){return q.k===k;})[0];if(!x||rwVs(crT(L),k).indexOf(v)<0)return;if(L.wire==='on'){btToast('鉄条網の上からは行けません(B26.4)');return;}var w=mnK(x.n),c=1,cap=losCurrentUnitMF()||0;if((S_LOS.fireHexes||{})[w]>=2){btToast('火災(Blaze)のヘクスには入れません(B25.4)');return;}if(cap&&MF_MVU()+c+2>cap+2+1e-9){btToast('MF が足りません(角 1 + 入る 2、B23.71)');return;}
+  RWT=null;L.cum=L.moveCum;var mc=rdNum(L.moveCum+c);R.hexes.push({boardId:L.boardId,col:L.col,row:L.row,cost:c,moveCum:mc,cum:mc,terrain:'Open Ground',bpT:L.terrain,onRoad:false,roadOk:false,elev:L.elev,climbing:false,bogRequired:false,wreckCnt:0,wreckAddCost:0,entStep:true,ib:{es:[],d:1,v:v,f:v,b:1,rw:w}});R.totalCost=mc;S_LOS.routeError=null;IBP=null;try{saveState();}catch(e){}Draw();try{MF_MN.step(R.hexes.length-1);}catch(e){console.log('rwMn',e);}btToast('仕切りの角 '+ibVn(crT(L),v)+'。撃たれなければ '+bpNm(x.n)+' をタップして入る(+2 MF)');};
+/* ---- 上の階の Flame(B24.72): i='L階' ---- */
+function clLv(i){var m=/^L([\d.]+)$/.exec(i||'');return m?+m[1]:0;}
+function clFl(k,i){return ASLFULL_FIRE_ST(k,clLv(i));}
+function clFlRow(g,e,h){var lv=MF_FL.of(e),k=mnK(e),st=nmStOf(e),ph=rdPh();if(!(lv>0))return h;if(st.clr&&st.clr.k===k&&st.clr.t==='flame'){var c=st.clr;return h+rdRow(CLT.flame.n+'の除去('+CLT.flame.r+')<br><small style="color:#8899aa">宣言した(TI)</small>',rdB('除去の DR',clOpF(c))+(ph===c.p?rdB('宣言をやめる',"mfClrDecl('"+g+"',1)"):''));}
+  if(ph!=='mph'&&ph!=='dfph'||ASLFULL_FIRE_ST(k,lv)!==1)return h;return h+rdRow(CLT.flame.n+'の除去('+CLT.flame.r+') '+esc(MF_FL.nm(lv))+'<br><small style="color:#8899aa">このフェイズに DR'+(ph==='dfph'?'。DFPh は手番でない側':'')+'</small>',rdB('宣言する(TI)',"mfClrDecl('"+g+"',0,'flame','L"+lv+"')"));}
