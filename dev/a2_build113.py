@@ -1,0 +1,65 @@
+import re
+p='/home/claude/aslfull-bv/index.html'; s=open(p,encoding='utf-8').read()
+def rep(a,b,n=1):
+    global s
+    c=s.count(a); assert c==n,(a[:130],c); s=s.replace(a,b)
+def cut(a,b):
+    global s
+    assert s.count(a)==1,a; i=s.index(a); j=s.index(b,i); s=s[:i]+s[j:]
+R=lambda f:open('/home/claude/work/a2/'+f,encoding='utf-8').read()
+
+rep("function ccDraw(){var G=CCG;",R('sy_glue.js')+"function ccDraw(){var G=CCG;")
+# --- 下水道
+rep("nb[i].forEach(function(j){if(D[j]==null&&!swWet(j)){D[j]=D[i]+1;Q.push(j);}});}","nb[i].forEach(function(j){if(D[j]==null&&!swWet(j)&&!bl[j]){D[j]=D[i]+1;Q.push(j);}});}")
+rep("o=[],z=q.sz||{n:0,s:0};if(s==null)return o;D[s]=0;","o=[],z=q.sz||{n:0,s:0},bl={};if(s==null)return o;swL().forEach(function(p){if(p!==q&&!p.nw0&&nmSuSide(p.nat)!==nmSuSide(q.nat)){var j=btNodeOf(p.b,p.c,p.r);if(j!==s)bl[j]=1;}});Object.keys(swR()).forEach(function(i){var p=swR()[i];if(p.rb&&swRb(p.rb))bl[btNodeOf(p.b,p.c,p.r)]=1;});D[s]=0;")
+rep("function swEmerge(q,see){if(swEm(q)!=='ok'||rdPh()!=='aph'||!swTurn(q.nat)||q.o!==smOrd())return;","function swEmerge(q,see){if(swEm(q)!=='ok'||rdPh()!=='aph'||!swTurn(q.nat)||q.o!==smOrd()||q.adv===smOrd())return;if(q.out)swBack(q);if(q.x)return;q=swFree(q);if(!q)return;")
+rep("if(a==='fire'){swFire(q,y);return;}};","if(a==='fire'){swFire(q,y);return;}swDoA(a,q,y);};")
+rep("if(em==='ok'&&P==='aph'&&tn&&my)","if(em==='ok'&&P==='aph'&&tn&&my&&q.adv!==smOrd()&&!swSmF(q).length)")
+rep("swB('⚡ Manhole から撃つ','fire',q.id,0,0,1)+'</div>'","swB('⚡ Manhole から撃つ','fire',q.id,0,0,1)+(swDcE(swUp(q))?swB('爆薬を投げる(A23.6)','dcu',q.id):'')+'</div>'")
+rep("  else h+=sxP('下水道の中。次の自分の MPh に動きます。上の部隊からは見えず、撃たれません(B8.2)。');return h+'</div>';}","  else h+=sxP('下水道の中。次の自分の MPh に動きます。上の部隊からは見えず、撃たれません(B8.2)。');return h+swCardA(q,my)+'</div>';}")
+rep("function swPoll(id){if(SWQ===id)return;SWQ=id;","function swPoll(id){if(SWPQ[id])return;SWPQ[id]=1;")
+rep("if(!q||!q.out||q.keep){SWQ=0;return;}","if(!q||!q.out||q.keep){delete SWPQ[id];return;}")
+rep("if(n<3){setTimeout(f,600);return;}SWQ=0;swBack(q);}","if(n<3){setTimeout(f,600);return;}delete SWPQ[id];swBack(q);}")
+rep("if(syOnl()){if(swFk(q)&&swUp(q).length&&/^(mph|dfph)$/.test(P)){if(!q.out){swIn(q,1);q.keep=1;","if(syOnl()){var _nd=swNd(q);if(_nd){if(!q.out){swIn(q,_nd===1?1:0);q.keep=1;")
+rep("var P=rdPh(),L=swL();L.forEach(function(q){if(!swMy(q.nat))return;if(syOnl())","swRbK();swPinOff();var P=rdPh(),L=swL();L.forEach(function(q){if(!swMy(q.nat))return;if(syOnl())")
+rep("if(swFk(q)&&swUp(q).length)return /^(mph|dfph)$/.test(P)?swOp(q.nat):P==='afph'&&swMy(q.nat);return P==='aph'&&tn&&mv&&swEm(q)==='ok'&&swMy(q.nat);}","if(/^(aph|ccph)$/.test(P)&&swSmF(q).length)return q.cco!==smOrd()&&swMy(q.nat);if(swNbF(q).length&&swMy(q.nat)&&(swCanF(q)||P==='aph'&&tn&&mv&&q.adv!==smOrd()))return true;if(swFk(q)&&swUp(q).length)return /^(mph|dfph)$/.test(P)?swOp(q.nat):P==='afph'&&swMy(q.nat);return P==='aph'&&tn&&mv&&swEm(q)==='ok'&&swMy(q.nat);}")
+rep("window.MF_SWSVG=function(dl){var h='';try{var T={};","window.MF_SWSVG=function(dl){var h='';try{var T={};Object.keys(S_LOS.swr||{}).forEach(function(i){var p=S_LOS.swr[i];if(!p.rb||!swRb(p.rb))return;var g=losColRowToGlobalCanon(p.b,p.c,p.r),c=g&&losCanonicalToDisplay(g.x,g.y,dl);if(c)h+='<g class=\"swR\" pointer-events=\"none\" transform=\"rotate('+(-S_LOS.viewRot)+' '+c.x+' '+c.y+')\"><rect x=\"'+(c.x-38)+'\" y=\"'+(c.y-36)+'\" width=\"76\" height=\"17\" rx=\"5\" fill=\"#14171d\" stroke=\"#c9ced6\" stroke-width=\"2\"/><text x=\"'+c.x+'\" y=\"'+(c.y-23)+'\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"900\" fill=\"#c9ced6\">下水道 瓦礫</text></g>';});")
+rep("if(x===-1&&sw(a)||y===-1&&sw(b))return {range:1,blocked:true,","if(x===-1&&sw(a)||y===-1&&sw(b))return {range:1,blocked:!(window.MF_SWADJ&&MF_SWADJ({bd:a.bd,col:a.col,row:a.row,lv:x},{bd:b.bd,col:b.col,row:b.row,lv:y})),")
+rep("else if(a&&b&&(a.lv===-1&&MF_SWAT(a)||b.lv===-1&&MF_SWAT(b))&&brKey(a)!==brKey(b))m=","else if(a&&b&&(a.lv===-1&&MF_SWAT(a)||b.lv===-1&&MF_SWAT(b))&&brKey(a)!==brKey(b)&&!MF_SWADJ(a,b))m=")
+rep("if(b&&b.lv===-1&&MF_SWAT(b))return N('","if(b&&b.lv===-1&&MF_SWADJ(a,b))return N('隣の下水道の目標: PBF、危険移動 −2、TEM なし、目標は隠蔽(B8.3・B8.44)。混乱したら除去(B8.45)');if(b&&b.lv===-1&&MF_SWAT(b))return N('")
+rep("if(b&&b.lv===-1)IJ.tgC=0; /* B30.7 */","if(b&&b.lv===-1&&!(window.MF_SWADJ&&MF_SWADJ(a,b)))IJ.tgC=0; /* B30.7 */")
+rep(":swBlk(mnK(e))?'Manhole が'",":swRb(mnK(e))?'下の下水道が瓦礫(B8.5)':swBlk(mnK(e))?'Manhole が'")
+rep("function swBack(q){var sd=nmSuSide(q.nat),","function swBack(q){if(!IJ.open&&(S_LOS.floorA===-1||S_LOS.floorB===-1)){S_LOS.pxA=S_LOS.pxB=S_LOS.result=null;S_LOS.floorA=S_LOS.floorB=0;} /* 下水道への A→B を残すと、階が変わって判定の画面が開き直す */var sd=nmSuSide(q.nat),")
+rep("window.MF_HZ=function(H){if(!H&&!S_LOS.pxB)return 0;var h=H||hexOfPx(S_LOS.pxB);if(!h)return 0;","window.MF_HZ=function(H){if(!H&&!S_LOS.pxB)return 0;var h=H||hexOfPx(S_LOS.pxB);if(!h)return 0;if(h.lv===-1&&MF_SWAT(h))return 1;")
+rep("P==='aph'?'Manhole へ出られます':/^(dfph|afph)$/.test(P)?'発見された部隊の射撃があります':","P==='aph'?(D.some(function(q){return swEm(q)==='ok'&&q.adv!==smOrd();})?'Manhole へ出られます':'')+(D.some(function(q){return swNbF(q).length;})?'　隣の下水道の敵へ突撃できます':'')+(D.some(function(q){return swSmF(q).length;})?'　白兵戦があります':''):/^(dfph|afph)$/.test(P)?(D.some(function(q){return swFk(q)&&swUp(q).length;})?'発見された部隊の射撃があります':'')+(D.some(function(q){return swNbF(q).length;})?'　隣の下水道の敵を撃てます':''):P==='ccph'?'白兵戦があります':")
+# --- 爆薬
+rep("function pbDcNo(F,h,way){var s=pbK(F)===pbK(h),fi=F.lv===-1,hi=h.lv===-1;","function pbDcNo(F,h,way){var s=pbK(F)===pbK(h),fi=F.lv===-1,hi=h.lv===-1;if(fi&&MF_SWAT(F)||hi&&MF_SWAT(h))return way!=='throw'||(s?!(hi&&!F.lv):!MF_SWADJ(F,h));")
+rep("if(!h)return;D.th=h;if(D.from","if(!h)return;D.th=h;D.swd={};if(D.from")
+rep("return u.conc;});}dcClr();ryDraw();};","return u.conc;});}MF_SWDC(D);dcClr();ryDraw();};")
+rep("function dcAdd(){var D=DCG;return (D.way==='throw'?2:0)","function dcAdd(){var D=DCG;return (D.swT?-2:0)+(D.way==='throw'?2:0)")
+rep("dcIft(fp,D.dr2+D.stem+3+(D.afph&&!D.opp?1:0)+cx);}","dcIft(fp,D.dr2+D.stem+3+(D.swF?-2:0)+(D.afph&&!D.opp?1:0)+cx);}")
+rep("nc:1,drm:3+(D.afph&&!D.opp?1:0)","nc:1,drm:3+(D.swF?-2:0)+(D.afph&&!D.opp?1:0)")
+rep("(D.way==='throw'?'投げた DC +2'+","(D.swT?'下水道の目標(危険移動)−2・':'')+(D.way==='throw'?'投げた DC +2'+",1)
+rep("rubRow(dcHk(D.th),D.th.lv,cvLook(D.dr,iftR(R.fp,7).ci),{n:'DC'})","(D.swT?swRbRow('t'):rubRow(dcHk(D.th),D.th.lv,cvLook(D.dr,iftR(30,7).ci),{n:'DC'}))+(D.way==='throw'&&D.dr2&&R.self&&!R.self.dud&&D.from?D.swF?swRbRow('s'):rubRow(dcHk(D.from),D.from.lv,cvLook(D.dr2,iftR(30,7).ci),{n:'DC(投げた側)'}):'')")
+rep("(/KIA/.test(cvLook(D.dr,iftR(R.fp,7).ci))?kiRow(","(!D.swT&&/KIA/.test(cvLook(D.dr,iftR(R.fp,7).ci))?kiRow(")
+# --- 長屋
+rep("function mnBldSide(a,b){var p=mnG(a),q=mnG(b);if(!p||!q)return false;","function mnBldSide(a,b){var p=mnG(a),q=mnG(b);if(!p||!q)return false;try{var A=a.split(':'),B=b.split(':'),H={boardId:A[0],col:+A[1],row:+A[2]},J={boardId:B[0],col:+B[1],row:+B[2]};if(MF_SSBAR(H,J)&&!MF_BR.brc(H,J,0))return false;}catch(e){} /* v648: 仕切りは外を回るので、両側の地雷が効く(B23.71) */")
+rep("function rtIntd(C,h){ return !h.en&&","function rtIntd(C,h){ if(h.rv)return true; return !h.en&&")
+rep("var cov=rtCover(b)&&!C.KU.some(function(t){ return adjL(b,t); });\n","var cov=rtCover(b)&&!C.KU.some(function(t){ return adjL(b,t); }); if(!RTST&&window.MF_RTBAR&&MF_RTBAR(a,b,C.IN))b.rv=1; /* v648: B23.71 */\n")
+rep("if(i>0&&rtIntd(C,h))red[hk(h)]","if(i>0&&!h.rv&&rtIntd(C,h))red[hk(h)]")
+rep("return {i:i,h:P.path[i],nm:rtNm(P.path[i])};});}","return {i:i,h:P.path[i],nm:P.path[i].rv?'仕切りの角('+rtNm(P.path[i-1])+'→'+rtNm(P.path[i])+')':rtNm(P.path[i]),rv:P.path[i].rv?1:0};});}")
+rep("bt(!!I.hin[i],esc(rtNm(P.path[i]))+","bt(!!I.hin[i],esc(P.path[i].rv?'仕切りの角 → '+rtNm(P.path[i]):rtNm(P.path[i]))+")
+rep("{ok:true,wnd:true,at:L[R.length-1].i,t:'負傷・'+L[R.length-1].nm+' で止まる'","{ok:true,wnd:true,at:L[R.length-1].i-L[R.length-1].rv,t:'負傷・'+(L[R.length-1].rv?rtNm(P.path[L[R.length-1].i-1])+' に戻って':L[R.length-1].nm+' で')+'止まる'")
+rep("return {ok:true,at:L[R.length-1].i,lbl:la.after,t:L[R.length-1].nm+' で止まる(PIN)'","return {ok:true,at:L[R.length-1].i-L[R.length-1].rv,lbl:la.after,t:(L[R.length-1].rv?rtNm(P.path[L[R.length-1].i-1])+' に戻って止まる(仕切りの角で PIN、B23.71)':L[R.length-1].nm+' で止まる(PIN)')")
+rep("if(i>0&&!h.en&&R.intd[R.hk(h)])inter.push(i);","if(i>0&&(h.rv||!h.en&&R.intd[R.hk(h)]))inter.push(i);")
+rep("if(k in M)return M[k];var r=null,v=c0;","if(k in M)return M[k];try{if(a.lv>0&&rtKey(a)!==rtKey(n)){var _A={boardId:String(a.bd),col:a.col,row:a.row},_N={boardId:String(n.bd),col:n.col,row:n.row};if(MF_SSBAR(_A,_N)&&!(ssId()==='BV2'&&rtSd()===nmSuSide('SOV'))&&ASLFULL_ROUTE_FLOOR_OK(_A,_N,a.lv))return M[k]=null;}}catch(e){} /* v648: 仕切りの向こうへは地上か屋上からだけ(B23.71) */var r=null,v=c0;")
+# --- 弾薬不足
+rep("activeGroupSlot:'A',latw:[],mfFg:1,","activeGroupSlot:'A',latw:[],mfFg:1,mfHx:{bd:String(e.boardId),col:e.col,row:e.row,lv:e.lv||0},")
+rep("      if(!shortFire())return l;\n      return l.map(function(s){ var c=Object.assign({},s);","      var _a=shortFire();if(!_a&&!shortMix())return l;\n      return l.map(function(s){ if(!_a&&!shortUid(s.uid))return s; var c=Object.assign({},s);")
+rep("if(r&&!r.cap&&shortFire())r=","if(r&&!r.cap&&(shortFire()||shortUid(uid)))r=")
+rep("  function shortGun(gd){\n","  /* v648: BV5 SSR3。孤立した部隊とそうでない部隊の射撃グループは、孤立した側の SW・MMC だけが弾薬不足 */\n  function shortMix(){ try{ var c=cfg(),f=fireFst(); return !!(st().mode==='auto'&&c&&c.iso&&f&&f.grps&&f.grps.length>1&&MF_SP5.mix(f)); }catch(e){ return false; } }\n  function shortUid(uid){ try{ if(!shortMix())return false; var g=fireFst().grps.filter(function(x){ return (x.sw||[]).indexOf(uid)>=0; })[0]; return !!g&&MF_SP5.grp(g); }catch(e){ return false; } }\n  window.ASLFULL_AMMO_IT=function(it,g,i){ var a=st(),c=cfg(); if(a.mode==='on')return true; if(a.mode==='off'||!c||it.nat!==c.nat||c.lbl&&!c.lbl.test(it.label||''))return false; return !c.iso||MF_SP5.grp(g); };\n  function shortGun(gd){\n")
+rep("window.MF_SP5={why:sp5Why,","window.MF_SP5={why:sp5Why,grp:function(g){var h=g.mfHx||S_LOS.pxA&&hexOfPx(S_LOS.pxA);return !!(h&&sp5Why(h,h.lv||0));},mix:function(f){var n=f.grps.filter(function(g){return MF_SP5.grp(g);}).length;return n>0&&n<f.grps.length;},")
+rep(" の部隊だけ。故障と原 DR 12 は手で見てください(A19.131)'"," の部隊だけ。SW の B# と原 DR 12 の交代は、その部隊だけに入れます(A19.131)'")
+rep("  if(F.tgtHIP&&res.ift.r==='-')h+='<div class=\"rmNote\" style=\"color:#5fd08a\">効果なし: 隠蔽/HIP はそのまま</div>';","  h+=MF_UR(F,res);\n  if(F.tgtHIP&&res.ift.r==='-')h+='<div class=\"rmNote\" style=\"color:#5fd08a\">効果なし: 隠蔽/HIP はそのまま</div>';")
+s,n=re.subn(r'APP_VERSION="ASLFULL-v0\.647','APP_VERSION="ASLFULL-v0.648',s); assert n>=1,n
+open(p,'w',encoding='utf-8').write(s); print('ok',n)
