@@ -1,0 +1,1 @@
+cd /tmp; (printf 't%s.js\n' "$@" | NODE_PATH=$(npm root -g) xargs -P3 -n1 timeout 400 bash runr.sh | grep '^t' | grep -v "NG 0 ERR 0\|ok; ERR 0"); for n in "$@"; do grep -H "^NG" t$n.js.log | cut -c1-250; done; for n in "$@"; do tail -3 t$n.js.log | grep -qE "結果 OK|ERR 0|ok; " && ! grep -q "^STK" t$n.js.log || echo "NG noresult t$n"; done; echo done
